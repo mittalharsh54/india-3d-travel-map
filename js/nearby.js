@@ -2,6 +2,7 @@
 // drawn on the map once you zoom in, found by search and can be added to a trip. They carry facts and links only:
 // there is no 3D walk-through for them. The list itself is js/local.js, loaded after the map is up.
 import { $, h, icon, link, put, sec, km, ICON } from './dom.js';
+import { askBox } from './ask.js';
 const NAME = 0, LAT = 1, LON = 2, KIND = 3, SCORE = 4, DESC = 5, WV = 6, QID = 7, WP = 8, HOURS = 9, PRICE = 10, IMG = 11, UN = 12;
 export const KINDS = { monument: ['Monument or fort', ICON.monument, 'monument', 2], worship: ['Place of worship', ICON.temple, 'temple', 1], museum: ['Museum', ICON.museum, 'city', 1.5], nature: ['Nature', ICON.leaf, 'mountain', 2], view: ['Viewpoint', ICON.eye, 'mountain', 1], water: ['Lake, river or falls', ICON.water, 'water', 1.5], beach: ['Beach', ICON.beach, 'beach', 2], wild: ['Wildlife', ICON.wild, 'wild', 3], fun: ['Things to do', ICON.star, 'city', 2], other: ['Sight', ICON.pin, 'city', 1] };
 let L = null, META = null, A = null, layer = null, marks = [], view = [], key = '', areaBtn = null, lastT = 0;
@@ -60,7 +61,7 @@ export function show(i, from = {}) {
     r[DESC] ? h('p', { class: 'desc' }, r[DESC]) : h('p', { class: 'note' }, 'No description is available for this sight.'),
     facts.length ? h('dl', { class: 'facts' }, facts.flatMap(([a, b]) => [h('dt', null, a), h('dd', null, b)])) : null, facts.length ? h('p', { class: 'note' }, 'Hours and prices are as written on Wikivoyage and may be out of date. Check before you go.') : null, APX.has(i) ? h('p', { class: 'note' }, 'Other sights share this exact map position in the source data, so the pin may mark only the town or neighbourhood. Check the map link before you set out.') : null,
     h('div', { class: 'links' }, link(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r[NAME])}%20${g}`, 'Google Maps'), link(`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${g}`, 'Street View'), r[WP] ? link(`https://en.wikipedia.org/wiki/${encodeURIComponent(r[WP].replace(/ /g, '_'))}`, 'Wikipedia') : null, r[WV] ? link(`https://en.wikivoyage.org/wiki/${encodeURIComponent(r[WV].replace(/ /g, '_'))}`, `Wikivoyage: ${r[WV]}`) : null, r[IMG] ? link(`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(r[IMG].replace(/ /g, '_'))}`, 'Photo on Wikimedia Commons') : null),
-    h('p', { class: 'note' }, 'This is a local sight from open travel data. It has links and facts, but no 3D walk-through, visitor estimate or climate table of its own. Whether it is open to visitors, and whether you need a ticket or a permit, has not been checked: confirm before you set out.'), credit(),
+    h('p', { class: 'note' }, 'This is a local sight from open travel data. It has links and facts, but no 3D walk-through, visitor estimate or climate table of its own. Whether it is open to visitors, and whether you need a ticket or a permit, has not been checked: confirm before you set out.'), askBox({ n: r[NAME], st: stateOf(r), lat: r[LAT], lon: r[LON], kind: k[0], d: r[DESC], hours: r[HOURS], fee: r[PRICE] }), credit(),
     h('div', { class: 'cta' }, h('button', { type: 'button', class: 'btn w', id: 'lshow', on: { click: () => { A.sheet?.(false); A.map?.go(A.map.view(A.map.X(r[LON]), A.map.Z(r[LAT]), 3.8, .86), 1.1); } } }, icon(ICON.pin), 'Show on map'), add)]);
   cur = i; key = '';
 }
