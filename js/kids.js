@@ -3,7 +3,8 @@
 // rules). They are not official advice and no age limit here is a rule unless the place card shows a published source.
 // k    3 children love it, 2 good with children, 1 fine but little for children, 0 hard with children
 // why  what children enjoy there, or what makes it hard
-// tod  why it is not suited to toddlers and small children (under about five), or '' when nothing about the place rules it out
+// tod  what makes a visit demanding with toddlers and small children (under about five), or '' when nothing does.
+//      Shown as "Extra care with toddlers": a caution to plan around, never a statement that small children may not come.
 // care things to watch with children of any age, or ''
 // The page adds two warnings by rule on top of these: altitude (3,000 m and above) and heat (average high of 38 C or more in the chosen month).
 export const KLABEL = ['Hard with children', 'Fine, but little for children', 'Good with children', 'Children love it'];
@@ -12,7 +13,7 @@ export const KIDS = {
   agrafort: [2, 'Big courtyards, ramps and palace rooms to explore, with a view of the Taj.', '', 'Low parapets on the river side. Hold hands near the edges.'],
   fatehpur: [2, 'An empty royal city with open courts to run across and a giant gateway.', '', 'Hot stone underfoot at the mosque, where shoes come off. Touts are persistent.'],
   varanasi: [2, 'A dawn boat ride past the ghats and the evening lamp ceremony.', 'Steep, wet steps straight into the river with no railings, and tight evening crowds.', 'Cremation ghats are in plain view from the boats.'],
-  kashi: [0, 'Slow security checks and tightly packed queues in narrow lanes.', 'Dense queues with no way out once inside, and nothing can be carried in.', 'Phones and bags are left in lockers outside.'],
+  kashi: [0, 'Slow security checks and tightly packed queues in narrow lanes.', 'Dense, slow-moving queues in narrow lanes that are hard to leave part-way, with bags and phones left outside. Pick a quiet hour and be ready to carry a small child.', 'Phones and bags are left in lockers outside.'],
   ayodhya: [1, 'A very large new temple with long, orderly approach paths.', 'Long barefoot queues and heavy crowds on festival days.', ''],
   sarnath: [2, 'A calm park with a huge stupa, ruins on open lawns and a deer park beside it.', '', ''],
   redfort: [2, 'High red walls, a covered bazaar and big lawns inside.', '', 'Large site with long walks between buildings.'],

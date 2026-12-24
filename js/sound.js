@@ -1,11 +1,14 @@
 // Sound for the walk-through. Nothing here is a recording: rain, wind, water, birds, crickets and a bell are
-// made in the browser with the Web Audio API, and the guide is read out by the device's own voice.
+// made in the browser with the Web Audio API. The guide is read out in a Claude voice where the page is opened as a
+// Claude artifact that offers one, and by the device's own voice everywhere else.
 // It stays silent until the visitor turns it on.
 const AC = globalThis.AudioContext || globalThis.webkitAudioContext;
 export class Sound {
   constructor() { this.on = false; this.talking = false; this.m = {}; }
   get can() { return !!AC; }
-  get canSpeak() { return 'speechSynthesis' in globalThis && 'SpeechSynthesisUtterance' in globalThis; }
+  get canSpeak() { return !!this.tts || 'speechSynthesis' in globalThis && 'SpeechSynthesisUtterance' in globalThis; }
+  // Looks once for the host's voice. The host may take long to answer, so the wait is capped and a late answer is still used from then on.
+  voice(wait = 2500) { this.vp ||= (async () => { try { const c = globalThis.claude; if (typeof c?.use === 'function') this.tts = await c.use('tts') || null; } catch { this.tts = null; } return this.tts; })(); return Promise.race([this.vp, new Promise(r => setTimeout(r, wait, null))]); }
   get busy() { return this.talking && performance.now() - this.tk < 40000; }
   start() {
     if (!AC) return false; try { const A = this.ctx ||= new AC(); A.resume?.(); if (!this.out) this.build(A); this.on = true; this.out.gain.cancelScheduledValues(A.currentTime); this.out.gain.setTargetAtTime(.9, A.currentTime, .5); clearInterval(this.tm); this.tm = setInterval(() => this.life(), 260); return true; } catch { return false; }
@@ -34,7 +37,9 @@ export class Sound {
   ring(A) { const t = A.currentTime + .02, f = 500 + Math.random() * 160; for (const [k, a, d] of [[1, .05, 3.4], [2.01, .03, 2.4], [2.76, .022, 1.8], [5.4, .012, 1.1], [8.93, .006, .6]]) { const o = A.createOscillator(), g = A.createGain(); o.frequency.value = f * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + .006); g.gain.exponentialRampToValueAtTime(.0003, t + d); o.connect(g); g.connect(this.L.bell); o.start(t); o.stop(t + d + .05); } }
   // ---- the spoken guide ----
   speak(text) {
-    if (!this.canSpeak || !text) return false; try { const S = speechSynthesis; S.cancel(); const u = new SpeechSynthesisUtterance(text), V = S.getVoices(), v = V.find(x => /^en[-_]IN/i.test(x.lang)) || V.find(x => /^en[-_]GB/i.test(x.lang)) || V.find(x => /^en/i.test(x.lang)); if (v) u.voice = v; u.lang = v?.lang || 'en-IN'; u.rate = .96; u.onend = u.onerror = () => { this.talking = false; }; this.talking = true; this.tk = performance.now(); S.speak(u); return true; } catch { this.talking = false; return false; }
+    if (!text) return false; const n = this.turn = (this.turn || 0) + 1;
+    if (this.tts) { this.talking = true; this.tk = performance.now(); Promise.resolve().then(() => this.tts.speak(String(text).slice(0, 2000))).catch(e => { if (e?.code === 'not_granted') this.tts = null; }).finally(() => { if (this.turn === n) this.talking = false; }); return true; }
+    if (!this.canSpeak) return false; try { const S = speechSynthesis; S.cancel(); const u = new SpeechSynthesisUtterance(text), V = S.getVoices(), v = V.find(x => /^en[-_]IN/i.test(x.lang)) || V.find(x => /^en[-_]GB/i.test(x.lang)) || V.find(x => /^en/i.test(x.lang)); if (v) u.voice = v; u.lang = v?.lang || 'en-IN'; u.rate = .96; u.onend = u.onerror = () => { this.talking = false; }; this.talking = true; this.tk = performance.now(); S.speak(u); return true; } catch { this.talking = false; return false; }
   }
-  hush() { this.talking = false; try { if (this.canSpeak) speechSynthesis.cancel(); } catch { /* nothing to stop */ } }
+  hush() { this.talking = false; this.turn = (this.turn || 0) + 1; try { this.tts?.stop?.(); } catch { /* nothing to stop */ } try { if ('speechSynthesis' in globalThis) speechSynthesis.cancel(); } catch { /* nothing to stop */ } }
 }

@@ -33,7 +33,7 @@ export function sunTimes(lat, lon, y, m, d) { const doy = r0((Date.UTC(y, m - 1,
   const x = Math.cos(90.833 * R) / (Math.cos(lat * R) * Math.cos(de)) - Math.tan(lat * R) * Math.tan(de); if (Math.abs(x) > 1) return null; const ha = Math.acos(x) / R; return [(720 - 4 * (lon + ha) - eq + 330) / 60, (720 - 4 * (lon - ha) - eq + 330) / 60]; }
 
 // ---- children ----
-// no: reasons the place is not suited to toddlers and small children. care: things to watch. by: 'view' is this map's judgement,
+// no: what makes a visit demanding with a toddler or small child. It is a caution, never a ban: the wording must not read as "not allowed". care: things to watch. by: 'view' is this map's judgement,
 // 'calc' is worked out from height or climate, 'rule' is a published rule with a source.
 export function family(id, m) { const k = KIDS[id], c = clim(id), no = [], care = [];
   if (k?.[2]) no.push({ t: k[2], by: 'view' });
@@ -50,11 +50,11 @@ export const toddlerOK = (id) => !family(id).no.length;
 export const ruleLine = r => h('p', { class: 'rule' }, r.t, r.warn ? [' ', h('i', null, r.warn)] : null, r.url ? [' ', h('span', { class: 'src' }, 'Source: ', link(r.url, r.src), ` (${r.kind}).`)] : null);
 const BY = { view: 'This map’s view', calc: 'Worked out from height and climate', rule: 'Published rule' };
 const meter = k => h('span', { class: 'meter', 'aria-hidden': 'true' }, [1, 2, 3].map(i => h('i', { class: i <= k ? 'on' : null })));
-export const noTag = () => h('span', { class: 'tag no' }, icon(ICON.warn), 'Not for toddlers');
+export const noTag = () => h('span', { class: 'tag no' }, icon(ICON.warn), 'Extra care with toddlers');
 export function kidsBox(p, m) { const f = family(p.id, m); if (f.k == null) return null;
   return sec('kidsbox', 'With children', [h('span', null, KLABEL[f.k]), f.no.length ? noTag() : null],
     h('p', { class: 'krate' }, meter(f.k), h('b', null, KLABEL[f.k])), h('p', null, f.why),
-    f.no.length ? h('div', { class: 'sign', role: 'note' }, icon(ICON.warn), h('div', null, h('b', null, 'Not suited to toddlers or small children'), f.no.map(x => h('p', null, x.t, ' ', h('span', { class: 'by' }, BY[x.by] + '.'))))) : h('p', { class: 'fine' }, 'Nothing about this place rules out toddlers.'),
+    f.no.length ? h('div', { class: 'sign', role: 'note' }, icon(ICON.warn), h('div', null, h('b', null, 'Extra care with toddlers and small children'), f.no.map(x => h('p', null, x.t, ' ', h('span', { class: 'by' }, BY[x.by] + '.'))), h('p', { class: 'by' }, 'This is not a rule or a ban. It is what makes the visit demanding with a small child, so you can plan around it.'))) : h('p', { class: 'fine' }, 'Nothing here calls for more than the usual care with a toddler.'),
     f.care.length ? h('ul', { class: 'care' }, f.care.map(x => h('li', null, x.t))) : null,
     f.rules.map(ruleLine),
     h('p', { class: 'note' }, 'Ratings are this map’s own judgement from what the place is like. They are not official advice.')); }
