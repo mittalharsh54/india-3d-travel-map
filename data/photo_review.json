@@ -1,0 +1,19 @@
+{
+ "note": "Decisions from the read-through of the titles, captions and credits in js/photos.js on 2026-12-24 (the pictures themselves were not looked at). Applied by tools/clean_photos.mjs; tools/bake_photos.py skips the dropped files.",
+ "drop": [
+  { "id": "amber", "title": "File:Force Traveller Kuoni ambulance, 2008.JPG", "why": "shows an ambulance, not the fort" },
+  { "id": "darjeeling", "title": "File:A ground spiral firework captured in long exposure.jpg", "why": "a firework close-up that does not show the place" },
+  { "id": "kaziranga", "title": "File:King Kong statue at the Summit Hotel Kaziranga, Assam , India.jpg", "why": "a hotel's statue, not the national park" },
+  { "id": "jaisalmer", "title": "File:Nathmal Ji ki Haveli.jpg", "why": "a different building in the town, not the fort" },
+  { "id": "rameswaram", "title": "File:Kothandaramar temple.jpg", "why": "a different temple from the one the place is about" },
+  { "id": "dwarka", "title": "File:Dwarkadhish Group of Temples Mul Dwarka-Dwarka-Gujarat-DSC 0241.jpg", "why": "captioned Mul Dwarka, which may be a different temple site" },
+  { "id": "coorg", "title": "File:Internal service roads in Ayatana resort, Coorg.jpg", "why": "a private resort's service road" }
+ ],
+ "plainCaption": [
+  { "id": "sarnath", "title": "File:Remains of Pillars in Sarnath.jpg", "why": "caption contradicts the title" },
+  { "id": "pushkar", "title": "File:SHIVRATRI PUSHKAR STREET 1.jpg", "why": "caption advertises the photographer's gallery and equipment" },
+  { "id": "nainital", "title": "File:Boat-Man at Naini Lake.jpg", "why": "caption is an anecdote about a private person" },
+  { "id": "bandhavgarh", "title": "File:In Bandhavgarh landscape there are temples for Rakshi devi A.J.T.Johnsingh, DSCN0675.jpg", "why": "caption carries an uploader's remark about a made-up date" },
+  { "id": "mahabalipuram", "title": "File:4 scenes at Mahabalipuram monuments 2.jpg", "why": "caption is file-provenance text" }
+ ]
+}

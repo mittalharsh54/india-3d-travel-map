@@ -1,0 +1,2105 @@
+{
+ "note": "Decisions from the read-through of js/local.js on 2026-12-24. Applied by tools/clean_local.mjs. Keys are \"wikidata id|name|lat|lon\".",
+ "drop": [
+  {
+   "k": "129029|Union Carbide Chemical Plant|23.2808|77.4106",
+   "why": "closed industrial disaster site; the listing advised getting in through a hole in the wall"
+  },
+  {
+   "k": "333946|Siachen Glacier|35.1987|77.2099",
+   "why": "closed to civilians, not visitable, unsure"
+  },
+  {
+   "k": "581480|Kandla Port|23.03|70.22",
+   "why": "working port, entry by permit only"
+  },
+  {
+   "k": "2341925|Indira Point|6.7542|93.8283",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "2979723|Galathea National Park|6.923|93.833",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "2979693|Campbell Bay National Park|7.1128|93.7619",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "1507962|Stok Kangri|33.9864|77.4422",
+   "why": "promotes hiking a peak described as officially closed, unsure"
+  },
+  {
+   "k": "20650238|Mundra Port|22.7747|69.6831",
+   "why": "private company port, permission-only access, unsure"
+  },
+  {
+   "k": "2030145|Panchvati|28.598|77.2015",
+   "why": "closed to public, not visitable, unsure"
+  },
+  {
+   "k": "4940560|Bombay Gymkhana|18.9374|72.8312",
+   "why": "private members' club, not a public sight, unsure"
+  },
+  {
+   "k": "6350188|Kalaikunda Air Force Station|22.3394|87.2145",
+   "why": "active air force station, visitors cannot go, unsure"
+  },
+  {
+   "k": "3347281|Tollywood|22.5|88.35",
+   "why": "describes the film industry, not a place to visit"
+  },
+  {
+   "k": "6019316|India Government Mint|22.5155|88.3212",
+   "why": "government mint, probably not open to visitors, unsure"
+  },
+  {
+   "k": "46027|Indian Institute of Management (IIM) Ahmedabad|23.0329|72.5331",
+   "why": "business school listing, not a sight, unsure"
+  },
+  {
+   "k": "7925035|Vice President's Enclave|28.6109|77.2237",
+   "why": "high-security official residence, not open to visitors, unsure"
+  },
+  {
+   "k": "4700472|Akbarabadi Mosque|28.6499|77.2379",
+   "why": "mosque was demolished after 1857, nothing to visit, unsure"
+  },
+  {
+   "k": "1260331|North Sentinel Island|11.555|92.245",
+   "why": "North Sentinel Island is legally off limits to visitors"
+  },
+  {
+   "k": "3520169|Vikram Sarabhai Space Centre|8.53|76.8717",
+   "why": "restricted space research centre, not generally visitable, unsure"
+  },
+  {
+   "k": "30593359|Chittaranjan Palace|12.3223|76.6175",
+   "why": "described only as a hotel"
+  },
+  {
+   "k": "3430212|Dhapa|22.54|88.41",
+   "why": "major landfill site, not a family sight, unsure"
+  },
+  {
+   "k": "18124551|Elante Mall|30.7054|76.8011",
+   "why": "commercial shopping mall with promotional description, unsure"
+  },
+  {
+   "k": "8712666|Farook College|11.1987|75.8573",
+   "why": "college campus, loaded \"dominated by an Islamic culture\" wording, unsure"
+  },
+  {
+   "k": "39070117|Forum Atmosphere|22.537|88.3962",
+   "why": "private luxury residential building, not a sight"
+  },
+  {
+   "k": "5971377|IISCO Steel Plant|23.6728|86.9296",
+   "why": "working industrial steel plant, not a visitor place, unsure"
+  },
+  {
+   "k": "11999079|Sagardighi Thermal Power Station|24.3682|88.1012",
+   "why": "thermal power station, not a visitor place"
+  },
+  {
+   "k": "23035107|CPCRI|12.5285|74.9728",
+   "why": "research institute, not really a visitor sight, unsure"
+  },
+  {
+   "k": "3530002|Government Victoria College|10.7853|76.6519",
+   "why": "functioning college rather than a sight, unsure"
+  },
+  {
+   "k": "6393056|Keoratala Crematorium|22.5157|88.3411",
+   "why": "working crematorium, unsuitable as family sight, unsure"
+  },
+  {
+   "k": "7129815|Air Force Station Arjan Singh|23.4744|87.4275",
+   "why": "military air force station, not open to visitors"
+  },
+  {
+   "k": "4740960|Ambala Air Force Base|30.3706|76.8178",
+   "why": "military airbase, not open to visitors"
+  },
+  {
+   "k": "3348301|Chittaranjan Locomotive Works|23.8589|86.9111",
+   "why": "working locomotive factory, not a visitor sight, unsure"
+  },
+  {
+   "k": "2121215|National Institute of Design|23.0111|72.5696",
+   "why": "design institute listing, not a sight, unsure"
+  },
+  {
+   "k": "1035273|Car Nicobar Island|9.167|92.75",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "5253762|Delhi Gymkhana|28.5989|77.2049",
+   "why": "private members' club, unsure"
+  },
+  {
+   "k": "136647090|Gallery G|12.9742|77.5989",
+   "why": "commercial art gallery advertising consultancy services"
+  },
+  {
+   "k": "14216291|Garikapadu|16.4999|80.0747",
+   "why": "village profile counting households by caste, not a sight"
+  },
+  {
+   "k": "6983263|Nazar Baug Palace|22.3007|73.2115",
+   "why": "palace was slated for demolition in 2015, may be gone, unsure"
+  },
+  {
+   "k": "219774|Great Nicobar Island|7|93.8333",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "5766134|Hind Motor|22.69|88.33",
+   "why": "car factory, apparently not a visitor sight, unsure"
+  },
+  {
+   "k": "784798|Karakoram Pass|35.5133|77.8231",
+   "why": "border pass not open to visitors, unsure"
+  },
+  {
+   "k": "2576004|Royal Calcutta Golf Club|22.493|88.355",
+   "why": "golf club exclusively for members and guests, unsure"
+  },
+  {
+   "k": "30610827|Kapilavastu|27.5765|83.055",
+   "why": "in Nepal"
+  },
+  {
+   "k": "1965316|Narcondam Island|13.4472|94.2632",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "24949845|Burhanpur Station|21.3355|76.1998",
+   "why": "ordinary railway station, not a sight, unsure"
+  },
+  {
+   "k": "5018923|Calcutta Club|22.5412|88.3463",
+   "why": "private members' club, unsure"
+  },
+  {
+   "k": "126598939|Indo American Hybrid Seeds|12.8964|77.5198",
+   "why": "garden centre, a private shop"
+  },
+  {
+   "k": "126599053|Sri Shivaratnapuri Temple of Health|12.9266|77.5127",
+   "why": "alternative medicine centre, a clinic-like listing, unsure"
+  },
+  {
+   "k": "1529716|Katchall Island|7.9456|93.3817",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "7127509|Pali Hill|19.0659|72.8267",
+   "why": "residential neighbourhood described as settlement, not a sight, unsure"
+  },
+  {
+   "k": "16868890|Salua Air Force Station|22.2564|87.3081",
+   "why": "air force station, likely not open to visitors, unsure"
+  },
+  {
+   "k": "7796940|Thottikallu Falls|12.806|77.538",
+   "why": "no entry to waterfall; trespassers prosecuted"
+  },
+  {
+   "k": "3349499|Tollygunge Club|22.4933|88.3433",
+   "why": "members-only private club; price is apparently membership fee"
+  },
+  {
+   "k": "1964467|Nancowry Island|8.1131|93.5025",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "759139|Bhainsdehi|21.65|77.63",
+   "why": "just a \"human settlement\", not a sight, unsure"
+  },
+  {
+   "k": "2546796|Bramhapuri|20.36|79.51",
+   "why": "just a town, not a specific sight, unsure"
+  },
+  {
+   "k": "730896|Little Nicobar Island|7.3333|93.6667",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "2307156|Tarāsa Dwīp|8.2542|93.1194",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "938635|Aornos|31|74",
+   "why": "Aornos is in Pakistan, not India"
+  },
+  {
+   "k": "5150315|Colvin Taluqdars' College|26.8637|80.941",
+   "why": "school/college listing, not a visitor sight, unsure"
+  },
+  {
+   "k": "5655014|Harcourt Butler Technological Institute|26.4935|80.3075",
+   "why": "engineering college with promotional wording, unsure"
+  },
+  {
+   "k": "123173532|National Maritime Heritage Complex|22.5084|72.2399",
+   "why": "complex still under construction, unsure"
+  },
+  {
+   "k": "7286293|Rajkumar College|22.2932|70.7974",
+   "why": "working school, not a visitor sight, unsure"
+  },
+  {
+   "k": "1029710|Kamorta Island|8.1333|93.5",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "1649204|Trinket Island|8.0922|93.5806",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "0|Bijay Manzil|22.524|88.3258",
+   "why": "private family residence, not visitable, unsure"
+  },
+  {
+   "k": "0|George V Club|24.1629|72.4398",
+   "why": "private members' sports club, unsure"
+  },
+  {
+   "k": "0|Kingfisher Towers|12.9728|77.597",
+   "why": "private residential tower, not a visitable sight, unsure"
+  },
+  {
+   "k": "0|Sarai Shri Guru Ramdass Ji|31.6189|74.8785",
+   "why": "pilgrim lodging listing, not a sight, unsure"
+  },
+  {
+   "k": "0|Swagat Vatika|21.2333|81.7326",
+   "why": "road cloverleaf interchange, not really a sight, unsure"
+  },
+  {
+   "k": "1076829|Chowra Island|8.4542|93.0458",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "202463|Sia La|35.5819|76.7925",
+   "why": "military zone on the Siachen glacier"
+  },
+  {
+   "k": "1130068|Sasser Pass|35.0333|77.7333",
+   "why": "military zone near the Siachen glacier"
+  },
+  {
+   "k": "7568410|South Sentinel Island|10.9778|92.2217",
+   "why": "South Sentinel Island is legally off-limits to visitors"
+  },
+  {
+   "k": "2642068|108 Divya desams|10.8625|78.6897",
+   "why": "group of 108 temples, not one place; some outside India"
+  },
+  {
+   "k": "586112|Amini Island|11.1235|72.7249",
+   "why": "Lakshadweep reef or island not among those open to visitors (my judgement)"
+  },
+  {
+   "k": "336318|Alang Ship Breaking Yard|21.41|72.1975",
+   "why": "ship breaking yard, restricted entry, unsure"
+  },
+  {
+   "k": "5002452|Butcher Island|18.96|72.9",
+   "why": "Butcher Island is a restricted oil terminal, unsure"
+  },
+  {
+   "k": "21190539|Eight-Point Gallery Cafe|8.8964|76.5862",
+   "why": "cafe listing, may be private business, unsure"
+  },
+  {
+   "k": "3528508|Tillangchong|8.4927|93.6128",
+   "why": "uninhabited Nicobar island, access restricted, unsure"
+  },
+  {
+   "k": "2699953|Abdul Kalam Island|20.7559|87.0832",
+   "why": "missile test range, closed to visitors"
+  },
+  {
+   "k": "2891738|Battimalv Island|8.8333|92.85",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "3392897|Bompuka|8.25|93.2167",
+   "why": "Nicobar tribal reserve island, access restricted, unsure"
+  },
+  {
+   "k": "1558481|Gyong La|35.1747|77.0708",
+   "why": "military zone on the Siachen glacier"
+  },
+  {
+   "k": "12452455|Hindu temples in Varanasi|25.2886|82.9993",
+   "why": "general list of temples, not one place, unsure"
+  },
+  {
+   "k": "827761|Isle of Bombay|19.1367|72.8911",
+   "why": "historical island now merged into Mumbai, unsure"
+  },
+  {
+   "k": "6437498|Krishna Wildlife Sanctuary|15.7|80.7",
+   "why": "pin stands in the sea"
+  },
+  {
+   "k": "2000538|New Moor|21.6167|89.1417",
+   "why": "disputed island, since submerged, not visitable"
+  },
+  {
+   "k": "7085433|Old Woman's Island|18.9189|72.829",
+   "why": "former island, no longer a separate place, unsure"
+  },
+  {
+   "k": "767265|Interview Island|12.8877|92.6856",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "13113186|Pananchery Mudikkode Shiva Temple|26.81|87.29",
+   "why": "pin stands in Nepal"
+  },
+  {
+   "k": "4918932|Bitra Island|11.55|72.15",
+   "why": "Lakshadweep reef or island not among those open to visitors (my judgement)"
+  },
+  {
+   "k": "0|17th Karmapa|32.1873|76.3686",
+   "why": "entry named for a person; residence info likely outdated, unsure"
+  },
+  {
+   "k": "0|Adeeswar Temple|13.019|80.2681",
+   "why": "Ayyappa description seems wrong for Adeeswar temple, unsure"
+  },
+  {
+   "k": "0|Ancient St. Martin de Pores Hospital|11.9947|75.3128",
+   "why": "hospital listing, not clearly a sight, unsure"
+  },
+  {
+   "k": "0|Andaman Bubbles Dive Centre|12.0206|93.0063",
+   "why": "private dive shop advert with prices"
+  },
+  {
+   "k": "0|Barefoot Scuba|12.0303|93.0003",
+   "why": "commercial dive operator listing with price"
+  },
+  {
+   "k": "0|Beleza By The Beach|15.2909|73.9117",
+   "why": "appears to be a private beach resort or shack"
+  },
+  {
+   "k": "0|Blue Planet Diving|12.3662|92.9284",
+   "why": "commercial dive centre with courses and discounts"
+  },
+  {
+   "k": "0|Cambridge Book Depot|30.4561|78.0778",
+   "why": "bookshop listing praising its owner"
+  },
+  {
+   "k": "0|Chakra Ayurvedic Wellness|30.1236|78.3292",
+   "why": "private Ayurveda and yoga retreat listing"
+  },
+  {
+   "k": "0|Chembur Gymkhana|19.0594|72.9029",
+   "why": "members-only private club, facilities listing"
+  },
+  {
+   "k": "0|DIVE India|12.027|93.0028",
+   "why": "commercial dive operator with price"
+  },
+  {
+   "k": "0|Divine School of Ayurveda|30.1236|78.3292",
+   "why": "private Ayurveda school and retreat listing"
+  },
+  {
+   "k": "0|Frogman|12.0307|92.993",
+   "why": "commercial dive centre advert with ratings and prices"
+  },
+  {
+   "k": "0|General Hospital|11.9316|79.8325",
+   "why": "hospital listing, not a sight"
+  },
+  {
+   "k": "0|Golden Boulders Climbing & Adventure Shop|15.3486|76.4663",
+   "why": "climbing shop with booking and prices"
+  },
+  {
+   "k": "0|Government Medical College|29.185|79.48",
+   "why": "medical college and healthcare campus, not a sight"
+  },
+  {
+   "k": "0|I.N.S. Shivaji|18.7201|73.3738",
+   "why": "naval training base, not open to visitors"
+  },
+  {
+   "k": "0|Indian Institute of Panchakarma|10.7511|76.2755",
+   "why": "Panchakarma institute, likely school or clinic"
+  },
+  {
+   "k": "0|Jaspal Rana Shooting Range|30.3804|77.9809",
+   "why": "shooting range listing; description is only an address"
+  },
+  {
+   "k": "0|Keraleeya Ayurveda Samajam|10.7563|76.2695",
+   "why": "Ayurveda institution, likely clinic or hospital"
+  },
+  {
+   "k": "0|Kozhikode Medical College|11.2796|75.8387",
+   "why": "medical college campus, not a sight; unsure"
+  },
+  {
+   "k": "0|Krishnendu Ayurveda Wellness Center|9.2491|76.4531",
+   "why": "private Ayurveda centre and spa listing"
+  },
+  {
+   "k": "0|Lake Mist|30.4585|78.0737",
+   "why": "reads like picnic resort with accommodation and restaurant; unsure"
+  },
+  {
+   "k": "0|Loktak Floatel|24.522|93.784",
+   "why": "floating hotel food and drink listing"
+  },
+  {
+   "k": "0|Loktak Floating Rest Hut|24.54|93.82",
+   "why": "resort homestay advertising parties and functions"
+  },
+  {
+   "k": "0|Loktak Heritage Floating Hut Thanga (Flotal Hut)|24.538|93.819",
+   "why": "floating hut restaurant listing"
+  },
+  {
+   "k": "0|Loktak Hotel Loktak|24.538|93.833",
+   "why": "hotel listing"
+  },
+  {
+   "k": "0|Maayaa International Healing School|30.1237|78.3293",
+   "why": "private healing school selling courses"
+  },
+  {
+   "k": "0|Mangrove Bay Camp|11.3902|79.7689",
+   "why": "private paddling and outdoor course camp with accommodation"
+  },
+  {
+   "k": "0|Mecca Gate|16.8263|75.7086",
+   "why": "described as encroached and not accessible; unsure"
+  },
+  {
+   "k": "0|Montfort School|11.7718|78.2084",
+   "why": "school, not a sight; unsure"
+  },
+  {
+   "k": "0|Moti Ram Babu Ram Government Post Graduate College|29.2215|79.51",
+   "why": "college, not a sight; unsure"
+  },
+  {
+   "k": "0|NALCO Alumina Refinery|18.773|82.9165",
+   "why": "industrial alumina refinery, not a visitor sight; unsure"
+  },
+  {
+   "k": "0|National Institute of Technology|11.3214|75.937",
+   "why": "educational institute, not a sight; unsure"
+  },
+  {
+   "k": "0|Nimba Nature Cure|23.4601|72.3932",
+   "why": "private wellness centre with room tariffs"
+  },
+  {
+   "k": "0|Oxford Bookstore|22.5542|88.352",
+   "why": "bookstore and cafe listing"
+  },
+  {
+   "k": "0|Ozone Convention Centre|22.5789|88.468",
+   "why": "convention centre venue, not a sight; unsure"
+  },
+  {
+   "k": "0|Palayamkottai Bus Stand|8.7184|77.733",
+   "why": "ordinary bus stand, not a sight; unsure"
+  },
+  {
+   "k": "0|Pankaj Music School|30.1217|78.3068",
+   "why": "private music teacher advert naming him"
+  },
+  {
+   "k": "0|Patanjali Yogpeeth|29.8732|77.9944",
+   "why": "private institution offering treatments and wellness camps; unsure"
+  },
+  {
+   "k": "0|Petrochemical factories|22.0656|88.1136",
+   "why": "petrochemical factories are not a visitor sight; unsure"
+  },
+  {
+   "k": "0|Play Nation|20.4125|72.8787",
+   "why": "private gaming lounge and cafe listing"
+  },
+  {
+   "k": "0|Puthanathani Bypass|10.9351|76.0045",
+   "why": "road bypass, not a sight"
+  },
+  {
+   "k": "0|RIMC|30.3165|78.0322",
+   "why": "military school, not a visitor sight; unsure"
+  },
+  {
+   "k": "0|Sabujdweep|23.1453|88.4496",
+   "why": "tourism corporation rental cottages; unsure"
+  },
+  {
+   "k": "0|Sainik School Ghorakhal|29.3736|79.535",
+   "why": "boarding school, not a sight; unsure"
+  },
+  {
+   "k": "0|Salem Steel Plant|11.6553|78.025",
+   "why": "steel plant, not a visitor sight; unsure"
+  },
+  {
+   "k": "0|Seethanadi Nature Camp|13.4714|75.0188",
+   "why": "resort offering accommodation and activities"
+  },
+  {
+   "k": "0|Shivaji University|16.6765|74.2517",
+   "why": "university with promotional wording, not a sight; unsure"
+  },
+  {
+   "k": "0|Sir Syed College|12.0393|75.3795",
+   "why": "college, not a sight; unsure"
+  },
+  {
+   "k": "0|Stay at a Houseboat|13.3605|74.6989",
+   "why": "resort houseboat package stay, \"call to ask\""
+  },
+  {
+   "k": "0|Sudamdih Colliery|23.656|86.431",
+   "why": "working coal mine, not a visitor sight, unsure"
+  },
+  {
+   "k": "0|Sugarcane Research Station|11.1605|76.6851",
+   "why": "research station, not a visitor sight, unsure"
+  },
+  {
+   "k": "0|Sundarban Packages|22.3102|88.6585",
+   "why": "tour operator listing"
+  },
+  {
+   "k": "0|Swaminarayan Gurukul|23.1308|72.5401",
+   "why": "residential school listing, unsure"
+  },
+  {
+   "k": "0|The Dungeon Cafe|12.8709|77.5834",
+   "why": "private escape room and cafe, WhatsApp booking"
+  },
+  {
+   "k": "0|The Free Spirit Dance Studio|28.6395|77.1167",
+   "why": "private dance studio classes"
+  },
+  {
+   "k": "0|The Gaekwad Baroda Golf Club|22.293|73.1935",
+   "why": "private golf club, unsure"
+  },
+  {
+   "k": "0|The Hyderabad Public School|17.4446|78.4573",
+   "why": "operating school, though heritage building, unsure"
+  },
+  {
+   "k": "0|The Indian Institute of Handloom Technology|11.6625|78.17",
+   "why": "educational institute, not a sight, unsure"
+  },
+  {
+   "k": "0|Trash Trail|12.9711|77.6434",
+   "why": "appears to be a guided tour product, unsure"
+  },
+  {
+   "k": "0|Trip to Tawang|26.6212|92.7891",
+   "why": "a multi-day jeep trip, not a place, unsure"
+  },
+  {
+   "k": "0|Triveni Camping|27.0796|88.4308",
+   "why": "camping package priced per night, unsure"
+  },
+  {
+   "k": "0|Veterinary University|11.54|76.0202",
+   "why": "university, not a visitor sight, unsure"
+  },
+  {
+   "k": "0|Wild elephant spotting|10.1609|76.9124",
+   "why": "tour operator promotion"
+  },
+  {
+   "k": "19882260|Bata Mangala Temple|19.6499|85.8399",
+   "why": "pin stands in the sea"
+  },
+  {
+   "k": "3744656|Chetlat Island|11.6833|72.7",
+   "why": "Lakshadweep reef or island not among those open to visitors (my judgement)"
+  },
+  {
+   "k": "5471571|Fort Madhogarh|28.6187|77.2306",
+   "why": "pin stands in Delhi, text says Rajasthan"
+  },
+  {
+   "k": "24937423|Jagannatha Perumal temple|12.0522|80.0611",
+   "why": "pin stands in the sea"
+  },
+  {
+   "k": "1720887|Kachchatheevu|9.3833|79.5167",
+   "why": "Katchatheevu is Sri Lankan territory, not India"
+  },
+  {
+   "k": "6429204|Kongka Pass|34.335|79.0353",
+   "why": "disputed India-China border pass, not visitable, unsure"
+  },
+  {
+   "k": "60225228|Tagore Park|12.8398|74.791",
+   "why": "pin stands in the sea"
+  },
+  {
+   "k": "860253|Bilafond La|35.3922|76.9486",
+   "why": "Siachen military zone pass, not visitable, unsure"
+  },
+  {
+   "k": "1398404|Dhamrai Jagannath Roth|25.9183|90.2114",
+   "why": "Dhamrai is in Bangladesh, not India"
+  },
+  {
+   "k": "5279783|Diphu Pass|28.15|97.3333",
+   "why": "remote tri-border pass, likely not visitable, unsure"
+  },
+  {
+   "k": "3595476|Kiltān Island|11.4833|73",
+   "why": "Lakshadweep reef or island not among those open to visitors (my judgement)"
+  },
+  {
+   "k": "3410764|Pulomilo|7.4021|93.6873",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "5620398|Guru Nanak Dev Thermal Plant|30.2345|74.9255",
+   "why": "thermal power plant, not a visitor sight, unsure"
+  },
+  {
+   "k": "6698838|Ludlow Castle, Delhi|28.6739|77.2219",
+   "why": "building demolished, nothing to visit"
+  },
+  {
+   "k": "6744204|Mallikarjuna Temple, Goa|15.2153|73.8667",
+   "why": "pin stands in the sea"
+  },
+  {
+   "k": "24952404|Manimajra Fort|30.43|76.5",
+   "why": "pin stands far from Chandigarh"
+  },
+  {
+   "k": "7444805|Secunderabad Club|17.4526|78.4978",
+   "why": "private members' club, unsure"
+  },
+  {
+   "k": "7669586|TB and Chest Hospital|17.4455|78.435",
+   "why": "hospital building, probably not open to visitors; unsure"
+  },
+  {
+   "k": "5724746|Henry Lawrence Island|12.15|93.0833",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "6024938|Indira Col|35.6644|76.7978",
+   "why": "military zone on the Siachen glacier"
+  },
+  {
+   "k": "24040535|Kondul Island|7.215|93.715",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "6484494|Landfall Island|13.6667|93.0333",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "105085585|Muhammad Bin Abdullah Mosque|26.762|82.002",
+   "why": "mosque still being built, not yet visitable; unsure"
+  },
+  {
+   "k": "7902741|Uthralikavu Pooram|10.6725|76.2632",
+   "why": "a festival, not a place"
+  },
+  {
+   "k": "11727923|John Lawrence Island|12.0917|93.0322",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "3285099|Man Island|8.3917|93.65",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "128099108|Inscription Stones of Bengaluru|12.8768|77.6265",
+   "why": "heritage documentation project, not a place to visit"
+  },
+  {
+   "k": "26786321|Kyd Island|11.95|92.75",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "11801219|Outram Island|12.23|93.09",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "65091795|Saguna Baug|19.0417|73.3244",
+   "why": "likely private agro-tourism resort; unsure"
+  },
+  {
+   "k": "9337239|Sir Hugh Rose Island|11.7847|93.0818",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "9337244|Sir William Peel Island|12.0783|92.9917",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "7621136|Strait Island|12.2167|92.95",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "24906430|Tushita Meditation Centre|32.2386|76.3239",
+   "why": "meditation course centre; unsure"
+  },
+  {
+   "k": "4902076|Bhringesvara Siva Temple|22.1992|85.8378",
+   "why": "pin stands in Jharkhand, text says Odisha"
+  },
+  {
+   "k": "5599625|Great Nicobar Biosphere Reserve|7.05|93.775",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "48734522|Mookaneri Lake|11.6867|80.2424",
+   "why": "pin stands in the sea"
+  },
+  {
+   "k": "28059934|Shiv Smarak|18.9274|72.791",
+   "why": "proposed memorial, apparently not built; unsure"
+  },
+  {
+   "k": "7635239|Suheli Par|10.0833|72.2833",
+   "why": "Lakshadweep reef or island not among those open to visitors (my judgement)"
+  },
+  {
+   "k": "15079197|Unnao gold treasure incident|26.1664|80.6533",
+   "why": "an incident, not a place to visit"
+  },
+  {
+   "k": "2722311|Appu Ghar|28.6168|77.2434",
+   "why": "Delhi Appu Ghar has closed and been demolished; unsure"
+  },
+  {
+   "k": "9182456|Button Islands|12.2759|93.025",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "5004205|Byramgore Reef|11.9|71.8167",
+   "why": "Lakshadweep reef or island not among those open to visitors (my judgement)"
+  },
+  {
+   "k": "5091853|Cherbaniani Reef|12.3|71.8833",
+   "why": "Lakshadweep reef or island not among those open to visitors (my judgement)"
+  },
+  {
+   "k": "120849591|Delhi Art Gallery|28.6182|77.2193",
+   "why": "private commercial art gallery business; unsure"
+  },
+  {
+   "k": "28179213|Inglis Island|12.14|93.115",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "24052616|Meroe Island|7.518|93.545",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "11791045|Nicholson Island|12.1|92.952",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "7199115|Pitti|10.7667|72.5333",
+   "why": "Lakshadweep reef or island not among those open to visitors (my judgement)"
+  },
+  {
+   "k": "18395089|Uppada Beach|17.5046|83.2432",
+   "why": "pin stands in the sea"
+  },
+  {
+   "k": "9374935|Wilson Island|12.13|92.98",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28419154|Our Lady of Fatima Church, Kallukoottam|8.1135|77.1719",
+   "why": "pin stands in the sea"
+  },
+  {
+   "k": "15265664|Pathrakaliamman Temple|22.52|88.3419",
+   "why": "pin stands in West Bengal, text says Tamil Nadu"
+  },
+  {
+   "k": "7503824|Shri Mansa Mata Mandir Hasampur|30.7653|76.8269",
+   "why": "pin stands near Chandigarh, text says Rajasthan"
+  },
+  {
+   "k": "27954638|Anderson Island|12.7985|92.7015",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28035308|Aves Island (Andaman and Nicobar Islands)|12.915|92.935",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28180334|Badri Falls|24.9435|83.0464",
+   "why": "pin stands in Uttar Pradesh, text says Himachal Pradesh"
+  },
+  {
+   "k": "4930652|Bluff Island|12.2474|92.698",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28170130|Boning Island|12.28|92.76",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28178877|Curlew Island|13.003|92.912",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28170195|Defence Island Wildlife Sanctuary|11.95|92.6",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "97628002|Dr KK Mohammed Koya Sea Cucumber Conservation Reserve|11.902|71.783",
+   "why": "Lakshadweep reef or island not among those open to visitors (my judgement)"
+  },
+  {
+   "k": "28178840|East Island|13.64|93.05",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "5329399|East Sister Island|11.1455|92.7308",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28170204|Garacharma Island|11.635|92.689",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "6359008|Kamorta|8.1333|93.5",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "135012839|Kwangtung Island Wildlife Sanctuary|13.41|93.03",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "24946757|Mavelikara Maruthakshi Devi Temple|9.14|76.32",
+   "why": "pin stands in the sea"
+  },
+  {
+   "k": "15262495|North Brother Island, India|10.9873|92.6636",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "24951315|Paira Island|8.58|93.608",
+   "why": "Nicobar group: tribal-reserve area closed to tourists (my judgement)"
+  },
+  {
+   "k": "7171031|Perumal Par|11.1667|72.0667",
+   "why": "Lakshadweep reef or island not among those open to visitors (my judgement)"
+  },
+  {
+   "k": "27095274|Porlob Island|12.4|92.86",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "7566439|South Brother Island, India|10.9329|92.6129",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28097650|South Reef Island|12.7721|92.6555",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "15278845|Spanggur Gap|33.573|78.78",
+   "why": "border gap on China frontier, likely not visitable, unsure"
+  },
+  {
+   "k": "26780031|Spike Island|12.2833|92.7167",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "7585645|Sree Maha Ganapathy Temple|8.47|76.49",
+   "why": "pin stands in the sea"
+  },
+  {
+   "k": "27302831|Stewart Island, Diglipur|13.01|92.93",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "104845865|Valmiki Ashram|26.597|80.2709",
+   "why": "described as a temple in Nepal, not India"
+  },
+  {
+   "k": "28178842|West Island|13.59|92.89",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "19899326|Yanam Beach|16.44|82.15",
+   "why": "pin stands in the sea"
+  },
+  {
+   "k": "4770978|Antarang – Sex Health Information Art Gallery|18.9674|72.8244",
+   "why": "sexuality and sex-health museum, unsuitable for family guide, unsure"
+  },
+  {
+   "k": "104848853|Baidyanath Dham|24.4925|86.7",
+   "why": "described as a pilgrimage site in Nepal"
+  },
+  {
+   "k": "28178897|Belle Island|12.2|92.74",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28178894|Bennett Island|12.8492|92.7188",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28170136|Colebrooke Island|12.24|92.9",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28170192|East Baratang Group|12.31|92.9",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28178910|James Island|11.95|92.727",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "17062460|Kalpati|10.813|72.167",
+   "why": "Lakshadweep reef or island not among those open to visitors (my judgement)"
+  },
+  {
+   "k": "28170105|Karlo Island|12.936|92.891",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "55694662|Kepang La|29.1531|94.9781",
+   "why": "mountain pass in Tibet, China, not India"
+  },
+  {
+   "k": "28154221|Murga Island|12.9|92.79",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28172811|Napier Bay Islands|11.95|92.75",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28154229|North Passage Island|12.28|92.93",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28178844|Paget Island|13.43|92.83",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28178884|Sound Island|12.95|92.97",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28419357|Sree Kattayattu Bhagavathi Kshethram|11.26|76.9056",
+   "why": "pin stands in Tamil Nadu, text says Kerala"
+  },
+  {
+   "k": "28170108|Stewart Sound Group|12.97|92.93",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28178886|Swamp Island|12.93|92.875",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28170128|Talakaicha Island|12.265|92.74",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "60763806|Tannirbavi Tree Park|12.8398|74.791",
+   "why": "pin stands in the sea"
+  },
+  {
+   "k": "7698800|Temples of Andhra Pradesh|14.9447|78.8922",
+   "why": "list of temples across a state, not a place"
+  },
+  {
+   "k": "28179203|Twin Islands|11.395|92.555",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28170131|West Baratang Group|12.2|92.74",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "7986537|West Sister Island|11.1424|92.724",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "48727039|Amaazia|21.1135|72.5152",
+   "why": "pin stands in the sea"
+  },
+  {
+   "k": "135350428|Bamboo Island Wildlife Sanctuary|13.0511|92.9331",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "105044220|Bengaluru India Temple|12.9922|77.7047",
+   "why": "temple may still be under construction, unsure"
+  },
+  {
+   "k": "5054967|Cave research in India|15.1023|78.1115",
+   "why": "a research topic, not a place"
+  },
+  {
+   "k": "17508776|Chemould Prescott Road|18.9359|72.8323",
+   "why": "commercial art gallery, possibly a business listing, unsure"
+  },
+  {
+   "k": "28172809|Defence Islands, Andaman|11.95|92.6",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "5442549|Fellowship of the Pentecostal Churches in India|22.62|77.75",
+   "why": "a church organisation, not a visitable place"
+  },
+  {
+   "k": "28170126|Flat Island Wildlife Sanctuary|12.535|92.675",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "113134378|Jianan Pass|34.5425|78.6344",
+   "why": "pass in disputed Aksai Chin area, likely inaccessible, unsure"
+  },
+  {
+   "k": "132353663|John C. and Mariana Jones/Hungryland Wildlife and Environmental Area|26.9672|80.3003",
+   "why": "wildlife area in Florida, not India"
+  },
+  {
+   "k": "6369108|Kardang Monastery|32.5683|78.9692",
+   "why": "pin stands in Ladakh, text says Himachal Pradesh"
+  },
+  {
+   "k": "28172840|Little Andaman Group|10.65|92.49",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "130971214|Manibandh Shaktipeeth|27.7111|85.3533",
+   "why": "pin stands in Nepal"
+  },
+  {
+   "k": "28164183|North Reef Island|13.08|92.7",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "24937119|North and South Brother Islands, India|10.95|92.64",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "28179207|Passage Island|11.183|92.677",
+   "why": "uninhabited, reserved or grouped Andaman islet with no sign of visitor access (my judgement)"
+  },
+  {
+   "k": "22936255|St. Jude Church, Karanakodam|9.59|76.18",
+   "why": "pin stands in the sea"
+  },
+  {
+   "k": "24815363|Thalappara Kotta|9.2326|70.0436",
+   "why": "pin stands in the open sea"
+  },
+  {
+   "k": "28172664|Tibba Talwara|29.5277|71.6644",
+   "why": "described as in Punjab, Pakistan, not India"
+  }
+ ],
+ "edit": [
+  {
+   "k": "3437182|Airavatesvara Temple|10.9484|79.3567",
+   "f": "desc",
+   "a": "Lord Shiva and a.",
+   "b": "Lord Shiva.",
+   "why": "broken sentence"
+  },
+  {
+   "k": "3517561|Hoysalesvara Temple|13.2125|75.9941",
+   "f": "desc",
+   "a": "Since 2023 a, one of",
+   "b": "One of",
+   "why": "garbled text, words missing"
+  },
+  {
+   "k": "1157765|Dakshineswar Kali Temple|22.655|88.3578",
+   "f": "hours",
+   "a": "📵 Shoes, cameras and…",
+   "b": "",
+   "why": "visitor rules in opening-hours field"
+  },
+  {
+   "k": "3626515|Raigad Fort|18.2354|73.4455",
+   "f": "desc",
+   "a": ", who brought the Hindu revolution to Islamic India",
+   "b": "",
+   "why": "loaded religious wording"
+  },
+  {
+   "k": "357320|Adina Masjid|25.1525|88.1645",
+   "f": "desc",
+   "a": "The courtyard measures by.",
+   "b": "",
+   "why": "garbled sentence, measurements missing"
+  },
+  {
+   "k": "2502406|Virupaksha Temple|15.335|76.4601",
+   "f": "desc",
+   "a": "5. Contrary",
+   "b": "Contrary",
+   "why": "leftover list numbering"
+  },
+  {
+   "k": "1801200|Lakhmana Temple|24.8522|79.9217",
+   "f": "desc",
+   "a": "The A horizontal beam",
+   "b": "A horizontal beam",
+   "why": "garbled text, unsure"
+  },
+  {
+   "k": "109373985|Ekana Cricket Stadium|26.8112|81.0168",
+   "f": "desc",
+   "a": "Powerplay overs have been bowled in less time than it takes to say.",
+   "b": "",
+   "why": "garbled, bizarre sentence"
+  },
+  {
+   "k": "3630417|Manikarnika Ghat|25.3109|83.0141",
+   "f": "desc",
+   "a": "; see the \"Stay Safe\" section",
+   "b": "",
+   "why": "leftover guide cross-reference"
+  },
+  {
+   "k": "867066|Thiksey Monastery|34.0564|77.6667",
+   "f": "desc",
+   "a": "Much more worth it than Hemis, ",
+   "b": "",
+   "why": "disparages another monastery, unsure"
+  },
+  {
+   "k": "2620389|Varaha Lakshmi Narasimha Temple|17.7664|83.2505",
+   "f": "hours",
+   "a": "📵 Mobile phones and other electronics not allowed",
+   "b": "",
+   "why": "rule, not opening hours"
+  },
+  {
+   "k": "3536763|Government Museum|13.0707|80.2573",
+   "f": "hours",
+   "a": "A free guide service is…",
+   "b": "",
+   "why": "sentence of description in opening-hours field"
+  },
+  {
+   "k": "4867358|Basilica of Our Lady of Graces|29.1458|77.6103",
+   "f": "desc",
+   "a": ", a Nautch girl of 14 who married a European mercenary",
+   "b": "",
+   "why": "child marriage and dancing-girl reference, unsure"
+  },
+  {
+   "k": "1747272|Maharaja Sayajirao University|22.311|73.1837",
+   "f": "desc",
+   "a": "which is pictured in this…",
+   "b": "",
+   "why": "refers to a picture not shown, unsure"
+  },
+  {
+   "k": "6755210|Marble Palace|22.5824|88.3601",
+   "f": "hours",
+   "a": "📷 Photography prohibited",
+   "b": "",
+   "why": "rule, not opening hours"
+  },
+  {
+   "k": "3531081|Chottanikkara Devi Temple|9.933|76.391",
+   "f": "desc",
+   "a": "alternative treatments of various psychic disorders like split personality syndrome as well as for ",
+   "b": "",
+   "why": "promotes unproven mental-health treatment, unsure"
+  },
+  {
+   "k": "3630928|Honnamana Kere|12.621|75.8802",
+   "f": "desc",
+   "a": " (See picture)",
+   "b": "",
+   "why": "leftover reference to a picture"
+  },
+  {
+   "k": "2732118|GIFT City|23.1596|72.6845",
+   "f": "desc",
+   "a": " with world class hotels and facilities",
+   "b": "",
+   "why": "promotional wording for a business district, unsure"
+  },
+  {
+   "k": "24906782|Kaal Bhairav Temple|25.3177|82.9739",
+   "f": "img",
+   "a": "Kaal Bhairab, Kathmandu, Nepal.jpg",
+   "b": "",
+   "why": "image shows a place in Nepal, not Varanasi, unsure"
+  },
+  {
+   "k": "6352649|Kalika Mata Temple|22.4611|73.5117",
+   "f": "desc",
+   "a": "Human settlement in India",
+   "b": "",
+   "why": "description does not fit a temple"
+  },
+  {
+   "k": "647766|Veermata Jijabai Bhosale Udyan|18.9781|72.8367",
+   "f": "hours",
+   "a": "; saplings are available from the…",
+   "b": "",
+   "why": "sapling sales text in opening hours"
+  },
+  {
+   "k": "6353761|Kalleshvara Temple|14.8439|75.9828",
+   "f": "desc",
+   "a": "Village in Karnataka, India",
+   "b": "",
+   "why": "village description on a temple entry"
+  },
+  {
+   "k": "1883317|Madh Fort|19.1323|72.7948",
+   "f": "hours",
+   "a": "It is under control of the Indian Air Force as it is…",
+   "b": "",
+   "why": "sentence in opening-hours field"
+  },
+  {
+   "k": "13110366|St. George's Syro-Malabar Forane Church|10.0219|76.3053",
+   "f": "desc",
+   "a": "Famous for its poison cure treatments.",
+   "b": "",
+   "why": "promotes religious cure for poisoning, unsure"
+  },
+  {
+   "k": "107537688|Maha Mrityunjay Temple|26.3431|92.7761",
+   "f": "desc",
+   "a": " (phallus sculpture dedicated to the Hindu god, Shiva)",
+   "b": "",
+   "why": "anatomical wording in family guide, unsure"
+  },
+  {
+   "k": "102637694|Arikady Fort|12.6022|74.9394",
+   "f": "desc",
+   "a": "Koto temple",
+   "b": "",
+   "why": "description does not fit a fort, unsure"
+  },
+  {
+   "k": "3530818|Kowdiar Palace|8.524|76.9634",
+   "f": "desc",
+   "a": "However, a friendly guard may let you inside to have a glimpse of…",
+   "b": "",
+   "why": "suggests getting past a closure into an off-limits palace"
+  },
+  {
+   "k": "97143205|Medak Fort|18.0436|78.255",
+   "f": "desc",
+   "a": " pin code",
+   "b": "",
+   "why": "leftover stray words in description"
+  },
+  {
+   "k": "85787391|Mysore Sand Sculpture Museum|12.295|76.682",
+   "f": "desc",
+   "a": "It is not worth visiting unless it is on your way to another location.",
+   "b": "",
+   "why": "disparages a named museum, unsure"
+  },
+  {
+   "k": "55624548|Naggar|32.1104|77.163",
+   "f": "desc",
+   "a": "Moonlight dinner on the balcony of Hotel Castle restaurant is worth experiencing, with the lovely sight of twinkling lights below in the…",
+   "b": "",
+   "why": "promotes a hotel restaurant"
+  },
+  {
+   "k": "7348705|Shamirpet Lake|17.61|78.563",
+   "f": "desc",
+   "a": "Telangana Tourism offers comfortable cottages facilities for accommodation (under private…",
+   "b": "",
+   "why": "accommodation promotion, unsure"
+  },
+  {
+   "k": "7961298|Walayar Dam|10.8444|76.8519",
+   "f": "desc",
+   "a": "25 km. Walayar Dam is a dam in Palakkad district of Kerala, India. This dam is constructed across the Walayar River,[1]",
+   "b": "Walayar Dam is a dam in Palakkad district of Kerala, India. This dam is constructed across the Walayar River,",
+   "why": "stray distance fragment and leftover citation marker"
+  },
+  {
+   "k": "23808306|Andul Rajbari|22.5832|88.2356",
+   "f": "desc",
+   "a": "His family now owns a cinema hall and a local market as well.",
+   "b": "",
+   "why": "statement about a private family's present businesses, unsure"
+  },
+  {
+   "k": "6380474|Kayarohanaswami Temple|10.7664|79.8426",
+   "f": "desc",
+   "a": "The Lord Shiva temple that has brought Tamil Nadu to a standstill",
+   "b": "A Lord Shiva temple",
+   "why": "bizarre, meaningless claim"
+  },
+  {
+   "k": "113649401|Smritivan Earthquake Memorial and Museum|23.2421|69.6913",
+   "f": "price",
+   "a": "Yes",
+   "b": "",
+   "why": "price field holds no price"
+  },
+  {
+   "k": "111939570|Dr A. P. J. Abdul Kalam Memorial|9.2881|79.2709",
+   "f": "hours",
+   "a": "📷 No photography allowed inside main halls",
+   "b": "",
+   "why": "opening-hours field holds a photography rule"
+  },
+  {
+   "k": "6944128|Muttukadu Boat House|12.8058|80.2419",
+   "f": "desc",
+   "a": "The boat house has a multi-cuisine restaurant named \"Surf\", a unit of Coral.",
+   "b": "",
+   "why": "restaurant plug inside a public boating site, unsure"
+  },
+  {
+   "k": "7753143|National Art Gallery|13.0694|80.2558",
+   "f": "hours",
+   "a": "The top floor, closed in May 2011, offers additional…",
+   "b": "",
+   "why": "hours field holds a sentence of description"
+  },
+  {
+   "k": "56374510|Tomb of Azimunnisa Begum|24.1983|88.265",
+   "f": "desc",
+   "a": "According to legend she was diagnosed with an incurable disease. To get cured she was advised to eat the liver of infants. She got addicted to…",
+   "b": "",
+   "why": "legend about eating infants' livers"
+  },
+  {
+   "k": "21811972|Saifai International Cricket Stadium|26.964|78.953",
+   "f": "desc",
+   "a": "Contact or connections with special person may be required to get inside the stadium when no event is going…",
+   "b": "",
+   "why": "suggests using connections to get in, unsure"
+  },
+  {
+   "k": "68284409|Achyutaraya temple|15.3323|76.47",
+   "f": "desc",
+   "a": "8. Built in 1534",
+   "b": "Built in 1534",
+   "why": "stray list number garbles the start"
+  },
+  {
+   "k": "4852543|Balsamand Lake|26.331|73.02",
+   "f": "desc",
+   "a": "Now converted to a resort.",
+   "b": "",
+   "why": "resort mention, and a lake cannot be one, unsure"
+  },
+  {
+   "k": "60788012|Gora Cemetery|26.4789|80.3519",
+   "f": "desc",
+   "a": " of British militants",
+   "b": "",
+   "why": "\"militants\" is loaded and wrong for a British cemetery"
+  },
+  {
+   "k": "5210129|Dal Lake|32.2472|76.3107",
+   "f": "desc",
+   "a": " An anticlimactic sacred pond is the colour and texture of its yellow lentil namesake.",
+   "b": "",
+   "why": "mocking wording about a sacred pond, unsure"
+  },
+  {
+   "k": "7145053|Patit Pawan Mandir|16.9975|73.2942",
+   "f": "desc",
+   "a": " for patit class of people",
+   "b": "",
+   "why": "\"patit\" (fallen) is demeaning caste wording"
+  },
+  {
+   "k": "4985066|Budharaja Temple|21.4845|83.9793",
+   "f": "desc",
+   "a": "Indian town",
+   "b": "",
+   "why": "temple described as a town"
+  },
+  {
+   "k": "12422350|Khimsar Fort|26.974|73.4056",
+   "f": "desc",
+   "a": " furnished with modern facilities",
+   "b": "",
+   "why": "hotel promotion wording, unsure"
+  },
+  {
+   "k": "14224203|Markha Valley Trek|33.886|77.4234",
+   "f": "desc",
+   "a": " with shitty facilities",
+   "b": "",
+   "why": "profanity"
+  },
+  {
+   "k": "7089334|Om Banna|25.8913|73.1987",
+   "f": "desc",
+   "a": "Punjab",
+   "b": "Rajasthan",
+   "why": "wrong state; image shows Pali, Rajasthan"
+  },
+  {
+   "k": "0|Badavilinga Temple|15.3293|76.459",
+   "f": "desc",
+   "a": "30. ",
+   "b": "",
+   "why": "leftover list number"
+  },
+  {
+   "k": "0|Fun Blast|23.6217|72.3419",
+   "f": "desc",
+   "a": "A multicuisine restaurant Multi Menu is also there.",
+   "b": "",
+   "why": "restaurant advert, unsure"
+  },
+  {
+   "k": "0|Hazara Rama Temple|15.3179|76.4689",
+   "f": "desc",
+   "a": "59",
+   "b": "",
+   "why": "description is only a leftover number"
+  },
+  {
+   "k": "0|Hemakuta Hill temples|15.3325|76.4596",
+   "f": "desc",
+   "a": "4",
+   "b": "",
+   "why": "description is only a leftover number"
+  },
+  {
+   "k": "0|Lahiri Baba Ashram|22.9409|88.3535",
+   "f": "hours",
+   "a": "📵 Shoes, cameras and mobile phones not…",
+   "b": "",
+   "why": "visitor rules in opening-hours field"
+  },
+  {
+   "k": "0|Lakshmi Narasimha temple|15.3291|76.459",
+   "f": "desc",
+   "a": "31",
+   "b": "",
+   "why": "description is only a leftover number"
+  },
+  {
+   "k": "3091867|Mathikettan Shola National Park|10.0333|77.1333",
+   "f": "desc",
+   "a": "Village in",
+   "b": "National park in",
+   "why": "national park described as a village"
+  },
+  {
+   "k": "0|Monolith Bull|15.3337|76.4672",
+   "f": "desc",
+   "a": "6",
+   "b": "",
+   "why": "description is only a leftover number"
+  },
+  {
+   "k": "0|Pushkarani step wells|15.315|76.4703",
+   "f": "desc",
+   "a": "66",
+   "b": "",
+   "why": "description is only a leftover number"
+  },
+  {
+   "k": "0|Queen's Bath|15.3135|76.4728",
+   "f": "desc",
+   "a": "68",
+   "b": "",
+   "why": "description is only a leftover number"
+  },
+  {
+   "k": "0|Royal Enclosures|15.3156|76.4699",
+   "f": "desc",
+   "a": "61. ",
+   "b": "",
+   "why": "leftover list number"
+  },
+  {
+   "k": "0|Vithala Temple|15.3422|76.4753",
+   "f": "desc",
+   "a": "23. ",
+   "b": "",
+   "why": "leftover list number"
+  },
+  {
+   "k": "0|Zanana Enclosure|15.3205|76.471",
+   "f": "desc",
+   "a": "46. ",
+   "b": "",
+   "why": "leftover list number"
+  },
+  {
+   "k": "37564|Kadalundi Bird Sanctuary|11.131|75.829",
+   "f": "desc",
+   "a": "Waterfall",
+   "b": "",
+   "why": "description wrong for a bird sanctuary"
+  },
+  {
+   "k": "48732917|Mandwa Waterfalls|18.9908|81.7933",
+   "f": "desc",
+   "a": "javascript:",
+   "b": "",
+   "why": "leftover markup as description"
+  },
+  {
+   "k": "48730885|Shaheed Veer Kunwar Singh Azadi Park|25.6014|85.1292",
+   "f": "desc",
+   "a": "Suburban Rail Terminal",
+   "b": "",
+   "why": "description belongs to a different place"
+  },
+  {
+   "k": "28403856|Shingapoore village|12.6268|76.6327",
+   "f": "desc",
+   "a": ", cute huts and people living in the nineteenth century",
+   "b": "",
+   "why": "condescending about villagers, unsure"
+  },
+  {
+   "k": "6427067|Kolaramma Temple|13.1384|78.1387",
+   "f": "desc",
+   "a": "Female given name",
+   "b": "",
+   "why": "description is not about the temple"
+  },
+  {
+   "k": "114024074|Bagalamukhi Temple, Bankhandi, HP|31.968|76.207",
+   "f": "desc",
+   "a": "Hindu temple in Nalkheda, India",
+   "b": "",
+   "why": "Nalkheda is a different temple's location"
+  },
+  {
+   "k": "4902119|Bhujia Fort|23.2465|69.6907",
+   "f": "desc",
+   "a": "Human settlement in India",
+   "b": "",
+   "why": "wrong description for a fort"
+  },
+  {
+   "k": "15217094|Evoor Major Sri krishnaswamy temple|9.2305|76.4818",
+   "f": "desc",
+   "a": "Human settlement in India",
+   "b": "",
+   "why": "wrong description for a temple"
+  },
+  {
+   "k": "41928258|Sirpur Group of Monuments|21.3452|82.1848",
+   "f": "img",
+   "a": "8th century couple embraced and mouth kissing at Tivara Deva temple, she stands on his feet, Sirpur monuments Chhattisgarh India.jpg",
+   "b": "",
+   "why": "image shows erotic-style carving, unsure"
+  },
+  {
+   "k": "0|Bear Shola falls|10.2401|77.4781",
+   "f": "desc",
+   "a": "But climbing up the falls is a good trek.",
+   "b": "",
+   "why": "encourages climbing at falls marked closed to public"
+  },
+  {
+   "k": "0|Bhangi Darwaza|22.3619|75.3957",
+   "f": "desc",
+   "a": "Bhangi means sweeper and according to local legend a sweeper is a sign of good luck.",
+   "b": "",
+   "why": "explains a caste slur and ties it to sweepers"
+  },
+  {
+   "k": "0|Diamond Market|24.1716|72.4332",
+   "f": "desc",
+   "a": "Palanpuri Jains are well known for their hold on diamond business",
+   "b": "",
+   "why": "community generalisation about business control"
+  },
+  {
+   "k": "0|Fern Hills Palace|11.41|76.7",
+   "f": "desc",
+   "a": "Extremely beautiful place and quite affordable tea-snacks and slightly expensive buffet dinner.",
+   "b": "",
+   "why": "hotel dining promotion"
+  },
+  {
+   "k": "0|Guna Caves|10.2107|77.462",
+   "f": "desc",
+   "a": ", though it's a very good place to take pics. But if you…",
+   "b": "",
+   "why": "hints at entering a risky, possibly closed cave"
+  },
+  {
+   "k": "0|Hawa Beach|8.3891|76.9757",
+   "f": "desc",
+   "a": "It is named for the topless European women who used to throng there. It was the first topless…",
+   "b": "",
+   "why": "topless-bathing content in family guide"
+  },
+  {
+   "k": "122169720|Kankul Pass Trail|30.6332|79.6734",
+   "f": "desc",
+   "a": "Downloadable trail coordinates: GPX, KML.",
+   "b": "",
+   "why": "leftover references to download links"
+  },
+  {
+   "k": "0|Kavvayi Island|12.0879|75.1793",
+   "f": "desc",
+   "a": "Rich people live here.",
+   "b": "",
+   "why": "loaded remark about residents, not visitor information"
+  },
+  {
+   "k": "0|Mahanavmi Dibba|15.316|76.4708",
+   "f": "desc",
+   "a": "62",
+   "b": "",
+   "why": "description is just a stray number"
+  },
+  {
+   "k": "0|Matanga Hill|15.3316|76.4678",
+   "f": "desc",
+   "a": "7. ",
+   "b": "",
+   "why": "leftover list numbering"
+  },
+  {
+   "k": "0|Mukkombu|10.8803|78.5773",
+   "f": "desc",
+   "a": "a tourist spot at",
+   "b": "",
+   "why": "broken, unfinished description"
+  },
+  {
+   "k": "0|Nehru Trophy Snake Boat Races|9.5008|76.3534",
+   "f": "desc",
+   "a": "- Alappuzha is known",
+   "b": "Alappuzha is known",
+   "why": "leftover list dash; unsure"
+  },
+  {
+   "k": "0|Panamik Hot Springs|34.7805|77.5425",
+   "f": "desc",
+   "a": "at the GPS coordinates of this listing",
+   "b": "marked here",
+   "why": "leftover source-listing wording; unsure"
+  },
+  {
+   "k": "0|Peirce Leslie Bungalow|9.971|76.238",
+   "f": "desc",
+   "a": "It has been restored into a boutique hotel. The hotel…",
+   "b": "",
+   "why": "hotel mention; unsure"
+  },
+  {
+   "k": "0|Phool Bagh|25.3516|78.6401",
+   "f": "hours",
+   "a": "The garden is used as…",
+   "b": "",
+   "why": "sentence of description in opening-hours field; unsure"
+  },
+  {
+   "k": "0|Rambha|19.5127|85.0886",
+   "f": "desc",
+   "a": "and this guide offers boat trips to visit the islands and watch birds",
+   "b": "",
+   "why": "leftover guide/tour-operator wording; unsure"
+  },
+  {
+   "k": "0|Silent Valley National Park|11.0697|76.4258",
+   "f": "desc",
+   "a": "Advance reservation by telephone is needed. Please contact: Phone: +91-4924-222056, +91 4924 253225, +91 8589 895652",
+   "b": "",
+   "why": "phone numbers"
+  },
+  {
+   "k": "0|Sindhkhed Raja village|19.9667|76.1333",
+   "f": "hours",
+   "a": "Check out time noon",
+   "b": "",
+   "why": "hotel check-out time, not opening hours"
+  },
+  {
+   "k": "134455113|Snow Yard|26.6214|74.8648",
+   "f": "price",
+   "a": "Expect spending hefty on professional photography",
+   "b": "",
+   "why": "advice sentence in price field; unsure"
+  },
+  {
+   "k": "0|Soma Monastery|34.1643|77.5845",
+   "f": "desc",
+   "a": "It's also the location of the Ladakhi Buddhist Association, a conservative political organisation with ties to Hindutva groups.",
+   "b": "",
+   "why": "loaded political claim about named organisation"
+  },
+  {
+   "k": "0|St. Joseph's Church|10.8158|78.6679",
+   "f": "desc",
+   "a": "Of worship.",
+   "b": "",
+   "why": "garbled description"
+  },
+  {
+   "k": "121761429|Stone Kumbh|30.9942|77.2126",
+   "f": "desc",
+   "a": "that you might have grown weary by now",
+   "b": "",
+   "why": "dismissive remark about Hindu temples"
+  },
+  {
+   "k": "0|Sunset Point|15.9547|73.9947",
+   "f": "desc",
+   "a": "One can also find Hotel Vitha Kamath alongside the view point.",
+   "b": "",
+   "why": "hotel mention, unsure"
+  },
+  {
+   "k": "0|Surajgarh Fort|28.32|75.73",
+   "f": "desc",
+   "a": "It also has a good resort for stay.",
+   "b": "",
+   "why": "resort promotion, unsure"
+  },
+  {
+   "k": "0|Tank Bund|17.2495|80.1586",
+   "f": "desc",
+   "a": "near sequel resorts",
+   "b": "",
+   "why": "resort mention, unsure"
+  },
+  {
+   "k": "0|Tirupati Rishivan Adventure Park|23.5815|72.8109",
+   "f": "desc",
+   "a": "Meera Hotel Resort with lodging and stay facilities.",
+   "b": "",
+   "why": "hotel resort advert"
+  },
+  {
+   "k": "0|Veechar Utensil Museum|22.994|72.5354",
+   "f": "desc",
+   "a": "The lack of labels or explanation gives it the air of a rusty junkyard.",
+   "b": "",
+   "why": "insulting remark about named museum, unsure"
+  },
+  {
+   "k": "0|Wax World|11.4174|76.7156",
+   "f": "desc",
+   "a": "Don't expect much like other foreign wax museums which are helped by tourism authorities for advertisements and promotions.",
+   "b": "",
+   "why": "disparages named private business, unsure"
+  },
+  {
+   "k": "9627847|Arch of The Viceroys|15.5058|73.9137",
+   "f": "desc",
+   "a": "Índia",
+   "b": "India",
+   "why": "Portuguese spelling in description"
+  },
+  {
+   "k": "2808356|Loganatha Perumal Temple|10.7572|79.7633",
+   "f": "desc",
+   "a": "Angala Parameswari Temple, Royapuram",
+   "b": "",
+   "why": "description belongs to a different temple"
+  },
+  {
+   "k": "2647790|Malwan|21.6833|72.7",
+   "f": "img",
+   "a": "Image of Shivaji at Malwan.jpg",
+   "b": "",
+   "why": "image seemingly from different Malwan, unsure"
+  },
+  {
+   "k": "7139968|Parshuram Mahadev Temple|25.1392|73.5325",
+   "f": "desc",
+   "a": "Human settlement in India",
+   "b": "",
+   "why": "wrong description for a temple, unsure"
+  },
+  {
+   "k": "18354616|Triveni Ghat|29.9847|78.9155",
+   "f": "desc",
+   "a": "Human settlement in India",
+   "b": "",
+   "why": "wrong description for a ghat, unsure"
+  },
+  {
+   "k": "28041245|Chapel of our Lady of the Mount|15.5044|73.9233",
+   "f": "desc",
+   "a": "Índia",
+   "b": "India",
+   "why": "Portuguese spelling in description"
+  },
+  {
+   "k": "6507982|Deulajhari|20.72|84.53",
+   "f": "desc",
+   "a": "Human settlement in India",
+   "b": "",
+   "why": "odd description for worship site, unsure"
+  },
+  {
+   "k": "26001034|Dutch Tombs, Ahmedabad|23.0058|72.5975",
+   "f": "desc",
+   "a": "in Surat, Gujarat",
+   "b": "in Gujarat",
+   "why": "the pin and the name are in Ahmedabad, not Surat"
+  },
+  {
+   "k": "11925665|Hinglajgarh|24.6667|75.7833",
+   "f": "desc",
+   "a": "Human settlement in India",
+   "b": "",
+   "why": "wrong description for a fort, unsure"
+  },
+  {
+   "k": "16155392|Bhindawas Wildlife Sanctuary|28.5326|76.5515",
+   "f": "desc",
+   "a": "Village in Haryana, India",
+   "b": "Wildlife sanctuary in Haryana, India",
+   "why": "village description on a sanctuary; unsure"
+  },
+  {
+   "k": "6344326|Kabootar Khana|19.0188|72.8405",
+   "f": "desc",
+   "a": "Lake in India",
+   "b": "",
+   "why": "Dadar Kabutar Khana is pigeon feeding spot, not lake; unsure"
+  },
+  {
+   "k": "39060128|Sri Sampath Vinayagar Temple|17.7247|83.3127",
+   "f": "desc",
+   "a": "Article about a prominent temple",
+   "b": "Prominent temple",
+   "why": "leftover encyclopedia wording in description"
+  },
+  {
+   "k": "130260013|Sri Soumyanatha Swamy Temple|14.25|79.1167",
+   "f": "desc",
+   "a": "Town in Andhra Pradesh, India",
+   "b": "Temple in Andhra Pradesh, India",
+   "why": "town description on a temple"
+  },
+  {
+   "k": "13111992|Chulannur Peafowl Sanctuary|10.7144|76.4722",
+   "f": "desc",
+   "a": "പാലക്കാട് ജില്ലയിലെ പക്ഷിസങ്കേതം",
+   "b": "Bird sanctuary in Palakkad district",
+   "why": "description not in English"
+  },
+  {
+   "k": "5557523|Ghughua Fossil Park|23.1131|80.6144",
+   "f": "desc",
+   "a": "Tourism",
+   "b": "",
+   "why": "meaningless one-word description; unsure"
+  },
+  {
+   "k": "12061085|Lalbaugcha Raja|18.9906|72.8367",
+   "f": "desc",
+   "a": "Famous God from Maharashtra",
+   "b": "Famous Ganesh idol in Maharashtra",
+   "why": "garbled wording; seasonal festival idol; unsure"
+  },
+  {
+   "k": "17002923|Nahar Wildlife Sanctuary|28.4094|76.397",
+   "f": "desc",
+   "a": "Village in Haryana, India",
+   "b": "Wildlife sanctuary in Haryana, India",
+   "why": "village description on a sanctuary; unsure"
+  },
+  {
+   "k": "7122045|Pachmarhi Biosphere Reserve|22.183|77.783",
+   "f": "desc",
+   "a": "| designated in 2009",
+   "b": "",
+   "why": "stray separator inside description spills into hours field"
+  },
+  {
+   "k": "28154135|Golghar Museum|23.2681|77.3902",
+   "f": "desc",
+   "a": "Golghar has been repaired on 19 August 2023",
+   "b": "",
+   "why": "repair note, not a description of museum"
+  },
+  {
+   "k": "6356835|Kameng Elephant Reserve|27.0833|92.4333",
+   "f": "desc",
+   "a": "Arunachal Pradesh/Tibet Autonomous Region, India/ China",
+   "b": "Arunachal Pradesh, India",
+   "why": "places an Indian reserve partly in China"
+  },
+  {
+   "k": "136468564|Rani Bhatiyani Temple|25.49|72.13",
+   "f": "desc",
+   "a": "Hindu goddess, worshipped",
+   "b": "Temple of a Hindu goddess worshipped",
+   "why": "describes the goddess, not the temple; unsure"
+  },
+  {
+   "k": "17002953|Saraswati Wildlife Sanctuary|29.9928|76.3567",
+   "f": "desc",
+   "a": "Village in Haryana, India",
+   "b": "Wildlife sanctuary in Haryana, India",
+   "why": "village description on a sanctuary; unsure"
+  },
+  {
+   "k": "24939277|Shiva Bhagwati Temple Akingam|33.7|75.33",
+   "f": "desc",
+   "a": "Picture of Shiva Bhagwati",
+   "b": "",
+   "why": "image caption used as temple description"
+  },
+  {
+   "k": "4897912|Bethel Marthoma Church|9.2723|76.8537",
+   "f": "desc",
+   "a": "Village in Kerala, India",
+   "b": "Church in Kerala, India",
+   "why": "village description on a church"
+  },
+  {
+   "k": "17002774|Abubshahar Wildlife Sanctuary|29.8643|74.6172",
+   "f": "desc",
+   "a": "Village in Haryana, India",
+   "b": "Wildlife sanctuary in Haryana, India",
+   "why": "village description on a sanctuary; unsure"
+  },
+  {
+   "k": "6395031|Keshgarh Qila|31.235|76.4989",
+   "f": "desc",
+   "a": "in Amritsar, Punjab",
+   "b": "in Punjab",
+   "why": "the pin and the linked article are at Anandpur Sahib, not Amritsar"
+  },
+  {
+   "k": "17005614|Khaparwas Wildlife Sanctuary|28.5651|76.5273",
+   "f": "desc",
+   "a": "Village in Haryana, India",
+   "b": "Wildlife sanctuary in Haryana, India",
+   "why": "village description on a sanctuary; unsure"
+  },
+  {
+   "k": "17152180|Sinha Library|25.6135|85.1366",
+   "f": "desc",
+   "a": "Sudbury transit terminal is unsafe",
+   "b": "",
+   "why": "unrelated bizarre text, belongs to a different place"
+  },
+  {
+   "k": "135650177|Rajauli Wildlife Sanctuary|24.6167|85.5567",
+   "f": "desc",
+   "a": "Tamil Nadu",
+   "b": "Bihar",
+   "why": "Rajauli appears to be in Bihar, unsure"
+  },
+  {
+   "k": "17002477|Sangchhen Thong Delling monastery|27.0787|88.2862",
+   "f": "desc",
+   "a": "Documented details regarding the history and oral transaltions surrounding one of",
+   "b": "One of",
+   "why": "describes a document rather than the monastery"
+  },
+  {
+   "k": "2620389|Varaha Lakshmi Narasimha Temple|17.7664|83.2505",
+   "f": "desc",
+   "a": ", although some of the sculptures were defaced during the Islamic invasions",
+   "b": "",
+   "why": "loaded wording about a religion"
+  }
+ ],
+ "blank": [
+  {
+   "k": "130502|The High Court|30.7573|76.8066",
+   "f": "desc",
+   "why": "refers to unexplained letter, unsure"
+  },
+  {
+   "k": "15809299|Firangi Mahal|26.8628|80.9063",
+   "f": "desc",
+   "why": "description is garbled, sentence missing words"
+  },
+  {
+   "k": "6747828|Mandar Parvat|24.8412|87.0354",
+   "f": "desc",
+   "why": "description is garbled and unreadable"
+  },
+  {
+   "k": "4751463|Anantashayana Vishnu|20.9333|85.2833",
+   "f": "desc",
+   "why": "art theme, not a place"
+  },
+  {
+   "k": "7585647|Sree Maheswara Temple|10.5026|76.2125",
+   "f": "desc",
+   "why": "description does not fit a temple"
+  },
+  {
+   "k": "18126708|Keleswaram Mahadeva Temple|8.4167|77",
+   "f": "desc",
+   "why": "description does not fit a temple"
+  },
+  {
+   "k": "4813688|Athisayam|9.9694|78.0405",
+   "f": "desc",
+   "why": "garbled description for an amusement park"
+  },
+  {
+   "k": "13113081|Panamukkumpally Sastha Temple|10.5303|76.2317",
+   "f": "desc",
+   "why": "description does not fit a temple"
+  },
+  {
+   "k": "110192492|Chiranbal|33.5944|74.819",
+   "f": "desc",
+   "why": "\"Visitor Experience\" says nothing; unclear what place is; unsure"
+  },
+  {
+   "k": "6749112|Mangottu Bhagavathi Temple|10.688|76.485",
+   "f": "desc",
+   "why": "description does not fit a temple"
+  },
+  {
+   "k": "63253667|Queen Victoria Pavilion|17.6954|83.2926",
+   "f": "desc",
+   "why": "garbled sentence"
+  },
+  {
+   "k": "2861278|Arikamedu|11.9027|79.8199",
+   "f": "desc",
+   "why": "garbled description"
+  }
+ ],
+ "swapHoursPrice": [
+  {
+   "k": "6176452|Jehangir Art Gallery|18.9275|72.8317",
+   "why": "hours and price fields are swapped"
+  }
+ ]
+}

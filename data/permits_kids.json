@@ -1,0 +1,911 @@
+{
+  "items": [
+    {
+      "id": "p_arunachal",
+      "found": true,
+      "summary": "Indian citizens need an Inner Line Permit (ILP) to enter Arunachal Pradesh, including Tawang; the e-ILP portal is for Indian citizens only and the Arunachal Police page says NRIs, PIO and OCI card holders are not eligible for an ILP. Foreigners need a Protected Area Permit (PAP): a Ministry of Home Affairs annex allows foreign tourists in groups of two or more, and the Arunachal Police page gives a fee of 30 US dollars. An Arunachal government notice (date not visible in the result) says the e-ILP portal would be temporarily unavailable and that offline issue continues at entry/exit gates and authorised offices.",
+      "figures": [
+        {"what": "Tourist e-ILP fee, stay up to 3 days (MyGov blog, repeated by Holidify)", "value": "300", "unit": "INR"},
+        {"what": "Tourist e-ILP fee, 4 to 14 days (MyGov blog, repeated by Holidify)", "value": "500", "unit": "INR"},
+        {"what": "Older or alternative figure: single e-ILP fee (iPleaders; older portal page as described by a 2026 travel guide)", "value": "100", "unit": "INR"},
+        {"what": "Protected Area Permit fee for foreigners (Arunachal Police page)", "value": "30", "unit": "USD"},
+        {"what": "Minimum foreign tourist group size for a PAP (MHA annex)", "value": "2", "unit": "persons"},
+        {"what": "Maximum PAP duration the state may issue (Ministry of Tourism reply to Parliament)", "value": "30", "unit": "days"},
+        {"what": "Separate Tawang district permit applied for on bumlapass.in after reaching Tawang: visitor fee per person aged 12 and above (2026 travel blog only)", "value": "50", "unit": "INR"}
+      ],
+      "as_of": "Official pages undated in the search results; a 2026 travel guide repeats the Rs 300/500 tourist fee",
+      "source_name": "Arunachal Pradesh Police, ILP page",
+      "source_url": "https://arunpol.nic.in/ilp.html",
+      "source_kind": "official",
+      "quote": "NRIs (Indian who are staying abroad for more than 6 months), PIO Card holders, and OCI holders are not eligible for Inner Line Permit.",
+      "seen": "summary",
+      "conflict": "Tourist e-ILP fee differs by source: Rs 300 (up to 3 days) and Rs 500 (4-14 days) on the MyGov blog and Holidify, against Rs 100 (Rs 400 instant) on iPleaders and an older portal page. Validity is given as up to 14 days (MyGov) or 15-30 days (IndianHoliday). PAP fee is 30 USD on the police page and about 50 USD on a travel site. The official portal could not be opened, so the fee should be confirmed there.",
+      "more_sources": [
+        {"name": "MyGov blog, Arunachal Tourist e-ILP", "url": "https://blog.mygov.in/?p=171663", "kind": "official", "supports": "tourist e-ILP fee tiers Rs 300 / Rs 500 and 14-day limit"},
+        {"name": "Vikaspedia, Arunachal Pradesh e-governance page", "url": "https://en.vikaspedia.in/e-governance/states/arunachal-pradesh", "kind": "official", "supports": "e-ILP portal named as arunachalilp.com, Indian citizens only"},
+        {"name": "Government of Arunachal Pradesh notice", "url": "https://arunachalpradesh.gov.in/uploads/notices/notice_69863b5abad010.77859872.pdf", "kind": "official", "supports": "e-ILP portal temporarily unavailable, offline issue at gates continues (date not visible)"},
+        {"name": "Ministry of Home Affairs Annex VII (protected and restricted areas)", "url": "https://xn--i1b5bzbybhfo5c8b4bxh.xn--11b7cb3a6a.xn--h2brj9c/sites/default/files/2022-09/AnnexVII20082020%5B1%5D.pdf", "kind": "official", "supports": "foreign tourists in a group of two or more, sponsored by a recognised travel agency with a pre-drawn itinerary"},
+        {"name": "Ministry of Tourism reply to Parliament (eparlib)", "url": "https://eparlib.nic.in/bitstream/123456789/587601/1/91549.pdf", "kind": "official", "supports": "state delegated power to issue PAP to foreign groups of two or more for up to 30 days"},
+        {"name": "Holidify ILP guide", "url": "https://www.holidify.com/pages/inner-line-permit-arunachal-pradesh-6688.html", "kind": "other", "supports": "Rs 300 / Rs 500 tourist e-ILP fee"},
+        {"name": "iPleaders, all about the inner line permit", "url": "https://blog.ipleaders.in/all-you-need-to-know-about-the-inner-line-permit/", "kind": "other", "supports": "Rs 100 single e-ILP and Rs 400 instant e-ILP"},
+        {"name": "IndianHoliday ILP guide (travel site)", "url": "https://www.indianholiday.com/blog/inner-line-permit-arunachal-pradesh/", "kind": "other", "supports": "Tawang listed as an ILP district; 15-30 day validity claim"},
+        {"name": "DiscoverWithDheeraj Tawang guide 2026 (travel blog)", "url": "https://discoverwithdheeraj.com/tawang-arunachal-pradesh-travel-guide-2026/", "kind": "other", "supports": "revised fee Rs 300/500 on the tourist e-ILP page; bumlapass.in and Rs 50 visitor fee"}
+      ]
+    },
+    {
+      "id": "p_nagaland",
+      "found": true,
+      "summary": "Domestic tourists need an Inner Line Permit, applied for online on ilp.nagaland.gov.in; a Morung Express report says applications have been fully online since 1 January 2025 and that the Chief Minister reiterated the ILP is mandatory for tourists ahead of the Hornbill Festival. For foreigners the Protected Area Permit (PAP) regime was reimposed on 17 December 2024, and All India Radio News reported on 24 February 2026 that a PAP is mandatory for foreign visitors to Nagaland. Reports of 17 November 2026 say the state relaxed the PAP requirement for foreign tourists for 20 days every year, 26 November to 15 December, a window reported in connection with the Hornbill Festival.",
+      "figures": [
+        {"what": "ILP fee, domestic tourist, valid 30 days (Morung Express; Eastern Mirror)", "value": "200", "unit": "INR"},
+        {"what": "ILP fee, foreign tourist, valid 30 days (Morung Express)", "value": "500", "unit": "INR"},
+        {"what": "ILP fee, foreign tourist, valid 30 days (Eastern Mirror, Dimapur, June 2025)", "value": "300", "unit": "INR"},
+        {"what": "Annual PAP relaxation window for foreign tourists (reports of 17 Nov 2026)", "value": "26 November to 15 December", "unit": "20 days"}
+      ],
+      "as_of": "PAP position: 24 February 2026 and 17 November 2026 reports; fees: 2025 reports",
+      "source_name": "Nagaland ILP portal (Government of Nagaland)",
+      "source_url": "https://ilp.nagaland.gov.in/about",
+      "source_kind": "official",
+      "quote": "Protected Area Permit (PAP) is mandatory for all foreigners, including foreign tourists, entering/visiting the State of Nagaland.",
+      "seen": "summary",
+      "conflict": "Foreign tourist ILP fee is Rs 500 in Morung Express and Rs 300 in Eastern Mirror. The portal text seen in one search result also said the PAP requirement stands relaxed for foreigners coming for tourism, while February 2026 reports say the PAP is mandatory after that relaxation was withdrawn and November 2026 reports describe only a 20-day annual window. The quote was shown for the portal without a page being named (about or apply page). Citizens of Afghanistan, China and Pakistan need prior MHA approval per 2025 reports.",
+      "more_sources": [
+        {"name": "Nagaland ILP portal, apply page", "url": "https://ilp.nagaland.gov.in/ilp/apply", "kind": "official", "supports": "online application; PAP wording"},
+        {"name": "Morung Express, Nagaland CM reiterates mandatory ILP for tourists", "url": "https://www.morungexpress.com/nagaland-cm-reiterates-mandatory-ilp-for-tourists", "kind": "news", "supports": "ILP mandatory, online since 1 Jan 2025, Rs 200 domestic and Rs 500 foreign for 30 days"},
+        {"name": "Eastern Mirror, No ILP no entry: Dimapur tightens movement", "url": "https://www.easternmirrornagaland.com/no-ilp-no-entry-dimapur-tightens-movement-with-new-permit-system", "kind": "news", "supports": "Rs 200 domestic and Rs 300 foreign tourist for 30 days"},
+        {"name": "All India Radio News, Mandatory Protected Area Permit required for foreign visitors to Nagaland", "url": "https://www.newsonair.gov.in/mandatory-protected-area-permit-required-for-foreign-visitors-to-nagaland", "kind": "official", "supports": "PAP mandatory for foreign nationals (24 Feb 2026)"},
+        {"name": "Sentinel Assam, Nagaland eases PAP rules for foreign tourists during 20-day window", "url": "https://www.sentinelassam.com/north-east-india-news/nagaland-news/nagaland-eases-protected-area-permit-rules-for-foreign-tourists-during-20-day-window", "kind": "news", "supports": "20-day annual PAP relaxation, 26 Nov to 15 Dec"},
+        {"name": "Organiser, Hornbill Festival 2026: Nagaland relaxes PAP requirement", "url": "https://organiser.org/2026/11/17/426991/bharat/nagaland/hornbill-festival-2026-nagaland-relaxes-pap-requirement-for-foreign-tourists-20-day-exemption-from-november-26/", "kind": "news", "supports": "20-day exemption from 26 November (17 Nov 2026)"},
+        {"name": "Scroll, Protected Area Regime reimposed in Manipur, Nagaland and Mizoram", "url": "https://scroll.in/latest/1077017/protected-area-regime-reimposed-in-manipur-nagaland-and-mizoram", "kind": "news", "supports": "MHA reimposed the regime on 17 December 2024"}
+      ]
+    },
+    {
+      "id": "p_mizoram",
+      "found": true,
+      "summary": "The Mizoram Tourism site says an Inner Line Permit is required for all non-Mizo individuals and must be applied for online before entering the state; the portal is ilp.mizoram.gov.in. The Aizawl district site says temporary ILPs (Form E, not more than 15 days) are issued by named officers including the police officer in charge of airport security at Lengpui, and that an ILP cannot be issued at check gates on entering. Foreigners need a Protected Area Permit applied for on the e-FRRO portal (indianfrro.gov.in) after reaching India, effective 17 December 2024, and must register online within 24 hours of arrival.",
+      "figures": [
+        {"what": "Temporary ILP (Form E) maximum period (Aizawl district site)", "value": "15", "unit": "days"},
+        {"what": "Protected Area Permit fee for foreigners as reported by EastMojo, 6 Oct 2026", "value": "4000", "unit": "INR"},
+        {"what": "Foreigner online registration deadline after arrival (Mizoram Tourism site)", "value": "24", "unit": "hours"}
+      ],
+      "as_of": "PAP rule effective 17 December 2024; EastMojo report dated 6 October 2026; ILP fee for Indians not found",
+      "source_name": "Mizoram Tourism (state tourism site)",
+      "source_url": "https://mizoramtourism.com/about/4",
+      "source_kind": "official",
+      "quote": "Inner Line Permit is required for all Non-Mizo individuals and non-Government Officials to enter Mizoram.",
+      "seen": "summary",
+      "conflict": "The tourism site says the ILP must be applied for online before entry, while the district site describes temporary ILPs issued on arrival at Lengpui airport. No current ILP fee for Indian visitors was found (an undated travel post gives Rs 200, not used). EastMojo (October 2026) reports that foreigners are confused because the PAP can only be applied for after arriving in India.",
+      "more_sources": [
+        {"name": "Aizawl district administration, How to reach", "url": "https://aizawl.nic.in/how-to-reach/", "kind": "official", "supports": "temporary ILP in Form E up to 15 days at Lengpui and other named points; not issued at check gates (shown for aizawl.nic.in; exact page not certain)"},
+        {"name": "Aizawl district administration page", "url": "https://aizawl.nic.in/?p=25118", "kind": "official", "supports": "same district-site text, alternative page in results"},
+        {"name": "NE Live, Mizoram launches new inner line permit portal Phase-I", "url": "https://northeastlivetv.com/topnews/mizoram-launches-new-inner-line-permit-portal-phase-i", "kind": "news", "supports": "online ILP portal: apply, track, pay and download"},
+        {"name": "EastMojo, Confusion over PAP is ruining foreigners' trips to Mizoram", "url": "https://eastmojo.com/news/2026/10/06/eastmojo-exclusive-confusion-over-pap-is-ruining-foreigners-trips-to-mizoram/", "kind": "news", "supports": "PAP fee Rs 4,000; application only after reaching India"}
+      ]
+    },
+    {
+      "id": "p_manipur",
+      "found": true,
+      "summary": "Indian visitors need an Inner Line Permit from the official portal manipurilponline.mn.gov.in (online, onsite counter or kiosk); the Temporary permit is for tourists and short-term visitors, is valid 30 days, cannot be extended and costs Rs 100. A travel guide lists offline counters at Imphal Airport, Mao Gate, Jiribam railway station and Deputy Commissioner offices. For foreigners, the Ministry of Home Affairs reimposed the Protected Area Regime in Manipur on 17 December 2024, so a Protected Area Permit is required under the Foreigners (Protected Areas) Order, 1958.",
+      "figures": [
+        {"what": "Temporary ILP fee (Manipur ILP portal; Manipur Legislative Assembly administrative report)", "value": "100", "unit": "INR"},
+        {"what": "Temporary ILP validity, non-renewable", "value": "30", "unit": "days"}
+      ],
+      "as_of": "Portal and assembly report undated in the results; PAP reimposed 17 December 2024",
+      "source_name": "Manipur Legislative Assembly, administrative report on ILP",
+      "source_url": "https://assembly.mn.gov.in/user/pages/files/administrative-reports/ILP.pdf",
+      "source_kind": "official",
+      "quote": "valid for 30 days not extendable but convertible to Labour or Special or Working subject to eligibility and approval. Fee: Rs 100",
+      "seen": "summary",
+      "conflict": "Older sources give a 15-day temporary permit. On foreigners, older or secondary pages disagree with the December 2024 order: Air India's page recommends an ILP for international travellers, iPleaders says foreigners only register with CID in Imphal, and Byju's says no permit is needed. Nothing specific to Loktak Lake was found.",
+      "more_sources": [
+        {"name": "Manipur ILP online portal, Temporary Inner Line Permit page", "url": "https://manipurilponline.mn.gov.in/forms/temporary-permit-info.aspx", "kind": "official", "supports": "Temporary permit for tourists, 30 days, non-renewable, Rs 100, online application"},
+        {"name": "Manipur ILP online portal, How to apply", "url": "https://manipurilponline.mn.gov.in/images/HOW_TO_APPLY_ILP.pdf", "kind": "official", "supports": "three ways to apply: online, onsite counter, onsite kiosk"},
+        {"name": "Curly Tales, places in India that require an ILP", "url": "https://curlytales.com/india/travel/world-tourism-day-places-in-india-that-require-inner-line-permit-how-to-apply/", "kind": "other", "supports": "offline counters at Imphal Airport, Mao Gate, Jiribam railway station, DC office (travel site; exact page not certain)"},
+        {"name": "Scroll, Protected Area Regime reimposed in Manipur, Nagaland and Mizoram", "url": "https://scroll.in/latest/1077017/protected-area-regime-reimposed-in-manipur-nagaland-and-mizoram", "kind": "news", "supports": "PAP required for foreigners since 17 December 2024"},
+        {"name": "Business Standard (PTI), Centre reimposes Protected Area Permit in Manipur", "url": "https://www.business-standard.com/pti-stories/national/centre-reimposes-protected-area-permit-in-manipur-124121900194_1.html", "kind": "news", "supports": "reimposition of PAP"}
+      ]
+    },
+    {
+      "id": "p_sikkim",
+      "found": true,
+      "summary": "Foreign nationals need a Restricted Area Permit for any part of Sikkim including Gangtok, and travel guides say it is free; India Today NE reported on 8 January 2026 that Sikkim ended offline permits and foreign tourists must apply online through the e-FRRO portal. Travel guides say Indian citizens need no permit for Gangtok but need a Protected Area Permit for Nathu La, Tsomgo Lake, Zuluk and North Sikkim. Since March 2025 every tourist pays a Rs 50 Tourism Sustainability Development fee, collected by the hotel at check-in and valid for one month.",
+      "figures": [
+        {"what": "Tourist fee per person collected by hotels at check-in (PTI/ThePrint, Outlook Traveller, UNI)", "value": "50", "unit": "INR"},
+        {"what": "Fee validity; payable again on re-entry (UNI)", "value": "1", "unit": "month"},
+        {"what": "Children exempt from the Rs 50 fee below this age (India TV only)", "value": "5", "unit": "years"},
+        {"what": "Foreigners may enter permitted areas only in groups of at least this size, accompanied by a registered travel company (travel guide)", "value": "2", "unit": "persons"}
+      ],
+      "as_of": "Online-only permits: 8 January 2026 report; Rs 50 fee from 14 or 15 March 2025",
+      "source_name": "India Today NE, Sikkim ends offline permits for foreign tourists, mandates online clearance",
+      "source_url": "https://www.indiatodayne.in/amp/sikkim/story/sikkim-ends-offline-permits-for-foreign-tourists-mandates-online-clearance-1328387-2026-01-08",
+      "source_kind": "news",
+      "quote": "foreign tourists must apply for the required permits exclusively through the e-FRRO portal",
+      "seen": "summary",
+      "conflict": "Older guides describe on-the-spot permits at the Rangpo and Melli check posts (8 am to 7:30 pm); the January 2026 report says this has ended. The under-five exemption from the Rs 50 fee is single-sourced (India TV). Start date of the fee is 14 March 2025 in some reports and 15 March in others. The statements that the foreigner permit is free and that Indians need nothing for Gangtok come from travel guides, not a government page.",
+      "more_sources": [
+        {"name": "Darjeeling-Tourism.com, Sikkim permits (travel guide)", "url": "https://www.darjeeling-tourism.com/darj_00015b.htm", "kind": "other", "supports": "foreigners need RAP for any part of Sikkim including Gangtok, free of cost; Indians do not (guide text in results; exact page among the guides not certain)"},
+        {"name": "DiscoverWithDheeraj, Sikkim permits RAP PAP ILP guide (travel blog)", "url": "https://discoverwithdheeraj.com/sikkim-permits-rap-pap-ilp-guide/", "kind": "other", "supports": "Indians need PAP for Nathu La, Tsomgo, Zuluk and North Sikkim"},
+        {"name": "ThePrint (PTI), Sikkim govt starts charging Rs 50 as entry fees for tourists", "url": "https://theprint.in/india/sikkim-govt-starts-charging-rs-50-as-entry-fees-for-tourists/2548479", "kind": "news", "supports": "Rs 50 per tourist, collected by hotels at check-in"},
+        {"name": "India TV, how much you will now have to pay for entry to Sikkim", "url": "https://www.indiatvnews.com/north-east/sikkim/planning-to-visit-sikkim-here-s-how-much-you-will-now-have-to-pay-for-entry-to-the-state-2025-03-14-980656", "kind": "news", "supports": "all tourists except children below five years"},
+        {"name": "UNI, Sikkim tourism entry fee", "url": "https://www.uniindia.com/news/east/tourism-sikkim-entry-fee/3414026.html", "kind": "news", "supports": "fee valid one month; payable again on re-entry"}
+      ]
+    },
+    {
+      "id": "p_ladakh",
+      "found": true,
+      "summary": "Deccan Herald reports that Ladakh's Home Department removed the Inner Line Permit requirement for Indian nationals visiting notified protected areas, which include Pangong Lake; 2026 travel guides say Indian tourists instead pay the environment fee online on the LAHDC Leh portal (lahdclehpermit.in) and carry the receipt with a government ID. Foreigners still need a Protected Area Permit, which guides say is processed through a registered Leh travel agent at the Deputy Commissioner's office for groups of two or more. In 2026 the Ladakh administration was reported to be considering a single PAP for foreign tourists; no source seen says it has taken effect, and no source seen states the position for Leh town or Hemis.",
+      "figures": [
+        {"what": "Environment fee, Indian tourist, one-time per person (travel guides)", "value": "400", "unit": "INR"},
+        {"what": "Wildlife fee per person per day (travel guides)", "value": "20", "unit": "INR per day"},
+        {"what": "Red Cross fund, described as optional (most 2026 guides); Rs 100 in older material", "value": "50", "unit": "INR"},
+        {"what": "Worked example for a 7-day trip per person including Red Cross fee (travel guide)", "value": "590", "unit": "INR"},
+        {"what": "PAP fee for foreigners (one travel blog, unverified)", "value": "600", "unit": "INR"},
+        {"what": "Fine on four tourists for driving through Pangong and other protected areas, June 2026 (Telangana Today)", "value": "200000", "unit": "INR"}
+      ],
+      "as_of": "Deccan Herald article undated in the results; fee figures from 2026 travel guides; single-permit review reported 2026",
+      "source_name": "Deccan Herald, Indian citizens no longer need Inner Line Permit to visit protected areas in Ladakh",
+      "source_url": "https://www.deccanherald.com/amp/story/india/indian-citizens-no-longer-need-inner-line-permit-to-visit-protected-areas-in-ladakh-1017167.html",
+      "source_kind": "news",
+      "quote": "the ILP requirement for Indian nationals, including domestic tourists and local residents, has been completely removed",
+      "seen": "summary",
+      "conflict": "Some 2026 guides (a May 2026 guide and a January 2026 cycling guide) still say Indian citizens need an ILP for Nubra, Pangong, Tso Moriri and Hanle. The fee amounts were not confirmed from the official portal; one 2025 blog gives Rs 600 environment, Rs 100 wildlife and Rs 100 Red Cross. The Red Cross amount is Rs 50 in most 2026 guides and Rs 100 in older ones.",
+      "more_sources": [
+        {"name": "LAHDC Leh permit portal (Leh District)", "url": "https://www.lahdclehpermit.in/", "kind": "official", "supports": "fee payable online from the Leh District Tourists Management System"},
+        {"name": "WanderOn, Ladakh inner line permit (travel blog)", "url": "https://wanderon.in/blogs/ladakh-inner-line-permit", "kind": "other", "supports": "environment fee Rs 400, wildlife fee Rs 20 per day, Red Cross Rs 50 (exact guide among results not certain)"},
+        {"name": "DiscoverWithDheeraj, How to get Ladakh inner line permits online (travel blog)", "url": "https://discoverwithdheeraj.com/how-to-get-ladakh-inner-line-permits-online/", "kind": "other", "supports": "fee structure and online payment"},
+        {"name": "Daily Excelsior, Ladakh mulls single permit for foreign tourists", "url": "https://www.dailyexcelsior.com/ladakh-mulls-single-permit-for-foreign-tourists-dedicated-airport-verification-desk/", "kind": "news", "supports": "single PAP under consideration (2026)"},
+        {"name": "DiscoverWithDheeraj, Protected Area Permit in Ladakh for foreigners (travel blog)", "url": "https://discoverwithdheeraj.com/protected-area-permit-in-ladakh-for-foreigners/", "kind": "other", "supports": "foreigners apply in a group of two or more through an agent; Rs 600 figure"},
+        {"name": "Telangana Today, Ladakh cracks down on illegal off-roading, fines tourists Rs 2 lakh", "url": "https://telanganatoday.com/ladakh-cracks-down-on-illegal-off-roading-fines-tourists-rs-2-lakh", "kind": "news", "supports": "June 2026 fine near Pangong"}
+      ]
+    },
+    {
+      "id": "p_spiti",
+      "found": true,
+      "summary": "The Lahaul and Spiti district 'Foreigner Section' page says some areas are protected areas not open to foreigners without permits and names Khab, Samdo, Dhankar, Tabo, Gompa, Kaza, Morang and Dubling; District Magistrates and Sub-Divisional Magistrates are authorised to issue the Protected Area Permits. The Kinnaur district tourist guidelines say no foreigner can enter or stay in the protected area without a permit, and travel guides place the restricted stretch on the Shimla-Kinnaur road into Spiti, between the Jangi and Sumdo check posts. Travel guides say Indian citizens need no permit and only show photo ID at the check posts; no official page seen states this, and nothing specific to Key Monastery or to the Manali-Kaza route was found.",
+      "figures": [
+        {"what": "Minimum foreign group size for a permit, sponsored by a recognised travel agency (Lahaul and Spiti district page)", "value": "4", "unit": "persons"},
+        {"what": "Permit fee per person at Reckong Peo (one travel blog; another says free)", "value": "250", "unit": "INR"}
+      ],
+      "as_of": "District pages undated in the search results; travel guides dated 2024 to 2026",
+      "source_name": "District Lahaul and Spiti, Foreigner Section",
+      "source_url": "https://hplahaulspiti.nic.in/foreigner-section/",
+      "source_kind": "official",
+      "quote": "tourists in group consisting of four or more foreigners, sponsored by the recognised travel agencies",
+      "seen": "summary",
+      "conflict": "Group size: four or more on the district page, two on Wikipedia's summary, and blogs report solo foreigners sometimes get permits at Reckong Peo, Pooh or Kaza. Kaza: the Kinnaur district guide says a foreign tourist without a permit can visit Kaza, while the Lahaul and Spiti page lists Kaza as needing one. Fee: Rs 250 in one blog, free in another. Indians: blogs say no permit, Wikivoyage says a similar permit is needed on part of the road. Blogs say the permit is not issued online.",
+      "more_sources": [
+        {"name": "District Kinnaur, Tourist Guidelines", "url": "https://hpkinnaur.nic.in/?p=25980", "kind": "official", "supports": "No foreigner can enter or stay in the protected area of the State without obtaining a permit from the competent authority"},
+        {"name": "District Kinnaur, Tourism guide", "url": "https://hpkinnaur.nic.in/tourism-guide/", "kind": "official", "supports": "who may issue group PAPs; statement that a foreign tourist without a permit can visit Kaza"},
+        {"name": "DiscoverWithDheeraj, Inner line permits for Kinnaur, Lahaul and Spiti (travel blog)", "url": "https://discoverwithdheeraj.com/inner-line-permits-for-kinnaur-lahaul-spiti-valley", "kind": "other", "supports": "Indians need no permit; foreigners need one beyond Jangi towards Sumdo; where to apply"},
+        {"name": "TravelCoffee, Spiti valley permit guide (travel blog)", "url": "https://travelcoffee.in/blog/spiti-valley-permit-guide", "kind": "other", "supports": "Indian citizens do not need an inner line or protected area permit for normal Spiti tourism"},
+        {"name": "Wikivoyage, Kinnaur", "url": "https://en.wikivoyage.org/wiki/Kinnaur", "kind": "other", "supports": "conflicting statement on Indian citizens"}
+      ]
+    },
+    {
+      "id": "p_lakshadweep",
+      "found": true,
+      "summary": "An entry permit is mandatory for all non-islanders, Indians as well as foreigners. The Lakshadweep Administration discontinued the manual system and issues electronic entry permits through its online portal epermit.utl.gov.in. 2026 reports say a circular removed the local sponsor requirement, security vetting is now done by Lakshadweep Police after submission, applications must be filed at least 14 days before travel and the permit is valid up to 30 days from issue.",
+      "figures": [
+        {"what": "Application fee per applicant (news reports from January 2024)", "value": "50", "unit": "INR"},
+        {"what": "Heritage fee, ages 12 to 18 (news reports from January 2024)", "value": "100", "unit": "INR"},
+        {"what": "Heritage fee, above 18 (news reports from January 2024)", "value": "200", "unit": "INR"},
+        {"what": "Apply at least this long before travel (2026 report)", "value": "14", "unit": "days"},
+        {"what": "Permit validity from day of issue (2026 report)", "value": "30", "unit": "days"}
+      ],
+      "as_of": "Portal page undated in the results; fees from January 2024 reports; process changes from 2026 reports (Onmanorama 1 May 2026)",
+      "source_name": "Lakshadweep Administration (lakshadweep.gov.in)",
+      "source_url": "https://lakshadweep.gov.in/?p=46857",
+      "source_kind": "official",
+      "quote": "a dedicated online portal (epermit.utl.gov.in) for the issuance of electronic entry permits",
+      "seen": "summary",
+      "conflict": "Fee figures come from 2024 news reports; one 2026 report adds a permit fee and green tax and another mentions extra processing charges of about Rs 100 to 200, so current fees are not confirmed. Older guidance required police clearance from the home town and a local sponsor; 2026 reports say both were replaced.",
+      "more_sources": [
+        {"name": "Business Today, Lakshadweep permit rules and cost for Indian citizens (9 Jan 2024)", "url": "https://www.businesstoday.in/technology/news/story/planning-a-trip-to-lakshadweep-see-permit-rules-and-cost-for-indian-citizens-412429-2024-01-09", "kind": "news", "supports": "Indians also need a permit; application fee Rs 50; heritage fee Rs 100 (12-18) and Rs 200 (above 18) (fees shown for news reports; exact outlet not certain)"},
+        {"name": "Onmanorama, Lakshadweep travel: new process, website, fees (1 May 2026)", "url": "https://www.onmanorama.com/travel/outside-kerala/2026/05/01/lakshadweep-travel-new-process-website-fees.html", "kind": "news", "supports": "2026 process: permit fee and green tax, 14 days, 30-day validity"},
+        {"name": "Kerala Kaumudi, Lakshadweep eases entry permit rules", "url": "https://www.keralakaumudi.com/en/news/india/general/lakshadweep-eases-entry-permit-rules-tourist-influx-expected-1740284", "kind": "news", "supports": "sponsor requirement removed; police vetting after application"},
+        {"name": "VisaVerge, Lakshadweep eases entry permits for NRIs in 2026", "url": "https://www.visaverge.com/travel/lakshadweep-eases-entry-permits-for-nris-in-2026-check-fees-and-documents/", "kind": "other", "supports": "permits remain mandatory for all non-islanders including NRIs"}
+      ]
+    },
+    {
+      "id": "p_andaman",
+      "found": true,
+      "summary": "For Indian nationals there are no restrictions on entry to the Andaman and Nicobar Islands, except that tribal reserve areas are prohibited. An Andaman and Nicobar tourism department notice says foreign nationals are not required to obtain a Restricted Area Permit for the 29 islands excluded from the RAP regime, another 11 islands are exempted for day visits only, and the exemption is valid up to 31/12/2027. Citizens of Afghanistan, China and Pakistan need a RAP for any part of the islands, granted only with prior approval of the Ministry of Home Affairs.",
+      "figures": [
+        {"what": "Islands excluded from the RAP regime for foreigners (official notice)", "value": "29", "unit": "islands"},
+        {"what": "Further islands exempted for day visits only (official notice)", "value": "11", "unit": "islands"},
+        {"what": "Exemption valid up to (official notice)", "value": "31/12/2027", "unit": "date"}
+      ],
+      "as_of": "Notice file on the tourism site carries 20260305 in its name; exemption stated valid to 31 December 2027",
+      "source_name": "Andaman and Nicobar Tourism, Restricted Area Permit notice",
+      "source_url": "https://tourism.andamannicobar.gov.in/userpages/admin/whatsnewfile/2026030570Restricted Area Permit.pdf",
+      "source_kind": "official",
+      "quote": "For Indian National, there are no restrictions on entry in Andaman and Nicobar Islands.",
+      "seen": "summary",
+      "conflict": "Wikivoyage says 30 islands; the official notice and 2018 news say 29 inhabited plus 11 uninhabited day-visit islands. The results did not show the list itself, so they do not confirm by name that Port Blair and Havelock (Swaraj Dweep) are among the 29. The Indian-national sentence was shown in the search text without a named page (the tourism notice or the go2andaman entry page).",
+      "more_sources": [
+        {"name": "Business Standard (PTI), Foreigners can visit 29 inhabited, 11 uninhabited islands in Andaman (2018)", "url": "https://business-standard.com/article/pti-stories/foreigners-can-visit-29-inhabited-11-uninhabited-islands-in-andaman-118080701095_1.html", "kind": "news", "supports": "29 inhabited and 11 uninhabited islands opened in 2018"},
+        {"name": "Go2Andaman, Andaman entry rules and permits (travel operator)", "url": "https://www.go2andaman.com/know/how-to-reach/visa-entry-permits/", "kind": "other", "supports": "entry rules for Indians and foreigners"},
+        {"name": "Wikivoyage, Andaman and Nicobar Islands", "url": "https://en.wikivoyage.org/wiki/Andaman_and_Nicobar_Islands", "kind": "other", "supports": "30-island figure; Afghanistan, China and Pakistan rule"}
+      ]
+    },
+    {
+      "id": "p_meghalaya",
+      "found": true,
+      "summary": "Meghalaya has no Inner Line Permit, but the Meghalaya Tourism website says all travellers must register on the Meghalaya Tourism App and generate an E-Invite for their itinerary; the app needs no approval for tourist sign-up. After the murder of a tourist at Sohra in June 2025 the state made it mandatory for all homestays, resorts, hotels and private landlords to register guests through the state tourism app. July 2026 reports say the state is preparing a mandatory visitor registration system on the lines of a virtual ILP at designated registration centres; no source seen confirms it has started.",
+      "figures": [],
+      "as_of": "Accommodation registration: 2025 reports; virtual-ILP proposal: July 2026 reports; E-Invite page undated in the results",
+      "source_name": "Meghalaya Tourism (state tourism site)",
+      "source_url": "https://meghalayatourism.in/?p=2683",
+      "source_kind": "official",
+      "quote": "will need to mandatorily register on the Meghalaya Tourism App and generate an E-Invite for the proposed itinerary",
+      "seen": "summary",
+      "conflict": "The E-Invite page is undated in the results and other results in the same search were Covid-era reopening items, so it may be an older rule; the 2025 accommodation-registration rule is the clearly current one. The registration-centre system was still described as proposed in July 2026, with opposition from the Khasi Students' Union at Umling and a pending court matter.",
+      "more_sources": [
+        {"name": "All India Radio News, Meghalaya govt directs mandatory visitor registration after murder incident", "url": "https://www.newsonair.gov.in/meghalaya-govt-directs-mandatory-visitor-registration-after-murder-incident", "kind": "official", "supports": "mandatory visitor registration ordered in 2025"},
+        {"name": "Outlook Traveller, Here's why Meghalaya has made tourist registration mandatory at all accommodations", "url": "https://www.outlooktraveller.com/News/heres-why-meghalaya-has-made-tourist-registration-mandatory-at-all-accommodations", "kind": "news", "supports": "all accommodation must register guests through the official tourism app"},
+        {"name": "India Today NE, Meghalaya tourism department mandates daily guest data uploads (1 July 2025)", "url": "https://www.indiatodayne.in/meghalaya/story/meghalaya-tourism-department-mandates-daily-guest-data-uploads-for-all-lodgings-1237773-2025-07-01", "kind": "news", "supports": "daily guest data uploads by lodgings"},
+        {"name": "News Arena India, Meghalaya to verify tourists under virtual ILP mechanism", "url": "https://newsarenaindia.com/states/meghalaya-to-verify-tourists-under-virtual-ilp-mechanism/82302", "kind": "news", "supports": "proposed registration centres modelled on ILP states (July 2026)"},
+        {"name": "Curly Tales, ILP-style tourist registration to become mandatory for all", "url": "https://curlytales.com/india/trending/visiting-meghalaya-soon-ilp-style-tourist-registration-to-become-mandatory-for-all/", "kind": "other", "supports": "July 2026 proposal"}
+      ]
+    },
+    {
+      "id": "p_tripura",
+      "found": true,
+      "summary": "No source found requires a permit for Tripura or for Unakoti. The Arunachal Pradesh Police permit page says the previous Protected Area Permit requirements have been lifted for Assam, Meghalaya, Tripura and the Darjeeling area, and a travel blog says neither Indians nor foreigners need any permit for Assam, Meghalaya and Tripura. No Tripura government page and nothing specific to Unakoti was found.",
+      "figures": [],
+      "as_of": "Police page undated in the results; travel blog dated 2019",
+      "source_name": "Arunachal Pradesh Police, ILP page (statement about other states)",
+      "source_url": "https://arunpol.nic.in/ilp.html",
+      "source_kind": "official",
+      "quote": "The previous PAP requirements have been lifted for Assam, Meghalaya, Tripura and the Darjeeling Area of West Bengal",
+      "seen": "summary",
+      "conflict": "One travel site (Peek) says foreign nationals need a Protected Area Permit for Tripura; the other sources say no permit is needed and Air India's list of PAP states does not include Tripura. The supporting official page belongs to another state's police, not to Tripura.",
+      "more_sources": [
+        {"name": "Travel Diary Parnashree, ILP and PAP permits for Northeast India (travel blog, 2019)", "url": "https://traveldiaryparnashree.com/2019/08/all-you-wanted-to-know-about-ilp-pap-permits-for-northeast-india-all-states.html", "kind": "other", "supports": "Indians and foreigners need no permit for Assam, Meghalaya and Tripura"},
+        {"name": "Air India, Permits for travelling in India", "url": "https://www.airindia.com/in/en/travel-information/visa-documents/travel-to-india.html", "kind": "other", "supports": "list of PAP states does not include Tripura"},
+        {"name": "Peek, Tripura guide (travel site)", "url": "https://www.peek.com/tripura-india/r0njw9y/guide", "kind": "other", "supports": "conflicting claim that foreigners need a PAP"}
+      ]
+    },
+    {
+      "id": "p_kedarnath",
+      "found": true,
+      "summary": "Registration was mandatory for all pilgrims on the 2026 Char Dham Yatra, which includes Kedarnath and Badrinath; it is done on the Uttarakhand government portal registrationandtouristcare.uk.gov.in or its mobile app, and offline registration also ran. Online registration for 2026 opened on 6 March 2026; Kedarnath opened on 22 April 2026 and Badrinath on 23 April 2026. Pilgrims carry the registration slip (with QR code) and a valid ID, which is verified at the dham.",
+      "figures": [
+        {"what": "Online registration opened for the 2026 season", "value": "6 March 2026", "unit": "date"},
+        {"what": "Kedarnath temple opened, 2026", "value": "22 April 2026", "unit": "date"},
+        {"what": "Badrinath temple opened, 2026", "value": "23 April 2026", "unit": "date"},
+        {"what": "Proposed minimum registration fee reported in February 2026 (not confirmed as enforced)", "value": "10", "unit": "INR"}
+      ],
+      "as_of": "2026 season (reports of February to April 2026); 2027 season details not seen",
+      "source_name": "Business Today, Kedarnath Yatra 2026 begins as temple opens; over 19 lakh pilgrims register",
+      "source_url": "https://www.businesstoday.in/india/story/kedarnath-yatra-2026-begins-as-temple-opens-over-19-lakh-pilgrims-register-heres-what-to-note-526983-2026-04-23",
+      "source_kind": "news",
+      "quote": "this registration is mandatory for all pilgrims",
+      "seen": "summary",
+      "conflict": "Fee: February 2026 reports said the government planned a nominal registration fee (minimum Rs 10, with Rs 10 to 50 under consideration and a committee to decide), while a News24 report on the opening of registration says it is completely free; no official notification of a final fee was found. The quoted sentence was attributed to several outlets in the search text.",
+      "more_sources": [
+        {"name": "Uttarakhand Tourist Care registration portal", "url": "https://registrationandtouristcare.uk.gov.in/", "kind": "official", "supports": "registration for self, family or tour operators; registration letter with QR code verified at the dham"},
+        {"name": "All India Radio News, Offline registration for Char Dham Yatra begins (18 April 2026)", "url": "https://www.newsonair.gov.in/offline-registration-for-char-dham-yatra-begins-2713-pilgrims-register-on-day-one/", "kind": "official", "supports": "offline registration; 2,713 pilgrims on day one"},
+        {"name": "Outlook Traveller, Char Dham Yatra 2026: new rules, registration and safety guidelines explained", "url": "https://www.outlooktraveller.com/News/char-dham-yatra-2026-new-rules-registration-and-safety-guidelines-explained", "kind": "news", "supports": "mandatory registration and e-pass"},
+        {"name": "Business Today, Devotees to pay nominal fee for Chardham registration (17 Feb 2026)", "url": "https://www.businesstoday.in/india/story/devotees-to-pay-nominal-fee-for-chardham-registration-to-ensure-safe-organised-pilgrimage-516609-2026-02-17", "kind": "news", "supports": "planned nominal fee"},
+        {"name": "News24, Char Dham Yatra 2026 online registration begins", "url": "https://news24online.com/india/char-dham-yatra-2026-online-registration-begins-check-how-to-register-for-kedarnath-badrinath-gangotri-yamunotri-opening-dates-step-by-step-guide-for-devotees/766890/", "kind": "news", "supports": "registration described as free"}
+      ]
+    },
+    {
+      "id": "p_valley",
+      "found": true,
+      "summary": "The Valley of Flowers National Park opened for the 2026 season on 1 June and most reports say it stays open until 31 October 2026. An entry permit is required for all visitors, issued at the Forest Department check post near Ghangaria against a government photo ID (several reports also describe online registration on a Forest Department portal named as valleyofflower.uk.gov.in). Entry is allowed from 7 AM to 2 PM, visitors must leave by 5 PM and overnight stay or camping inside is not permitted.",
+      "figures": [
+        {"what": "Season 2026 (most reports)", "value": "1 June to 31 October 2026", "unit": "dates"},
+        {"what": "Entry fee, Indian (several 2026 guides)", "value": "200", "unit": "INR"},
+        {"what": "Entry fee, foreigner (several 2026 guides)", "value": "800", "unit": "INR"},
+        {"what": "Alternative entry fee, Indian / foreigner, permit valid 3 days (other guides)", "value": "150 / 600", "unit": "INR"},
+        {"what": "Entry hours; exit by 5 PM", "value": "7 AM to 2 PM", "unit": "time"},
+        {"what": "Children free below this age (one guide only)", "value": "10", "unit": "years"}
+      ],
+      "as_of": "2026 season reports",
+      "source_name": "Outlook Traveller, Valley of Flowers National Park opens for 2026 season in Uttarakhand",
+      "source_url": "https://www.outlooktraveller.com/News/valley-of-flowers-national-park-opens-for-2026-season-in-uttarakhand",
+      "source_kind": "news",
+      "quote": "The park will remain open until October 31, 2026.",
+      "seen": "summary",
+      "conflict": "Fees: Rs 200 Indians and Rs 800 foreigners in several 2026 guides, Rs 150 and Rs 600 in others. Closing date: 31 October in most, 31 August in Free Press Journal, mid-October in another. Permit validity: single day in one guide, three days in another. Online booking: most say available, two say permits are issued only at the Ghangaria check post. No Forest Department notice was found.",
+      "more_sources": [
+        {"name": "Esquire India, Valley of Flowers opens for 2026 season: entry fees and travel guide", "url": "https://www.esquireindia.co.in/amp/story/lifestyle/travel/valley-of-flowers-opens-for-2026-season-entry-fees-best-time-to-visit-and-travel-guide", "kind": "news", "supports": "fees and season"},
+        {"name": "eUttaranchal, Valley of Flowers entry fees and permits guide (travel site)", "url": "https://www.euttaranchal.com/tourism/valley-of-flowers-entry-fees-permits.php", "kind": "other", "supports": "permit at Ghangaria; fee figures"},
+        {"name": "Free Press Journal, Valley of Flowers 2026 opening date announced", "url": "https://www.freepressjournal.in/lifestyle/valley-of-flowers-2026-opening-date-announced-travel-guide-and-key-details", "kind": "news", "supports": "outlier closing date of 31 August 2026"},
+        {"name": "My Pune Pulse, Tourist season at Valley of Flowers to begin June 1, online registration now open", "url": "https://www.mypunepulse.com/?p=146741", "kind": "news", "supports": "online registration and fee payment on the official portal"}
+      ]
+    },
+    {
+      "id": "p_vaishno",
+      "found": true,
+      "summary": "The Shri Mata Vaishno Devi Shrine Board is the only authority issuing yatra registration; each pilgrim is photographed on registration and issued an RFID Yatra Access card, and the Board's CEO has said a valid RFID card is required for every pilgrim. Registration is online through the Board's site maavaishnodevi.org or at counters in Katra (railway station, bus stand, Niharika complex), and travel guides say the registration and card are free. Under timing rules reported on 24 December 2025, pilgrims must begin the yatra within 12 hours of receiving the card and return to Katra within 24 hours.",
+      "figures": [
+        {"what": "Start the yatra within this time of receiving the RFID card (India TV, 24 Dec 2025)", "value": "12", "unit": "hours"},
+        {"what": "Return to Katra base within (India TV, 24 Dec 2025)", "value": "24", "unit": "hours"},
+        {"what": "Cost of registration and RFID card (travel guides)", "value": "0", "unit": "INR"}
+      ],
+      "as_of": "Shrine Board blog dated 9 September 2023; timing rules reported 24 December 2025; 2026 guides",
+      "source_name": "Shri Mata Vaishno Devi Shrine Board, Yatra registration (official blog)",
+      "source_url": "https://www.maavaishnodevi.org/blog/yatra-registration",
+      "source_kind": "official",
+      "quote": "each yatri is photographed on spot after registering his/her name, basic information and is issued an RFID Yatra Access card",
+      "seen": "summary",
+      "conflict": "The statement that the card is free comes from travel guides and a 2013 Daily Excelsior headline about free online registration; no current official fee statement was seen. One guide says pilgrims must cross the Banganga check post within six hours of registering, against the 12-hour rule reported by India TV. An older IBTimes piece says slip counters were closed; 2026 guides say Katra counters operate.",
+      "more_sources": [
+        {"name": "India TV, Vaishno Devi yatra gets new timing rules (24 Dec 2025)", "url": "https://www.indiatvnews.com/news/india/vaishno-devi-yatra-gets-new-timing-rules-begin-within-12-hours-return-within-24-2025-12-24-1023056", "kind": "news", "supports": "12-hour and 24-hour rules; RFID card with registration"},
+        {"name": "Daily Excelsior, Wear valid RFID card before embarking on Vaishno Devi yatra: CEO Shrine Board", "url": "https://www.dailyexcelsior.com/?p=1952040", "kind": "news", "supports": "valid RFID card required for every pilgrim"},
+        {"name": "The Northlines, Vaishno Devi pilgrims trekking without RFID cards to be fined", "url": "https://thenorthlines.com/vaishno-devi-pilgrims-trekking-without-rfid-cards-to-be-fined/", "kind": "news", "supports": "fines for trekking without a card"},
+        {"name": "The Unstumbled, Vaishno Devi yatra registration 2026 (travel blog)", "url": "https://theunstumbled.com/?p=39658", "kind": "other", "supports": "registration and card free; Katra counters; cannot cross Banganga without the card (exact guide among results not certain)"}
+      ]
+    },
+    {
+      "id": "p_sabarimala",
+      "found": true,
+      "summary": "The 2026-27 Mandala-Makaravilakku season began on 16 November 2026, with Mandala Pooja on 27 December 2026 and Makaravilakku on 14 January 2027; darshan slots are booked free on the Virtual Queue portal sabarimalaonline.org, which opened for this season on 29 October. On the entry of women aged 10 to 50: a five-judge Supreme Court bench lifted the age restriction by a 4:1 majority in September 2018; review petitions followed and in November 2019 larger questions were referred to a bigger bench. A nine-judge Constitution Bench heard the reference from 7 April 2026 and reserved its verdict on 14 May 2026; reports of late November 2026 expected the verdict by 18 December 2026, and no report of a pronounced verdict was found in searches on 24 December 2026.",
+      "figures": [
+        {"what": "Season start 2026-27", "value": "16 November 2026", "unit": "date"},
+        {"what": "Mandala Pooja", "value": "27 December 2026", "unit": "date"},
+        {"what": "Makaravilakku", "value": "14 January 2027", "unit": "date"},
+        {"what": "Daily limit (one report): 66,000 virtual queue plus 14,000 spot", "value": "80000", "unit": "pilgrims per day"},
+        {"what": "Daily limit (another report): total including virtual queue, spot bookings capped at 19,000", "value": "90000", "unit": "pilgrims per day"},
+        {"what": "Virtual queue limit on 26 and 27 December 2026, no spot booking", "value": "30000 and 35000", "unit": "pilgrims per day"},
+        {"what": "Supreme Court verdict reserved by nine-judge bench", "value": "14 May 2026", "unit": "date"}
+      ],
+      "as_of": "Booking: December 2026 reports; legal position: reports up to 30 November 2026, outcome after 18 December 2026 not confirmed",
+      "source_name": "Bar and Bench, Supreme Court reserves verdict in Sabarimala reference case after 16-day-long hearing",
+      "source_url": "https://www.barandbench.com/news/supreme-court-reserves-verdict-in-sabarimala-reference-case-after-16-day-long-hearing",
+      "source_kind": "news",
+      "quote": "reserved its verdict in the Sabarimala reference after 16 days of hearing",
+      "seen": "summary",
+      "conflict": "Legal: the verdict may have been delivered after the latest report seen, so this must be rechecked before publishing; the Centre told the Court it supports the review petitions. Booking: daily limit is 80,000 in one report and 90,000 in another; spot booking is said to end from 25 December in one Deccan Herald report and from 30 December in another headline, after a Kerala High Court direction; one source names sabarimala.kerala.gov.in instead of sabarimalaonline.org. Spot booking counters are reported at Nilakkal, Erumeli and Vandiperiyar Sathram, none at Pampa.",
+      "more_sources": [
+        {"name": "All India Radio News, Supreme Court Constitution Bench begins hearing on women entry at Sabarimala (7 April 2026)", "url": "https://www.newsonair.gov.in/supreme-court-constitution-bench-begins-hearing-on-women-entry-at-sabarimala", "kind": "official", "supports": "nine-judge bench hearing began 7 April 2026"},
+        {"name": "Supreme Court Observer, Sabarimala Review case page", "url": "https://www.scobserver.in/court-case/sabarimala-review", "kind": "other", "supports": "2018 judgment (4:1), 2019 reference, case history"},
+        {"name": "LiveLaw, Supreme Court Sabarimala reference verdict reserved", "url": "https://www.livelaw.in/top-stories/supreme-court-sabarimala-reference-verdict-reserved-534228", "kind": "news", "supports": "verdict reserved 14 May 2026"},
+        {"name": "Onmanorama, Supreme Court's Sabarimala verdict due before Christmas (25 Nov 2026)", "url": "https://www.onmanorama.com/kerala/top-news/2026/11/25/sc-sabarimala-verdict-due-before-christmas-knanaya-endogamy-case-deferred.html", "kind": "news", "supports": "verdict expected before the Court's Christmas break"},
+        {"name": "Bar and Bench, Supreme Court likely to pronounce verdict in Sabarimala reference case by December", "url": "https://www.barandbench.com/amp/story/news/supreme-court-likely-to-pronounce-verdict-in-sabarimala-reference-case-by-december-this-year", "kind": "news", "supports": "verdict likely by 18 December 2026"},
+        {"name": "DT Next, Sabarimala pilgrimage 2026: booking, darshan timings, routes and 14 key guidelines", "url": "https://www.dtnext.in/explainer/sabarimala-pilgrimage-2026-booking-darshan-timings-routes-and-14-key-guidelines", "kind": "news", "supports": "season dates, virtual queue portal, daily limits (exact outlet for each figure not certain)"},
+        {"name": "Goodreturns, Sabarimala Mandala Kalam 2026: how to book Virtual Q tickets", "url": "https://www.goodreturns.in/news/sabarimala-mandala-kalam-2026-how-to-book-virtual-q-tickets-check-spot-booking-online-1547221.html", "kind": "news", "supports": "virtual queue booking and spot booking"},
+        {"name": "Kerala Kaumudi, Sabarimala spot booking suspended Dec 26, 27 for Mandala Pooja", "url": "https://www.keralakaumudi.com/en/kerala/general/sabarimala-spot-booking-suspended-dec-26-27-mandala-pooja-1838782", "kind": "news", "supports": "limits of 30,000 and 35,000 and no spot booking on 26 and 27 December"},
+        {"name": "Deccan Herald, Kerala High Court orders end to spot bookings for Sabarimala pilgrimage from December 30", "url": "https://deccanherald.com/india/keralam/kerala-high-court-orders-end-to-spot-bookings-for-sabarimala-pilgrimage-from-december-30-4262087", "kind": "news", "supports": "High Court direction on spot booking"}
+      ]
+    },
+    {
+      "id": "p_tirupati",
+      "found": true,
+      "summary": "Two main routes are reported for Tirumala darshan: free Sarva Darshan, for which Slotted Sarva Darshan (SSD) tokens are issued in person at counters in Tirupati with original Aadhaar, and Special Entry Darshan (SED) at Rs 300, booked online in advance. TTD releases the Rs 300 quota online each month at 10 AM about three months ahead on its booking site, reported as ttdevasthanams.ap.gov.in. Demand is heavy: in late September 2026 about six lakh users tried for roughly 2.69 lakh tickets, and TTD has warned about fake websites.",
+      "figures": [
+        {"what": "Special Entry Darshan ticket price", "value": "300", "unit": "INR"},
+        {"what": "Sarva Darshan / SSD token price", "value": "0", "unit": "INR"},
+        {"what": "Users competing for about 2.69 lakh SED tickets, late September 2026 (Telangana Today)", "value": "600000", "unit": "users"}
+      ],
+      "as_of": "2026 reports (quota releases April to October 2026)",
+      "source_name": "Telangana Today, Heavy demand drives competition for Rs 300 darshan tickets: TTD (26 Sep 2026)",
+      "source_url": "https://telanganatoday.com/heavy-demand-drives-competition-for-rs-300-darshan-tickets-ttd",
+      "source_kind": "news",
+      "quote": "around six lakh users accessed the online booking platform simultaneously against a quota of approximately 2.69 lakh tickets",
+      "seen": "summary",
+      "conflict": "One guide claims the Rs 300 darshan was discontinued in December 2024, which 2026 news of monthly quota releases contradicts. Booking site is given as ttdevasthanams.ap.gov.in in recent reports and tirupatibalaji.ap.gov.in in older ones. Release time is 10 AM in news reports and 3 PM on one guide site. SSD counters are named as Srinivasam, Bhudevi Complex and Govindaraju Satram by one guide, with opening time given as 9 AM by one and 5 AM by another. No TTD page was opened.",
+      "more_sources": [
+        {"name": "All India Radio News, TTD announces schedule for online release of darshan and accommodation quotas for July 2026", "url": "https://www.newsonair.gov.in/ttd-announces-schedule-for-online-release-of-darshan-and-accommodation-quotas-for-july-2026", "kind": "official", "supports": "monthly online quota release schedule (headline seen)"},
+        {"name": "Deccan Chronicle, TTD to release Rs 300 Special Entry Darshan quota tickets today", "url": "https://www.deccanchronicle.com/amp/southern-states/andhra-pradesh/navaratri-brahmotsavam-tirumala-ttd-to-release-rs-300-special-quota-tickets-today-1993776", "kind": "news", "supports": "Rs 300 quota released online at 10 am on 7 October 2026"},
+        {"name": "Telangana Today, Now you can book special entry darshan tickets for Tirumala temple", "url": "https://telanganatoday.com/now-you-can-book-special-entry-darshan-tickets-for-tirumala-temple", "kind": "news", "supports": "online SED booking"},
+        {"name": "Tirthayatra.org, Book Rs 300 special entry darshan tickets for October 2026 from July 24 at 10 am (private pilgrim site)", "url": "https://www.tirthayatra.org/book-%e2%82%b9300-special-entry-darshan-tickets-for-october-2026-from-july-24-at-10-am/", "kind": "other", "supports": "quota for a month opens about three months earlier at 10 AM (title seen)"},
+        {"name": "Wego blog, Tirupati darshan guide 2026 (travel site)", "url": "https://blog.wego.com/tirupati-darshan-guide/", "kind": "other", "supports": "darshan types; free SSD tokens at Tirupati counters; Aadhaar (exact guide among results not certain)"},
+        {"name": "TirupatiTirumalaInfo, Tirupati darshan complete guide 2026 (private guide site)", "url": "https://tirupatitirumalainfo.com/tirupati-darshan-complete-guide-2026-types-timings-costs-how-to-book/", "kind": "other", "supports": "SSD counters and timings; conflicting release time"}
+      ]
+    },
+    {
+      "id": "p_rann",
+      "found": true,
+      "summary": "A permit is needed to enter the White Rann, obtained either online or at the Bhirandiyara check post on the way to Dhordo. The online permit system with a dedicated website was launched by the Kutch Collector in November 2018. Rann Utsav 2026-27 runs from 1 November 2026 to 7 March 2027 at the Tent City in Dhordo.",
+      "figures": [
+        {"what": "Permit fee, adult (travel guides)", "value": "100", "unit": "INR"},
+        {"what": "Permit fee, child aged 6 to 12 (travel guides)", "value": "50", "unit": "INR"},
+        {"what": "Children free up to this age (travel guides)", "value": "5", "unit": "years"},
+        {"what": "Vehicle fee: two-wheeler / four-wheeler (2018 launch report)", "value": "25 / 50", "unit": "INR"},
+        {"what": "Bhirandiyara check post opening time (one guide)", "value": "10 AM", "unit": "time"},
+        {"what": "Rann Utsav 2026-27 dates (Business Today)", "value": "1 November 2026 to 7 March 2027", "unit": "dates"}
+      ],
+      "as_of": "30 November 2026 (Business Today); fee figures from travel guides and a 2018 report",
+      "source_name": "Business Today, Rann Utsav 2026-27 (30 Nov 2026)",
+      "source_url": "https://www.businesstoday.in/latest/trends/photo/rann-utsav-2026-27-the-full-moon-nights-to-book-and-what-each-one-costs-at-the-tent-city-570346-2026-11-30",
+      "source_kind": "news",
+      "quote": "You need a permit to enter the White Rann, either online at rannpermit.com or at the Bhirandiyara check post on the way.",
+      "seen": "summary",
+      "conflict": "No official 2026-27 fee list was found; one 2026 article says so explicitly. Vehicle fee is Rs 25 / Rs 50 in the 2018 report, Rs 50 per car in a 2026 guide and free in another guide. The online portal is named rannpermit.com in two sources and rannpermit.gujarat.gov.in in another.",
+      "more_sources": [
+        {"name": "DeshGujarat, Online permit system for visit to White Rann of Kutch launched by Collector (16 Nov 2018)", "url": "https://deshgujarat.com/2018/11/16/online-permit-system-for-visit-to-white-rann-of-kutch-launched-by-collector-with-dedicated-website/", "kind": "news", "supports": "online permit system; 2018 vehicle fees"},
+        {"name": "The Unstumbled, Permits, passes and checkpoints before entering the Rann of Kutch (travel blog)", "url": "https://theunstumbled.com/?p=33917", "kind": "other", "supports": "per-person fee tiers and check post details (exact guide among results not certain)"},
+        {"name": "DeshGujarat, Kutch declares White Rann, Road to Heaven plastic-free, no-spitting zones (4 Nov 2026)", "url": "https://deshgujarat.com/2026/11/04/kutch-declares-white-rann-road-to-heaven-plastic-free-no-spitting-zones/", "kind": "news", "supports": "headline only: plastic-free and no-spitting zones declared"}
+      ]
+    },
+    {
+      "id": "p_sundarbans",
+      "found": true,
+      "summary": "The Sundarban Tiger Reserve website says a special permit is required for foreigners, obtainable from the Joint Secretary, Forest Department, Writers' Building, Kolkata. Travel guides say permits are needed for the tiger reserve and Sajnekhali sanctuary: Indians get them from the Field Director's office at Port Canning or the Forest Office at Sajnekhali, and foreigners with passport and visa can also get them at Sajnekhali. Every boat entering the sanctuary area must carry a guide.",
+      "figures": [
+        {"what": "Entry fee, Indian / foreigner (Nature inFocus guide)", "value": "60 / 200", "unit": "INR"},
+        {"what": "Boat entry fee per day, all zones except Netidhopani (Rs 800) (Nature inFocus guide)", "value": "400", "unit": "INR per day"},
+        {"what": "Entry fee, Indian / foreigner (MakeMyTrip)", "value": "180 / 1000", "unit": "INR"},
+        {"what": "Entry fee, Indian / foreigner per day (a 2026 estimate site)", "value": "150 / 600", "unit": "INR"}
+      ],
+      "as_of": "Undated in the results; most sources are older travel guides",
+      "source_name": "Sundarban Tiger Reserve, West Bengal (official site)",
+      "source_url": "https://sundarbantigerreserve.org/?tab=Bbook",
+      "source_kind": "official",
+      "quote": "special permit is required for foreigners which can be obtained from the Joint Secretary, Forest Department, Writers building, Kolkata",
+      "seen": "summary",
+      "conflict": "Fees differ widely between sources and no official current fee schedule was found. The office for foreigners' permits is given as the Joint Secretary (Forest) at Writers' Building, as the West Bengal Tourism Development Corporation office in Kolkata (Rs 200), or as Sajnekhali. A Statesman headline in the results refers to a three-month entry ban on tourists in the reserve (date not seen), so seasonal closure should be checked.",
+      "more_sources": [
+        {"name": "Outlook Traveller Getaways, Sunderbans Tiger Reserve", "url": "https://www.outlookindia.com/traveller/ot-getaway-guides/sunderbans-tiger-reserve-2/", "kind": "other", "supports": "where Indians and foreigners obtain permits; guide on every boat (exact guide among results not certain)"},
+        {"name": "Nature inFocus, Sunderbans National Park guide", "url": "https://natureinfocus.in/guide/sunderbans-national-park/", "kind": "other", "supports": "Rs 60 / Rs 200 entry and Rs 400 / Rs 800 boat fees"},
+        {"name": "MakeMyTrip, Tiger Safari Sunderbans", "url": "https://www.makemytrip.com/tripideas/attractions/tiger-safari", "kind": "other", "supports": "Rs 180 / Rs 1,000 figures"},
+        {"name": "The Statesman, Entry ban on tourists in Sundarbans tiger reserve for 3 months", "url": "https://www.thestatesman.com/bengal/entry-ban-on-tourists-in-sundarbans-tiger-reserve-for-3-months-1503442700.html", "kind": "news", "supports": "headline only"}
+      ]
+    },
+    {
+      "id": "p_kashmir",
+      "found": true,
+      "summary": "A Greater Kashmir report says that, because of security restrictions, no prepaid mobile connection from the rest of the country works in Jammu and Kashmir and no prepaid connection issued there works outside. Travel guides say only postpaid SIMs (Airtel, BSNL, Vodafone Idea, Jio) work for visitors, that tourists can buy a local SIM with ID and a photo with activation taking about a day, and that the same applies in Ladakh, where a local prepaid SIM can be bought in Leh. No official Department of Telecommunications notice was found.",
+      "figures": [],
+      "as_of": "Greater Kashmir report undated in the results (it calls J&K a state, which suggests an older article); travel guides up to March 2026",
+      "source_name": "Greater Kashmir, No plan to remove ban on prepaid mobile roaming for JK",
+      "source_url": "https://www.greaterkashmir.com/jammu/no-plan-to-remove-ban-on-prepaid-mobile-roaming-for-jk/",
+      "source_kind": "news",
+      "quote": "no prepaid mobile from the rest of the country works in the state due to security restrictions",
+      "seen": "summary",
+      "conflict": "No source disagrees, but the basis is one undated news report plus travel blogs; the only Department of Telecommunications item in the results was a public query, not a rule. Whether the restriction is still in force in 2026 is not confirmed by an official source.",
+      "more_sources": [
+        {"name": "TravelCoffee, SIM cards in Kashmir (travel blog)", "url": "https://travelcoffee.in/blog/sim-cards-in-kashmir", "kind": "other", "supports": "only postpaid works; local SIM purchase; Airtel prepaid roaming terms exclude J&K (exact guide among results not certain)"},
+        {"name": "Leh Ladakh Tourism (private travel site), Mobile phones and internet in Leh-Ladakh", "url": "https://www.lehladakhtourism.com/mobile-phones-and-internet", "kind": "other", "supports": "prepaid SIMs from outside Ladakh do not work"},
+        {"name": "WanderOn, Mobile network in Ladakh (travel blog)", "url": "https://wanderon.in/blogs/mobile-network-in-ladakh", "kind": "other", "supports": "local prepaid SIM can be bought in Leh with photo ID"}
+      ]
+    },
+    {
+      "id": "p_evisa",
+      "found": true,
+      "summary": "Advisories from Indian embassies and consulates state that the only Government of India website for e-Visa, including the e-Tourist visa, is indianvisaonline.gov.in (e-visa page indianvisaonline.gov.in/evisa/tvoa.html). The Government has not authorised any agent or intermediary to charge a fee for facilitating e-visas. The advisories list look-alike fake sites and warn that some copy the official design.",
+      "figures": [],
+      "as_of": "Mission advisories dated between 2016 and about 2023",
+      "source_name": "Embassy of India, The Hague, advisory on the Government of India e-Visa website URL",
+      "source_url": "https://indianembassynetherlands.gov.in/newsImage/1683118131_Advisory for applying on Government of India e-Visa webite URL.pdf",
+      "source_kind": "official",
+      "quote": "no other website/URL belongs to the Government of India for e-Visa applicants",
+      "seen": "summary",
+      "conflict": "Older advisories give the page path as /visa/tvoa.html and newer ones /evisa/tvoa.html; the domain is the same. The portal itself was not opened.",
+      "more_sources": [
+        {"name": "Consulate General of India, San Francisco, Important advisory on fake Indian e-Visa websites", "url": "https://www.cgisf.gov.in/page/important-advisory-on-fake-indian-e-visa-websites/", "kind": "official", "supports": "official site and list of fake sites"},
+        {"name": "Embassy of India, Sweden, e-Visa page", "url": "https://www.indembassysweden.gov.in/page/e-visa/", "kind": "official", "supports": "no agent or intermediary authorised to charge a fee"}
+      ]
+    },
+    {
+      "id": "k_rafting",
+      "found": true,
+      "summary": "The text of the Uttarakhand rafting rules was not found, so the legal minimum age for rafting at Rishikesh is not confirmed. The official Uttarakhand Tourism FAQ says a person must be 15 or older to take part in any adventure sport and that some adventure sports have a minimum age of 18. Rishikesh operators most often state 14 as the minimum, one citing Uttarakhand Tourism guidelines that children below 14 are not allowed.",
+      "figures": [
+        {"what": "Minimum age for any adventure sport (Uttarakhand Tourism FAQ)", "value": "15", "unit": "years"},
+        {"what": "Minimum age stated by most Rishikesh rafting operators", "value": "14", "unit": "years"},
+        {"what": "Minimum age stated by one operator for the Shivpuri, Marine Drive and Kaudiyala stretches", "value": "18", "unit": "years"},
+        {"what": "Minimum age claimed by one travel site as recently lowered (unverified)", "value": "12", "unit": "years"}
+      ],
+      "as_of": "FAQ and operator pages undated in the results",
+      "source_name": "Uttarakhand Tourism, FAQ: Is there any age limit to participate in adventure sports?",
+      "source_url": "https://uttarakhandtourism.gov.in/hi/node/241",
+      "source_kind": "official",
+      "quote": "To participate in any kind of Adventure Sports, you must be 15 years old or more",
+      "seen": "summary",
+      "conflict": "Minimum age is 15 in the official general FAQ, 14 on most operator sites and one travel guide (14 to 65), 12 on Thrillophilia (which also says the upper limit was removed), and 18 on one operator for longer stretches. Reports on the 2026 amendment rules give 18 to 60 years, which appears to concern rafting guides, not passengers.",
+      "more_sources": [
+        {"name": "Universal Adventures, River rafting in Rishikesh (operator)", "url": "https://universaladventures.in/products/rafting-in-rishikesh", "kind": "other", "supports": "14 to 60 years; operator statement on Uttarakhand Tourism guidelines (exact operator page not certain)"},
+        {"name": "BookMyRaft, 16 km Shivpuri rafting (operator)", "url": "https://bookmyraft.com/16-km-rafting.php", "kind": "other", "supports": "18-year minimum on some stretches (exact operator page not certain)"},
+        {"name": "TravelTriangle, River rafting in Uttarakhand (travel site)", "url": "https://traveltriangle.com/blog/river-rafting-in-uttarakhand", "kind": "other", "supports": "minimum 14, maximum 65"},
+        {"name": "Thrillophilia, Rafting in Uttarakhand (travel site)", "url": "https://www.thrillophilia.com/states/uttarakhand/tags/rafting", "kind": "other", "supports": "claim that the limit was lowered from 14 to 12"},
+        {"name": "The Statesman, Only certified rafting guides with first-aid, CPR training allowed at Uttarakhand rivers", "url": "https://www.thestatesman.com/india/now-only-certified-rafting-guides-with-first-aid-cpr-training-will-be-allowed-to-work-at-uttarakhand-rivers-1503529827.html", "kind": "news", "supports": "guide age limit discussion under the amended rules"}
+      ]
+    },
+    {
+      "id": "k_altitude",
+      "found": true,
+      "summary": "The Leh district administration says all tourists arriving in Leh must undergo at least 48 hours of acclimatisation before going to higher areas such as Khardung La and Pangong Lake. The Ladakh Police tourist-safety page says young children should not be taken to high-altitude areas like Nubra Valley or Pangong Lake without proper acclimatisation. The UIAA Medical Commission's statement on children at altitude says there are no conclusive data for young children, generally recommends not ascending to a sleeping altitude above 3,000 to 4,000 m with a preschool child and preferring a sleeping altitude below 2,500 m, and says risk is higher for babies, especially with an upper respiratory infection.",
+      "figures": [
+        {"what": "Mandatory acclimatisation in Leh before higher areas (Leh district administration)", "value": "48", "unit": "hours"},
+        {"what": "Preferred maximum sleeping altitude with a preschool child (UIAA Medical Commission)", "value": "2500", "unit": "metres"},
+        {"what": "Sleeping altitude generally not to be exceeded with a preschool child (UIAA Medical Commission)", "value": "3000 to 4000", "unit": "metres"},
+        {"what": "Shorter acclimatisation figure in one government PDF", "value": "24", "unit": "hours"}
+      ],
+      "as_of": "Leh notice undated in the results; tourism advisory 2022; UIAA consensus statement 2008; ISMM consensus statement 2001",
+      "source_name": "Leh district administration, 48 hours acclimatization for tourists arriving in Leh",
+      "source_url": "https://leh.nic.in/48-hours-acclimatization-for-tourists-arriving-in-leh/",
+      "source_kind": "official",
+      "quote": "all tourists arriving in Leh have to undergo at least 48 hours of acclimatization before initiating their journey in higher altitude areas",
+      "seen": "summary",
+      "conflict": "One government PDF gives a minimum of 24 hours, against 48 hours on the Leh district, tourism and news pages. No infant-specific age rule was found for Ladakh, and no official child advice was found for Spiti or Tawang. The International Society for Mountain Medicine statement was located but its wording was not seen.",
+      "more_sources": [
+        {"name": "Ladakh Police, Tourist safety", "url": "https://police.ladakh.gov.in/pages/touristsafety.html", "kind": "official", "supports": "young children should not be taken to Nubra or Pangong without proper acclimatisation; 2012 Taklang La incident"},
+        {"name": "Ladakh Tourism, Advisory", "url": "https://tourism.ladakh.gov.in/advisory", "kind": "official", "supports": "no travel to Changla, Tsomoriri, Penzela and similar areas within 48 hours of arrival (2022 advisory)"},
+        {"name": "UIAA, Children at altitude: essential advice (Medical Commission consensus statement)", "url": "https://www.theuiaa.org/children-at-altitude/", "kind": "medical", "supports": "sleeping altitude advice for preschool children; higher risk for babies and with respiratory infection"},
+        {"name": "PubMed, Children at high altitude: an international consensus statement (ISMM, 2001)", "url": "https://pubmed.ncbi.nlm.nih.gov/11682018/", "kind": "medical", "supports": "existence and citation of the ISMM statement; infants defined as under 1 year"},
+        {"name": "Government PDF on Ladakh acclimatisation (s3waas)", "url": "https://cdnbbsr.s3waas.gov.in/s395192c98732387165bf8e396c0f2dad2/uploads/2024/09/202409201607464691.pdf", "kind": "official", "supports": "minimum of 24 hours of acclimatisation"},
+        {"name": "The Wire, Amid rising tourist deaths, Ladakh authorities make 48-hour acclimatisation must", "url": "https://thewire.in/government/amid-rising-tourist-deaths-ladakh-authorities-make-48-hour-acclimatisation-must", "kind": "news", "supports": "context: 11 deaths in two months in higher locations"}
+      ]
+    },
+    {
+      "id": "k_kedarnath",
+      "found": true,
+      "summary": "The Uttarakhand Health Department's Char Dham health advisory notes that pilgrims will be above 3,000 metres (10,000 feet) in extreme cold, and the 2026 advisory tells devotees to spend 24 to 48 hours in Haridwar or Rishikesh before going higher; officials also urge a proper health check-up before starting, and an earlier year's advisory told pilgrims to carry enough essential medicines. In 2026 the state intensified medical screening at the Rishikesh transit camp and monitors pilgrims' health through the e-Swasthya Dham portal. No age limit and no guidance specific to infants or children was found in these sources.",
+      "figures": [
+        {"what": "Altitude pilgrims will be above (Health Department advisory)", "value": "3000", "unit": "metres"},
+        {"what": "Suggested halt at Haridwar or Rishikesh before going higher (2026 advisory as reported)", "value": "24 to 48", "unit": "hours"},
+        {"what": "Hospital beds at Kedarnath (one report; another speaks of 50-bed hospitals planned)", "value": "17", "unit": "beds"}
+      ],
+      "as_of": "2026 season reports; the advisory PDF itself is undated in the results",
+      "source_name": "Uttarakhand Health Department, Health Advisory (Hindi and English)",
+      "source_url": "https://health.uk.gov.in/files/Health_Advisory_HINDI__ENGLISH.pdf",
+      "source_kind": "official",
+      "quote": "over 3000 meters/10,000 feet ASL, experiencing extreme conditions, cold",
+      "seen": "summary",
+      "conflict": "No conflict on the advisory; child-specific guidance was simply not found. Hospital capacity at Kedarnath is given as 17 beds in one report and 50 beds (planned) in another. Down To Earth reports health-related deaths rose 81 per cent in 2026 while pilgrim numbers rose 29 per cent.",
+      "more_sources": [
+        {"name": "Republic World, Char Dham Yatra 2026: Uttarakhand issues new health rules, medical checks and travel guidelines", "url": "https://www.republicworld.com/india/char-dham-yatra-2026-health-protocols-medical-checks-travel-guide-uttarakhand-rules-registration", "kind": "news", "supports": "2026 advisory: 24 to 48 hours at Haridwar or Rishikesh; medical checks"},
+        {"name": "All India Radio News, Uttarakhand introduces e-Swasthya Dham for real-time health monitoring (17 March 2026)", "url": "https://www.newsonair.gov.in/uttarakhand-govt-introduces-e-swasthya-dham-for-real-time-health-monitoring-during-char-dham-yatra", "kind": "official", "supports": "e-Swasthya Dham portal"},
+        {"name": "Lokmat Times, Health screening intensified for Char Dham pilgrims at Rishikesh transit camp", "url": "https://www.lokmattimes.com/national/health-screening-intensified-for-char-dham-pilgrims-at-rishikesh-transit-camp-officials-issue-precautionary-advisory/amp/", "kind": "news", "supports": "screening at Rishikesh; health check-up before starting"},
+        {"name": "ThePrint, Health advisory issued for Chardham pilgrims (earlier year)", "url": "https://theprint.in/india/health-advisory-issued-for-chardham-pilgrims/2568947", "kind": "news", "supports": "earlier advisory: register on the health and tourism app, carry essential medicines, drink water and hot beverages"},
+        {"name": "Down To Earth, Char Dham Yatra: pilgrim numbers rise 29%, health-related deaths surge 81%", "url": "https://www.downtoearth.org.in/governance/char-dham-yatra-pilgrim-numbers-rise-29-health-related-deaths-surge-81", "kind": "news", "supports": "2026 pilgrim and death figures"}
+      ]
+    },
+    {
+      "id": "k_helicopter",
+      "found": true,
+      "summary": "Vaishno Devi: the Shrine Board's helicopter page says children below 2 years are carried free of cost but must be carried in the lap of the accompanying adult; guides add that a birth certificate may be asked for. Kedarnath: a third-party guide to the IRCTC HeliYatra portal says a child aged 2 or above gets a seat at the full adult fare while an infant under 2 pays no fare and gets no seat, with the infant's weight counted with the accompanying passenger. Pawan Hans's own Kedarnath terms differ, charging 10 per cent of the adult fare for infants below 2 and allowing an infant or child to travel only with an adult.",
+      "figures": [
+        {"what": "Vaishno Devi helicopter: free lap travel below this age (Shrine Board)", "value": "2", "unit": "years"},
+        {"what": "Kedarnath IRCTC HeliYatra: full adult fare and own seat from this age (third-party guide)", "value": "2", "unit": "years"},
+        {"what": "Kedarnath, Pawan Hans terms: infant below 2 years charged this share of adult fare", "value": "10", "unit": "percent"},
+        {"what": "Kedarnath: extra charge per kg above 80 kg for passenger plus infant (third-party guide)", "value": "150", "unit": "INR per kg"}
+      ],
+      "as_of": "Shrine Board legacy page and Pawan Hans terms undated in the results; Kedarnath guides dated 2026",
+      "source_name": "Shri Mata Vaishno Devi Shrine Board, Helicopter services (legacy site)",
+      "source_url": "https://legacy.maavaishnodevi.org/helecopter_detail.aspx",
+      "source_kind": "official",
+      "quote": "children below 2 years of age will be carried free of cost, but such children shall be carried in the lap of the accompanying adult",
+      "seen": "summary",
+      "conflict": "Kedarnath infant rule differs by source: no fare under 2 (guide to the IRCTC portal), 10 per cent of adult fare (Pawan Hans terms), and one operator-linked page says full ticket above 3 years. The IRCTC HeliYatra terms themselves were not seen. For Vaishno Devi, charter operator pages mention an infant weight cap of 10 kg or 12 kg.",
+      "more_sources": [
+        {"name": "Pawan Hans, Terms and conditions for Kedarnath Yatra", "url": "https://www.pawanhans.co.in/upload/TermAndConditionsKedarnathYatra.pdf", "kind": "official", "supports": "infant below 2 years at 10 per cent of adult fare; infant or child only with an adult"},
+        {"name": "eUttaranchal, Kedarnath helicopter tickets booking guide 2026 (travel site)", "url": "https://www.euttaranchal.com/tourism/kedarnath-helicopter-service.php", "kind": "other", "supports": "IRCTC HeliYatra child and infant policy as described by a third-party guide (exact guide among results not certain)"},
+        {"name": "StayVista, IRCTC HeliYatra 2026 step-by-step Kedarnath helicopter booking guide", "url": "https://www.stayvista.com/blog/irctc-heliyatra-2026-step-by-step-kedarnath-helicopter-booking-guide/", "kind": "other", "supports": "booking limits on the IRCTC portal"},
+        {"name": "Himalayan Heli, Mata Vaishno Devi charter (operator)", "url": "https://www.himalayanheli.com/vaishno-Devi-Charter.php", "kind": "other", "supports": "infant weight cap figures on charter pages"}
+      ]
+    },
+    {
+      "id": "k_safari",
+      "found": true,
+      "summary": "Gir (official Gujarat Forest Department booking site): one e-permit allows a maximum of 6 adults plus 1 child aged 3 to 12, with a listed charge for an extra child; the official pages seen do not state a free rule for under-3s. For Ranthambore, Corbett, Kanha, Bandhavgarh and the Kaziranga elephant safari no official age rule was found. Unofficial sources say: jeep safaris at Kanha and Bandhavgarh have no age restriction (a private Madhya Pradesh travel site); at Ranthambore children below 5 join free with guardians and those aged 5 to 12 pay 50 per cent (a tour-operator listing); for the Kaziranga elephant safari a booking site says children older than 3 pay the full fee while another guide says above 5.",
+      "figures": [
+        {"what": "Gir e-permit capacity (official)", "value": "6 adults + 1 child aged 3-12", "unit": "persons"},
+        {"what": "Gir extra child charge, Indian, normal day / weekend or festival (official table)", "value": "100 / 125", "unit": "INR"},
+        {"what": "Gir extra child charge, foreigner, normal day / weekend or festival (official table)", "value": "1600 / 2000", "unit": "INR"},
+        {"what": "Ranthambore: children free below this age with guardians (tour-operator listing, unverified)", "value": "5", "unit": "years"},
+        {"what": "Kaziranga elephant safari: full fee above this age (booking site; another guide says 5)", "value": "3", "unit": "years"}
+      ],
+      "as_of": "Undated in the results",
+      "source_name": "Gujarat Forest Department, Gir online permit booking: Terms and Conditions",
+      "source_url": "https://girlion.gujarat.gov.in/TermsConditions.aspx",
+      "source_kind": "official",
+      "quote": "One 'e-Permit' allows entry of a maximum of 6 adults + 1 child* (3-12 years)",
+      "seen": "summary",
+      "conflict": "Only Gir is officially sourced. Kaziranga: full fee from above 3 on one booking site, from above 5 in another guide, and no age limit in an informal answer. Ranthambore: one listing says free under 5, another says a canter safari is not suitable for children under 3. Family-travel blogs suggest age 5 and above as ideal for Ranthambore and Corbett, which is advice, not a rule. Nothing was found for Corbett.",
+      "more_sources": [
+        {"name": "Gujarat Forest Department, Gir Jungle Trail booking", "url": "https://girlion.gujarat.gov.in/GirJungleTrailBooking.aspx", "kind": "official", "supports": "fee table including extra child rows"},
+        {"name": "Madhya-Pradesh-Tourism.com FAQ, Can we do safari with baby or small child (private travel site)", "url": "https://www.madhya-pradesh-tourism.com/faq_desc/Can-we-do-safari-with-baby-or-small-child-19", "kind": "other", "supports": "no age restriction on jeep safaris at Bandhavgarh and Kanha"},
+        {"name": "Trodly, Tiger safari in Ranthambore National Park (tour-operator listing)", "url": "https://www.trodly.com/activity-2315-tiger-safari-in-ranthambore-national-park", "kind": "other", "supports": "children below 5 free with guardians; 5 to 12 at 50 per cent (exact listing among results not certain)"},
+        {"name": "KazirangaNationalParkAssam.in, Elephant safari (booking site, not government)", "url": "https://kaziranganationalparkassam.in/elephant-safari-kaziranga", "kind": "other", "supports": "children older than 3 pay full elephant safari fee"},
+        {"name": "AssamInfo, Kaziranga elephant safari guide", "url": "https://assaminfo.com/general-knowledge-assam/kaziranga-elephant-safari-price-timing-zones-online-booking-guide-for-indians-and-foreigners", "kind": "other", "supports": "children above 5 charged as adults"},
+        {"name": "StayVista, Best safaris for kids in India (travel blog)", "url": "https://www.stayvista.com/blog/best-safaris-for-kids-india-family-national-parks", "kind": "other", "supports": "ideal age 5+ for Ranthambore and Corbett"}
+      ]
+    },
+    {
+      "id": "k_gondola",
+      "found": true,
+      "summary": "No official Gulmarg Gondola (J&K Cable Car Corporation) page was seen; the following comes from travel sites. Several say children under 3 ride free and older children need a ticket. Two sources say children under 10 are not allowed on the chairlift.",
+      "figures": [
+        {"what": "Free ride below this age (several travel sites)", "value": "3", "unit": "years"},
+        {"what": "Chairlift not allowed below this age (two travel sites; others say 11)", "value": "10", "unit": "years"},
+        {"what": "Child fare band listed by one guide (Rs 400 Phase 1, Rs 600 Phase 2)", "value": "5 to 12", "unit": "years"}
+      ],
+      "as_of": "Undated in the results",
+      "source_name": "Thomas Cook India, Gulmarg Gondola (travel site)",
+      "source_url": "https://www.thomascook.in/places-to-visit/gulmarg-gondola-in-gulmarg-3037",
+      "source_kind": "other",
+      "quote": "visitors aged under 3 years can join free of cost",
+      "seen": "summary",
+      "conflict": "One source says Phase I and II are open to everyone except infants below 2, which conflicts with free rides under 3. The chairlift age limit is 10 in some sources and 11 in others. Fares vary between sources (Rs 700, Rs 740 and Rs 810 for Phase 1). The quote was shown for several travel sites without one being named. Guides name jammukashmircablecar.com as the official booking site.",
+      "more_sources": [
+        {"name": "TravelTriangle, Gulmarg gondola ride entry fees (travel site)", "url": "https://traveltriangle.com/kashmir-tourism/gulmarg/things-to-do/gondola-ride/entry-fees", "kind": "other", "supports": "free below three years"},
+        {"name": "TravelCoffee, Gulmarg gondola guide (travel blog)", "url": "https://travelcoffee.in/blog/gulmarg-gondola-guide", "kind": "other", "supports": "child fares and under-3 rule (exact guide not certain)"},
+        {"name": "Bikat Adventures, Gulmarg gondola ticket prices and booking information", "url": "https://bikatadventures.com/Home/Blog/gulmarg-gondola-ticket-prices-and-booking-information", "kind": "other", "supports": "chairlift restriction for children under 10 (exact guide not certain)"}
+      ]
+    },
+    {
+      "id": "k_scuba",
+      "found": true,
+      "summary": "PADI, the diver training agency, sets these minimum ages: the Bubblemaker programme is for children at least 8 years old, in shallow water to a maximum depth of 2 metres; Discover Scuba Diving (the try-dive) is for ages 10 and over; and Junior Open Water Diver certification starts at 10, with parental approval required for anyone under 18. Andaman operators quote a minimum of either 10 or 12 years, and scuba diving is offered at Havelock and Neil islands. Nothing was found for Lakshadweep.",
+      "figures": [
+        {"what": "PADI Bubblemaker minimum age", "value": "8", "unit": "years"},
+        {"what": "PADI Bubblemaker maximum depth", "value": "2", "unit": "metres"},
+        {"what": "PADI Discover Scuba Diving minimum age", "value": "10", "unit": "years"},
+        {"what": "PADI Junior Open Water Diver minimum age", "value": "10", "unit": "years"},
+        {"what": "Minimum age quoted by some Andaman operators and listings", "value": "12", "unit": "years"}
+      ],
+      "as_of": "Undated in the results",
+      "source_name": "PADI, Bubblemaker course page",
+      "source_url": "https://www.padi.com/courses/bubblemaker",
+      "source_kind": "official",
+      "quote": "children who are at least 8 years old can use scuba gear to breathe underwater and swim around in shallow water",
+      "seen": "summary",
+      "conflict": "Andaman sources disagree: some say 10 years, others 12 (one adds a maximum of 50); PADI Travel listings for Andaman courses show 10 on some and 12 on others. One guide requires a doctor's fitness certificate above 45. PADI ages are minimums and an operator may set a higher one.",
+      "more_sources": [
+        {"name": "PADI blog, How old do you have to be to scuba dive", "url": "https://blog.padi.com/how-old-do-you-have-to-be-to-scuba-dive/", "kind": "official", "supports": "Discover Scuba Diving from 10; Junior Open Water from 10; parental approval under 18"},
+        {"name": "PADI blog, Scuba diving lessons for kids", "url": "https://blog.padi.com/scuba-diving-lessons-for-kids/", "kind": "official", "supports": "children's programmes and ages"},
+        {"name": "PADI Travel, Discover Scuba Diving listing, Andaman Islands", "url": "https://travel.padi.com/dive-course/andaman-islands/padi-discover-scuba-diving-79054", "kind": "other", "supports": "operator-level minimum ages in the Andamans"},
+        {"name": "Go2Andaman, Scuba diving in Andaman: the complete guide (travel operator)", "url": "https://www.go2andaman.com/andaman-scuba-diving-guide", "kind": "other", "supports": "minimum age and locations (exact guide among results not certain)"}
+      ]
+    },
+    {
+      "id": "k_statueunity",
+      "found": true,
+      "summary": "No official Statue of Unity ticket page was seen; the following comes from news and third-party ticket sites. All of them use a child band of 3 to 15 years and say children below 3 enter free. Prices differ between sources, so only the age bands are consistent.",
+      "figures": [
+        {"what": "Child ticket age band (all sources seen)", "value": "3 to 15", "unit": "years"},
+        {"what": "Free entry below this age (all sources seen)", "value": "3", "unit": "years"},
+        {"what": "Basic entry, adult / child (newer third-party listings)", "value": "150 / 90", "unit": "INR"},
+        {"what": "Basic entry, adult / child (older articles)", "value": "120 / 60", "unit": "INR"},
+        {"what": "Viewing gallery, adult / child (two versions)", "value": "380 / 230 or 350 / 200", "unit": "INR"}
+      ],
+      "as_of": "Undated in the results; older figures appear to date from the 2018 opening",
+      "source_name": "Zee Business, Statue of Unity ticket booking: soutickets.in, cost and entry details",
+      "source_url": "https://www.zeebiz.com/india/news-statue-of-unity-ticket-booking-online-booking-souticketsin-cost-rs-200-rs-350-entry-opening-time-opening-days-location-map-height-sardar-patel-statue-details-70277",
+      "source_kind": "news",
+      "quote": "INR 120 per adult and INR 60 per kid between the ages of 3 to 15 years",
+      "seen": "summary",
+      "conflict": "Basic entry is Rs 150 adult and Rs 90 child on newer third-party listings and Rs 120 and Rs 60 in older articles; viewing gallery is Rs 380 / Rs 230 or Rs 350 / Rs 200; some sources add a Rs 30 bus charge; express entry is about Rs 1,000 to 1,030. The quote was shown for several sites without one being named. Prices should be taken from soutickets.in, which was not seen.",
+      "more_sources": [
+        {"name": "Square Yards, Statue of Unity ticket price (third-party site)", "url": "https://www.squareyards.com/blog/statue-of-unity-ticket-price", "kind": "other", "supports": "ticket prices and under-3 free entry (exact site among results not certain)"},
+        {"name": "StatueOfUnityPackage.in, Viewing gallery (third-party booking site)", "url": "https://www.statueofunitypackage.in/activities/statue-of-unity/viewing-gallery", "kind": "other", "supports": "viewing gallery prices by age band"},
+        {"name": "Business Today, This is how much it will cost to visit the Statue of Unity", "url": "https://www.businesstoday.in/current/economy-politics/this-is-how-much-it-will-cost-to-visit-the-statue-of-unity/story/287277.html", "kind": "news", "supports": "opening-era prices"}
+      ]
+    },
+    {
+      "id": "k_asi",
+      "found": true,
+      "summary": "Children up to 15 years are not charged the entry fee at ticketed monuments of the Archaeological Survey of India. A 2013 Comptroller and Auditor General report says that under Rule 6 of the Ancient Monuments and Archaeological Sites and Remains Rules, 1959 the ASI charges an entrance fee from visitors above the age of 15, and a 2016 report on the revised fee structure says it spares children up to the age of 15. No 2026 statement of the rule was found.",
+      "figures": [
+        {"what": "Entry fee charged only to visitors above this age (CAG report citing AMASR Rules 1959, Rule 6)", "value": "15", "unit": "years"}
+      ],
+      "as_of": "CAG report 2013; Deccan Chronicle report on the fee structure effective 1 April 2016",
+      "source_name": "Comptroller and Auditor General of India, Performance Audit Report 18 of 2013 (Ministry of Culture), chapter 10",
+      "source_url": "https://cag.gov.in/uploads/download_audit_report/2013/Union_Performance_Ministry_Cultures_Monuments_Antiquities_18_2013_chapter_10.pdf",
+      "source_kind": "official",
+      "quote": "the ASI charged a prescribed entrance fee from visitors above the age of 15 years on visit to certain set of monuments",
+      "seen": "summary",
+      "conflict": "Wording differs slightly: fee for visitors above 15 (CAG), children up to the age of 15 spared (Deccan Chronicle), children below 15 free (a travel piece on Humayun's Tomb). The sources are from 2013 and 2016; the current ASI portal was not seen.",
+      "more_sources": [
+        {"name": "Deccan Chronicle, ASI hikes visitors' entry fee for sites (5 April 2016)", "url": "https://www.deccanchronicle.com/nation/current-affairs/050416/asi-hikes-visitors-entry-fee-for-sites.html", "kind": "news", "supports": "revised structure from 1 April spares children up to the age of 15 years"}
+      ]
+    },
+    {
+      "id": "k_trains",
+      "found": true,
+      "summary": "Indian Railways: children below 5 years travel free but are not allotted a berth; if a berth or seat is booked for a child under 5 the full adult fare is charged. Children aged 5 to 12 pay half the adult fare without a separate berth and the full adult fare with their own berth or seat; from 12 the full adult fare applies. Darjeeling toy train: a fare page updated in July 2024 says children aged 5 or above pay the full adult fare with no child or senior concession, and joyrides are sold as round trips only; for the Nilgiri Mountain Railway a travel page lists a child ticket for ages 5 to 11, and no statement on under-5s was found.",
+      "figures": [
+        {"what": "Indian Railways: free travel without a berth below this age", "value": "5", "unit": "years"},
+        {"what": "Indian Railways: half fare without a separate berth for ages", "value": "5 to 12", "unit": "years"},
+        {"what": "Darjeeling toy train: full adult fare from this age (travel guide, July 2024)", "value": "5", "unit": "years"},
+        {"what": "Nilgiri Mountain Railway: child ticket age band (travel page)", "value": "5 to 11", "unit": "years"}
+      ],
+      "as_of": "Indian Railways rule as reported in 2022 to 2025 news; Darjeeling fare page updated July 2024",
+      "source_name": "Zee News, Indian Railways: no fare for kids below 5 years unless a berth or seat is booked",
+      "source_url": "https://zeenews.india.com/railways/indian-railways-no-fare-for-kids-below-5-years-unless-a-berth-or-seat-is-booked-2498266.html",
+      "source_kind": "news",
+      "quote": "children below 5 years of age can travel for free on the train, however, no berth shall be allotted to them",
+      "seen": "summary",
+      "conflict": "Some outlets reported that fares had become mandatory for under-5s; a Ministry of Railways circular, as reported, says free travel continues when no berth is booked. For the two toy trains the only sources are travel sites; no railway fare table was seen, and the Nilgiri fares in those pages conflict.",
+      "more_sources": [
+        {"name": "Free Press Journal, IRCTC child ticket rules", "url": "https://www.freepressjournal.in/business/are-your-kids-traveling-for-free-on-indian-railways-heres-what-parents-need-to-know-about-irctc-child-ticket-rules", "kind": "news", "supports": "half fare for ages 5 to 12; full fare with own berth; full fare from 12"},
+        {"name": "Outlook Traveller, New child fare guidelines announced by Indian Railways for winter holidays", "url": "https://www.outlooktraveller.com/destinations/india/new-child-fare-guidelines-announced-by-indian-railways-for-winter-holidays-what-to-know", "kind": "news", "supports": "child fare rules"},
+        {"name": "Darjeeling-Tourism.com, Darjeeling toy train fares (travel guide)", "url": "https://www.darjeeling-tourism.com/darj_000089.htm", "kind": "other", "supports": "children aged 5 or above pay full adult fare; round-trip joyrides only"},
+        {"name": "Trawell.in, Ooty toy train / Nilgiri Mountain Railway (travel site)", "url": "https://trawell.in/tamilnadu/ooty/ooty-toy-train-nilgiri-mountain-railway", "kind": "other", "supports": "Nilgiri child ticket band 5 to 11 years (exact page among results not certain)"}
+      ]
+    },
+    {
+      "id": "k_boats",
+      "found": true,
+      "summary": "Kerala: under the Kerala Inland Vessels Rules, 2010, as reported by Onmanorama, every boat including houseboats must carry a life jacket for each person on board, and the number of life jackets for children should be 10 per cent of the capacity; the rules do not insist that passengers wear them throughout the trip. Dal Lake: the J&K Tourism Department made life-saving jackets mandatory on shikaras in Dal and Nigeen lakes by Government Order No. 70-JK(TSM) of 2023 dated 29.05.2023, and April 2025 guidelines require life jackets for all passengers, at least as many jackets as passengers, and no overloading. No shikara rule specific to children was found.",
+      "figures": [
+        {"what": "Kerala: children's life jackets as a share of boat capacity (Kerala Inland Vessels Rules 2010, as reported)", "value": "10", "unit": "percent"},
+        {"what": "Dal and Nigeen shikaras: minimum life jackets to be carried at all times (2023 order, as reported)", "value": "3", "unit": "jackets"}
+      ],
+      "as_of": "Kerala: report of 8 May 2023; Dal Lake: orders of 29 May 2023 and April 2025",
+      "source_name": "Onmanorama, What do the Rules say about life jackets, lifebuoys in Kerala boats (8 May 2023)",
+      "source_url": "https://www.onmanorama.com/news/kerala/2023/05/08/know-these-about-life-saving-equipment-before-next-boat-ride-kerala-tanur-tragedy.html",
+      "source_kind": "news",
+      "quote": "The number of life jackets for children should be 10% of the capacity.",
+      "seen": "summary",
+      "conflict": "Reports describe weak enforcement in both places: a January 2026 Onmanorama headline says Kerala houseboats defy guidelines, and an RTI activist raised non-enforcement on Dal Lake. A later Dal Lake order (date not seen) says no shikara shall operate unless all passengers are wearing safety gear, which goes further than the 2023 order.",
+      "more_sources": [
+        {"name": "Greater Kashmir, Govt makes life saving jackets mandatory for shikaras in Dal, Nigeen lakes, other water bodies", "url": "https://www.greaterkashmir.com/srinagar/govt-makes-life-saving-jackets-mandatory-for-shikaras-in-dal-nigeen-lakes-other-water-bodies/", "kind": "news", "supports": "2023 order making life jackets mandatory on shikaras"},
+        {"name": "Daily Excelsior, Tourism Deptt issues guidelines for Shikara operations in Dal", "url": "https://www.dailyexcelsior.com/?p=1968554", "kind": "news", "supports": "April 2025 guidelines: jackets for all passengers, no motors, no overloading"},
+        {"name": "Kashmir Life, Strict safety rules announced for shikara operators amid tourist surge", "url": "https://kashmirlife.net/strict-safety-rules-announced-for-shikara-operators-amid-tourist-surge-388578/", "kind": "news", "supports": "capacity signboard; passengers to wear safety gear"},
+        {"name": "Rising Kashmir, Shikara boat owners warned: registration cancellation looms without life saving jackets", "url": "https://risingkashmir.com/shikara-boat-owners-warned-registration-cancellation-looms-without-life-saving-jackets", "kind": "news", "supports": "Government Order No. 70-JK(TSM) of 2023 and the 2021 order"},
+        {"name": "Onmanorama, Kerala houseboats defy guidelines (21 Jan 2026)", "url": "https://www.onmanorama.com/travel/travel-news/2026/01/21/kerala-houseboats-defy-guidelines.html", "kind": "news", "supports": "headline only: enforcement concerns"}
+      ]
+    },
+    {
+      "id": "k_rootbridge",
+      "found": true,
+      "summary": "The Meghalaya Tourism website puts the descent from Tyrna to the double-decker living root bridge at Nongriat at about 3,500 steps on one page and roughly 3,000 stone steps on another. Lonely Planet gives 2,600 steps. A traveller's account says the signboard at Tyrna reads 3,500 steps and 2,500 feet.",
+      "figures": [
+        {"what": "Steps from Tyrna, Meghalaya Tourism destination page", "value": "3500", "unit": "steps"},
+        {"what": "Steps from Tyrna, second Meghalaya Tourism page", "value": "3000", "unit": "steps"},
+        {"what": "Steps from Tyrna, Lonely Planet", "value": "2600", "unit": "steps"}
+      ],
+      "as_of": "Undated in the results",
+      "source_name": "Meghalaya Tourism, Nongriat",
+      "source_url": "https://meghalayatourism.in/explore/destinations/by-region/khasi-hills/nongriat/",
+      "source_kind": "official",
+      "quote": "roughly 3,000 stone steps from Tyrna to Nongriat",
+      "seen": "summary",
+      "conflict": "Step counts range from 2,600 (Lonely Planet) through about 3,000 to about 3,500 (two pages of the state tourism site). Which of the two tourism pages carries which figure was not certain from the search text.",
+      "more_sources": [
+        {"name": "Meghalaya Tourism, Living root bridges: Nongriat", "url": "https://meghalayatourism.in/explore/destinations/by-interest/living-root-bridges/nongriat/", "kind": "official", "supports": "second step count on the state tourism site"},
+        {"name": "Lonely Planet, Nongriat root bridges", "url": "https://www.lonelyplanet.com/points-of-interest/nongriat-root-bridges/1558979", "kind": "other", "supports": "descent of 2,600 steps from Tyrna"},
+        {"name": "Tripoto, Hiking to Meghalaya's double decker living root bridge (traveller account)", "url": "https://tripoto.com/trip/hiking-to-meghalayas-double-decker-living-root-bridge-what-to-see-and-do-5ebed70c0b064", "kind": "other", "supports": "Tyrna signboard: 3,500 steps and 2,500 feet (exact account among results not certain)"}
+      ]
+    },
+    {
+      "id": "k_vaishno",
+      "found": true,
+      "summary": "The trek from Katra to the Bhawan is about 12 km on a paved, lit track (Shrine Board and Jammu Tourism); the Bhawan is at about 5,200 feet and Katra at about 2,500 feet. Ponies, pithus and palkis (palanquins) can be hired through contractor offices at Katra, Adhkuwari and Bhawan; the Shrine Board tells pilgrims to check that the operator has a valid registration card and not to pay more than the approved rates. Battery cars run on the newer Adhkuwari to Bhawan track, where ponies and pithus are not used.",
+      "figures": [
+        {"what": "Trek distance Katra (Darshani Darwaza) to Bhawan", "value": "12", "unit": "km"},
+        {"what": "Altitude of the Bhawan (tourism and guide sites)", "value": "5200", "unit": "feet"},
+        {"what": "Altitude of Katra (Shrine Board page)", "value": "2500", "unit": "feet"},
+        {"what": "Walking time (travel guide)", "value": "5 to 8", "unit": "hours"},
+        {"what": "Rates one way per person from Banganga: pony / palki / pithu (Holidify; another site quotes far higher)", "value": "1250 / 3150 / 540", "unit": "INR"}
+      ],
+      "as_of": "Undated in the results; Shrine Board blog on palkis, ponies and pithus dated 9 September 2023",
+      "source_name": "Shri Mata Vaishno Devi Shrine Board, FAQ (Dos and Don'ts)",
+      "source_url": "https://www.maavaishnodevi.org/faq",
+      "source_kind": "official",
+      "quote": "please do not pay more than the approved rates",
+      "seen": "summary",
+      "conflict": "Distance is 12 km in official sources and 12 to 14 km in guides depending on the old track or the Tarakote Marg; altitude is 5,200 feet in most, 5,300 feet in one blog and 1,700 metres in another. Battery-car stretch is 5.5 km in one source and 6.5 km in another. Pony, palki and pithu rates differ widely between travel sites, and no source seen states a rule on carrying children; one guide says palkis make the trip accessible to families with small children.",
+      "more_sources": [
+        {"name": "Jammu Tourism, Explore Jammu: Katra", "url": "https://jammutourism.gov.in/exploreJammu-Katra.html", "kind": "official", "supports": "12 km route from Darshani Darwaza to the Bhawan, paved and lit; ponies and palkis from Katra"},
+        {"name": "Shri Mata Vaishno Devi Shrine Board, Palkis, ponies and pithoos (blog, 9 Sep 2023)", "url": "https://www.maavaishnodevi.org/blog/palkis-ponis-pithoos", "kind": "official", "supports": "hiring through registered contractors; confirm rates"},
+        {"name": "Shri Mata Vaishno Devi Shrine Board, Palkis and ponies (legacy site)", "url": "https://legacy.maavaishnodevi.org/palkis-ponis.aspx", "kind": "official", "supports": "easier to hire at the start of the journey"},
+        {"name": "Holidify, Vaishno Devi yatra (travel site)", "url": "https://www.holidify.com/pages/vaishno-devi-yatra-5961.html", "kind": "other", "supports": "pony, palki and pithu rates"},
+        {"name": "TravelTriangle, A detailed guide to Vaishno Devi trip with family (travel site)", "url": "https://traveltriangle.com/blog/vaishno-devi-trip-with-family/", "kind": "other", "supports": "palkis and families with small children (exact guide among results not certain)"}
+      ]
+    },
+    {
+      "id": "k_sabarimala",
+      "found": true,
+      "summary": "The climb from Pamba to the Sannidhanam is about 5 to 6 km: Kerala Tourism's Sabarimala pages give six kilometres by the Neelimala route, and other pilgrim sites give about 5 km or about 6 km. The Neelimala path has steep granite steps; those who find them daunting usually take the Swami Ayyappan Road. A dolly service is available from Pamba to the Sannidhanam for those who are unable to walk the heights, with dolly stands at Pamba, at the Sannidhanam and along the path.",
+      "figures": [
+        {"what": "Pamba to Sannidhanam by the Neelimala route (Kerala Tourism)", "value": "6", "unit": "km"},
+        {"what": "Pamba to Sabarimala via Neelimala (another source)", "value": "5", "unit": "km"},
+        {"what": "Pamba to Sannidhanam (one trek-route page)", "value": "7", "unit": "km"}
+      ],
+      "as_of": "Undated in the results",
+      "source_name": "Kerala Tourism, Sabarimala: how to reach",
+      "source_url": "https://www.keralatourism.org/sabarimala/how-to-reach-sabarimala-by-road",
+      "source_kind": "official",
+      "quote": "about 6 kilometres away from Pampa",
+      "seen": "summary",
+      "conflict": "Distance is 5 km, 6 km or 7 km depending on the source; no Travancore Devaswom Board measurement was found. The search text did not tie each figure to one page, so the quote may come from another of the Sabarimala pages listed. No source seen gives the length of the Swami Ayyappan Road or dolly charges.",
+      "more_sources": [
+        {"name": "Kerala Tourism, Discover the various routes to Sabarimala", "url": "https://keralatourism.org/sabarimala/how-to-reach", "kind": "official", "supports": "routes and distances"},
+        {"name": "Sabarimala.com, How to reach (private pilgrim site)", "url": "https://sabarimala.com/how-to-reach.htm", "kind": "other", "supports": "dolly service from Pamba to Sannidhanam; transport to Pamba"},
+        {"name": "Wikipedia, Sabarimala Trek", "url": "https://www.wikipedia.org/wiki/Sabarimala_Trek", "kind": "other", "supports": "trek-route distances"}
+      ]
+    },
+    {
+      "id": "k_valley",
+      "found": true,
+      "summary": "The Uttarakhand Tourism itinerary for the Valley of Flowers lists an approximately 20 km trek. Travel sources break it down as a short drive of about 5 km from Govindghat to Pulna, a trek of about 9 to 10 km (5 to 6 hours) from Pulna to Ghangaria, and about 4 km one way from Ghangaria into the valley. Altitudes given are about 2,050 m at Govindghat and about 3,050 m at Ghangaria, with the valley itself put at between 3,200 m and 3,858 m by different sources.",
+      "figures": [
+        {"what": "Total trek (Uttarakhand Tourism itinerary)", "value": "20", "unit": "km"},
+        {"what": "Govindghat to Pulna by road (travel sources)", "value": "5", "unit": "km"},
+        {"what": "Pulna to Ghangaria on foot (travel sources)", "value": "9 to 10", "unit": "km"},
+        {"what": "Ghangaria to the valley, one way (travel sources; some say 5)", "value": "4", "unit": "km"},
+        {"what": "Altitude of Ghangaria (travel sources; another gives 3,099)", "value": "3050", "unit": "metres"},
+        {"what": "Altitude of the valley (range across sources)", "value": "3200 to 3858", "unit": "metres"},
+        {"what": "Altitude printed in the Uttarakhand Tourism itinerary", "value": "4389", "unit": "metres"}
+      ],
+      "as_of": "Itinerary file path dated 2021-02; other sources undated in the results",
+      "source_name": "Uttarakhand Tourism, Itinerary: Valley of Flowers",
+      "source_url": "https://uttarakhandtourism.gov.in/sites/default/files/trek-doc/2021-02/Itinerary_Valley%20of%20Flowers.pdf",
+      "source_kind": "official",
+      "quote": "Approx 20 km trek/ 4,389 m",
+      "seen": "summary",
+      "conflict": "The official itinerary's 4,389 m does not match the 3,200 m, 3,500 m and 3,858 m given elsewhere for the valley; 4,329 m is the figure given for nearby Hemkund Sahib. Totals of 37 to 38 km in some guides include Hemkund Sahib. Govindghat to Ghangaria is given as 13 to 14 km when the road section to Pulna is walked.",
+      "more_sources": [
+        {"name": "Outlook Traveller, Your essential guide to the Valley of Flowers trek", "url": "https://www.outlooktraveller.com/destinations/india/guide-to-the-valley-of-flowers-trek-in-uttarakhand", "kind": "news", "supports": "segment distances and altitudes (exact guide among results not certain)"},
+        {"name": "Trek The Himalayas, Valley of Flowers trek (operator)", "url": "https://www.trekthehimalayas.com/valley-of-flowers-trek", "kind": "other", "supports": "distances and altitudes"},
+        {"name": "Uttarakhand Tourism, Valley of Flowers trek page", "url": "https://uttarakhandtourism.gov.in/hi/node/465", "kind": "official", "supports": "route: Haridwar, Govindghat, Ghangaria, Valley of Flowers"}
+      ]
+    },
+    {
+      "id": "k_elephanta",
+      "found": true,
+      "summary": "No official page was seen; travel sources say there are about 120 steep steps up to the cave entrance. A toy train saves some of the walk from the boat landing point to the entry point of the village, costs about Rs 10 and takes under five minutes; the steps are climbed after getting down from it. One guide site also mentions a palanquin as an alternative to climbing.",
+      "figures": [
+        {"what": "Steps to the cave entrance (travel sources)", "value": "120", "unit": "steps"},
+        {"what": "Toy train fare, return (travel blog)", "value": "10", "unit": "INR"},
+        {"what": "Toy train ride time (travel blog)", "value": "under 5", "unit": "minutes"},
+        {"what": "Ferry from Gateway of India, journey time (travel site)", "value": "1", "unit": "hour"}
+      ],
+      "as_of": "Undated in the results",
+      "source_name": "Elephanta.co.in, How to reach Elephanta Caves (private guide site)",
+      "source_url": "https://elephanta.co.in/how-to-reach-elephanta-caves",
+      "source_kind": "other",
+      "quote": "the climb up involves about 120 steps - or take the toy train/palanquin",
+      "seen": "summary",
+      "conflict": "The 120-step figure rests on travel blogs and one private guide site; the palanquin is mentioned by only one source. Ferry fares (Rs 200, Rs 250, Rs 260 return) and island entry (Rs 5 or Rs 10) differ between sources.",
+      "more_sources": [
+        {"name": "Tripoto, Things to do in Elephanta Caves (travel blog)", "url": "https://www.tripoto.com/mumbai/trips/things-to-do-in-elephanta-caves", "kind": "other", "supports": "about 120 steep steps after the toy train; toy train fare (exact blog among results not certain)"},
+        {"name": "Culture Trip, A tour of Mumbai's Elephanta Island", "url": "https://theculturetrip.com/asia/india/articles/a-tour-of-mumbais-elephanta-island", "kind": "other", "supports": "toy train from the landing point"}
+      ]
+    },
+    {
+      "id": "k_golconda",
+      "found": true,
+      "summary": "Most sources put the climb to the top of Golconda Fort at about 380 steps: Deccan Herald says a walker covers 380 steps to reach the topmost level, and a guide document describes some 380 uneven stone steps starting from the Bala Hisar gate. Other counts seen are 360 and 365 steps. The Ministry of Culture's Indian Culture portal speaks of a thousand steps within the fort.",
+      "figures": [
+        {"what": "Steps to the topmost level (Deccan Herald; guide PDF)", "value": "380", "unit": "steps"},
+        {"what": "Other counts (tour listing / traveller account)", "value": "365 / 360", "unit": "steps"},
+        {"what": "Steps within the fort to the hall at the top (Indian Culture portal)", "value": "1000", "unit": "steps"}
+      ],
+      "as_of": "Undated in the results",
+      "source_name": "Deccan Herald, An enigma in ruins",
+      "source_url": "https://www.deccanherald.com/archives/an-enigma-ruins-2086339",
+      "source_kind": "news",
+      "quote": "380 steps to get to the fort's topmost level",
+      "seen": "summary",
+      "conflict": "Counts differ: 380 (Deccan Herald, guide PDF), 365 (a hotel tour listing), 360 (a traveller account), a thousand steps (Indian Culture portal) and 700 plus in one visitor review. No Telangana Tourism or ASI count was found. One visitor review says the climb is not recommended for elderly people or people with heart problems.",
+      "more_sources": [
+        {"name": "Indian Culture portal (Ministry of Culture), Golconda", "url": "https://www.indianculture.gov.in/node/2801275", "kind": "official", "supports": "hall approached after climbing a thousand steps within the fort"},
+        {"name": "TANA-hosted guide PDF, Golconda Fort", "url": "https://www.tana.org/public/uploads/services/golcondafort.pdf?sfvrsn=0", "kind": "other", "supports": "some 380 uneven stone steps from the Balahisar Darwaza"},
+        {"name": "Tripoto, A climb up the Golconda Fort (traveller account)", "url": "https://tripoto.com/india/trips/a-climb-up-the-golconda-fort-5c5339d793be7", "kind": "other", "supports": "360 steps"}
+      ]
+    },
+    {
+      "id": "k_amber",
+      "found": true,
+      "summary": "No official source was found; travel sites say visitors go up from the road and parking area to Amber Fort on foot (about 15 to 20 minutes), by jeep or on an elephant. An elephant carries two people, and most sources give morning-only ride hours. Guides note that elephant rides are now limited because of animal-welfare concerns, and some recommend skipping them.",
+      "figures": [
+        {"what": "Walk from the parking area (travel site)", "value": "15 to 20", "unit": "minutes"},
+        {"what": "Elephant ride per elephant, carrying 2 people (one site; others say about 1,000 to 1,100)", "value": "1200", "unit": "INR"},
+        {"what": "Riders per elephant (travel sites)", "value": "2", "unit": "persons"},
+        {"what": "Jeep, per person (one site) or shared jeep up to 5 people (another)", "value": "100 to 200 or 400", "unit": "INR"},
+        {"what": "Elephant ride hours (sources differ: to 11:30 AM or 12:30 PM)", "value": "7:30 AM to 11:30 AM", "unit": "time"}
+      ],
+      "as_of": "2026 travel guides; undated otherwise",
+      "source_name": "Triveni Cabs, Amber Fort Jaipur complete guide 2026 (travel operator blog)",
+      "source_url": "https://www.trivenicabs.in/blog/amber-fort-jaipur-complete-guide-2026",
+      "source_kind": "other",
+      "quote": "elephant rides cost ₹1,200 per elephant, which can carry 2 people",
+      "seen": "summary",
+      "conflict": "All sources are travel sites and they disagree on elephant-ride hours (7:30 to 11:30 AM, 7:30 AM to 12:30 PM, or 9 AM to 5 PM) and fares (about Rs 1,000 to 1,200 for two). No official elephant-ride rule and no child rule was found. One site notes Rajasthan revised monument fees in 2026. The quote was shown for one of the travel sites without its name.",
+      "more_sources": [
+        {"name": "MakeMyTrip, Amer Fort Jaipur: what to expect, timings, tips", "url": "https://www.makemytrip.com/tripideas/attractions/amer-fort", "kind": "other", "supports": "walk, jeep or elephant from the base (exact site among results not certain)"},
+        {"name": "TravelTriangle, Elephant ride at Amber Fort", "url": "https://traveltriangle.com/rajasthan-tourism/jaipur/things-to-do/elephant-ride", "kind": "other", "supports": "elephant ride fare and timings"},
+        {"name": "TravelTriangle, How to reach Amber Fort", "url": "https://traveltriangle.com/rajasthan-tourism/jaipur/places-to-visit/amber-fort/how-to-reach", "kind": "other", "supports": "distance from Jaipur, bus and taxi access"}
+      ]
+    }
+  ]
+}

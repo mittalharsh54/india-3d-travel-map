@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Real terrain around every local sight, small enough to ship: assets/lt/<k>.bin.
+
+For each row of js/local.js (in file order) a 17 x 17 grid of heights over a 9.6 km square centred on the sight
+(600 m between samples), read from AWS Terrain Tiles (terrarium, zoom 10, about 140 m a pixel in India). That is
+coarse: it gives the real lie of the land (plain, valley, hillside, coast) and the real skyline, not the ground
+underfoot. The walk-through adds fine detail of its own and says so.
+
+Layout of one sight (293 bytes): int16 lo (metres, little endian), uint16 span (metres), then 289 bytes, row by row
+from the north-west corner, each (height - lo) / span * 255. Rows of sea are clamped to -5 m, as in bake_terrain.py.
+A chunk file holds CHUNK consecutive sights. assets/lt/index.json holds the count, the chunk size and a checksum of
+the coordinates, so the page can tell when the terrain no longer belongs to the list it has loaded.
+
+Usage: python3 tools/bake_local_terrain.py <tile cache folder>        (needs numpy, scipy, Pillow, node and curl)
+Run it again after every new bake or clean of js/local.js: the two are matched by row number.
+"""
+import hashlib, json, math, os, subprocess, sys
+from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+from PIL import Image
+from scipy.ndimage import gaussian_filter, map_coordinates
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+Z, G, R, CHUNK = 10, 17, 4800, 256
+N = 2 ** Z
+
+
+def rows():
+    js = "import('" + ROOT + "/js/local.js').then(m => console.log(JSON.stringify(m.LOCAL.map(r => [r[1], r[2]]))))"
+    return json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
+
+
+def grid(lat, lon):
+    o = np.linspace(-R, R, G)
+    e, s = np.meshgrid(o, o)
+    la = lat - s / 111320
+    lo = lon + e / (111320 * math.cos(math.radians(lat)))
+    return (lo + 180) / 360 * N, (1 - np.arcsinh(np.tan(np.radians(la))) / math.pi) / 2 * N
+
+
+def main():
+    cache = sys.argv[1]
+    os.makedirs(cache, exist_ok=True)
+    out = f'{ROOT}/assets/lt'
+    os.makedirs(out, exist_ok=True)
+    P = rows()
+    grids = [grid(a, b) for a, b in P]
+    need = set()
+    for x, y in grids:
+        need |= {(i, j) for i in range(int(x.min()), int(x.max()) + 1) for j in range(int(y.min()), int(y.max()) + 1)}
+
+    def get(t):
+        f = f'{cache}/{Z}_{t[0]}_{t[1]}.png'
+        if not os.path.exists(f) or os.path.getsize(f) < 100:
+            subprocess.run(['curl', '-sf', '--retry', '4', '-o', f, f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{Z}/{t[0]}/{t[1]}.png'])
+        return os.path.exists(f) and os.path.getsize(f) >= 100
+    with ThreadPoolExecutor(16) as ex:
+        ok = sum(ex.map(get, sorted(need)))
+    print(len(P), 'sights,', len(need), 'tiles, fetched', ok, flush=True)
+    if ok < len(need):
+        sys.exit('some tiles are missing: run again')
+
+    tiles = OrderedDict()
+
+    def tile(i, j):
+        k = (i, j)
+        if k in tiles:
+            tiles.move_to_end(k)
+            return tiles[k]
+        a = np.asarray(Image.open(f'{cache}/{Z}_{i}_{j}.png').convert('RGB')).astype(np.float32)
+        tiles[k] = a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
+        if len(tiles) > 300:
+            tiles.popitem(last=False)
+        return tiles[k]
+
+    order = sorted(range(len(P)), key=lambda n: (int(grids[n][0].min()), int(grids[n][1].min())))   # neighbours share tiles
+    packed = [None] * len(P)
+    for n in order:
+        x, y = grids[n]
+        x0, x1, y0, y1 = int(x.min()), int(x.max()), int(y.min()), int(y.max())
+        m = np.zeros(((y1 - y0 + 1) * 256, (x1 - x0 + 1) * 256), np.float32)
+        for i in range(x0, x1 + 1):
+            for j in range(y0, y1 + 1):
+                m[(j - y0) * 256:(j - y0 + 1) * 256, (i - x0) * 256:(i - x0 + 1) * 256] = tile(i, j)
+        h = map_coordinates(gaussian_filter(m, 1.5), [(y - y0) * 256 - .5, (x - x0) * 256 - .5], order=1)
+        h = np.maximum(h, -5)
+        lo = int(math.floor(float(h.min())))
+        span = max(1, int(math.ceil(float(h.max()) - lo)))
+        q = np.clip(np.round((h - lo) / span * 255), 0, 255).astype(np.uint8)
+        packed[n] = np.array([lo], '<i2').tobytes() + np.array([min(span, 65535)], '<u2').tobytes() + q.tobytes()
+    size = 4 + G * G
+    for old in os.listdir(out):
+        if old.endswith('.bin'):
+            os.remove(f'{out}/{old}')
+    for k in range(0, len(P), CHUNK):
+        open(f'{out}/{k // CHUNK}.bin', 'wb').write(b''.join(packed[k:k + CHUNK]))
+    key = hashlib.sha256(json.dumps(P, separators=(',', ':')).encode()).hexdigest()[:16]
+    json.dump({'count': len(P), 'chunk': CHUNK, 'grid': G, 'half': R, 'bytes': size, 'coords': key,
+               'source': 'Terrain Tiles on AWS (terrarium, zoom 10), 600 m between samples'}, open(f'{out}/index.json', 'w'), separators=(',', ':'))
+    spans = sorted(int.from_bytes(p[2:4], 'little') for p in packed)
+    print('chunks', math.ceil(len(P) / CHUNK), 'bytes', sum(map(len, packed)), 'span of heights: median', spans[len(spans) // 2], 'm, largest', spans[-1], 'm', flush=True)
+
+
+main()

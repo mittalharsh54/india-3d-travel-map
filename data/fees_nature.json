@@ -1,0 +1,958 @@
+{
+  "items": [
+    {
+      "id": "ranthambore",
+      "found": true,
+      "prices": [
+        {
+          "what": "Canter seat, Indian adult",
+          "inr": 986.63,
+          "unit": "per person",
+          "note": "Raised from ₹888 in the April 2026 revision, as reported by Patrika. Reported total; components are not broken down in the text seen."
+        },
+        {
+          "what": "Canter seat, foreign adult",
+          "inr": 2399.63,
+          "unit": "per person",
+          "note": "Raised from ₹2,176.10 in the April 2026 revision."
+        },
+        {
+          "what": "Gypsy seat, Indian adult",
+          "inr": 1611.8,
+          "unit": "per person",
+          "note": "Raised from ₹1,455.17; Curly Tales reports the same figure."
+        },
+        {
+          "what": "Gypsy seat, foreign adult",
+          "inr": 3024.8,
+          "unit": "per person",
+          "note": "Raised from ₹2,743.17; Curly Tales reports the same figure."
+        }
+      ],
+      "booking": "Official booking portal not confirmed: the sources seen disagree on its name. One guide says safaris can be booked up to 90 days ahead (unverified).",
+      "season": "Not confirmed officially. One 2026 travel guide says the park reopens on 1 October after the monsoon closure.",
+      "closed_day": "Not found in the sources seen.",
+      "as_of": "1 April 2026",
+      "source_name": "Rajasthan Patrika (English edition)",
+      "source_url": "https://www.patrika.com/en/sawai-madhopur-news/ranthambore-tiger-safari-gets-costlier-with-10-fee-hike-20465999",
+      "source_kind": "news",
+      "quote": "Indian tourists go from ₹888 to ₹986.63, and foreign tourists from ₹2,176.10 to ₹2,399.63",
+      "seen": "summary",
+      "conflict": "News reports (Patrika, Curly Tales, Inshorts) agree with each other, but the old-to-new changes are not a flat 10% (₹888 to ₹986.63 is about 11%), so the totals may include other components. No official Forest Department rate page was seen. Third-party booking sites sell seats at higher, marked-up prices."
+    },
+    {
+      "id": "corbett",
+      "found": true,
+      "prices": [
+        {
+          "what": "Day jeep safari permit, Indian visitors",
+          "inr": 3380,
+          "unit": "per vehicle",
+          "note": "Table row for Jhirna and Dhela zones ('Throughout year'). Agencies describe the permit as per jeep; maximum 6 visitors per jeep. OCI card holders and SAARC nationals pay the Indian rate."
+        },
+        {
+          "what": "Day jeep safari permit, foreign visitors",
+          "inr": 6680,
+          "unit": "per vehicle",
+          "note": "Same table; a travel agency also quotes about ₹6,680 per jeep."
+        },
+        {
+          "what": "Jeep (gypsy) hire charge",
+          "inr": 3000,
+          "unit": "per vehicle",
+          "note": "Same table; one guide gives a range of about ₹2,700 to ₹3,000."
+        },
+        {
+          "what": "Guide fee",
+          "inr": 900,
+          "unit": "per vehicle",
+          "note": "Per safari; a guide is required in most zones."
+        }
+      ],
+      "booking": "corbettonline.uk.gov.in is named by a 2026 guide as the official Corbett Tiger Reserve portal for safari and night-stay permits (site not opened). Permits are described as non-refundable.",
+      "season": "2026-27 zone dates per a travel site (not official): Bijrani and Garjiya 15 October 2026 to 30 June 2027; Dhikala, Durga Devi, Sonanadi and Pakhro 15 November 2026 to 15 June 2027; Jhirna and Dhela open all year, subject to weather.",
+      "closed_day": "None stated in the sources seen.",
+      "as_of": "Price page undated; zone dates are for 2026-27",
+      "source_name": "Corbett Tiger Reserve pricing page on an unofficial pages.dev mirror",
+      "source_url": "https://jim-corbett.pages.dev/pricing",
+      "source_kind": "other",
+      "quote": "Throughout year₹ 3380₹ 6680₹ 3000₹ 900",
+      "seen": "summary",
+      "conflict": "Not verified on a government page: the figures come from a pages.dev mirror and match two travel agencies. Other sites quote all-in totals of about ₹4,500 to ₹7,000 per jeep (one older listing: ₹7,080 Indian / ₹10,380 foreign including permit, vehicle and guide), and one guide gives an Indian permit of only ₹1,000 to ₹1,500. The search summary did not say which page carried the zone dates."
+    },
+    {
+      "id": "kaziranga",
+      "found": true,
+      "prices": [
+        {
+          "what": "Park entry fee, Indian visitor",
+          "inr": 100,
+          "unit": "per person",
+          "note": "Same figure on a second site (gotirupati.com)."
+        },
+        {
+          "what": "Park entry fee, foreign visitor",
+          "inr": 650,
+          "unit": "per person",
+          "note": "Same figure on a second site (gotirupati.com)."
+        },
+        {
+          "what": "Jeep hire, lowest range (varies ₹2,200 to ₹3,200 by range/zone)",
+          "inr": 2200,
+          "unit": "per vehicle",
+          "note": "The blog says it reproduces the park's rate card as read in October 2026. A road toll of ₹300 per vehicle is extra. A cost-calculator site gives ₹2,500 to ₹3,200."
+        },
+        {
+          "what": "Road toll",
+          "inr": 300,
+          "unit": "per vehicle",
+          "note": "On the same rate card; a second site calls it a ₹300 vehicle entry tax."
+        },
+        {
+          "what": "Elephant safari seat, Indian visitor",
+          "inr": 1200,
+          "unit": "per person",
+          "note": "Conflict: gotirupati.com lists ₹750."
+        },
+        {
+          "what": "Elephant safari seat, foreign visitor",
+          "inr": 2000,
+          "unit": "per person",
+          "note": "Conflict: gotirupati.com lists ₹1,250."
+        }
+      ],
+      "booking": "Official booking portal not named in the sources seen.",
+      "season": "Reopened on 3 October 2026 for the 2026-27 season (PTI via ThePrint, https://theprint.in/india/kaziranga-reopens-for-tourists-after-annual-monsoon-closure/3061035/). Jeep safaris began in the Central (Kohora) and Western (Bagori) ranges, with other ranges opening in stages. One guide says elephant safaris run from 1 November. Season end date not found.",
+      "closed_day": "None stated in the sources seen.",
+      "as_of": "October 2026",
+      "source_name": "Discover with Dheeraj (travel blog that says it reproduces the park's official rate card)",
+      "source_url": "https://discoverwithdheeraj.com/kaziranga-assam-travel-guide-2026/",
+      "source_kind": "other",
+      "quote": "the park entry fee is Rs 100 for Indians and Rs 650 for foreigners per person",
+      "seen": "summary",
+      "conflict": "Entry fee (₹100 / ₹650) is consistent across sites. Elephant seat differs: ₹1,200 / ₹2,000 (this blog) against ₹750 / ₹1,250 (gotirupati.com). Operators quote all-in jeep prices of about ₹4,200 to ₹7,700 per jeep including hire, guide and entry. Camera and welfare-society fees are extra. No official rate page was seen directly."
+    },
+    {
+      "id": "kanha",
+      "found": false,
+      "prices": [],
+      "booking": "MP Forest Department online portal forest.mponline.gov.in (MP Online). A third-party guide says bookings open about 120 days ahead.",
+      "season": "Sources disagree: an MP Tourism blog says Kanha is open from 1 October to 30 June (core closed July to September); the reserve's own website says it is 'usually open for tourists from 15th of October to 30th of June'.",
+      "closed_day": "A notice on the MP forest booking portal says 'Madhya Pradesh Tiger Reserves half day off on Wednesday'; the text seen does not say which half of the day.",
+      "as_of": "",
+      "source_name": "Kanha Tiger Reserve official website (Safari Zones and Charges)",
+      "source_url": "https://www.kanhatigerreserve.org/safari-zones-and-charges",
+      "source_kind": "official",
+      "quote": "the park is usually open for tourists from 15th of October to 30th of June",
+      "seen": "summary",
+      "conflict": "No current permit fee found. The official 'Safari Zones and Charges' page came up in search, but its fee figures were not in the text returned. The only numbers seen were a 2015-16 MP Online FAQ (outdated) and a tour operator's all-in price of ₹9,400 per jeep per ride in the core zone and ₹7,500 in the buffer zone plus 5% GST, which is not the official permit fee."
+    },
+    {
+      "id": "bandhavgarh",
+      "found": true,
+      "prices": [
+        {
+          "what": "Full-vehicle safari permit, premium day (official table for tourism year 2021-22)",
+          "inr": 3000,
+          "unit": "per vehicle",
+          "note": "Guide and vehicle fees are paid separately at the counter. No Indian / foreigner split appeared in the text seen."
+        },
+        {
+          "what": "Full-vehicle safari permit, non-premium day (official table for tourism year 2021-22)",
+          "inr": 2400,
+          "unit": "per vehicle",
+          "note": ""
+        },
+        {
+          "what": "Single-seat permit, premium day (official table for tourism year 2021-22)",
+          "inr": 500,
+          "unit": "per person",
+          "note": "Non-premium single-seat figure was not in the text seen."
+        }
+      ],
+      "booking": "MP Forest Department online portal forest.mponline.gov.in (MP Online). A third-party guide says bookings open about 120 days ahead.",
+      "season": "Open October to June and closed July to September, per a third-party guide; exact dates not confirmed on an official page.",
+      "closed_day": "A notice on the MP forest booking portal says 'Madhya Pradesh Tiger Reserves half day off on Wednesday'; the text seen does not say which half of the day.",
+      "as_of": "Tourism year 2021-22",
+      "source_name": "Bandhavgarh Tiger Reserve website (Charges page)",
+      "source_url": "https://bandhavgarhtigerreserve.org/tourist/excursion-and-charges",
+      "source_kind": "official",
+      "quote": "full vehicle permits at Rs. 3000 on premium days and Rs. 2400 on non-premium days",
+      "seen": "summary",
+      "conflict": "The official page's table is for 2021-22 and is probably out of date: a third-party guide (nakshiq.com) reports a 10% fee increase from 1 July 2025, and an MP Tourism blog gives roughly ₹1,500 to ₹3,100 per vehicle permit depending on core or buffer zone. Operators quote about ₹9,400 per jeep all-in for the core zone."
+    },
+    {
+      "id": "gir",
+      "found": true,
+      "prices": [
+        {
+          "what": "Gir Jungle Trail e-permit, Indian, weekdays (one permit covers up to 6 adults plus 1 child aged 3-12)",
+          "inr": 800,
+          "unit": "per vehicle",
+          "note": "Guide and gypsy charges are not included (see below)."
+        },
+        {
+          "what": "Gir Jungle Trail e-permit, Indian, Saturday / Sunday / festival days",
+          "inr": 1000,
+          "unit": "per vehicle",
+          "note": ""
+        },
+        {
+          "what": "Gir Jungle Trail e-permit, foreigner, weekdays",
+          "inr": 7600,
+          "unit": "per vehicle",
+          "note": "Figure from the portal page; an older terms PDF on the same site says ₹6,400."
+        },
+        {
+          "what": "Gir Jungle Trail e-permit, foreigner, Saturday / Sunday / festival days",
+          "inr": 9500,
+          "unit": "per vehicle",
+          "note": "Figure from the portal page; an older terms PDF on the same site says ₹8,000."
+        },
+        {
+          "what": "Extra child (3-12 years) on a Gir Jungle Trail permit, Indian, weekdays",
+          "inr": 100,
+          "unit": "per person",
+          "note": "₹125 on weekends and festival days. Foreigner: ₹1,900 / ₹2,375 on the portal page."
+        },
+        {
+          "what": "Safari gypsy vehicle charge, Gir Jungle Trail (not included in the e-permit)",
+          "inr": 2000,
+          "unit": "per vehicle",
+          "note": "Paid separately."
+        },
+        {
+          "what": "Eco-guide charge (not included in the e-permit)",
+          "inr": 400,
+          "unit": "per vehicle",
+          "note": "Per safari; paid directly to the guide."
+        },
+        {
+          "what": "Devalia Safari Park (GIZ) bus / mini bus, Indian, weekdays",
+          "inr": 150,
+          "unit": "unit not stated (likely per person)",
+          "note": "₹190 on weekends and festival days. The text seen does not say whether this is per person or per vehicle."
+        },
+        {
+          "what": "Devalia Safari Park (GIZ) bus / mini bus, foreigner, weekdays",
+          "inr": 3800,
+          "unit": "unit not stated (likely per person)",
+          "note": "₹4,750 on weekends and festival days on the portal page; an older terms PDF says ₹3,200 / ₹4,000."
+        },
+        {
+          "what": "Devalia gypsy safari vehicle charge (not included in the e-permit)",
+          "inr": 1600,
+          "unit": "per vehicle",
+          "note": "The Devalia gypsy permit fee itself was not in the text seen."
+        }
+      ],
+      "booking": "girlion.gujarat.gov.in (Gir Online Permit Booking System, described on the site as the only official booking website). Online booking opens three months before the visit date.",
+      "season": "Gir Jungle Trail is closed from 16 June to 15 October every year.",
+      "closed_day": "Devalia Safari Park is closed every Wednesday. No weekly closed day is stated for the Gir Jungle Trail.",
+      "as_of": "",
+      "source_name": "Gir Online Permit Booking System, Gujarat Forest Department (Terms and Conditions)",
+      "source_url": "https://girlion.gujarat.gov.in/TermsConditions.aspx",
+      "source_kind": "official",
+      "quote": "The e-Permit doesn't include the eco-guide charges (Rs 400/- only) and safari gypsy vehicle charges for Gir Jungle safari (Rs 2000/- only)",
+      "seen": "summary",
+      "conflict": "Foreigner rates differ within the official site: the portal page shows ₹7,600 / ₹9,500 (Jungle Trail) and ₹3,800 / ₹4,750 (Devalia bus), while an older terms PDF (https://girlion.gujarat.gov.in/asset/gir-terms.pdf) shows ₹6,400 / ₹8,000 and ₹3,200 / ₹4,000. A GoIndigo guide gives ₹5,600 for foreigners on weekdays (older). Indian rates are consistent. The unit for the Devalia bus fee is not explicit in the text seen."
+    },
+    {
+      "id": "periyar",
+      "found": true,
+      "prices": [
+        {
+          "what": "Entry fee, Indian adult",
+          "inr": 45,
+          "unit": "per person",
+          "note": "Indian child ₹15. Parking and camera fees are extra."
+        },
+        {
+          "what": "Entry fee, foreign adult",
+          "inr": 500,
+          "unit": "per person",
+          "note": "Foreign child ₹180."
+        },
+        {
+          "what": "Boat cruise on Periyar Lake, adult",
+          "inr": 255,
+          "unit": "per person",
+          "note": "Child (5 to 12 years) ₹85. Operator not specified in the text seen. One source says KTDC's own boating portal lists ₹450 per person including 18% GST. Foreigner boat fare not confirmed (one source says ₹2,000)."
+        }
+      ],
+      "booking": "Forest department boat tickets are booked online through the Periyar Tiger Reserve / Kerala Forest Department website (periyartigerreserve.org is named as the official site by Maps of India); KTDC sells its own boat tickets on a separate portal. Five departures a day; one blog says about 20% of tickets are sold offline.",
+      "season": "Not stated in the sources seen.",
+      "closed_day": "None stated in the sources seen.",
+      "as_of": "",
+      "source_name": "TravelTriangle (travel agent listing); no official tariff was seen",
+      "source_url": "https://traveltriangle.com/kerala-tourism/thekkady/places-to-visit/periyar-wildlife-sanctuary/entry-fees",
+      "source_kind": "other",
+      "quote": "For foreigners, adults pay INR 500 and children INR 180.",
+      "seen": "summary",
+      "conflict": "No official tariff was seen. Older listings give ₹25 (Indian) / ₹300 (foreigner) entry and ₹225 for the boat. KTDC's portal reportedly charges ₹450 per person for boating. The search summary did not tie the ₹45 / ₹500 / ₹255 figures to one specific page; the URL given is the most likely of the pages returned."
+    },
+    {
+      "id": "sundarbans",
+      "found": true,
+      "prices": [
+        {
+          "what": "Entry fee, Indian visitor, per day (rate from 1 September 2024)",
+          "inr": 180,
+          "unit": "per person",
+          "note": "Raised from ₹100. MakeMyTrip shows the same figure."
+        },
+        {
+          "what": "Entry fee, foreign visitor, per day (rate from 1 September 2024)",
+          "inr": 1000,
+          "unit": "per person",
+          "note": "Raised from ₹500. MakeMyTrip shows the same figure."
+        },
+        {
+          "what": "Non-AC boat fee (same 2024 report)",
+          "inr": 1000,
+          "unit": "per boat",
+          "note": "Whether per day or per trip is not stated in the text seen. The same report lists a Netidhopani area fee of ₹300 per day."
+        }
+      ],
+      "booking": "Permits are issued by the Field Director, Sundarban Tiger Reserve (Canning) and at the Sajnekhali office; the official site sundarbantigerreserve.org shows a 'Boat Booking' link. Tour operators often include permits and guide fees in package prices.",
+      "season": "Not stated in the sources seen.",
+      "closed_day": "None stated in the sources seen.",
+      "as_of": "1 September 2024",
+      "source_name": "SetMyTrip (travel site reporting the 2024 fee notification)",
+      "source_url": "https://setmytrip.in/?p=10522",
+      "source_kind": "other",
+      "quote": "Sunderban Tiger Reserve Entry Fees to Increase from September 2024",
+      "seen": "summary",
+      "conflict": "No official fee page was seen. Several older pages still show ₹60 (Indian) / ₹200 (foreigner) and a ₹400 per day boat entry fee (₹800 for Netidhopani). An undated wildbengal.com rate sheet shows a foreigner fee of ₹200 (₹300 online) and guide charges of ₹350 to ₹500. A cost-calculator site 'estimates' ₹150 / ₹600 and a ₹500 boat permit for 2026."
+    },
+    {
+      "id": "valleyflowers",
+      "found": true,
+      "prices": [
+        {
+          "what": "Entry (trek) fee, Indian citizen",
+          "inr": 200,
+          "unit": "per person",
+          "note": "Stated by Divisional Forest Officer BB Martoliya in a News On AIR report; the report's year is not shown in the text seen (it gives a 30 October closing date, so it is from an earlier season). Outlook Traveller's 2026 report instead gives ₹150 for a three-day permit."
+        },
+        {
+          "what": "Entry (trek) fee, foreign citizen",
+          "inr": 800,
+          "unit": "per person",
+          "note": "Same News On AIR report. Outlook Traveller's 2026 report instead gives ₹600 for a three-day permit."
+        }
+      ],
+      "booking": "Permits are issued at the Forest Department checkpost in Ghangaria. News On AIR says permits are also available online through the park's official website; one 2026 report names valleyofflower.uk.gov.in (not verified).",
+      "season": "2026 season: opened 1 June 2026 and open until 31 October 2026 (Outlook Traveller, https://www.outlooktraveller.com/News/valley-of-flowers-national-park-opens-for-2026-season-in-uttarakhand). Entry between 7 AM and 2 PM; visitors must leave by 5 PM; no overnight stay inside the valley (base at Ghangaria). PTI says the valley opens in June each year and closes after snowfall begins in October.",
+      "closed_day": "None stated in the sources seen.",
+      "as_of": "Fee: News On AIR report, year not shown; season dates: 2026",
+      "source_name": "News On AIR (All India Radio news)",
+      "source_url": "https://www.newsonair.gov.in/world-heritage-valley-of-flowers-opens-for-tourists-in-uttarakhand/",
+      "source_kind": "news",
+      "quote": "the trek fee for Valley of Flowers trekking is 200 rupees for Indian citizens and 800 rupees for foreign citizens",
+      "seen": "summary",
+      "conflict": "Fee conflict: the forest officer's ₹200 (Indian) / ₹800 (foreign) comes from an older News On AIR report, while Outlook Traveller (2026) and several blogs give ₹150 / ₹600 for a three-day permit, with extra days at about ₹50 / ₹250. Closing-date conflict: Free Press Journal gives 31 August 2026, other sources 31 October 2026."
+    },
+    {
+      "id": "araku",
+      "found": true,
+      "prices": [
+        {
+          "what": "Borra Caves entry, adult",
+          "inr": 80,
+          "unit": "per person",
+          "note": "Raised from ₹70 with effect from 6 October, per a report in The Hindu syndicated on webjosh.com. The year is not shown in the text seen; the timestamp in the URL points to October 2022."
+        },
+        {
+          "what": "Borra Caves entry, child",
+          "inr": 60,
+          "unit": "per person",
+          "note": "Raised from ₹50 in the same revision."
+        }
+      ],
+      "booking": "Ticket counter at the caves (run by APTDC); no online booking information in the sources seen.",
+      "season": "Open daily about 10:00 AM to 5:00 PM per most travel sites (one says 5:30 PM); one guide says the ticket counter closes between 1 PM and 2 PM.",
+      "closed_day": "None stated in the sources seen.",
+      "as_of": "6 October, year not stated (URL timestamp suggests 2022)",
+      "source_name": "The Hindu report, syndicated on webjosh.com",
+      "source_url": "https://webjosh.com/article/andhra-pradesh-tourist-guides-of-borra-caves-seek-better-wages-regularisation-of-services-1665276981-7963",
+      "source_kind": "news",
+      "quote": "the entry ticket price has also been hiked from ₹70 to ₹80 for adults and from ₹50 to ₹60 for children",
+      "seen": "summary",
+      "conflict": "Travel sites disagree and mostly show lower figures that look older: ₹60 adult / ₹45 child (showcaves.com and others), ₹65 / ₹45, ₹40 / ₹30 and ₹25. Camera fees of ₹25 (phone) and ₹100 (still or video camera) appear on one unofficial site. No APTDC page was seen, and the news figure may itself have been revised since."
+    },
+    {
+      "id": "wayanad",
+      "found": true,
+      "prices": [
+        {
+          "what": "Edakkal Caves entry, adult, per the DTPC Wayanad page (undated)",
+          "inr": 20,
+          "unit": "per person",
+          "note": "Conflict: a Kerala Tourism PDF dated October 2023 gives ₹50 per adult (next line)."
+        },
+        {
+          "what": "Edakkal Caves entry, adult, per a Kerala Tourism PDF dated October 2023",
+          "inr": 50,
+          "unit": "per person",
+          "note": "Source: https://www.keralatourism.org/articlesonkerala/18_10_202320231018121545_1.pdf. MakeMyTrip also shows ₹50."
+        },
+        {
+          "what": "Edakkal Caves entry, child, per the DTPC Wayanad page (undated)",
+          "inr": 10,
+          "unit": "per person",
+          "note": ""
+        }
+      ],
+      "booking": "Tickets at the site only (the DTPC page says only offline booking is available). Daily entry is capped at 1,920 visitors (Onmanorama, January 2026).",
+      "season": "Entry from 8:30 AM; visitors are not allowed up to the cave hilltop after 4 PM (Onmanorama, January 2026).",
+      "closed_day": "Monday, per Onmanorama (3 January 2026): 'Mondays are closed holidays'. The DTPC page says open all days, so the two disagree.",
+      "as_of": "DTPC page undated; closure and cap rules January 2026",
+      "source_name": "DTPC Wayanad (District Tourism Promotion Council)",
+      "source_url": "https://www.dtpcwayanad.com/destination/edakkal-caves-wayanad",
+      "source_kind": "official",
+      "quote": "Adults: ₹20 Kids: ₹10",
+      "seen": "summary",
+      "conflict": "Two official sources disagree on the adult fee: ₹20 (DTPC Wayanad page, undated) against ₹50 (Kerala Tourism PDF, October 2023). Third-party sites give ₹30, ₹50, and ₹50 Indian / ₹60 foreign (a June 2024 blog); several guides give ₹40 for foreigners. The DTPC page also says 'open all days' while Onmanorama (https://www.onmanorama.com/travel/kerala/2026/01/03/daily-limit-kerala-edakkal-caves-rules.html) reports Monday closure, which suggests the DTPC page may be stale."
+    },
+    {
+      "id": "gulmarg",
+      "found": true,
+      "prices": [
+        {
+          "what": "Gondola Phase 1 (Gulmarg to Kongdoori), adult",
+          "inr": 810,
+          "unit": "per person",
+          "note": "Other sites: about ₹800 (Zoutons, citing the corporation's rules as of 27 August 2026; Wikipedia), ₹740 plus processing charges and taxes (Tripoto), ₹700 (MakeMyTrip)."
+        },
+        {
+          "what": "Gondola Phase 2 (Kongdoori Station to Kongdoori Mountain), adult",
+          "inr": 1010,
+          "unit": "per person",
+          "note": "Other sites: about ₹1,000, ₹950 plus charges, ₹900. Phase 2 needs a Phase 1 ticket as well; each phase is ticketed separately."
+        }
+      ],
+      "booking": "Online only through the Jammu and Kashmir Cable Car Corporation's portal, per guides (no counter tickets); the portal's address was not given in the text seen. A same-day 'tatkal' quota opening at 5 PM is mentioned by one source.",
+      "season": "Not stated. One guide reports the gondola reopened on 25 June 2026 after a technical closure that began on 25 May 2026 (unconfirmed).",
+      "closed_day": "None stated in the sources seen.",
+      "as_of": "2026 (third-party pages, undated)",
+      "source_name": "TravelTriangle (travel agent listing); no official fare page was seen",
+      "source_url": "https://traveltriangle.com/kashmir-tourism/gulmarg/things-to-do/gondola-ride/entry-fees",
+      "source_kind": "other",
+      "quote": "Phase I (Gulmarg-Kongdoori) at INR 810 per adult and Phase II (Kongdoori Station-Kongdoori Mountain) at INR 1010 per adult",
+      "seen": "summary",
+      "conflict": "No official fare was seen. Sites range from ₹700 / ₹900 (MakeMyTrip) and ₹740 / ₹950 plus charges (Tripoto) to ₹810 / ₹1,010. A Brighter Kashmir report (27 January 2026) says residents were told the combined Phase 1 and 2 fare was fixed at ₹1,700. One source gives tatkal tickets at ₹1,110 / ₹1,310 (may be dated)."
+    },
+    {
+      "id": "manali",
+      "found": false,
+      "prices": [],
+      "booking": "No operator or official booking page was seen.",
+      "season": "",
+      "closed_day": "",
+      "as_of": "",
+      "source_name": "None (only travel blogs and resellers were seen)",
+      "source_url": "",
+      "source_kind": "other",
+      "quote": "",
+      "seen": "summary",
+      "conflict": "No operator or official fare found for the Solang Valley ropeway. Blogs and resellers give round-trip figures of about ₹750 (several sites), ₹700 to ₹900 (a December 2026 guide), ₹700 to ₹1,200 and ₹750 to ₹1,000; older pages say ₹500 to ₹600. They do not agree, so no figure is recorded."
+    },
+    {
+      "id": "kanyakumari",
+      "found": false,
+      "prices": [],
+      "booking": "The Kanniyakumari district website says boat rides to the Thiruvalluvar Statue, Glass Bridge and Vivekananda Rock Memorial can be booked online.",
+      "season": "",
+      "closed_day": "",
+      "as_of": "",
+      "source_name": "Kanniyakumari district website (booking mention only; no fare)",
+      "source_url": "https://kanniyakumari.nic.in/tspot_vrm/",
+      "source_kind": "official",
+      "quote": "book your boat ride online to visit Thiruvalluvar Statue, Glass Bridge and Vivekananda Rock Memorial",
+      "seen": "summary",
+      "conflict": "No current official ferry fare found. The only news figure is from 2018 (DNA): ordinary ₹50 (up from ₹34) and special ₹200 (up from ₹169) for the two-way trip, repeated on an undated tariff page. Newer visitor reviews report ₹70 to ₹75 (ordinary) and ₹300 (special); another listing says about ₹100 plus a ₹30 memorial entry ticket (others say ₹20). Glass bridge: it links the rock memorial and the Thiruvalluvar statue; no separate fare was found, and one source says ferry and entry tickets generally cover walking across it."
+    },
+    {
+      "id": "elephanta",
+      "found": true,
+      "prices": [
+        {
+          "what": "Ferry, Gateway of India to Elephanta and back",
+          "inr": 260,
+          "unit": "per person",
+          "note": "From elephanta.co.in, a private information site. A cost-calculator site gives ₹260 to ₹300 for an economy return, with the upper deck about ₹20 to ₹30 extra; an older site says ₹150 to ₹200."
+        },
+        {
+          "what": "Elephanta Caves entry (ASI), Indian / SAARC / BIMSTEC visitor",
+          "inr": 40,
+          "unit": "per person",
+          "note": "Same figure on two sites, one of which labels it the 2026 ASI ticket."
+        },
+        {
+          "what": "Elephanta Caves entry (ASI), foreign visitor",
+          "inr": 600,
+          "unit": "per person",
+          "note": "Same figure on two sites."
+        }
+      ],
+      "booking": "No official booking site named in the sources seen. Ferries leave Gateway of India about every 30 minutes from around 9:00 AM (one source: until 2:00 PM); last return from the island around 5:30 PM.",
+      "season": "Months of monsoon suspension: not found. An undated Mumbai Live report says ferry services to Elephanta are suspended during the monsoon for safety, and other reports describe short-notice suspensions in rough weather; no source gave fixed dates. One source says the caves themselves stay open (9:30 AM to 5:30 PM).",
+      "closed_day": "Monday (caves and ferry service), per two travel sources.",
+      "as_of": "Ferry fare undated; ASI ticket labelled 2026 by one site",
+      "source_name": "elephanta.co.in (private information site)",
+      "source_url": "https://elephanta.co.in/elephanta-tour-cost",
+      "source_kind": "other",
+      "quote": "Gateway of India to Elephanta ferry for two ways at Rs260",
+      "seen": "summary",
+      "conflict": "No official ferry fare or ASI page was seen. Ferry return: ₹260 (elephanta.co.in), ₹260 to ₹300 (travelcostcalculator.org), ₹150 to ₹200 (older site). One travel site still shows a ₹10 entry fee (outdated). Speedboats cost ₹600 to ₹800 per person (Free Press Journal, 2026). The search summary did not say which elephanta.co.in page carries the fare; the URL given is that site's cost page as returned."
+    },
+    {
+      "id": "rann",
+      "found": true,
+      "prices": [
+        {
+          "what": "White Rann entry permit, person above 12 years",
+          "inr": 100,
+          "unit": "per person",
+          "note": "Same tiers appear in a 2025 guide and in a 2026-27 guide (Wego)."
+        },
+        {
+          "what": "White Rann entry permit, child 6 to 12 years",
+          "inr": 50,
+          "unit": "per person",
+          "note": "Children up to 5 years are free."
+        },
+        {
+          "what": "White Rann permit, two-wheeler (2018 rate)",
+          "inr": 25,
+          "unit": "per vehicle",
+          "note": "From the 2018 DeshGujarat report; later sources disagree on vehicle charges."
+        },
+        {
+          "what": "White Rann permit, four-wheeler (2018 rate)",
+          "inr": 50,
+          "unit": "per vehicle",
+          "note": "From the 2018 DeshGujarat report; later sources disagree on vehicle charges."
+        }
+      ],
+      "booking": "Online permit system launched by the Kutch Collector in 2018 (www.rannpermit.com per DeshGujarat; one guide gives rannpermit.gujarat.gov.in; Gujarat Tourism links to the official permit portal). Manual permits at the Bhirandiyara check post. Some guides say the online option is for Indian nationals only. Tent City packages often include the permit.",
+      "season": "Rann Utsav 2026-27: 1 November 2026 to 7 March 2027 at Dhordo, Kutch (Gujarat Tourism, https://gujarattourism.com/fair-and-festival/rann-utsav.html; Republic World).",
+      "closed_day": "None stated in the sources seen.",
+      "as_of": "Per-person tiers: 2018 report, repeated in 2025 and 2026-27 guides; vehicle rates: 2018",
+      "source_name": "DeshGujarat",
+      "source_url": "https://deshgujarat.com/2018/11/16/online-permit-system-for-visit-to-white-rann-of-kutch-launched-by-collector-with-dedicated-website/",
+      "source_kind": "news",
+      "quote": "Children from 6 to 12 years pay ₹50, and those above 12 years pay ₹100 per person.",
+      "seen": "summary",
+      "conflict": "Per-person fees agree across sources. Vehicle charge differs: ₹25 two-wheeler / ₹50 four-wheeler (DeshGujarat, 2018), ₹50 per car, ₹25 per car, and 'free' in one 2025 guide. Full-moon dates differ between Outlook Traveller and GoAsia. The official permit portal was not opened."
+    },
+    {
+      "id": "nohkalikai",
+      "found": false,
+      "prices": [],
+      "booking": "No booking; fees are collected at the viewpoint per the guides seen.",
+      "season": "Listings most often give about 9 AM to 5 PM.",
+      "closed_day": "",
+      "as_of": "",
+      "source_name": "None official (travel blogs only)",
+      "source_url": "https://traveltriangle.com/blog/nohkalikai-falls/",
+      "source_kind": "other",
+      "quote": "INR 20 per head",
+      "seen": "summary",
+      "conflict": "No official fee found and the guides conflict, so no figure is recorded. TravelTriangle (text last updated July 2024) says ₹20 per head plus ₹20 for a camera; other, more recent guides say about ₹50 per person; one says there is no entry ticket but ₹20 parking; parking is reported at ₹10 to ₹50."
+    },
+    {
+      "id": "rootbridge",
+      "found": true,
+      "prices": [
+        {
+          "what": "Entry fee, double-decker living root bridge, Nongriat",
+          "inr": 20,
+          "unit": "per person",
+          "note": "Trawell and Lonely Planet both give ₹20; one guide says ₹50 and a 2026 guide mentions a separate camera fee. Steps: Meghalaya Tourism (official, https://meghalayatourism.in/explore/destinations/by-interest/living-root-bridges/nongriat/) says the descent from near Tyrna is approximately 3,500 steps."
+        }
+      ],
+      "booking": "No advance booking mentioned; the trail starts at Tyrna. Meghalaya Tourism advises arranging a local guide. One 2026 blog claims a registered guide has been mandatory in East Khasi Hills since July 2025 (no official source found).",
+      "season": "Not stated in the sources seen.",
+      "closed_day": "None stated in the sources seen.",
+      "as_of": "",
+      "source_name": "Trawell.in (travel guide site)",
+      "source_url": "https://trawell.in/meghalaya/cherrapunji/nongriat-double-decker-living-root-bridge",
+      "source_kind": "other",
+      "quote": "Rs. 20 for Person",
+      "seen": "summary",
+      "conflict": "Fee: ₹20 (Trawell, Lonely Planet) against ₹50 (one guide). Steps: approximately 3,500 (Meghalaya Tourism, official) against 2,600 (Lonely Planet), 1,500 (Going) and roughly 4,000 one way (a trip report)."
+    },
+    {
+      "id": "dudhsagar",
+      "found": false,
+      "prices": [],
+      "booking": "A 2026 travel guide says permits for the mandatory 4x4 jeep safari are released online 48 hours in advance (not confirmed officially). No official booking page was seen.",
+      "season": "Jeep safaris stop for the monsoon and resume around October: one blog says the 2026-27 circuit opened in the first week of October; other sources say 2 October or the end of October, running to the end of May.",
+      "closed_day": "",
+      "as_of": "",
+      "source_name": "The Goan (undated article; figures not recorded as current)",
+      "source_url": "https://www.thegoan.net/bumpy-jeep-rides-to-dudhsagar-waterfalls-are-here-again/37631.html",
+      "source_kind": "news",
+      "quote": "Collem Panchayat, which provides life jackets at the rate of Rs 30 per person",
+      "seen": "summary",
+      "conflict": "No dated or official 2026-27 fare found, so no figure is recorded. The only numbers are from an undated article in The Goan whose content appears older than the page date: ₹2,800 per trip for a seven-seater jeep, and life jackets at ₹30 per person from Collem Panchayat. Resellers quote per-person packages (for example US$29). Camera fees of ₹300 (still) and ₹5,000 (professional) appear on one site."
+    },
+    {
+      "id": "jog",
+      "found": true,
+      "prices": [
+        {
+          "what": "Jog Falls entry, Indian visitor",
+          "inr": 20,
+          "unit": "per person",
+          "note": "An April 2025 news report also gives ₹20 per person."
+        },
+        {
+          "what": "Jog Falls entry, foreign national",
+          "inr": 100,
+          "unit": "per person",
+          "note": ""
+        },
+        {
+          "what": "Jog Falls entry, student (6 to 16 years)",
+          "inr": 10,
+          "unit": "per person",
+          "note": ""
+        }
+      ],
+      "booking": "No online booking mentioned. Visitors are limited to two hours of viewing (news reports, 2024 and 2025).",
+      "season": "Not stated. The falls reopened to tourists on 1 May 2025 after a closure for construction of the main entrance (Asianet Newsable).",
+      "closed_day": "None stated in the sources seen.",
+      "as_of": "Page undated; ₹20 fee also reported in April 2025",
+      "source_name": "Karnataka Tourism",
+      "source_url": "https://karnatakatourism.org/tour-item/jog-falls/",
+      "source_kind": "official",
+      "quote": "Entry Fee₹20 per person (Indians); ₹100 (Foreign Nationals); ₹10 (Students 6–16 yrs)",
+      "seen": "summary",
+      "conflict": "2024 reports describe a fee hike and local protests; older travel sites still list ₹10 entry and ₹30 parking. Current parking charges were not found (a 2025 report says they went up, without amounts)."
+    },
+    {
+      "id": "chitrakote",
+      "found": true,
+      "prices": [
+        {
+          "what": "Entry to the Chitrakote Falls viewpoint",
+          "inr": 0,
+          "unit": "per person",
+          "note": "Free according to most sources (Veenaworld: entry nil, parking nil); one guide mentions ₹100 or more."
+        },
+        {
+          "what": "Boat ride to the base of the falls",
+          "inr": 100,
+          "unit": "per person",
+          "note": "From india-guide.in: 9:00 to 17:00 daily, subject to weather. Unofficial; other reports say ₹25 (Veenaworld), ₹50, and about ₹200 per head."
+        }
+      ],
+      "booking": "No official booking channel found; the boat fare is paid to the operators at the falls.",
+      "season": "Not stated in the sources seen.",
+      "closed_day": "None stated in the sources seen.",
+      "as_of": "",
+      "source_name": "india-guide.in (travel guide site)",
+      "source_url": "https://india-guide.in/destinations/chitrakote_falls/timings",
+      "source_kind": "other",
+      "quote": "₹100 per person for the boat ride to the base of the falls",
+      "seen": "summary",
+      "conflict": "No official rate found. Boat fare ranges from ₹25 to about ₹200 per head across sources; ₹100 is the most common figure."
+    },
+    {
+      "id": "darjeeling",
+      "found": true,
+      "prices": [
+        {
+          "what": "Diesel joy ride, Darjeeling to Ghum (2026 Puja-season special services; fare described as proposed)",
+          "inr": 800,
+          "unit": "per person",
+          "note": "Outlook Traveller and other outlets, 2026. Other sites: ₹805 (TravelTriangle), ₹1,000 first class (IndianHoliday)."
+        },
+        {
+          "what": "Steam joy ride with Vistadome coach (fare set in March 2022)",
+          "inr": 1500,
+          "unit": "per person",
+          "note": "Cut from ₹1,600 with effect from March 2022 (https://news.webindia123.com/news/Articles/India/20220224/3911332.html). Other sites: ₹1,600 (IndianHoliday), ₹1,405 (TravelTriangle). Current fare not confirmed."
+        }
+      ],
+      "booking": "IRCTC website or app, or any computerised railway reservation counter (same fare).",
+      "season": "Not stated. The 2026 Puja-season extra joyrides began on 1 October 2026; one guide says extra runs continue to 3 January 2027 (unconfirmed). The round trip takes about two hours, including stops at Batasia Loop and Ghum.",
+      "closed_day": "None stated in the sources seen.",
+      "as_of": "2026 (diesel special, proposed fare); March 2022 (steam)",
+      "source_name": "Outlook Traveller",
+      "source_url": "https://www.outlooktraveller.com/News/darjeelings-heritage-toy-train-gets-six-special-services-for-puja-season",
+      "source_kind": "news",
+      "quote": "a proposed fare of INR 800 for each diesel Darjeeling–Ghum joyride",
+      "seen": "summary",
+      "conflict": "No official NFR or IRCTC fare table was seen. Diesel: ₹800 (proposed, 2026 specials) against ₹805 and ₹1,000 on travel sites. Steam: ₹1,405 against ₹1,500 (2022 news) and ₹1,600. Fares for the regular joy rides in 2026 were not confirmed."
+    },
+    {
+      "id": "ooty",
+      "found": false,
+      "prices": [],
+      "booking": "IRCTC. Regular train 56136 Mettupalayam to Udagamandalam has First Class and Second Sitting.",
+      "season": "Regular train 56136 runs daily (departs Mettupalayam 07:10, reaches Ooty about 11:55). Special services run from 11 December 2026 to 28 February 2027 on Fridays and Sundays (depart 9:10 AM, arrive 2:25 PM), per Onmanorama (8 December 2026).",
+      "closed_day": "None; runs all days of the week per RailYatri.",
+      "as_of": "",
+      "source_name": "DT Next (fare-hike report; gives no Mettupalayam to Ooty fare)",
+      "source_url": "https://www.dtnext.in/news/tamilnadu/southern-railway-announces-5-fare-hike-for-nilgiri-mountain-railway-regular-services",
+      "source_kind": "news",
+      "quote": "increased the base fare of regular services operated on the Nilgiri Mountain Railway section between Mettupalayam and Udhagamandalam (Ooty) by five per cent",
+      "seen": "summary",
+      "conflict": "No source gave the current Mettupalayam to Ooty fare, so no figure is recorded. Reports only say regular-service base fares rose 5% from 21 February (year not stated in the text seen), with special and charter fares unchanged. Partial figures conflict: one report gives a pre-hike Mettupalayam to Coonoor fare of ₹500 first class / ₹250 second class, another says second class on that leg became ₹200 after a ₹10 rise. A travel site gives rough full-route ranges of ₹600 to ₹800 (first class) and ₹295 to ₹450 (second class); TravelTriangle's ₹185 first class looks outdated."
+    },
+    {
+      "id": "nainital",
+      "found": false,
+      "prices": [],
+      "booking": "At the boat counters on the lake (Mall Road side); no online booking mentioned.",
+      "season": "Hours most often given as 6 AM to 6 PM; night boating is not permitted.",
+      "closed_day": "",
+      "as_of": "",
+      "source_name": "None official (third-party sites only)",
+      "source_url": "",
+      "source_kind": "other",
+      "quote": "",
+      "seen": "summary",
+      "conflict": "No official Nagar Palika rate card found; third-party figures conflict and several are dated, so no figure is recorded. Seen: ₹160 half round / ₹210 full round for a row boat (Wikivoyage); ₹160 / ₹280 per boat (a price list labelled 2019); ₹150 half round and ₹200 to ₹210 full round (TravelTriangle); ₹150 to ₹250 for 30 minutes in a paddle boat and ₹250 to ₹400 for a rowboat with boatman (Happyfares, May 2026); a reseller price of ₹350 per person."
+    },
+    {
+      "id": "srinagar",
+      "found": true,
+      "prices": [
+        {
+          "what": "Shikara ride on Dal Lake, first hour (up to 3 km), notified rate",
+          "inr": 700,
+          "unit": "per hour",
+          "note": "Per shikara, not per person."
+        },
+        {
+          "what": "Shikara ride, each subsequent hour, notified rate",
+          "inr": 400,
+          "unit": "per hour",
+          "note": "Per shikara."
+        },
+        {
+          "what": "Shikara for a full day (6 hours), notified rate",
+          "inr": 2700,
+          "unit": "per boat",
+          "note": ""
+        }
+      ],
+      "booking": "No advance booking needed; check the rate card displayed at the ghat. Uber Shikara (app booking) was reported in 2024 at ₹800 per hour, described as the government-approved rate.",
+      "season": "",
+      "closed_day": "",
+      "as_of": "Year of the notification not stated in the text seen (a related IBTimes headline refers to the 2023 rate list)",
+      "source_name": "Greater Kashmir",
+      "source_url": "https://greaterkashmir.com/srinagar/rates-notified-for-shikara-rides-in-dal-nigeen-lakes",
+      "source_kind": "news",
+      "quote": "Rs 700 per hour for three kilometres with Rs 400 for every extra hour",
+      "seen": "summary",
+      "conflict": "The notified ₹700 first hour / ₹400 each extra hour is the only official rate seen and its date is unclear. Blogs dated 2026 quote ₹770 to ₹790, or ₹700 to ₹1,200, per hour; a 2024 report on Uber Shikara says government-approved rates are ₹800 per hour. Guides warn that touts quote well above the official rate."
+    },
+    {
+      "id": "sukhna",
+      "found": false,
+      "prices": [],
+      "booking": "Boat rides can be booked through the CITCO app (Tribune) or at the lake. Boats listed on the official page: 2-seater and 4-seater pedal boats, shikara boat, solar cruise.",
+      "season": "Boating hours about 9:30 AM to 6:00 PM per most sources (one says 6:30 PM). An older report says the boating area is restricted when the water level drops.",
+      "closed_day": "",
+      "as_of": "",
+      "source_name": "Chandigarh Tourism (official page; no charges shown)",
+      "source_url": "https://chandigarhtourism.gov.in/pages/page/lake",
+      "source_kind": "official",
+      "quote": "2 types of peddle boats - 2 seater and 4 seater, Shikara boat, Solar cruise",
+      "seen": "summary",
+      "conflict": "No current official rate found, so no figure is recorded: the Chandigarh Tourism page lists the boat types but its charges field was blank in the text seen. Third-party figures conflict: ₹50 (2-seater) and ₹100 (4-seater) on one site; ₹400 to ₹450 for two people for 30 minutes on others; an old Tribune report gives ₹300 per person for a half-hour solar cruise."
+    },
+    {
+      "id": "alleppey",
+      "found": true,
+      "prices": [
+        {
+          "what": "Government (SWTD) passenger boat, Kottayam to Alappuzha",
+          "inr": 29,
+          "unit": "per person",
+          "note": "From an Onmanorama guide dated December 2025."
+        }
+      ],
+      "booking": "Tickets at the SWTD counters (Alappuzha boat jetty; Kodimatha jetty in Kottayam); no online booking mentioned. An SWTD sunset cruise departs Alappuzha daily at 5:30 PM through Punnamada Lake (Onmanorama, October 2026; fare not in the text seen).",
+      "season": "",
+      "closed_day": "",
+      "as_of": "December 2025",
+      "source_name": "Onmanorama",
+      "source_url": "https://www.onmanorama.com/travel/kerala/2025/12/08/how-to-explore-kumarakom-routes-fares.html",
+      "source_kind": "news",
+      "quote": "Kottayam–Alappuzha ticket at Rs 29 per person",
+      "seen": "summary",
+      "conflict": "No official houseboat pricing guidance was found. Other boat figures seen are older or single-source: the Vega fast boat at ₹100 AC / ₹50 non-AC for Kottayam to Alappuzha and ₹300 / ₹200 for the Alappuzha to Kumarakom tour (Onmanorama, 2020); a blog says the Alappuzha to Kollam boat costs ₹600 in 2026."
+    },
+    {
+      "id": "kohima",
+      "found": true,
+      "prices": [
+        {
+          "what": "Hornbill Festival general entry, per day",
+          "inr": 150,
+          "unit": "per person",
+          "note": "Outlook Traveller (2026) says around ₹150 per person per day including the Festival Sustainability Fund fee. Morung Express reports a uniform ₹150 for all visitors (article dated 6 December, year not shown). Cameras and festival booklets are charged separately."
+        }
+      ],
+      "booking": "Tickets are bought at the Kisama main gate (per a travel blog). Outlook Traveller reports an Inner Line Permit requirement, with a ₹500 fee (30 days) for foreign tourists per the official portal.",
+      "season": "1 to 10 December 2026 at Kisama Heritage Village, about 12 km from Kohima, with an extension at the Konyak Heritage Complex in Mon on 8 to 10 December 2026. The 2026 edition is over as of 24 December 2026.",
+      "closed_day": "",
+      "as_of": "2026",
+      "source_name": "Outlook Traveller",
+      "source_url": "https://www.outlooktraveller.com/experiences/heritage/hornbill-festival-2026-travel-guide-how-to-reach-what-to-see-and-where-to-stay",
+      "source_kind": "news",
+      "quote": "General entry to the festival costs around INR 150 per person per day, including the Festival Sustainability Fund fee.",
+      "seen": "summary",
+      "conflict": "No official Tourism Department notice was seen. Nagaland Tribune reported a flat ₹250 for the 2025 (26th) edition; Thrillophilia says ₹50 to ₹100; another report puts 2025 at ₹20 to ₹30; Pixidia said the 2026 fee had not been published as of October 2026. No vehicle fee information was found."
+    },
+    {
+      "id": "statueunity",
+      "found": true,
+      "prices": [
+        {
+          "what": "Entry ticket, adult",
+          "inr": 150,
+          "unit": "per person",
+          "note": "Child ₹90. One source says this includes ₹30 for the bus. Does not include the viewing gallery."
+        },
+        {
+          "what": "Viewing gallery ticket, adult",
+          "inr": 380,
+          "unit": "per person",
+          "note": "Child ₹230. Time-slotted, with a daily cap on gallery visitors."
+        },
+        {
+          "what": "Express entry ticket (includes the viewing gallery)",
+          "inr": 1030,
+          "unit": "per person",
+          "note": "Same price for children. Priority security check and lift access."
+        }
+      ],
+      "booking": "soutickets.in is named as the online ticket site in news reports; tickets are also sold at the visitor centre and the site entrance.",
+      "season": "Hours shown on booking sites: 8:00 AM to 6:00 PM.",
+      "closed_day": "Not confirmed: none of the sources seen mention a Monday closure, and one third-party page says the complex is open on all days.",
+      "as_of": "2026 (third-party guide)",
+      "source_name": "The Unity Tourism (third-party booking site); no official page was seen",
+      "source_url": "https://theunitytourism.com/blog/statue-of-unity-ticket-price-timings-and-booking-guide-(2026)",
+      "source_kind": "other",
+      "quote": "₹150 for adults and ₹90 for children (including ₹30 for bus ticket)",
+      "seen": "summary",
+      "conflict": "No official page was seen. Other pages show entry ₹120 adult / ₹60 child, viewing gallery ₹350 / ₹200 (the 2018 launch prices) and express ₹1,000. Foreigner prices appear on some sites and disagree (entry ₹380; gallery ₹1,180; express ₹1,460 or ₹1,530). The search summary did not tie each figure to one page; the URL given is the 2026 guide returned first."
+    },
+    {
+      "id": "vaishno",
+      "found": true,
+      "prices": [
+        {
+          "what": "Helicopter, Katra to Sanjichhat, one way (from 1 November 2026)",
+          "inr": 2700,
+          "unit": "per person",
+          "note": "Up from ₹2,320 (a 16.4% rise); round trip ₹5,400. Reported by The Tribune (PTI). The earlier ₹2,320 fare applied from 16 October 2025."
+        },
+        {
+          "what": "Ropeway, Bhawan to Bhairon Ghati, both ways",
+          "inr": 100,
+          "unit": "per person",
+          "note": "Third-party sites only: several say ₹100 covers going and coming back; one says ₹100 one way and ₹200 return. Not seen on the Shrine Board site."
+        },
+        {
+          "what": "Battery car, Ardhkuwari to Bhawan (rates said to apply from 1 June 2024)",
+          "inr": 450,
+          "unit": "per person",
+          "note": "Third-party sites only; other sites list ₹354 or ₹400."
+        },
+        {
+          "what": "Battery car, Bhawan to Ardhkuwari (return leg)",
+          "inr": 300,
+          "unit": "per person",
+          "note": "Third-party sites only; other sites list ₹236 or ₹350."
+        }
+      ],
+      "booking": "Shri Mata Vaishno Devi Shrine Board's official online portal (maavaishnodevi.org); one guide says helicopter tickets open about 60 days in advance.",
+      "season": "",
+      "closed_day": "",
+      "as_of": "Helicopter fare effective 1 November 2026 (reported 7 September 2026)",
+      "source_name": "The Tribune (PTI)",
+      "source_url": "https://www.tribuneindia.com/news/j-k/jk-cong-chief-questions-helicopter-fare-hike-for-vaishno-devi-pilgrims/",
+      "source_kind": "news",
+      "quote": "from Rs 2,320 to Rs 2,700 per person one-way, effective November 1",
+      "seen": "summary",
+      "conflict": "Helicopter: ₹2,700 comes from a news report of the announced hike; no Shrine Board notice confirming it took effect was seen, and blogs still quote ₹2,185 to ₹2,500. Ropeway and battery car fares come only from third-party sites and disagree with each other."
+    },
+    {
+      "id": "kedarnath",
+      "found": true,
+      "prices": [
+        {
+          "what": "Helicopter, Guptkashi to Kedarnath, one way (2026 season)",
+          "inr": 6077,
+          "unit": "per person",
+          "note": "Excludes GST and booking service charges. Blogs give ₹12,154 for the round trip on the same basis."
+        },
+        {
+          "what": "Helicopter, Phata to Kedarnath, one way (2026 season)",
+          "inr": 4840,
+          "unit": "per person",
+          "note": "Excludes GST and booking service charges. Round trip ₹9,680 on the same basis."
+        },
+        {
+          "what": "Helicopter, Sirsi (Sersi) to Kedarnath, one way (2026 season)",
+          "inr": 3043,
+          "unit": "per person",
+          "note": "Excludes GST and booking service charges. Round trip ₹6,086 on the same basis."
+        }
+      ],
+      "booking": "IRCTC HeliYatra portal (heliyatra.irctc.co.in); operators are assigned by rotation. Guides say an IRCTC convenience fee of ₹300 and GST are added.",
+      "season": "2026 heli services started on 21 April 2026 (ETV Bharat). The 2026 yatra season has ended; fares for 2027 were not seen.",
+      "closed_day": "",
+      "as_of": "1 April 2026",
+      "source_name": "ETV Bharat",
+      "source_url": "https://www.etvbharat.com/en/state/8-helicopter-companies-to-operate-heli-service-to-kedarnath-dham-know-fares-enn26033106782",
+      "source_kind": "news",
+      "quote": "Guptkashi to Kedarnath ₹6,077, Phata to Kedarnath ₹4,840, and Sirsi to Kedarnath ₹3,043",
+      "seen": "summary",
+      "conflict": "Helicopter: other pages show round-trip figures of ₹12,762 / ₹10,164 / ₹6,390 (Guptkashi / Phata / Sirsi) or rough estimates of ₹8,000 to ₹8,900. Pony and palki: no verified official 2026 rate list was found. Blogs give a pony from Gaurikund to Kedarnath at ₹1,800, ₹2,300 or ₹3,505 and a palki at ₹7,500 to ₹9,500 (or ₹8,000 up to 90 kg); a 2023 report said the government-fixed horse or mule rate was ₹2,500 per person. No pony or palki figure is recorded."
+    },
+    {
+      "id": "lakshadweep",
+      "found": true,
+      "prices": [
+        {
+          "what": "Entry permit application fee",
+          "inr": 50,
+          "unit": "per person",
+          "note": "Reported on 1 May 2026 after the administration's circular of 29 April 2026."
+        },
+        {
+          "what": "Heritage fee, visitor above 18 years",
+          "inr": 200,
+          "unit": "per person",
+          "note": ""
+        },
+        {
+          "what": "Heritage fee, visitor aged 12 to 18 years",
+          "inr": 100,
+          "unit": "per person",
+          "note": ""
+        }
+      ],
+      "booking": "Entry permit: official e-permit portal https://epermit.utl.gov.in (one 2026 guide says that site was to run only until 15 October 2026 before permit services moved to a new portal; check lakshadweep.gov.in). Apply at least 14 days ahead. The sponsor and police-clearance requirements were dropped by the circular of 29 April 2026. Bangaram stay through SPORTS: no current tariff or booking details were found.",
+      "season": "",
+      "closed_day": "",
+      "as_of": "29 April 2026 circular (reported 1 May 2026)",
+      "source_name": "Onmanorama",
+      "source_url": "https://www.onmanorama.com/travel/outside-kerala/2026/05/01/lakshadweep-travel-new-process-website-fees.html",
+      "source_kind": "news",
+      "quote": "₹50 application fee per person",
+      "seen": "summary",
+      "conflict": "Some 2026 blogs give a ₹50 to ₹100 permit fee plus ₹100 to ₹200 processing charges, and an older outlet gives ₹300 per person. A green tax is mentioned without an amount. Bangaram / SPORTS: only an undated SPORTS package sheet on Scribd and third-party hotel listings were seen, so no usable current tariff."
+    }
+  ]
+}
