@@ -428,21 +428,21 @@ const FINISH = {
 };
 const AWNING = ['#c7392f', '#2f7f8c', '#e0a030', '#3f7f4b', '#7f5fb0', '#d9634a'], RED = '#b8402f';
 const TXT = {
-  tower: 'The gateway tower, the gopuram, is usually the tallest part of a temple of the south: a stone base that carries storeys of brick and plaster under a barrel roof with a row of finials. Its storeys are typically crowded with painted figures, which this model leaves out.',
+  tower: 'The gateway tower, the gopuram, is usually the tallest part of a temple of the south: a stone base that carries storeys of brick and plaster under a barrel roof with a row of finials. Its storeys are typically covered with rows of painted figures, which are not shown in this model.',
   line: 'An altar stone and a tall flagstaff, often sheathed in brass, usually stand in a line between the gateway and the shrine.',
-  bull: ' In a temple of Shiva a stone bull, Nandi, typically sits facing the sanctum.',
+  bull: ' In a temple of Shiva, Nandi, carved in stone, typically sits facing the sanctum.',
   hall: 'Worshippers usually gather in a pillared hall, the mandapa, before the sanctum.',
   vimana: ' The tower over the sanctum, the vimana, is typically lower than the gateway towers.',
-  porch: ' At a small shrine it is often no more than a porch.',
+  porch: ' At a small shrine it often takes the form of a porch.',
   shut: ' The doors of the sanctum are shown closed.',
-  linga: ' In the sanctum of a temple of Shiva stands a lingam, drawn here as a plain stone by lamplight.',
+  linga: ' In the sanctum of a temple of Shiva stands the lingam, shown here in a simple form by lamplight.',
   tank: 'Many temples of the south keep a stepped tank for bathing before worship, often with a small pavilion in the middle. Water is drawn level with the ground in this model, so the steps rise round it instead of going down.',
   pond: 'A pond or a small tank for washing before worship commonly lies beside a village temple of the south, and a big shade tree with a stone seat round it often stands near the gate.',
-  small: 'Even a small temple of the south usually keeps the order of a great one: an altar stone and a lamp pillar or flagstaff before the door, a pillared porch, and the sanctum under its own small tower, the vimana.',
+  small: 'A small temple of the south usually keeps the same order as a large one: an altar stone and a lamp pillar or flagstaff before the door, a pillared porch, and the sanctum under its own small tower, the vimana.',
   bands: ' The walls are often painted in upright bands of red and white.',
   jainGate: 'Jain temples of the south are often called basadis. A tall free-standing pillar, the manastambha, usually stands before the entrance.',
   jainHall: 'Jain temples of this region are typically plain outside, with a pillared hall before the sanctum. The image in the sanctum is not shown in this model: its doors are drawn closed.',
-  jainPorch: 'Jain temples of this region are typically plain outside. A large one has a pillared hall before the sanctum, a small one often only a porch. The image in the sanctum is not shown in this model: its doors are drawn closed.',
+  jainPorch: 'Jain temples of this region are typically plain outside. A large one has a pillared hall before the sanctum, a small one often a porch. The image in the sanctum is not shown in this model: its doors are drawn closed.',
   jainTank: 'Water for washing before worship is usually kept close to a temple. Here it is drawn as a small stepped tank, level with the ground, so the steps rise round it.',
   jainPond: 'Water for washing before worship is usually kept close to a temple. Here it is drawn as a small round pond with a flat stone on its bank.'
 };
@@ -613,7 +613,7 @@ const KTX = {
   court: 'A temple of Kerala is typically low and wide rather than tall, under steep roofs of tile or copper sheet that throw off the monsoon rain. Before its entrance there usually stand a tall flagstaff sheathed in metal and a brass lamp tower of many tiers, and the outer wall of the cloister often carries rows of small oil lamps on a wooden frame.',
   inner: 'The shrine, the sreekovil, is usually round or square and stands free in an open court inside a cloister called the nalambalam. Its doors are drawn closed in this model.',
   mandapa: ' A small open pavilion typically stands before its steps.',
-  bull: ' In a temple of Shiva a stone bull typically sits facing the shrine.',
+  bull: ' In a temple of Shiva, Nandi, carved in stone, typically sits facing the shrine.',
   small: 'A small temple of Kerala usually keeps the same low forms as a large one: a shrine under a steep roof of tile or copper sheet on a stone base, a lamp of stone or brass and an altar stone before it, and a low wall round the compound, often of laterite.',
   shrine: 'The shrine, the sreekovil, is usually square or round, often with a porch under its own little gable. Its doors are drawn closed in this model.',
   shrine0: 'The shrine, the sreekovil, is usually square or round, and at a small temple a few stone steps often lead straight up to its door. Its doors are drawn closed in this model.',
@@ -838,10 +838,10 @@ const LATERITE = '#a2644a';
 const DTX = {
   court: 'Temples of the Deccan are typically built of dark basalt, with plain, strong walls. A stone lamp tower, the deepmala, usually stands in the courtyard: its rows of brackets carry oil lamps on festival nights.',
   drum: ' The room over the gate is often a drum house, where drums and pipes were played at set hours of the day.',
-  tulsi: ' A basil plant in a raised stone planter often stands before the hall.',
+  tulsi: ' A sacred tulsi plant in a raised stone vrindavan often stands before the hall.',
   hall: 'Worshippers usually gather in a pillared hall that is open on three sides. The sanctum lies beyond it under the tower, which is typically a stepped or ribbed spire, often plastered and whitewashed.',
   tank: 'A stepped tank of cut stone often lies beside a temple of the Deccan. Water is drawn level with the ground in this model, so the steps rise round it instead of going down.',
-  goaCourt: 'Temples of Goa typically look unlike those of the rest of India: plastered walls, tiled roofs, and in the courtyard a tall lamp tower of many storeys, the deepastambha, usually painted white. A basil plant in a raised planter typically stands before the entrance.',
+  goaCourt: 'Temples of Goa typically look unlike those of the rest of India: plastered walls, tiled roofs, and in the courtyard a tall lamp tower of many storeys, the deepastambha, usually painted white. A sacred tulsi plant in a raised vrindavan typically stands before the entrance.',
   goaHall: 'The hall of a Goan temple usually has a pitched roof of tiles, and the sanctum beyond it typically carries an eight-sided tower under a dome.',
   goaTank: 'A large tank with steps usually lies beside a temple of Goa, often ringed with coconut palms. Water is drawn level with the ground in this model, so the steps rise round it instead of going down.'
 };

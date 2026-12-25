@@ -223,7 +223,7 @@ CHECKS.reduced = async () => {
     // the tenth tour is worked out by the page
     await p.press('#cardback'); await p.until(() => !document.getElementById('finder').hidden, null, 4000);
     await p.press('.trcard[data-tour=children]'); ok(await count(p, '1 of 8'), '"Good with children" starts from the row'); s = await see();
-    ok(s.title === 'Good with children' && /own judgement .*not official advice\.$/.test(s.note) && s.st.tours[9].ids[0] === s.sel && s.card === BY[s.sel].n, 'its note says that the choice is the map\'s own judgement', s.note);
+    ok(s.title === 'Good with children' && /own suggestions .*not official advice\.$/.test(s.note) && s.st.tours[9].ids[0] === s.sel && s.card === BY[s.sel].n, 'its note says that the choice is the map\'s own', s.note);
     await p.press('#trclose');
     // while the visitor searches, the results come first
     await p.press('#cardback'); await p.until(() => !document.getElementById('finder').hidden, null, 4000); await p.pg.fill('#q', 'fort'); await p.wait(500);

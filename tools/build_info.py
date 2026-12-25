@@ -129,6 +129,7 @@ for pid, c in C.items():
     if c.get('free'): F[pid]['free'] = True
     for k, key in (('s', 'season'), ('c', 'closed'), ('b', 'book')):
         if c.get(k): F[pid][key] = c[k]
+F['elephanta'] = {**F['elephanta'], 'rows': list(F['elephanta']['rows'])}   # a list of its own: Konark, Ajanta and Ellora share theirs
 F['elephanta']['rows'].append(['Ferry, Gateway of India to Elephanta and back', 260, PP])
 F['elephanta'].update(closed='Mondays, for the caves and the ferry, by two travel sources.', season='Ferries are reported to stop during the monsoon. The exact months were not found.')
 # Permits and published rules. The wording below was written by hand from the research notes in data/permits_kids.json,
@@ -159,7 +160,7 @@ T = [
  ('k_rafting', ['rishikesh'], 'Rafting: Uttarakhand Tourism’s own FAQ says you must be 15 or older to take part in any adventure sport. Most Rishikesh rafting operators state 14 as their minimum age.', 'The rafting rules themselves were not found. Ask the operator.'),
  ('k_altitude', ['leh', 'pangong', 'hemis'], 'The Leh district administration says everyone arriving in Leh must rest for at least 48 hours before going higher, to Khardung La or Pangong Lake.', ''),
  ('k_ladakhpolice:k_altitude', ['leh', 'pangong', 'hemis'], 'Ladakh Police say young children should not be taken to high places such as Nubra or Pangong without proper acclimatisation.', '', ('Ladakh Police, tourist safety', 'https://police.ladakh.gov.in/pages/touristsafety.html', 'official site')),
- ('k_uiaa:k_altitude', ['@3000'], 'The mountaineering federation UIAA’s medical advice on children at altitude says there are no conclusive data for young children. It generally recommends not taking a pre-school child to sleep above 3,000 to 4,000 m, and says the risk is higher for babies.', '', ('UIAA Medical Commission, Children at altitude', 'https://www.theuiaa.org/children-at-altitude/', 'medical body')),
+ ('k_uiaa:k_altitude', ['@3000'], 'The mountaineering federation UIAA’s medical advice on children at altitude says that there are no conclusive data for young children, that the risk is higher for babies, and that nights above 3,000 to 4,000 m are generally best left until school age. Ask a doctor before you travel.', '', ('UIAA Medical Commission, Children at altitude', 'https://www.theuiaa.org/children-at-altitude/', 'medical body')),
  ('k_kedarnath', ['kedarnath', 'badrinath'], 'The Uttarakhand Health Department’s Char Dham advisory warns that pilgrims will be above 3,000 m in extreme cold. It says to spend 24 to 48 hours in Haridwar or Rishikesh first and to have a health check before starting. No guidance specific to children was found.', ''),
  ('k_helicopter', ['vaishno'], 'Helicopter: the Shrine Board says children under 2 fly free but must sit on the lap of the adult with them.', ''),
  ('k_helikedar:k_helicopter', ['kedarnath'], 'Helicopter: the operator Pawan Hans charges infants under 2 a tenth of the adult fare and carries a child only with an adult. A booking guide says children of 2 and over pay the full fare.', 'Another guide says infants under 2 pay nothing.', ('Pawan Hans, terms for the Kedarnath Yatra', 'https://www.pawanhans.co.in/upload/TermAndConditionsKedarnathYatra.pdf', 'official site')),

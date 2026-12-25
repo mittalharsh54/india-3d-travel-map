@@ -1,4 +1,4 @@
-// node tools/check_trails_more.mjs [url] [focus click dbl keep addall peek plan]
+// node tools/check_trails_more.mjs [url] [focus click dbl keep addall peek plan]   (PEEK=390: only that width of "peek")
 // The themed tours, second set of checks: the focus is never under the tour bar, any click ends Play, a double click on a tour card,
 // the focus when Previous or Play go away, "Add all to my trip" keeps the card, the bar at peek on three phone sizes, Escape on the Plan tab.
 // Needs the page served (python3 -m http.server 8123 in the project folder) and Playwright (NODE_PATH=$(npm root -g)).
@@ -96,7 +96,7 @@ CHECKS.addall = async () => {
 };
 // 6. on a phone at peek the list is not scrolled when a tour ends; 8. at peek a title is whole or absent
 CHECKS.peek = async () => {
-  for (const [w, h] of [[390, 780], [360, 640], [320, 568]]) {
+  for (const [w, h] of [[390, 780], [360, 640], [320, 568]]) { if (process.env.PEEK && +process.env.PEEK !== w) continue;
     const p = await page({ w, h, touch: true });
     try {
       const toPeek = async () => { for (let k = 0; k < 5 && (await p.T(() => document.body.dataset.sheet)) !== 'peek'; k++) { await p.pg.tap('#grip'); await p.sleep(450); } return (await p.T(() => document.body.dataset.sheet)) === 'peek'; };

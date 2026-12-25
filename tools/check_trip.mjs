@@ -1,4 +1,5 @@
-import { PLACES } from '../js/places.js'; import { crowd, ist, LEVEL, quietest, clock } from '../js/crowd.js'; import * as T from '../js/trip.js';
+import { PLACES } from '../js/places.js'; import { crowd, ist, LEVEL, quietest, clock } from '../js/crowd.js'; import * as T from '../js/trip.js'; import fs from 'node:fs';
+T.setTrains(JSON.parse(fs.readFileSync(new URL('../assets/trains.json', import.meta.url)))); T.setRoads(JSON.parse(fs.readFileSync(new URL('../assets/roads.json', import.meta.url))));
 const by = Object.fromEntries(PLACES.map(p => [p.id, p])); let bad = 0; const chk = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 // yearly total implied by the model must match the published count
 for (const p of PLACES) { const c0 = crowd(p, p.best[0], 3, 12); if (c0.src?.[1] !== 'site') continue; let s = 0; for (let d = 0; d < 365; d++) { const t = new Date(Date.UTC(2025, 0, 1 + d)); s += crowd(p, t.getUTCMonth() + 1, t.getUTCDay(), 12).day || 0; } const r = s / c0.src[0]; if (Math.abs(r - 1) > .03) chk(false, `${p.id} yearly total off by ${(r * 100 - 100).toFixed(1)}%`); }

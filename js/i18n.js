@@ -45,13 +45,25 @@ function look(s) {
   MISS = []; const r = find(s, 0); if (!r[1]) { if (r[0] === s || !MISS.length) note(s); else for (const m of new Set(MISS)) note(m); }
   if (cache.size > 8000) cache.clear(); cache.set(s, r); return r;
 }
+// The hour. "10:24 pm" is not how anyone says it in these languages: they name the part of the day, रात 10:24 बजे. W: the parts of the day
+// (from 4, 12, 16 and 20 o'clock on), what follows a time that stands by itself, and what follows it in "at 8 am".
+const DAY = {
+  hi: ['सुबह', 'दोपहर', 'शाम', 'रात', ' बजे', ' बजे'], mr: ['सकाळी', 'दुपारी', 'संध्याकाळी', 'रात्री', '', ' वाजता'], bn: ['সকাল', 'দুপুর', 'বিকেল', 'রাত', '', '-এ'], te: ['ఉదయం', 'మధ్యాహ్నం', 'సాయంత్రం', 'రాత్రి', '', ' గంటలకు'],
+  ta: ['காலை', 'மதியம்', 'மாலை', 'இரவு', ' மணி', ' மணிக்கு'], gu: ['સવારે', 'બપોરે', 'સાંજે', 'રાત્રે', '', ' વાગ્યે'], ur: ['صبح', 'دوپہر', 'شام', 'رات', ' بجے', ' بجے'], kn: ['ಬೆಳಿಗ್ಗೆ', 'ಮಧ್ಯಾಹ್ನ', 'ಸಂಜೆ', 'ರಾತ್ರಿ', '', ' ಗಂಟೆಗೆ'],
+  or: ['ସକାଳ', 'ଦିନ', 'ଅପରାହ୍ନ', 'ରାତି', '', 'ରେ'], ml: ['രാവിലെ', 'ഉച്ചയ്ക്ക്', 'വൈകിട്ട്', 'രാത്രി', '', ' മണിക്ക്'] };
+// Where a part of the day begins later or earlier than that, and the word some languages have for the hours from 18 to 20
+const FROM = { mr: [4, 12, 17, 20], ta: [4, 12, 16, 19], te: [4, 12, 16, 19] }, DUSK = { bn: 'সন্ধে', or: 'ସନ୍ଧ୍ୟା' };
+const FULL = { bn: ['টা', 'টায়'], or: ['ଟା', 'ଟାରେ'] };   // a whole hour takes an ending of its own here: সকাল 8টা, সকাল 8টায়
+const AT = /^(at )?(\d{1,2})(:\d\d)? ([ap])m$/, SPAN = /\b(\d{1,2})(:\d\d)? ([ap])m\b/g;
+function clockIn(h, m, ap, at) { const D = DAY[lang]; if (!D) return `${at ? 'at ' : ''}${h}${m || ''} ${ap}m`; const H = +h % 12 + (ap === 'p' ? 12 : 0); const F = FROM[lang] || [4, 12, 16, 20]; return `${DUSK[lang] && H >= 18 && H < 20 ? DUSK[lang] : D[H < F[0] || H >= F[3] ? 3 : H < F[1] ? 0 : H < F[2] ? 1 : 2]} ${h}${m || ''}${(!m || m === ':00') && FULL[lang] ? FULL[lang][at ? 1 : 0] : at == null ? '' : D[at ? 5 : 4]}`; }
 // An exact text or a text with holes; null where neither fits
 // (the code writes some words small and shows them with a capital, "pleasant" as "Pleasant", or the other way round: both are tried)
 function direct(s, depth) { return exact(s, depth) || (/^[A-Za-z][a-z]/.test(s) ? exact((/^[A-Z]/.test(s) ? s[0].toLowerCase() : s[0].toUpperCase()) + s.slice(1), depth) : null); }
 function exact(s, depth) {
+  const tm = AT.exec(s); if (tm) return [clockIn(tm[2], tm[3], tm[4], !!tm[1]), true];
   const x = T.get(s); if (x) return [x, true];
   for (const p of P) { if (!s.includes(p.probe)) continue; let m = p.re.exec(s); if (!m) continue; let whole, o;
-    const fill = () => { whole = true; o = p.out.replace(/\{(\d+)\}/g, (_, i) => { const k = p.order.indexOf(+i); if (k < 0) return ''; const v = m[k + 1]; if (depth >= 3) return v; const r = look2(v, depth + 1); if (!r[1] && !nameLike(v)) { whole = false; MISS.push(v.trim()); } return r[0]; }); };
+    const fill = () => { whole = true; o = p.out.replace(/\{(\d+)\}/g, (_, i) => { const k = p.order.indexOf(+i); if (k < 0) return ''; const v = m[k + 1]; if (depth >= 3) { const t = v.replace(SPAN, (_, h, m, ap) => clockIn(h, m, ap, null)); if (/[A-Za-z]/.test(t) && !nameLike(v)) { whole = false; MISS.push(v.trim()); } return t; } const r = look2(v, depth + 1); if (!r[1] && !nameLike(v)) { whole = false; MISS.push(v.trim()); } return r[0]; }); };
     fill(); if (!whole && p.late && depth < 3) { const first = [o, MISS.length], m2 = p.late.exec(s); if (m2 && m2.slice(1).join('\u0001') !== m.slice(1).join('\u0001')) { const at = MISS.length; m = m2; fill(); if (!whole) { MISS.length = at; o = first[0]; } } }
     return [o, whole]; }
   return null;
@@ -77,7 +89,7 @@ const WAYS = [
     for (let i = 0; i < N;) { let hit = null, j = Math.min(N, i + 4); for (; j > i + 1; j--) { if (i === 0 && j === N) continue; hit = direct(parts.slice(i, j).join(sep).trim(), d); if (hit && hit[1]) break; hit = null; }
       if (hit) { o.push(hit[0]); n++; i = j; } else { const r = part(parts[i], d); o.push(r[0]); if (r[2]) n++; if (!r[1]) all = false; i++; } }
     if (n) return [o.join(all ? mark(sep) : sep), all]; }),   // the items of a list
-  s => { const words = s.split(/([A-Za-z]+)/); if (words.length <= 13 && words.every((w, i) => i % 2 === 0 || G.has(w))) { const o = words.map((w, i) => i % 2 ? G.get(w) : w).join(''); return [s.includes('..') ? o : o.replace(/\.\.(?!\.)/g, '.'), true]; } }   /* a unit that is written with a full stop of its own, before the sentence's full stop */,   // a date, a range of months, "9 am to 5 pm"
+  s => { s = s.replace(SPAN, (_, h, m, ap) => clockIn(h, m, ap, null)); if (!/[A-Za-z]/.test(s)) return [s, true]; const words = s.split(/([A-Za-z]+)/); if (words.length <= 13 && words.every((w, i) => i % 2 === 0 || G.has(w))) { const o = words.map((w, i) => i % 2 ? G.get(w) : w).join(''); return [s.includes('..') ? o : o.replace(/\.\.(?!\.)/g, '.'), true]; } }   /* a unit that is written with a full stop of its own, before the sentence's full stop */,   // a date, a range of months, "9 am to 5 pm"
 ];
 function find(s, depth) {
   const m0 = MISS.length, d = direct(s, depth); if (d && d[1]) return d;
@@ -92,7 +104,7 @@ function find(s, depth) {
 function part(s, depth) { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), c = m[2]; if (!c || !/[A-Za-z]/.test(c)) return [s, true, false]; const r = find(c, depth), same = r[0] === c;
   if (!r[1] && same) { if (nameLike(c)) return [s, true, false]; MISS.push(c); } return [m[1] + r[0] + m[3], r[1], !same]; }
 // What fills a hole and has no translation is a name ("Fort of Moti Daman", "Daman") or English that nobody translated ("31° by day, rain"): names mostly begin with capitals
-const nameLike = s => { const w = s.match(/[A-Za-z][A-Za-z'’-]*/g) || []; return !w.length || w.filter(x => /^[A-Z]/.test(x)).length * 2 >= w.length; };
+const nameLike = s => { const w = s.match(/[A-Za-z][A-Za-z'’-]*/g) || []; return !w.length || w.filter(x => /^[A-Z]/.test(x)).length * 2 >= w.length && !/[a-z]{3}[.!?] [A-Z]/.test(s); /* two sentences are no name */ };
 const note = s => { if (/[A-Za-z]{2}/.test(s)) missing.set(s, (missing.get(s) || 0) + 1); };
 const look2 = (s, depth) => { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s); if (!m[2]) return [s, true]; const r = find(m[2], depth); return [m[1] + r[0] + m[3], r[1]]; };
 // The translation of a text the page wrote, or the text itself where there is none. English in, English out while the page is in English.
@@ -107,7 +119,11 @@ export function say(s) {
 const TXT = new WeakMap(), ATT = new WeakMap(), ATTRS = ['aria-label', 'title', 'placeholder', 'alt', 'aria-valuetext', 'aria-description', 'label'];
 let ver = 0;   // counts the tables put in force: a text translated under an earlier table is looked up again (the models' sentences arrive later than the rest)
 const off = n => { for (let e = n.nodeType === 1 ? n : n.parentElement; e; e = e.parentElement) if (e.hasAttribute?.('data-notr') || /^(SCRIPT|STYLE|TEXTAREA|CODE|NOSCRIPT)$/.test(e.tagName)) return true; return false; };
-function text(n) { const now = n.nodeValue, r = TXT.get(n), en = r && r.out === now ? r.en : now; if (r && r.out === now && r.lang === lang && r.ver === ver) return; const out = tr(en); TXT.set(n, { en, out, lang, ver }); if (out !== now) n.nodeValue = out; }
+// On a chart's axis and in the time bar the hour stands without the word that follows it: there is little room
+const brief = n => n.parentNode && (n.parentNode.namespaceURI?.endsWith('svg') || n.parentNode.id === 'timelabel');
+// A month's single letter (data-mi: which month; J alone could be three of them): the first letter, with its signs, of the month's name
+const MI = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], letter = n => { const i = n.parentNode?.getAttribute?.('data-mi'), t = i == null || lang === 'en' ? '' : tr(MI[i]); return t && t !== MI[i] ? /^.\p{M}*/u.exec(t)[0] : ''; };
+function text(n) { const now = n.nodeValue, r = TXT.get(n), en = r && r.out === now ? r.en : now; if (r && r.out === now && r.lang === lang && r.ver === ver) return; const out = letter(n) || tr(lang !== 'en' && brief(n) ? en.replace(SPAN, (_, h, m, ap) => clockIn(h, m, ap, null)) : en); TXT.set(n, { en, out, lang, ver }); if (out !== now) n.nodeValue = out; }
 function attr(e, a) { if (!e.hasAttribute(a)) return; const now = e.getAttribute(a); let R = ATT.get(e); if (!R) ATT.set(e, R = {}); const r = R[a], en = r && r.out === now ? r.en : now; if (r && r.out === now && r.lang === lang && r.ver === ver) return; const out = tr(en); R[a] = { en, out, lang, ver }; if (out !== now) e.setAttribute(a, out); }
 function walk(root) {
   if (root.nodeType === 3) { if (!off(root)) text(root); return; } if (root.nodeType !== 1 || off(root)) return;

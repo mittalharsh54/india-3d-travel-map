@@ -66,7 +66,7 @@ function shrine(k, p, g) {
   return {
     R, ground: set.ground, ...g.stops([g.at(0, zg + 5, 0, hz, 2.6), g.at(-sd * 1.2, zg - 2.2, 0, hz, 2.8), [0, hz - 1.4, 0, y + 1.5, zg], g.at(sd * (tx + 1.5), tz + 5.5, -sd * 3, hz, 2.6)], g.at(-sd * 2.6, zg + 14, 0, hz, 2.6)),
     see: g.tell(['The gateway', ['The courtyard', 'A walled court and a plain hall stand in for this place of worship. ' + (g.why === 'mixed' ? 'Its name and description do not point to one faith alone, so this model shows none.' : g.arch !== 'shrine' || g.why === 'name' || g.why === 'text' ? 'This map has no model of its own for this kind of place of worship, so nothing here carries the signs of any one faith.' : 'This map cannot tell from the data which faith it belongs to, so nothing here carries the signs of any one.')],
-      ['The hall', 'The hall is left bare on purpose. At the real place you would find what its own community has put there.'],
+      ['The hall', 'The hall is left bare on purpose. At the real place you would find what its own community holds sacred.'],
       ['In the court', 'At a real place of worship, dress modestly, follow what the people there do and ask before you take photographs.']])
   };
 }
@@ -126,8 +126,8 @@ function temple(k, p, g) {
     R, ground: set.ground, label: jain ? 'Jain temple' : home ? 'North Indian temple' : null, note: home ? null : 'This map has no model yet of the temple style of this region, so the North Indian form is shown.',
     ...g.stops(stops, start),
     see: g.tell(['The gateway', ['The courtyard', 'A North Indian temple is known by its curved tower, the shikhara, which rises over the sanctum and is seen from far off. A ribbed stone disc usually crowns it, under the finial.' + (home ? '' : ' Temples in this part of India are usually built in another form.')],
-      [hallName, (tier ? 'Worshippers gather in the pillared hall, the mandapa, before the doorway of the sanctum.' : 'A small temple often has no more than the sanctum and a porch before its doorway, where worshippers stand.') + ' At most temples shoes are left outside.'
-        + (jain ? ' The sanctum of this model is left without an image.' : shiva ? ' In a temple of Shiva the sanctum usually holds a lingam, as drawn here' + (byName ? ', and a stone bull, Nandi, often sits facing it.' : '.') : ' The doors of the sanctum are shut in this model: the map does not know what is kept inside the real one.')],
+      [hallName, (tier ? 'Worshippers gather in the pillared hall, the mandapa, before the doorway of the sanctum.' : 'A small temple often consists of the sanctum and a porch before its doorway, where worshippers stand.') + ' At most temples shoes are left outside.'
+        + (jain ? ' The sanctum of this model is left without an image.' : shiva ? ' In a temple of Shiva the sanctum usually holds a lingam, as drawn here' + (byName ? ', and Nandi, the sacred bull, carved in stone, often sits facing it.' : '.') : ' The doors of the sanctum are shut in this model: the map does not know which sacred image or symbol the real one holds.')],
       ['Round the shrine', 'It is the custom to walk round a shrine clockwise, keeping it on your right.']])
   };
 }

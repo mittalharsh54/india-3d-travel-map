@@ -14,12 +14,12 @@ export const sheet = (() => {
   const P = $('panel'), G = $('grip'), subs = [], ORDER = ['peek', 'half', 'tall']; let st = 'peek', drag = null, live = 0, dir = 1, swallow = false, sab = 0;
   const card = () => !$('card').hidden && !$('explore').hidden;
   const inset = () => { const i = h('i', { style: 'position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden' }); document.body.append(i); sab = i.offsetHeight || 0; i.remove(); };
-  // tall leaves the time bar and 8 px under it; peek is the handle, the tabs and the search row on every screen, so nothing is cut by the foot of the screen
-  const H = s => s === 'tall' ? Math.max(200, innerHeight - 74) : s === 'half' ? Math.max(200, Math.round(innerHeight * (card() && innerHeight > 640 ? .54 : .5) /* a place's card gets a little more than a list */)) : 160 + sab;
+  // tall leaves the time bar and 8 px under it; peek is the handle, the tabs, the search field and its two buttons on every screen, so nothing is cut by the foot of the screen
+  const H = s => s === 'tall' ? Math.max(200, innerHeight - 74) : s === 'half' ? Math.min(H('tall'), Math.max(H('peek') + 90, Math.round(innerHeight * (card() && innerHeight > 640 ? .54 : .5) /* a place's card gets a little more than a list */))) : (!card() && (innerWidth < 561 || innerHeight > 520) ? 212 : 160) + sab;   /* the search field, and under it "Themed tours" and "Surprise me"; a place's card or a tour has neither */
   const emit = () => { for (const f of subs) try { f(!!drag?.moved); } catch (e) { console.error(e); } };
   function apply() {
     const ph = phone(); P.classList.toggle('up', ph && st !== 'peek'); P.classList.toggle('tall', ph && st === 'tall'); G.setAttribute('aria-expanded', st !== 'peek');
-    P.style.height = ph ? Math.max(H('peek'), H(st)) + 'px' : ''; if (ph) root.style.setProperty('--sheet', (drag?.moved ? live : H(st)) + 'px'); else root.style.removeProperty('--sheet'); document.body.dataset.sheet = ph ? st : '';
+    const tall = Math.max(H('peek'), H(st)); P.style.height = ph ? tall + 'px' : ''; if (ph) root.style.setProperty('--sheet', (drag?.moved ? live : tall) + 'px'); else root.style.removeProperty('--sheet'); document.body.dataset.sheet = ph ? st : '';
   }
   // s: 'peek' | 'half' | 'tall', or 'low' (as low as makes sense: half while a place card is open) or 'up' (at least half)
   function set(s) { if (s === 'low') s = card() ? 'half' : 'peek'; if (s === 'up') s = st === 'peek' ? 'half' : st; if (!ORDER.includes(s)) return; dir = s === 'tall' ? -1 : s === 'peek' ? 1 : dir; const was = st; st = s; apply(); if (was !== s) emit(); }
@@ -50,7 +50,7 @@ export const sheet = (() => {
   const VV = window.visualViewport; if (VV) { const kb = () => { const k = Math.max(0, Math.round(innerHeight - VV.height - VV.offsetTop)); root.style.setProperty('--kb', (k > 80 ? k : 0) + 'px'); }; VV.addEventListener('resize', kb); kb(); }
   // a place card that opens, or changes to another place, lifts a sheet that is at peek
   new MutationObserver(() => { if (phone() && st === 'half') { apply(); emit(); } }).observe($('card'), { attributes: true, attributeFilter: ['hidden'] });   // half is a little higher under a card
-  new MutationObserver(m => { if (phone() && st === 'peek' && card() && m.some(r => r.type === 'attributes' || r.addedNodes.length > 2)) set('half'); }).observe($('card'), { attributes: true, attributeFilter: ['hidden'], childList: true });
+  new MutationObserver(m => { if (phone() && st === 'peek' && m.some(r => r.type === 'attributes')) { apply(); emit(); } if (phone() && st === 'peek' && card() && m.some(r => r.type === 'attributes' || r.addedNodes.length > 2)) set('half'); }).observe($('card'), { attributes: true, attributeFilter: ['hidden'], childList: true });
   addEventListener('resize', () => { inset(); P.classList.add('drag'); apply(); void P.offsetHeight; P.classList.remove('drag'); });
   inset(); apply();
   return {

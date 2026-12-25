@@ -1,0 +1,112 @@
+"""Records the guide's lines with Indic-TTS (AI4Bharat, IIT Madras; MIT licence; https://github.com/AI4Bharat/Indic-TTS).
+
+  1. node tools/voice_units.mjs WORK                       the lines, language by language
+  2. python tools/bake_voice.py say  WORK MODELS hi head   one MP3 a line in WORK/clips/hi (part: head | gen); lines already there are kept
+  3. python tools/bake_voice.py pack WORK OUT              OUT/<language>.mp3, OUT/<language>_local.mp3 and OUT/index.json (see js/clips.js)
+
+MODELS holds the unpacked checkpoints of the project's release "v1-checkpoints-release": MODELS/hi/fastpitch, MODELS/hi/hifigan ...
+(the optimiser's state and the discriminator in them can be dropped to save memory).
+Needs coqui-tts, torch, torchcodec, soundfile, num2words, numpy and ffmpeg. The voice is each model's female speaker.
+"""
+import json, os, re, subprocess, sys, unicodedata
+RATE, KBPS = 22050, 32
+
+def english(t):
+    """Numbers, units and signs written out the way a guide says them."""
+    from num2words import num2words as nw
+    year = lambda n: nw(n, to='year')
+    dec = {'1570s': 'fifteen seventies', '1440s': 'fourteen forties', '1890s': 'eighteen nineties', '1530s': 'fifteen thirties', '1930s': 'nineteen thirties', '1960s': 'nineteen sixties', '1600s': 'sixteen hundreds', '1800s': 'eighteen hundreds'}
+    for a, b in {'Baháʼí': 'Bahai', 'façade': 'facade', 'Façade': 'Facade', 'Crêpes': 'Crepes', 'ॐ': 'Om', 'UNESCO': 'Unesco', 'MG Marg': 'M G Marg', 'St Francis': 'Saint Francis', '₹50 note': 'fifty rupee note', ' BCE': ' B C E', ' CE': ' C E', '1–10 December': 'first to tenth of December', 'on 15 August': 'on the fifteenth of August', 'A 72.5 m ': 'A seventy-two point five metre ', 'A 42 m ': 'A forty-two metre ', '2-foot-gauge': 'two foot gauge', 'on 1–10 December': 'from the first to the tenth of December', '950–1050': 'nine fifty to ten fifty', '7th–8th': 'seventh to eighth', ' × ': ' by '}.items(): t = t.replace(a, b)
+    t = re.sub(r'\b(\d{4}s)\b', lambda m: dec[m[1]], t)
+    t = re.sub(r'(\d+(?:,\d{3})*(?:\.\d+)?)[\s-](km|m|ft|foot)\b(?!\w)', lambda m: m[1] + (' foot' if m[2] == 'foot' else {'km': ' kilometres', 'm': ' metres', 'ft': ' feet'}[m[2]]), t)
+    t = re.sub(r'\b(\d+)(st|nd|rd|th)\b', lambda m: nw(int(m[1]), to='ordinal'), t)
+    t = re.sub(r'\b\d{1,3}(?:,\d{3})+\b', lambda m: nw(int(m[0].replace(',', ''))).replace(',', ''), t)
+    t = re.sub(r'\b\d+\.\d+\b', lambda m: nw(float(m[0])), t)
+    t = re.sub(r'\b(1[0-9]{3}|20[0-9]{2})\b', lambda m: year(int(m[0])), t)
+    return re.sub(r'\d+', lambda m: nw(int(m[0])), t)
+
+def plain(t, vocab):
+    """Only signs the model knows. The danda becomes a full stop, quotation marks go, dashes become a short pause."""
+    for a, b in {'ॐ': 'ओम', 'ૐ': 'ઓમ', 'ௐ': 'ஓம்', '&': ',', '/': ', '}.items(): t = t if a in vocab else t.replace(a, b)
+    t = t.replace('।', '.').replace('…', '.').replace('–', ', ').replace('—', ', ').replace('’', "'").replace('‘', "'")
+    t = re.sub(r'[“”"«»()]', ' ', t).replace(';', ',').replace(' ,', ',')
+    for a, b in {'\u0b21\u0b3c': '\u0b5c', '\u0b22\u0b3c': '\u0b5d', '\u09a1\u09bc': '\u09dc', '\u09a2\u09bc': '\u09dd', '\u09af\u09bc': '\u09df', '\u0921\u093c': '\u095c', '\u0922\u093c': '\u095d'}.items():   # a letter and its dot: the one form or the other, whichever the voice was taught
+        t = t.replace(a, b) if b in vocab else t.replace(b, a)
+    out, lost = [], set()
+    for c in t:
+        if c in vocab or c.isspace(): out.append(c); continue
+        bare = unicodedata.normalize('NFD', c)[0] if c.isalpha() else c   # é is read as e
+        if c in '\u200b\u200c\u200d\ufeff': continue   # joiners have no sound: they go without leaving a gap in the word
+        if c.lower() in vocab: out.append(c.lower()); continue
+        if bare in vocab or bare.lower() in vocab: out.append(bare if bare in vocab else bare.lower()); continue
+        lost.add(c)
+        if not unicodedata.category(c).startswith(('L', 'M')): out.append(' ')
+    return re.sub(r'\s+', ' ', ''.join(out)).strip(), lost
+
+def say(work, models, lang, part, workers=4):
+    import numpy as np, torch, warnings; warnings.filterwarnings('ignore'); torch.set_num_threads(1); k = os.getpid()
+    units = json.load(open(f'{work}/units.json')); text = {str(u['h']): english(u['en']) for u in units} if lang == 'en' else json.load(open(f'{work}/say_{lang}.json'))
+    out = f'{work}/clips/{lang}'; os.makedirs(out, exist_ok=True); todo = [u for u in units if u['part'] == part and str(u['h']) in text]
+    d = f'{models}/{lang}'
+    for f in ('fastpitch', 'hifigan'):      # the configuration names the speaker file by the path of the machine it was trained on
+        c = json.load(open(f'{d}/{f}/config.json'))
+        def fix(o):
+            for a, b in (o.items() if isinstance(o, dict) else ()):
+                if a == 'speakers_file' and b: o[a] = f'{d}/fastpitch/speakers.pth'
+                else: fix(b)
+        fix(c); json.dump(c, open(f'{work}/{lang}_{f}_{k}.json', 'w'))
+    from TTS.utils.synthesizer import Synthesizer
+    S = Synthesizer(tts_checkpoint=f'{d}/fastpitch/best_model.pth', tts_config_path=f'{work}/{lang}_fastpitch_{k}.json', tts_speakers_file=f'{d}/fastpitch/speakers.pth', vocoder_checkpoint=f'{d}/hifigan/best_model.pth', vocoder_config=f'{work}/{lang}_hifigan_{k}.json', use_cuda=False)
+    run = S.vocoder_model.model_g.inference
+    def quick(c):          # the vocoder in 16-bit floats: half as long again as fast on a processor that has them
+        with torch.autocast('cpu', dtype=torch.bfloat16): return run(c).float()
+    S.vocoder_model.model_g.inference = quick
+    ch = S.tts_config['characters']; vocab = set(ch['characters'] + ch['punctuations']); lost, secs, done = {}, 0, 0
+    every = len(todo); kids = []
+    for k in range(int(workers)):          # the voice is loaded once and shared: each worker is a fork that takes its share of the lines
+        pid = os.fork()
+        if pid: kids.append(pid); continue
+        todo = [u for i, u in enumerate(todo) if i % int(workers) == k]; break
+    else:
+        bad = sum(os.waitpid(p, 0)[1] != 0 for p in kids); print(lang, part, 'finished,', every, 'lines,', bad, 'workers failed', flush=True); sys.exit(1 if bad else 0)
+    for u in todo:
+        f = f"{out}/{u['h']}.mp3"; src = f"{out}/{u['h']}.txt"; t, miss = plain(text[str(u['h'])], vocab)
+        for c in miss: lost.setdefault(c, []).append(u['h'])
+        if any(unicodedata.category(c).startswith(('L', 'M')) for c in miss): print('LETTER LOST', lang, u['h'], miss, t[:120], flush=True)
+        if os.path.exists(f) and os.path.exists(src) and open(src).read() == t: open(f"{out}/{u['h']}.raw", 'w').write(text[str(u['h'])]); continue
+        bits = [b.strip() for b in re.split(r'(?<=[.!?])\s+', t) if re.search(r'\w', b)]; wav = [np.zeros(int(.03 * RATE), 'float32')]
+        for i, b in enumerate(bits):
+            w = np.asarray(S.tts(b if re.search(r'[.!?]$', b) else b + '.', speaker_name='female', split_sentences=False), 'float32'); a = np.abs(w); on = np.where(a > .012 * max(a.max(), 1e-6))[0]
+            w = w[max(0, on[0] - int(.02 * RATE)):on[-1] + int(.09 * RATE)] if len(on) else w; w[-200:] *= np.linspace(1, 0, min(200, len(w)))[-len(w[-200:]):]; wav += [w, np.zeros(int((.42 if i < len(bits) - 1 else .34) * RATE), 'float32')]
+        w = np.concatenate(wav); loud = np.sqrt(np.mean(w[np.abs(w) > .02 * np.abs(w).max()] ** 2)); w = w * (.13 / max(loud, 1e-6)); w = np.tanh(w * 1.05) / 1.05 if np.abs(w).max() > .95 else w
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', 'highpass=f=70', '-c:a', 'libmp3lame', '-b:a', f'{KBPS}k', '-map_metadata', '-1', '-id3v2_version', '0', '-write_id3v1', '0', f], input=w.tobytes(), check=True)
+        open(src, 'w').write(t); open(f"{out}/{u['h']}.raw", 'w').write(text[str(u['h'])]); secs += len(w) / RATE; done += 1
+        if done % 50 == 0: print(lang, part, k, done, 'of', len(todo), round(secs / 60, 1), 'min', flush=True)
+    print(lang, part, k, 'done:', done, 'new,', len(todo), 'in its share,', round(secs / 60, 1), 'min spoken; signs the voice does not know:', {c: len(v) for c, v in lost.items()}, flush=True); os._exit(0)
+
+def pack(work, out):
+    os.makedirs(out, exist_ok=True); units = json.load(open(f'{work}/units.json')); langs = {}; used = []
+    for l in sorted(os.listdir(f'{work}/clips')):
+        text = {str(u['h']): english(u['en']) for u in units} if l == 'en' else json.load(open(f'{work}/say_{l}.json')); files, at, old = [], {}, 0
+        for part, name in (('head', l), ('gen', f'{l}_local')):
+            blob = bytearray(); k = 1
+            def write():
+                fn = f"{name}{k if k > 1 else ''}.mp3"; open(f'{out}/{fn}', 'wb').write(blob); files.append(fn); print(fn, round(len(blob) / 1e6, 1), 'MB')
+            for u in units:
+                f = f"{work}/clips/{l}/{u['h']}.mp3"
+                if u['part'] != part or not os.path.exists(f) or str(u['h']) not in text: continue
+                raw = f[:-3] + 'raw'
+                if not os.path.exists(raw) or open(raw).read() != text[str(u['h'])]: old += 1; continue   # recorded from an earlier wording
+                b = open(f, 'rb').read()
+                if len(blob) + len(b) > 30e6: write(); blob = bytearray(); k += 1   # a file of the page may hold 32 MB
+                at[u['h']] = (len(files), len(blob), len(b)); blob += b
+            if blob: write()
+        if old: print(l, 'left out:', old, 'recordings of an earlier wording')
+        langs[l] = (files, at); used.append(set(at))
+    keep = [u['h'] for u in units if any(u['h'] in s for s in used)]
+    json.dump({'about': "The guide's recorded lines: Indic-TTS by AI4Bharat (IIT Madras), MIT licence, a computer voice trained on recordings of Indian speakers. Written by tools/bake_voice.py; js/clips.js reads it.", 'units': keep, 'langs': {l: {'files': f, 'at': [n for h in keep for n in at.get(h, (0, 0, 0))]} for l, (f, at) in langs.items()}}, open(f'{out}/index.json', 'w'), separators=(',', ':'))
+    print('index.json', round(os.path.getsize(f'{out}/index.json') / 1e3), 'KB,', len(keep), 'lines,', {l: len(a) for l, (_, a) in langs.items()})
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    say(*a[1:]) if a and a[0] == 'say' else pack(*a[1:]) if a and a[0] == 'pack' else print(__doc__)

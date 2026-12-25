@@ -1100,7 +1100,7 @@ function dakhma(k, p, g) {
   return {
     R, ground: set.ground, label: 'tower of silence', people: 4,
     ...g.stops([g.at(...P4[1], 0, tz, h * .6), g.at(...P4[2], 0, tz, 2.6), g.at(...P4[3], xs, zs, 2), g.at(...P4[4], 0, tz, h * .6)], g.at(...P4[0], 0, tz, h * .6)),
-    see: g.tell(['The grounds', ['The tower', 'A tower of silence, or dakhma, is a round, roofless tower of the Parsi community, who follow the Zoroastrian faith. By tradition the dead are laid on its top in the open air, instead of being buried or burned.'],
+    see: g.tell(['The grounds', ['The tower', 'A tower of silence, or dakhma, is a round, roofless tower of the Parsi community, who follow the Zoroastrian faith. By tradition the dead are laid to rest at its top in the open air, in place of burial or cremation.'],
       ['The shelter', 'Such towers usually stand in quiet, wooded grounds away from houses. Only the bearers go into a dakhma: everyone else stays outside, and the model too shows the tower only from outside its wall.'],
       ['The far side', 'Many towers of silence are still in use and their grounds are usually closed to visitors. An old tower that is no longer used is often left standing as it is.']])
   };

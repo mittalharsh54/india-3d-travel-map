@@ -3,7 +3,7 @@
 import { h, link, icon, sec, MON, MONTH, inr, ICON } from './dom.js';
 import { CLIMATE, CLIMATE_SOURCE } from './climate.js';
 import { ACCESS, ACCESS_SOURCE } from './access.js';
-import { KIDS, KLABEL } from './kids.js';
+import { KIDS, KLABEL, SACRED } from './kids.js';
 import { FEES, RULES, GENERAL, ASI_NOTE } from './fees.js';
 import { clock } from './crowd.js';
 
@@ -36,31 +36,40 @@ export function sunTimes(lat, lon, y, m, d) { const doy = r0((Date.UTC(y, m - 1,
 // ---- children ----
 // no: what makes a visit demanding with a toddler or small child. It is a caution, never a ban: the wording must not read as "not allowed". care: things to watch. by: 'view' is this map's judgement,
 // 'calc' is worked out from height or climate, 'rule' is a published rule with a source.
+const TOLD = { spiti: 4100, kedarnath: 3580, pangong: 4250 };   // the height its description gives (the climate table has the height of its grid point)
 export function family(id, m) { const k = own(KIDS, id), c = clim(id), no = [], care = [];
   if (k?.[2]) no.push({ t: k[2], by: 'view' });
-  if (c?.alt >= 3000) no.push({ t: `At ${num(c.alt)} m the air is thin. Small children cannot tell you they feel unwell, and a hospital is far away.`, by: 'calc' });
+  if (c?.alt >= 3000) no.push({ t: `This place stands at ${num(TOLD[id] || c.alt)} m, where the air is thin. Climb slowly, rest often, keep everyone warm, and ask a doctor before you travel with a baby or a very young child.`, by: 'calc' });
   else if (c?.alt >= 2500) care.push({ t: `High ground (${num(c.alt)} m): take the first day slowly.`, by: 'calc' });
   if (c && m && c.hi[m - 1] >= 38) care.push({ t: `Very hot in ${MONTH[m - 1]} (average high ${r0(c.hi[m - 1])}°C). Keep visits to the early morning.`, by: 'calc' });
   if (c && m && c.lo[m - 1] <= -5) care.push({ t: `Bitterly cold in ${MONTH[m - 1]} (average low ${r0(c.lo[m - 1])}°C).`, by: 'calc' });
   if (k?.[3]) care.push({ t: k[3], by: 'view' });
   const rules = Object.values(RULES).filter(r => r.kids && (r.places.includes(id) || (r.minAlt && c?.alt >= r.minAlt)));
   return { k: k?.[0] ?? null, why: k?.[1] || '', no, care, rules }; }
-export const kidLabel = k => KLABEL[k] || '';
+// The rating to show, or '' : only good words are shown, and none at all for a place of worship, a resting place or a memorial.
+export const sacred = id => SACRED.has(id);
+const DARSHAN = p => /^(kashi|ayodhya|badrinath|kedarnath|puri|kamakhya|ujjain|shirdi|somnath|dwarka|tirupati|rameswaram|sabarimala)$/.test(p.id);   // temples people visit for darshan
+export const kidLabel = id => sacred(id) ? '' : KLABEL[family(id).k] || '';
+export const cautionTag = id => !sacred(id) && !toddlerOK(id);
 export const toddlerOK = (id) => !family(id).no.length;
 // One sourced rule: the text, where sources disagree, and the source it was read from.
 export const ruleLine = r => h('p', { class: 'rule' }, r.t, r.warn ? [' ', h('i', null, r.warn)] : null, r.url ? [' ', h('span', { class: 'src' }, 'Source: ', link(r.url, r.src), ` (${r.kind}).`)] : null);
 const BY = { view: 'This map’s view', calc: 'Worked out from height and climate', rule: 'Published rule' };
-const meter = k => h('span', { class: 'meter', 'aria-hidden': 'true' }, [1, 2, 3].map(i => h('i', { class: i <= k ? 'on' : null })));
 export const noTag = () => h('span', { class: 'tag no' }, icon(ICON.warn), 'Extra care with toddlers');
-export function kidsBox(p, m) { const f = family(p.id, m); if (f.k == null) return null;
-  return sec('kidsbox', 'With children', [h('span', null, KLABEL[f.k]), f.no.length ? noTag() : null],
-    h('p', { class: 'krate' }, meter(f.k), h('span', { class: 'kof' }, `${f.k} of 3`), h('b', { class: `tag k${f.k}` }, KLABEL[f.k])), h('p', null, f.why),
+export function kidsBox(p, m) { const f = family(p.id, m), lab = kidLabel(p.id); if (f.k == null) return null;
+  if (sacred(p.id)) return sec('kidsbox', 'Tips for families', [],
+    h('p', null, f.why), f.no.length || f.care.length ? h('ul', { class: 'care' }, [...f.no, ...f.care].map(x => h('li', null, x.t))) : null, f.rules.map(ruleLine),
+    h('p', { class: 'note' }, 'Planning tips from this map, not official advice.'));
+  return sec('kidsbox', 'With children', [lab ? h('span', null, lab) : null, f.no.length ? noTag() : null],
+    lab ? h('p', { class: 'krate' }, h('b', { class: `tag k${f.k}` }, lab)) : null, h('p', null, f.why),
     f.no.length ? h('div', { class: 'sign', role: 'note' }, icon(ICON.warn), h('div', null, h('b', null, 'Extra care with toddlers and small children'), f.no.map(x => h('p', null, x.t, ' ', h('span', { class: 'by' }, BY[x.by] + '.'))))) : h('p', { class: 'fine' }, 'No special care needed with toddlers.'),
     f.care.length ? h('ul', { class: 'care' }, f.care.map(x => h('li', null, x.t))) : null,
     f.rules.map(ruleLine),
-    h('p', { class: 'note' }, 'Ratings and cautions are this map’s own judgement from what the place is like. They are not official advice and never a ban: use them to plan the visit.')); }
+    h('p', { class: 'note' }, 'Planning tips from this map, not official advice.')); }
 // The same rating as two small buttons under the name of a place: go() opens the section and brings it into view.
-export const kidTags = (p, m, go) => { const f = family(p.id, m); return f.k == null ? null : h('p', { class: 'ktags' }, h('button', { type: 'button', class: `tag k${f.k}`, on: { click: go } }, KLABEL[f.k]), f.no.length ? h('button', { type: 'button', class: 'tag no', on: { click: go } }, icon(ICON.warn), 'Extra care with toddlers') : null); };
+export const kidTags = (p, m, go) => { const f = family(p.id, m), lab = kidLabel(p.id); if (f.k == null) return null;
+  if (sacred(p.id)) return h('p', { class: 'ktags' }, h('button', { type: 'button', class: 'tag kfam', on: { click: go } }, icon(ICON.child), 'Tips for families'));
+  return !lab && !f.no.length ? null : h('p', { class: 'ktags' }, lab ? h('button', { type: 'button', class: `tag k${f.k}`, on: { click: go } }, lab) : null, f.no.length ? h('button', { type: 'button', class: 'tag no', on: { click: go } }, icon(ICON.warn), 'Extra care with toddlers') : null); };
 
 // ---- weather charts: two separate charts, one scale each ----
 // Each is drawn as wide as its column (240 to 460 px) and drawn again when that width changes, so one unit of the drawing is one pixel and the labels keep their 13 px on every screen.
@@ -73,8 +82,8 @@ function charts(c, m0) { const read = h('p', { class: 'read', role: 'status' }),
   for (const v of [0, top / 2, top]) R.append(h('line', { x1: G, x2: W, y1: ry(v), y2: ry(v), class: v ? 'grid' : 'zero' }), h('text', { x: G - 5, y: ry(v) + 4.5, 'text-anchor': 'end' }, v));
   for (let i = 0; i < 12; i++) { const bt = h('rect', { x: G + cw * i, y: 2, width: cw, height: TH + 12, class: 'band' }), br = h('rect', { x: G + cw * i, y: 2, width: cw, height: RH + 12, class: 'band' }); bands.push([bt, br]);
     const y1 = ty(c.hi[i]), y2 = ty(c.lo[i]), bh = RH + 8 - ry(c.rain[i]), rx = Math.min(4, bh / 2);
-    T.append(bt, h('rect', { x: x(i) - 6, y: y1, width: 12, height: Math.max(3, y2 - y1), rx: 4, class: 'temp' }), h('text', { x: x(i), y: TH + 26, 'text-anchor': 'middle', class: i === m0 - 1 ? 'cur' : null }, MON[i][0]));
-    R.append(...[br, bh > .4 && h('path', { d: `M${x(i) - 7} ${RH + 8}v${-(bh - rx)}q0 ${-rx} ${rx} ${-rx}h${14 - 2 * rx}q${rx} 0 ${rx} ${rx}v${bh - rx}z`, class: 'rain' }), h('text', { x: x(i), y: RH + 26, 'text-anchor': 'middle', class: i === m0 - 1 ? 'cur' : null }, MON[i][0])].filter(Boolean)); }
+    T.append(bt, h('rect', { x: x(i) - 6, y: y1, width: 12, height: Math.max(3, y2 - y1), rx: 4, class: 'temp' }), h('text', { x: x(i), y: TH + 26, 'text-anchor': 'middle', class: i === m0 - 1 ? 'cur' : null, 'data-mi': i }, MON[i][0]));
+    R.append(...[br, bh > .4 && h('path', { d: `M${x(i) - 7} ${RH + 8}v${-(bh - rx)}q0 ${-rx} ${rx} ${-rx}h${14 - 2 * rx}q${rx} 0 ${rx} ${rx}v${bh - rx}z`, class: 'rain' }), h('text', { x: x(i), y: RH + 26, 'text-anchor': 'middle', class: i === m0 - 1 ? 'cur' : null, 'data-mi': i }, MON[i][0])].filter(Boolean)); }
   let cur = -1; const say = i => { if (i === cur) return; cur = keep = i; bands.forEach((b, j) => b.forEach(e => e.classList.toggle('on', j === i)));
     read.replaceChildren(h('b', null, MONTH[i] + ': '), `high ${r0(c.hi[i])}°C, low ${r0(c.lo[i])}°C, ${r0(c.rain[i])} mm of rain${c.days ? (c.days[i] < 1 ? ', under 1 rain day' : `, about ${r0(c.days[i])} rain day${r0(c.days[i]) === 1 ? '' : 's'}`) : ''}. ${feel(c.hi[i], c.lo[i])[0].toUpperCase() + feel(c.hi[i], c.lo[i]).slice(1)}, ${wet(c.rain[i])}.`); };
   for (const S of [T, R]) { const at = e => { const b = S.getBoundingClientRect(); say(Math.max(0, Math.min(11, Math.floor(((e.clientX - b.left) / b.width * W - G) / cw)))); }; S.addEventListener('pointermove', at); S.addEventListener('pointerdown', at); S.addEventListener('pointerleave', () => say(m0 - 1));
@@ -116,9 +125,10 @@ export async function liveWeather(p, on) { if (!on || window.claude?.use || !doc
   const v = await rec.wait; if (v) show(v); }
 
 // ---- tickets and costs ----
-export function feeDigest(id) { const f = own(FEES, id), a = adultFee(id); if (!f) return 'No prices collected'; if (f.free) return f.rows.length ? 'Free entry, extras charged' : 'Free entry';
+export function feeDigest(id) { const f = own(FEES, id), a = adultFee(id); if (!f) return sacred(id) ? 'No entry price found' : 'No prices collected'; if (f.free) return f.rows.length ? 'Free entry, extras charged' : 'Free entry';
   if (a != null) { const x = f.rows.find(r => /foreign/i.test(r[0]) && !/saarc|student|online/i.test(r[0])); return `${inr(a)} for an Indian adult${x ? `, ${inr(x[1])} foreign` : ''}`; } return f.rows.length ? `${f.rows[0][0]}: ${inr(f.rows[0][1])}` : 'No current price found'; }
-export function costBox(p) { const f = FEES[p.id], B = sec('costbox', 'Tickets and costs', feeDigest(p.id)), add = (...x) => B.lastChild.append(...x);
+export function costBox(p) { const f = FEES[p.id], B = sec('costbox', !f && sacred(p.id) ? DARSHAN(p) ? 'Darshan and entry' : 'Entry' : 'Tickets and costs', feeDigest(p.id)), add = (...x) => B.lastChild.append(...x);
+  if (!f && sacred(p.id)) { add(h('p', { class: 'note' }, DARSHAN(p) ? 'We found no entry price for this place. Some temples offer a paid special darshan: check with the temple.' : 'We found no entry price for this place. Please check locally before you go.')); return B; }
   if (!f) { add(h('p', { class: 'note' }, 'No ticket prices were collected for this place. Many temples, ghats, beaches and town squares are free to enter, but check locally.')); return B; }
   if (f.free) add(h('p', { class: 'free' }, 'Free entry'));
   if (f.rows?.length) add(h('table', { class: 'fees' }, h('tbody', null, f.rows.map(([a, v, u]) => h('tr', null, h('th', { scope: 'row' }, a), h('td', null, v === 0 ? 'Free' : inr(v), u ? h('small', null, ' ' + u) : null))))));
@@ -150,12 +160,12 @@ export const snowsHere = p => MONTH.some((_, i) => typical(p, i + 1).kind === 's
 // one line for a planner leg: where the flight or train actually arrives
 export const hub = (id, m) => { const a = own(ACCESS, id); if (!a) return null; if (m === 'flight') return `Lands at ${a.air[0]} (${a.air[1]}), ${a.air[5]} km from the place in a straight line`; if (m === 'train') return a.rail ? `Arrives at ${a.rail[0]}${a.rail[1] && !a.rail[6] ? ` (${a.rail[1]})` : ''}, ${a.rail[4]} km from the place in a straight line` : 'No railway within 200 km of this place: choose road or air'; return null; };
 export function accessBox(p) { const a = ACCESS[p.id]; if (!a) return null; const air = (x, t) => h('li', null, icon(ICON.plane), h('div', null, h('b', null, `${x[0]} (${x[1]})`), h('span', null, `${t}${x[2] ? ', ' + x[2] : ''}. ${x[5]} km in a straight line, ${byRoad(p, x[5])}.`))), rail = (x, t) => h('li', null, icon(ICON.train), h('div', null, h('b', null, `${x[0]}${x[1] && !x[6] ? ` (${x[1]})` : ''}`), h('span', null, `${t}. ${x[4]} km in a straight line, ${byRoad(p, x[4])}.`)));
-  return sec('accessbox', 'Getting there', `${a.air[0]} ${a.air[5]} km${a.rail ? `, ${a.rail[0]} station ${a.rail[4]} km` : ', no railway nearby'}`, h('ul', { class: 'ways' }, air(a.air, 'Nearest airport with scheduled flights'), a.air2 && air(a.air2, 'Nearest big airport (check which flights it has)'), h('li', { class: 'wnote' }, 'Check which airlines fly to an airport before you book.'), a.rail ? rail(a.rail, a.rail[6] ? 'Nearest station, added by hand because it opened after the station list was made' : 'Main railway station nearby') : h('li', null, icon(ICON.train), h('div', null, h('b', null, 'No railway within 200 km'), h('span', null, 'Reach it by air or sea.'))), a.rail2 && rail(a.rail2, 'Nearest major station')),
+  return sec('accessbox', 'Getting there', a.rail ? `${a.rail[0]} station ${a.rail[4]} km, ${a.air[0]} ${a.air[5]} km` : `${a.air[0]} ${a.air[5]} km, no railway nearby`, h('ul', { class: 'ways' }, a.rail ? rail(a.rail, a.rail[6] ? 'Nearest station, added by hand because it opened after the station list was made' : 'Main railway station nearby') : h('li', null, icon(ICON.train), h('div', null, h('b', null, 'No railway within 200 km'), h('span', null, 'Reach it by air or sea.'))), a.rail2 && rail(a.rail2, 'Nearest major station'), air(a.air, 'Nearest airport with scheduled flights'), a.air2 && air(a.air2, 'Nearest big airport (check which flights it has)'), h('li', { class: 'wnote' }, 'Check which airlines fly to an airport before you book.')),
     h('div', { class: 'links' }, link(`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`, 'Directions on Google Maps')),
     h('p', { class: 'note' }, 'Road figures are straight-line distance with an allowance for bends, more in the hills. Airports: ', link(ACCESS_SOURCE.air[1], ACCESS_SOURCE.air[0]), '. Stations: ', link(ACCESS_SOURCE.rail[1], 'DataMeet railway data'), ' from 2016, so newer lines may be missing.')); }
 
 // ---- good to know ----
-const CAT_TIP = { temple: ['Shoes come off at the entrance, and bare feet meet hot or wet stone.', 'Ask before photographing shrines or people at prayer. Many inner halls ban cameras and phones.'], monument: ['Tripods need permission at protected monuments.'], wild: ['Safaris run in fixed morning and afternoon slots and seats sell out. Book ahead.', 'Stay in the vehicle and keep your voice down.'], beach: ['Swim only where there are lifeguards and flags. Currents are strong on many beaches, most of all from June to September.'], mountain: ['Roads here can close after heavy rain or snow. Keep a spare day in your plan.'], water: ['Ask for a life jacket on every boat.'], desert: ['Carry more water than you think you need. Winter nights turn cold quickly.'], city: ['Early morning is cooler and far less crowded.'] };
+const CAT_TIP = { temple: ['Please remove your shoes at the entrance. The stone underfoot can be hot or wet.', 'Please ask before photographing shrines or people at prayer. Cameras and phones are not allowed in many inner halls.'], monument: ['Tripods need permission at protected monuments.'], wild: ['Safaris run in fixed morning and afternoon slots and seats sell out. Book ahead.', 'Stay in the vehicle and keep your voice down.'], beach: ['Swim only where there are lifeguards and flags. Currents are strong on many beaches, most of all from June to September.'], mountain: ['Roads here can close after heavy rain or snow. Keep a spare day in your plan.'], water: ['Ask for a life jacket on every boat.'], desert: ['Carry more water than you think you need. Winter nights turn cold quickly.'], city: ['Early morning is cooler and far less crowded.'] };
 export function knowBox(p) { const c = clim(p.id), t = [...(CAT_TIP[p.cat] || [])], R = rulesFor(p.id);
   if (c?.alt >= 2500) t.unshift(`At ${num(c.alt)} m, altitude sickness is possible. Rest on the first day, drink water, and go no higher if you get a headache or feel sick.`);
   if (c) { const w = c.rain.map((r, i) => [r, i]).filter(x => x[0] >= 150).map(x => x[1]); if (w.length) t.push(`Wettest months: ${w.map(i => MON[i]).join(', ')}. Expect delays and some closed roads or trails then.`); }

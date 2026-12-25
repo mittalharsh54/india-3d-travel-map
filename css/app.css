@@ -288,3 +288,5 @@ body:not([data-sheet=tall]) #card>.ctop,body:not([data-sheet=tall]) #card>h2,bod
 body:not([data-sheet=tall]) #card>.hero{order:1;margin-top:8px}   /* the place and how busy it is come first, the photo follows them */
 body:not([data-sheet=peek]):has(#explore:not([hidden]) #card:not([hidden])) #areabtn{display:none}
 }
+/* tips for families: calm, never a warning */
+.sign.soft{background:var(--soft);color:var(--ink)}.tag.kfam{background:var(--soft);color:var(--ink)}

@@ -296,8 +296,8 @@ function chhatri(k, p, g, mode) {
       ...g.stops([g.at(-sd * .5, zP + 9, 0, cz, y + hp * .8), g.at(-sd * 1.2, cz + td / 2 - 1.6, 0, cz, y + hp), [r * .45, cz + r * .5, -r, y + 1.5, cz - r], g.at(px + sd * (pwd / 2 + 1.5), pz + pd / 2 + 1.5, 0, cz, y + hp * .7)], g.at(-sd * .9, zP + 15, 0, cz, y + hp * .75)),
       see: g.tell([plain ? 'The pavilions' : 'The cenotaphs', ['The platform', plain ? 'A memorial pavilion of this kind is usually open on all sides: a dome carried on pillars above a raised platform. The word for it, chhatri, means umbrella.'
           : 'Royal cenotaphs of this region are usually open pavilions: a dome carried on pillars above a raised platform. The word for them, chhatri, means umbrella.'],
-        ['Under the dome', plain ? 'A pavilion like this is usually a memorial and not a grave: it marks a place, and stands empty but for a plain stone. The stone is drawn blank, because this map does not know what the real one carries.'
-          : 'A cenotaph is a memorial, not a grave. Pavilions like this were usually raised where a ruler had been cremated, and they stand empty but for a plain stone.'],
+        ['Under the dome', plain ? 'A pavilion like this is usually a memorial and not a grave: it marks a place, with a single plain stone under its dome. The stone is drawn blank, because this map does not know what the real one carries.'
+          : 'A cenotaph is a memorial, not a grave. Pavilions like this were usually raised where a ruler had been cremated, with a single plain stone under the dome.'],
         [bare ? 'The open ground' : 'The tank', plain || bare ? 'Pavilions like this often stand in a group, and often beside a tank or a river.' : 'Such cenotaphs often stand in a group beside a tank or a river, with a new one added for each generation of a ruling family.']])
     };
   }
@@ -323,7 +323,7 @@ function chhatri(k, p, g, mode) {
   return {
     R, ground: set.ground, label: mode ? 'memorial canopy' : 'samadhi',
     ...g.stops([g.at(sd * .6, cz + rc + 4.5, 0, cz, 2.6), g.at(sd * 1.5, cz + rc - 2.6, 0, cz, 2.4), g.at(-sd * (ps / 2 + 2.3), cz + .8, 0, cz, 1.4), g.at(hx + sd * 3, hz + .2, 0, cz, 2.6)], g.at(0, zS - 4, 0, cz, 2.8)),
-    see: g.tell(['The way in', ['The court', plain ? 'A memorial of this kind is usually a low platform under a small domed canopy, shaded by old trees. Where the dead are cremated there is no grave to mark, so a platform like this is raised at a place linked with the person instead.'
+    see: g.tell(['The way in', ['The court', plain ? 'A memorial of this kind is usually a low platform under a small domed canopy, shaded by old trees. When a person is cremated there is no grave, so a platform like this honours them at a place linked with their life.'
         : 'A samadhi marks the place where a revered person was cremated or laid to rest. It is usually a low platform, often under a small canopy and shaded by old trees.'],
       ['The platform', plain ? 'Visitors usually walk round such a platform, and flowers are often left on it. The stone is drawn plain: this map does not know what the real one carries, or whose memorial this is beyond its name.'
         : 'Visitors usually take off their shoes before they come close, walk round the platform and leave flowers. The stone is drawn plain: this map does not know what the real one carries.'],
@@ -554,7 +554,7 @@ function stones(k, p, g, force) {
       // upright slabs under a great capstone
       dolmen(x, z, f) { const h = 2.1 * f, w = 2.6 * f, d = 2.9 * f; for (const q of [-1, 1]) K.frust(x + q * w / 2, -.1, z, .36 * f, d, .3 * f, d * .9, h + .1, q > 0 ? late : dk(late, .1), 0, q * -.12, 0); K.frust(x, -.1, z - d / 2, w + .3, .34 * f, w, .3 * f, h * .95, dk(late, .1), 0, 0, .1).box(x, 0, z, w - .3, .1, d - .3, dk(late, .3));
         K.hexa([[x - w * .75, h, z + d * .7], [x + w * .72, h + .1, z + d * .66], [x + w * .66, h + .1, z - d * .7], [x - w * .7, h, z - d * .62]], [[x - w * .6, h + .5 * f, z + d * .6], [x + w * .62, h + .46 * f, z + d * .56], [x + w * .55, h + .55 * f, z - d * .6], [x - w * .6, h + .6 * f, z - d * .52]], weather(late, .1)); k.block(x, z, w + .6, d + .2, 0, h + .6); g.keep(x, z, 2 + 2 * f);
-        g.keep(x - sd * 1.4 * f, z + d / 2 + 4.2, 2.6); return [g.at(x - sd * 1.4 * f, z + d / 2 + 4.2, x, z, 1.1 * f), ['The dolmen', 'A dolmen is a chamber of upright slabs roofed with one great capstone. Chambers like this usually marked a burial, and bones and pots were often put in through a hole cut in one slab.']]; },
+        g.keep(x - sd * 1.4 * f, z + d / 2 + 4.2, 2.6); return [g.at(x - sd * 1.4 * f, z + d / 2 + 4.2, x, z, 1.1 * f), ['The dolmen', 'A dolmen is a chamber of upright slabs roofed with one great capstone. Chambers like this usually marked a burial, and the bones of the dead and pots were often laid inside through a hole cut in one slab.']]; },
       // a ring of boulders round a low cairn
       circle(x, z, rc) { for (let i = 0, n = Math.round(rc * 1.7); i < n; i++) { const a = (i + g.rg(-.2, .2)) / n * TAU, px = x + Math.cos(a) * rc, pz = z + Math.sin(a) * rc, w = g.rg(1, 1.8); rough(K, g, px, -.1, pz, w, g.rg(.9, 2.2), w * g.rg(.6, .9), i % 3 ? C : B, g.rg(-.2, .2), g.rg(-.2, .2)); k.block(px, pz, w, w, 0, 1.2); }
         K.lathe(x, 0, z, [[rc * .5, 0], [rc * .34, .45], [0, .7]], dk(C, .05), 9, { flat: 1 }); rough(K, g, x + .3, .5, z, 2.2, .4, 1.6, B); k.block(x, z, rc * .7, rc * .7, 0, 1); g.keep(x, z, rc + 1.5);
@@ -814,7 +814,7 @@ function cemetery(k, p, g) {
     see: g.tell(plain ? ['The gate', ['The graves', 'A graveyard of this kind is usually a walled plot under old trees. Most of its graves are plain: a low ridge of earth or masonry, often whitewashed, sometimes with a small stone at the head.'],
         ['Among the graves', 'Nothing is written on any stone here: this map does not know what the real ones carry. Paths are usually no more than the trodden ways between the rows.'],
         dome ? ['The domed tomb', 'A small domed tomb usually marks the grave of someone specially honoured, and over the years other graves gather round it.'] : ['The platform', 'The graves of one family are often gathered on a low platform of their own, a little apart from the rest.']]
-      : ['The gate', ['The main walk', `Old burial grounds of this kind are usually crowded with monuments of brick and plaster: obelisks, urns on pillars, pyramids and small domed pavilions, most of them weathered grey.${euro ? ' In the old European cemeteries of India many of the dead were young: fevers killed quickly.' : ''}`],
+      : ['The gate', ['The main walk', `Old burial grounds of this kind usually hold many monuments of brick and plaster, set close together: obelisks, urns on pillars, pyramids and small domed pavilions, most of them weathered grey.${euro ? ' In the old European cemeteries of India many of those who rest here had come from far away.' : ''}`],
         ['Table tombs and headstones', 'The plainer graves are usually a flat slab on a low chest of masonry, or an upright headstone. All are drawn blank: this map does not know the names on the real ones.'],
         ['The domed tomb', 'The largest monuments usually stand where the walks meet or end. Old trees are left to grow among the graves, and their roots and the monsoon slowly tilt and crack the masonry.']])
   };
@@ -846,7 +846,7 @@ function grave(k, p, g, euro) {
         : 'A plain grave of this kind is usually a low ridge of masonry on a platform, open to the sky, sometimes inside a low wall or a pierced stone screen. Many old graves carry no writing at all.'],
       ['The other graves', euro ? 'A grave like this seldom lies quite alone: a few plainer slabs and headstones are usually found close by. All are drawn blank, because this map does not know what is written on the real ones.'
         : 'Where one person of note lies, family and followers were often buried close by over the years. Nothing is written on any stone here: this map does not know what the real ones carry.'],
-      ['The wall', 'A low wall and a gate usually keep cattle out of such a plot, and an old tree often gives it shade. Graves like these are mostly looked after by a local committee or by the archaeology department.']])
+      ['The wall', 'A low wall and a gate usually protect the plot, and an old tree often gives it shade. Graves like these are mostly looked after by a local committee or by the archaeology department.']])
   });
 }
 
@@ -951,7 +951,7 @@ function stele(k, p, g) {
     ...g.stops([g.at(sd * .6, zS - 3.2, 0, cz, 1.8), g.at(-sd * .8, cz + pw + 3, 0, cz, 1.6), g.at(tx - sd * 3.4, tz + 1.6, 0, cz, 1.6), g.at(hx + sd * 3.6, hz + 2.2, 0, cz, 1.6)], g.at(0, zS - 1.8, 0, cz, 2)),
     see: g.tell(['The gate', ['The platform', canopy ? 'A memorial of this kind is often an open canopy: a dome carried on pillars above a plain stone, at a place linked with the person it remembers. Flowers are often laid on the edge of the platform.'
         : 'A memorial of this kind is usually a plain stone on a low platform in a garden, at a place linked with the person or the event it remembers. Flowers are often laid on the edge of the platform.'],
-      ['The garden', 'Lawns, flower beds and old trees usually surround such a memorial, and people come as much to sit in the shade as to remember. What is cut into the real stone is not known to this map, so the stone is drawn blank.'],
+      ['The garden', 'Lawns, flower beds and old trees usually surround such a memorial, and people come both to remember and to sit in the shade. What is cut into the real stone is not known to this map, so the stone is drawn blank.'],
       ['The shelter', 'On an anniversary a memorial like this usually fills with people, flowers and speeches. On other days a shelter and a few benches are all that is needed.']])
   });
 }
@@ -1049,15 +1049,15 @@ function statue(k, p, g) {
   return whole(g, {
     R, ground: g.set.ground, label: 'statue and its square',
     ...g.stops([g.at(sd * .6, zS - 3, 0, cz, yv), g.at(sd * .9, cz + rr + 2, 0, cz, yv), g.at(sd * (pr - 2.4), cz - 2.8, 0, cz, yv), g.at(-sd * (pr - 2.2) * .72, cz - (pr - 2.2) * .72, 0, cz, yv)], g.at(0, zS - 1.6, 0, cz, yv)),
-    see: g.tell(['The gate', seated ? ['The statue', 'A large statue of the Buddha usually shows him seated, with the legs crossed and the hands in the lap or touching the earth. It is drawn here in the simplest outline, without a face.']
+    see: g.tell(['The gate', seated ? ['The statue', 'A large statue of the Buddha usually shows him seated, with the legs crossed and the hands in the lap or touching the earth. It is shown here in a simple outline, and the details of the face are not drawn.']
         : animal ? ['The statue', 'The open data for this sight speaks of the figure of an animal. Animal figures are not drawn in these models, so a plain block stands on the pedestal in its place.']
-        : sacred ? ['The statue', 'A large statue of a deity, a saint or a teacher is usually raised by a temple, a monastery or a trust, and set high so that it is seen from far away. It is drawn here as a plain figure without a face: this map does not copy sacred images.']
-        : bust ? ['The bust', 'A bust shows only the head and shoulders of a person. Public busts of this kind usually stand on a pillar at about the height of the eye, often under a small canopy. This one is drawn without a face: it is nobody\'s likeness.']
-        : ['The statue', `A public statue of this kind usually stands on a pedestal in the middle of a round or square open place, so that it is seen from every road that meets there. ${group > 1 ? 'The figures are' : 'The figure is'} drawn without a face: ${group > 1 ? 'they are' : 'it is'} nobody's likeness.`],
+        : sacred ? ['The statue', 'A large statue of a deity, a saint or a teacher is usually raised by a temple, a monastery or a trust, and set high so that it is seen from far away. It is shown here as a simple figure, and the details of the face are not drawn: this map does not copy sacred images.']
+        : bust ? ['The bust', 'A bust shows only the head and shoulders of a person. Public busts of this kind usually stand on a pillar at about the height of the eye, often under a small canopy. The details of the face are not drawn on this one: it is not meant as a likeness of any person.']
+        : ['The statue', `A public statue of this kind usually stands on a pedestal in the middle of a round or square open place, so that it is seen from every road that meets there. ${group > 1 ? 'The figures are' : 'The figure is'} drawn without the details of the face: ${group > 1 ? 'they are' : 'it is'} not meant as a likeness of any person.`],
       seated ? ['The base', 'Such a statue is often set on a lotus base on a terrace, so that it can be seen from far away. People usually walk round it with their right side towards it.']
         : sacred ? ['The base', 'People often walk round the foot of such a statue, and flowers or lamps are usually left there. The panels on the base are drawn blank.']
         : ['The pedestal', 'The pedestal usually carries panels with a name, dates and a few lines of praise. They are drawn blank here: this map does not know what the real ones say.'],
-      ['The paved place', sacred || seated ? 'A paved place, a low rail and a ring of lamps usually surround such a statue, and it is often lit after dark. On festival days it is usually crowded.' : 'Flower beds, a low rail and a ring of lamps usually surround such a statue. On anniversaries garlands are often hung on it.']])
+      ['The paved place', sacred || seated ? 'A paved place, a low rail and a ring of lamps usually surround such a statue, and it is often lit after dark. On festival days many people usually gather here.' : 'Flower beds, a low rail and a ring of lamps usually surround such a statue. On anniversaries garlands are often hung on it.']])
   });
 }
 
@@ -1092,7 +1092,7 @@ function relic(k, p, g, what, old) {
     R, ground: set.ground, label: what === 'buddha' ? 'old image of the Buddha' : animal ? 'old stone figure' : old ? 'old stone image' : 'stone image',
     // the stops keep clear of the tree in the back corner: the walk engine takes out a tree that stands near a stop or in the line of its view
     ...g.stops([g.at(-sd * 1.6, zS - 1.6, 0, cz, 1.3), g.at(sd * .9, cz + 4, 0, cz, 1.3), g.at(-sd * (GW - 2.4), cz + 3, sd * 2.5, cz - 1.5, 1.5), g.at(-sd * (GW - 2.2), zN + 2.4, sd * 1.5, cz + 2, 1.2)], g.at(0, zS + 5.5, 0, cz, 1.4)),
-    see: g.tell(['The gate', what === 'buddha' ? ['The image', 'An old image of the Buddha usually shows him seated, with the legs crossed and the hands in the lap or touching the earth. It is drawn here in the simplest outline, without a face.']
+    see: g.tell(['The gate', what === 'buddha' ? ['The image', 'An old image of the Buddha usually shows him seated, with the legs crossed and the hands in the lap or touching the earth. It is shown here in a simple outline, and the details of the face are not drawn.']
         : animal ? ['The stone', 'The open data for this sight speaks of the figure of an animal. Animal figures are not drawn in these models, so a plain block of stone stands in its place. Old stone figures of this kind usually stand on a low base in the open.']
         : ['The stone', `The open data for this sight speaks of a statue or an image. This map does not copy sacred or ancient images, so a plain uncarved stone stands in its place. ${old ? 'Old images' : 'Images'} of this kind usually stand on a low base, in the open or under a simple roof.`],
       tree ? ['The tree', `${thing[0].toUpperCase() + thing.slice(1)} of this kind often stand beside a large tree, where a platform is built round the trunk for people to sit in the shade.${offer ? ' Flowers and lamps are often left before them.' : ''}`]

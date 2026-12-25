@@ -5490,6 +5490,951 @@
    "a": "St. Sebastian's Church,",
    "b": "St. Sebastian's Church",
    "why": "stray punctuation at the end of the name"
+  },
+  {
+   "k": "649632|Dharavi|19.044|72.8564",
+   "f": "desc",
+   "a": "The Dharavi slum is a breathtaking, overwhelming experience at the heart of this part of Mumbai, with a massive recycling industry, ultra-dense housing, and both poverty and wealth existing in close…",
+   "b": "At the heart of this part of Mumbai, with a massive recycling industry.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "3154|Gyanvapi Mosque|25.3113|83.0104",
+   "f": "desc",
+   "a": "A rather controversial mosque built during the rule of Mughal Emperor Aurangzeb. It is believed among the Hindus that the Gyanvapi Mosque is the original site of Kashi Vishwanath Temple. Photography…",
+   "b": "A mosque built during the rule of Mughal Emperor Aurangzeb. It is believed among the Hindus that the Gyanvapi Mosque is the original site of Kashi Vishwanath Temple. Photography…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "2502406|Virupaksha Temple|15.335|76.4601",
+   "f": "desc",
+   "a": "Contrary to most other temples, this one is still a sacred place, so you will have to deposit your shoes in the shoe area left of the big entrance gate (putting them in your bag is not accepted if…",
+   "b": "This one is still a sacred place, so you will have to deposit your shoes in the shoe area left of the big entrance gate (putting them in your bag is not accepted if…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "3630417|Manikarnika Ghat|25.3109|83.0141",
+   "f": "desc",
+   "a": "The main cremation ghat; a must-see, but remain quiet and avoid taking photographs (scams are plentiful here). There's a 74 m temple on the ghat called Ratneshwar Temple…",
+   "b": "The main cremation ghat; remain quiet and avoid taking photographs. There's a 74 m temple on the ghat called Ratneshwar Temple…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "2090440|Shanti Stupa|34.1737|77.5747",
+   "f": "desc",
+   "a": "Built by a Japanese Buddhist group. This modern stupa is somewhat kitschy, but still worth a visit.",
+   "b": "Built by a Japanese Buddhist group.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "24906782|Kaal Bhairav Temple|25.3177|82.9739",
+   "f": "desc",
+   "a": "It is the temple for Kaal Bhairav - a dreadful form of Lord Shiva symbolising death. It is a tradition to buy black threads (costs about ₹15 per 50 threads as of Sep 2009), keep it in the shrine and…",
+   "b": "It is the temple for Kaal Bhairav - a form of Lord Shiva symbolising death. It is a tradition to buy black threads (costs about ₹15 per 50 threads as of Sep 2009), keep it in the shrine and…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "4901758|Bhima Kali Temple|31.51|77.795",
+   "f": "desc",
+   "a": "This 800-year-old temple is the centre of the village, and it's possible to stay in the temple guesthouse. At one point in time, human sacrifices took place here, though thankfully, no longer.",
+   "b": "This 800-year-old temple is the centre of the village, and it's possible to stay in the temple guesthouse.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "14216088|Fullara|23.8168|87.8112",
+   "f": "desc",
+   "a": "One of the 51 Shakti Pithas. According to mythology, when Lord Shiva danced around with Goddess Shakti's dead body cutting it to pieces, the lip fell at Fullara, Labhpur. The old temple has been…",
+   "b": "One of the 51 Shakti Pithas. The old temple has been…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "15233093|Kalyaneshwari Temple|23.7773|86.829",
+   "f": "desc",
+   "a": "A 500-year-old centre of Shakti worship. Legend has it that human sacrifices were offered at Kalyaneshwari in the remote past. The temple of Goddess Kalyaneshwari is believed to fulfill the wishes of…",
+   "b": "A 500-year-old centre of Shakti worship. The temple of Goddess Kalyaneshwari is believed to fulfill the wishes of…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "7288686|Ramachandi Temple|19.8545|86.0593",
+   "f": "desc",
+   "a": "Ramachandi is popularly believed the presiding deity of Konark. From the architectural point of view, the temple of Ramachandi is not important but from the religious point of view, it is one of the…",
+   "b": "Ramachandi is popularly believed the presiding deity of Konark. From the religious point of view, it is one of the…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "117430196|Shri Jagannath Temple|21.6242|87.5104",
+   "f": "desc",
+   "a": "The newly-built temple in New Digha, built in 2022-2025 to rival the Jagannath Dham in Puri. Like the Puri temple, this temple is also built in the Kalinga architecture, with a blend of the Nagara…",
+   "b": "The newly-built temple in New Digha, built in 2022-2025. Like the Puri temple, this temple is also built in the Kalinga architecture, with a blend of the Nagara…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "7433162|Schwartz Church|10.7857|79.1313",
+   "f": "desc",
+   "a": "This church was constructed by Rev. Schwartz more than 200 years ago. Though there is nothing much great about the artistic work, the church is still operational under the CSI Trichy-Tanjore Diocese…",
+   "b": "This church was constructed by Rev. Schwartz more than 200 years ago. The church is still operational under the CSI Trichy-Tanjore Diocese…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "136499525|Gurudwara Patthar Sahib|34.1916|77.3758",
+   "f": "desc",
+   "a": "This Gurudwara houses a rock with the imprint of a Sikh that supposedly prayed here and was supposed to be crushed by the rock, but miraculously survived.",
+   "b": "This Gurudwara houses a rock with the imprint of a Sikh that prayed here.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "22811445|Swargadwar|19.7931|85.8173",
+   "f": "desc",
+   "a": "Literally, \"the gateway to heaven\", Swargadwar is the site of the cremation of almost all famous Odia people. There are good hotels and restaurants near the crematorium.",
+   "b": "Literally, \"the gateway to heaven\", Swargadwar is the site of the cremation of almost all famous Odia people.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Adyapeath Temple|22.6603|88.3633",
+   "f": "desc",
+   "a": "A three-pinnacled temple dedicated to goddess Adya, and the centre of a major religious controversy. It is said that Annada Thakur received a divine command that goddess Adya was buried under the…",
+   "b": "A three-pinnacled temple dedicated to goddess Adya. It is said that Annada Thakur received a divine command that goddess Adya was buried under the…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Balajipuram Temple|21.92|77.9",
+   "f": "desc",
+   "a": "It has the dummy of most popular tourist place of India like Vaishno Devi, artificial lakes. And it has chipkali mandir(Lizard Temple). There are many hotspots and still under construction for more…",
+   "b": "It has chipkali mandir(Lizard Temple).",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Gadkalika|23.2083|75.7703",
+   "f": "desc",
+   "a": "Situated about 2 miles from the city of Ujjain, the deity in this temple is believed to have been worshipped by Kalidasa. The legend goes that he was an idiot and it is by his devotion to the goddess…",
+   "b": "Situated about 2 miles from the city of Ujjain, the deity in this temple is believed to have been worshipped by Kalidasa.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|International Society for Krishna Consciousness Temple|23.0286|72.5067",
+   "f": "desc",
+   "a": "This Hindu temple depicts Krishna, and his lover, Radha, who is regarded as the personification of love.",
+   "b": "This Hindu temple depicts Krishna, and Radha, who is regarded as the personification of love.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Karma Dupgyud Choeling|34.0964|77.6018",
+   "f": "desc",
+   "a": "Monastery in the Karma Kagyu tradition. Not much to see here, unless you are interested in Buddhism, but it is opposite the street of one of the Dalai Lama residences.",
+   "b": "Monastery in the Karma Kagyu tradition. It is opposite the street of one of the Dalai Lama residences.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Kaviyoor Rock Temple|9.27|76.78",
+   "f": "desc",
+   "a": "The only surviving ancient cave temples in Kerala, built in ancient Tamil Pallava style, which is more of cultural interest than religious purpose. The temple is dedicated to Lord Hanuman…",
+   "b": "The only surviving ancient cave temples in Kerala, built in ancient Tamil Pallava style. The temple is dedicated to Lord Hanuman…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Shahinshah Wali Dargah|18.9833|75.7667",
+   "f": "desc",
+   "a": "A tomb of an important Muslim personality. She is always visited by believers. The Daragh is not particularly interesting architecturally, but exudes a nice atmosphere. It can be reached by walking…",
+   "b": "A tomb of an important Muslim personality. She is always visited by believers. The Daragh exudes a nice atmosphere. It can be reached by walking…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Tibetan Buddhist temple|31.539|78.251",
+   "f": "desc",
+   "a": "A small nondescript gompa in the middle of the village. Great views of Kinnaur Kailash.",
+   "b": "A small gompa in the middle of the village. Great views of Kinnaur Kailash.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Tower of Silence|18.9605|72.8063",
+   "f": "desc",
+   "a": "This is where the Parsis practice their famous burial custom of leaving bodies out in the open to be devoured by vultures. However, as the name hints, the site is within a tower where non-Parsis are…",
+   "b": "The site is within a tower where non-Parsis are…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Varaha Temple|26.4898|74.5511",
+   "f": "desc",
+   "a": "The oldest temple in Pushkar. Dedicated to Lord Vishnu. Not well maintained, but impressive due to its age and spiritual importance.",
+   "b": "The oldest temple in Pushkar. Dedicated to Lord Vishnu. Impressive due to its age and spiritual importance.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "126318444|Matha Kuar Shrine|26.7376|83.888",
+   "f": "desc",
+   "a": "Matha Kuar Shrine is the place of Buddha's last sermon. After having a meal of pork (some say mushroom) in a nearby place (present-day Fazilnagar) Buddha fell severely ill. The meal was provided by a…",
+   "b": "Matha Kuar Shrine is the place of Buddha's last sermon.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Tapovan|20.0007|73.8121",
+   "f": "desc",
+   "a": "Tapobhumi, Shurpanakha's nose fell here, Tasty Guavas, try them out. Once upon a time, it was a part of the sacred Dandakaranya forest. Tapovan is a picturesque place, also contains a close…",
+   "b": "Tapobhumi, Shurpanakha's nose fell here. Once upon a time, it was a part of the sacred Dandakaranya forest. Tapovan is a picturesque place, also contains a close…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "535970|Adya Kali Temple|22.5203|88.3421",
+   "f": "desc",
+   "a": "Houses Kolkata's patron deity. According to the legend, when Lord Shiva’s wife Parvati’s body was cut up, one of her fingers fell here. Rebuilt in 1809, this is one of the 51 shakti pithas.",
+   "b": "Houses Kolkata's patron deity. Rebuilt in 1809, this is one of the 51 shakti pithas.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "357320|Adina Masjid|25.1525|88.1645",
+   "f": "desc",
+   "a": "Built in 1369 by Sultan Sikander Shah and during that time it was the largest mosque in India. The entrance is through an insignificant door. The roof had 306 domes but…",
+   "b": "Built in 1369 by Sultan Sikander Shah and during that time it was the largest mosque in India. The roof had 306 domes but…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "5520712|Gandhi Memorial Museum|9.9299|78.1386",
+   "f": "desc",
+   "a": "This museum houses Gandhi's bloodstained dhoti and little else by way of artifacts. Those interested in the freedom struggle, though, will be interested in the extensive library housed here. The…",
+   "b": "This museum houses Gandhi's bloodstained dhoti. Those interested in the freedom struggle, though, will be interested in the extensive library housed here. The…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "6125155|Jakhoo Temple|31.1011|77.1843",
+   "f": "desc",
+   "a": "A temple and the world's largest Hanuman statue. According to the epic Ramayana, the monkey god Hanuman rested here during his journey to the Himalayan mountains.",
+   "b": "A temple and the world's largest Hanuman statue. According to the epic Ramayana, Hanuman rested here during his journey to the Himalayan mountains.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "6875570|Mishkal Mosque|11.2477|75.7868",
+   "f": "desc",
+   "a": "600-year-old structure. Beautiful pond surrounded by several old buildings. The mosque is very photogenic only when you look from the other side of the pond. This four level mosque is built mostly of…",
+   "b": "600-year-old structure. Beautiful pond surrounded by several old buildings. The mosque is very photogenic when you look from the other side of the pond. This four level mosque is built mostly of…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "6507707|Rameshwar Temple|20.2535|85.8359",
+   "f": "desc",
+   "a": "Named after Lord Rama of the great Indian epic of Mahabharata the temple like most of the temples in Bhubaneswar is dedicated to Lord Shiva. According to the legend during the return journey from…",
+   "b": "Named after Lord Rama the temple like most of the temples in Bhubaneswar is dedicated to Lord Shiva. According to the legend during the return journey from…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "124054045|Sunehri Bagh Masjid|28.6103|77.2119",
+   "f": "desc",
+   "a": "A Mughal-era mosque in New Delhi, predating the British-built capital. It has been on the headlines of Delhi in 2023 for a proposal to demolish it by the New Delhi Municipal Council (NDMC).",
+   "b": "A Mughal-era mosque in New Delhi, predating the British-built capital.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "10951668|Samayapuram Amman Temple|10.9185|78.7389",
+   "f": "desc",
+   "a": "People walk in from the surrounding districts to offer their prayers. Popular with the masses. Can be crowded on Fridays.",
+   "b": "People walk in from the surrounding districts to offer their prayers. Can be crowded on Fridays.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Woriyur with Vekkaliamman Temple|10.7905|78.7047",
+   "f": "desc",
+   "a": "Popular with the masses. Can be crowded on Fridays.",
+   "b": "Can be crowded on Fridays.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "4699905|Ajmer Jain temple|26.45|74.64",
+   "f": "desc",
+   "a": "This Jain temple built in the 19th century on the way to Ana Sagar is quite beautiful from the outside, it has a gold model of the city of Ayodhya, the birthplace of Hindu lord Ram, but usual temple…",
+   "b": "This Jain temple built in the 19th century on the way to Ana Sagar is quite beautiful from the outside, it has a gold model of the city of Ayodhya, the birthplace of Hindu lord Ram.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "5172206|Coronation Bridge|26.9028|88.4731",
+   "f": "desc",
+   "a": "You can see the turbulent Teesta roaring below. Near the bridge is a temple of Kali, the goddess of destruction, considered very holy. There are two tiger statues at one entrance of the bridge.",
+   "b": "You can see the turbulent Teesta roaring below. Near the bridge is a temple of Kali, considered very holy. There are two tiger statues at one entrance of the bridge.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "6122164|Jagannath Temple, Baripada|21.9292|86.7233",
+   "f": "desc",
+   "a": "The famous Jagannath Temple Rathyatra in Baripada is considered to be second best after that of Puri.",
+   "b": "The famous Jagannath Temple Rathyatra in Baripada.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "24939672|Namakkal Anjaneyar Temple|11.2222|78.1625",
+   "f": "desc",
+   "a": "A temple dedicated to the Hindu got Hanuman built in the classical Tamil architectural style.",
+   "b": "A temple dedicated to Hanuman built in the classical Tamil architectural style.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "61985972|Jalpesh temple|26.5256|88.8668",
+   "f": "desc",
+   "a": "The massive 126 feet high and 120 feet wide Shiva temple, built in the 9th century, was actually destroyed and rebuilt many times. It looks like a mosque because it was designed by a Muslim…",
+   "b": "The massive 126 feet high and 120 feet wide Shiva temple, built in the 9th century, was actually destroyed and rebuilt many times.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "101314175|Jogulamba Temple|15.8773|78.1344",
+   "f": "desc",
+   "a": "This is a very famous and is one of the Ashtadasha Peethams (18 abodes of Mother). The temple was completely demolished during Muslim invasions and has been reconstructed.",
+   "b": "This is a very famous and is one of the Ashtadasha Peethams (18 abodes of Mother). The temple was completely demolished and has been reconstructed.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "6504454|Lokanatha Temple|19.8035|85.8012",
+   "f": "desc",
+   "a": "Dedicated to Lord Shiva, is said to be the place where Lord Shiva hid himself from Shani, under a pond. The Shivalinga here is partially submerged and the pond is teeming with fish. Priests here tend…",
+   "b": "Dedicated to Lord Shiva, is said to be the place where Lord Shiva hid himself from Shani, under a pond. The Shivalinga here is partially submerged and the pond is teeming with fish.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "17058919|Mankameshwar Temple|27.1837|78.0175",
+   "f": "desc",
+   "a": "Listen to the aarti as some claim it purifies your soul. It is the most visited temple by locals, and during festive seasons, it's so crowded, disrupting the traffic in the nearby areas.",
+   "b": "Listen to the aarti. It is the most visited temple by locals, and during festive seasons, it's so crowded.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "48731488|Paravur Synagogue|10.152|76.2214",
+   "f": "desc",
+   "a": "Constructed in 1616 by the Malabari Jewish community (Black Jews), it stands on Jew Street over the ruins of a much older structure believed to date back to 1164 or earlier. Today, the building no…",
+   "b": "Constructed in 1616 by the Malabari Jewish community, it stands on Jew Street over the ruins of a much older structure believed to date back to 1164 or earlier. Today, the building no…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "4521832|Shey Palace and Monastery|34.0758|77.6353",
+   "f": "desc",
+   "a": "Shey was once the ancient capital of Ladakh and is now just a rural village. The village is surrounded by spectacular mountains, a breathtaking view by day, and a great place to experience Ladakh. A…",
+   "b": "Shey was once the ancient capital of Ladakh and is now a rural village. The village is surrounded by spectacular mountains, a breathtaking view by day, and a great place to experience Ladakh. A…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "26258396|Kota Gullu|18.3172|79.8764",
+   "f": "desc",
+   "a": "A group of 12th-century temples, constructed by King Ganapatideva of the Kakatiya dynasty, now in shambles. The reason behind the damage is uncertain, either through the attacks from the Muslim…",
+   "b": "A group of 12th-century temples, constructed by King Ganapatideva of the Kakatiya dynasty.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "106462775|Samleswari Temple|21.474|83.959",
+   "f": "desc",
+   "a": "Erected by the Chauhans in the mid-16th century. Samaleswari Temple is dedicated to the goddess known as 'Maa', also known among the natives as samalei maa, meaning Mother Samaleswari. She is the…",
+   "b": "Erected by the Chauhans in the mid-16th century. Samaleswari Temple is dedicated to the goddess known as 'Maa', also known as samalei maa, meaning Mother Samaleswari. She is the…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "5939659|Humayun Masjid|27.1825|78.0394",
+   "f": "desc",
+   "a": "A former mosque in northern Agra, partly in shambles. As per one inscription, it was built in 937 AH (1530-31) during the rule of Humayun, although some claim that it was actually built in 1565 by…",
+   "b": "A former mosque in northern Agra. As per one inscription, it was built in 937 AH (1530-31) during the rule of Humayun, although some claim that it was actually built in 1565 by…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "134501175|St. Joseph's Cathedral|26.8502|80.9427",
+   "f": "desc",
+   "a": "A massive church and school. Lot of celebrations take place around Christmas time and is packed.",
+   "b": "A massive church and school. Lot of celebrations take place around Christmas time.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "4742015|Ambuthirtha|13.7922|75.1767",
+   "f": "desc",
+   "a": "This mountain is the start of the river Sharavathi and has a famous temple on the top. According to myth, the god Rama used his bow and arrow (Ambu) to shoot the ground, in order to quenche his wife…",
+   "b": "This mountain is the start of the river Sharavathi and has a famous temple on the top.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "59601028|Central Sikh Museum|31.6206|74.8772",
+   "f": "desc",
+   "a": "Devoted to large gallery of paintings, mostly showing the gruesome ways countless Sikhs have been martyred, and various items from the gurus.",
+   "b": "Devoted to large gallery of paintings, mostly showing the ways countless Sikhs have been martyred, and various items from the gurus.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "56947753|Chamunda Devi Temple|32.5529|76.1293",
+   "f": "desc",
+   "a": "This temple is dedicated to the goddess Chamunda in her terrific form. This temple is of a later class and is made in hill type architecture.",
+   "b": "This temple is dedicated to the goddess Chamunda. This temple is made in hill type architecture.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "101542475|Jagai Madhai Uddhar Temple|23.4082|88.3719",
+   "f": "desc",
+   "a": "It is a famous temple highlighting the incident of Jagai and Madhai. It represented the fact of Jagai-Madhai, the two brothers of Brahmin family who turned into disrespectful individuals due to bad…",
+   "b": "It is a famous temple highlighting the incident of Jagai and Madhai.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "29916985|Nabodebalaya|22.5749|88.373",
+   "f": "desc",
+   "a": "Literally a \"new abode of god\", it consists of a prayer building and a cemetery of the Brahmo sect of Hinduism. Although dead bodies are usually cremated in mainstream Hindu traditions, they are…",
+   "b": "Literally a \"new abode of god\", it consists of a prayer building and a cemetery of the Brahmo sect of Hinduism.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Ambaji temple on Gabbar hill|24.3383|72.8263",
+   "f": "desc",
+   "a": "An eternal flame in a small shrine on top of the Gabbar hill is visited by pilgrims. The place is considered as the original place where the heart of goddess Amba fell, according to mythical story…",
+   "b": "An eternal flame in a small shrine on top of the Gabbar hill is visited by pilgrims. The place is considered as the original place where the heart of goddess Amba fell.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "116259649|Bhagsu Temple Swimming Pool|32.244|76.3346",
+   "f": "desc",
+   "a": "Go swimming in Bhagsu's very own swimming pool. Especially with hot weather a great relief from the all so touristy other things to do in this region. The water is the same as from the waterfall, and…",
+   "b": "Go swimming in Bhagsu's very own swimming pool. The water is the same as from the waterfall, and…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "28172802|Kere Thonnur|12.5572|76.6431",
+   "f": "desc",
+   "a": "Twin Lakes, Many hillocks, paddy fields, coconut plantations, cute temples",
+   "b": "Twin Lakes, Many hillocks, paddy fields, coconut plantations, temples",
+   "why": "respectful wording"
+  },
+  {
+   "k": "15268483|Prathyangira Devi Temple|12.898|80.2355",
+   "f": "desc",
+   "a": "A magnificent temple built for Goddess Prathyangira, in her incarnation of Shri Maha Prathyangira Devi. She is considered to be a powerful repellent of the influences generated by witchcraft, and is…",
+   "b": "A magnificent temple built for Goddess Prathyangira, in her incarnation of Shri Maha Prathyangira Devi.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Ambadevi Temple|20.9333|77.75",
+   "f": "desc",
+   "a": "This temple is in the heart of Amravati city. It is believed that Shri Krishna abducted Rukmini from this temple, and married her. Goddess Amba attracts devotees from different parts of Vidarbha.",
+   "b": "This temple is in the heart of Amravati city. Goddess Amba attracts devotees from different parts of Vidarbha.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Bada Ganpati|22.7202|75.8414",
+   "f": "desc",
+   "a": "Better known for its size than antiquity, this temple houses perhaps the largest Ganesh idol in the world measuring 25 feet from crown to foot. Created as a result of the dream of an Avantika…",
+   "b": "This temple houses perhaps the largest Ganesh idol in the world measuring 25 feet from crown to foot. Created as a result of the dream of an Avantika…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Bharat Mata Mandir|29.9849|78.1919",
+   "f": "desc",
+   "a": "Dedicated to Mother India, it is half temple, half nation-building exercise, with seven floors stacked with deities, saints, and secular heroes of all Indian faiths. Some signage in English.",
+   "b": "Dedicated to Mother India, with seven floors stacked with deities, saints, and secular heroes of all Indian faiths. Some signage in English.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Boating and bathing at Sangam|25.4441|81.8445",
+   "f": "desc",
+   "a": "A dip in the holy Sangam of the Ganges, Yamuna and the mythical Saraswati is a must for the spiritually inclined. It is a sacred holy site for Hindus. According to Vedic literature and myths it is…",
+   "b": "A dip in the holy Sangam of the Ganges, Yamuna and the Saraswati is a must for the spiritually inclined. It is a sacred holy site for Hindus. According to Vedic literature it is…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Buddha Temple|12.3|76.65",
+   "f": "desc",
+   "a": "Two golden Buddhas, ten red little Buddhas and one statue of Dr. B. R. Ambedkar. Cute and photogenic circular building. A very good place to meditate.",
+   "b": "Two golden Buddhas, ten red little Buddhas and one statue of Dr. B. R. Ambedkar. Photogenic circular building. A very good place to meditate.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Bundla Mata Mandir|32.1356|76.5382",
+   "f": "desc",
+   "a": "A temple 4 km from the town on the Nuegal Cafe Road. It is a worthseeing place full of nature's blessings. Aima (Tikka Aima) is one of the central place with majority of Posh Palampurian's living…",
+   "b": "A temple 4 km from the town on the Nuegal Cafe Road. It is a worthseeing place full of nature's blessings. Aima (Tikka Aima) is one of the central place.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Climb the Chamundi Hills by steps|12.3|76.65",
+   "f": "desc",
+   "a": "Only for fitness freaks. Start early in the morning to get a good view of the city as it rises from slumber while getting good exercise at the same time. Bus 94 or 204 from city bus stand will bring…",
+   "b": "Start early in the morning to get a good view of the city as it rises from slumber while getting good exercise at the same time. Bus 94 or 204 from city bus stand will bring…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Harangi Dam Gardens|12.467|75.967",
+   "f": "desc",
+   "a": "Beautiful garden surrounded by water bodies and cute little temples. Limited bus facility. Share autorickshaws charge ₹15 per head.",
+   "b": "Beautiful garden surrounded by water bodies and temples. Limited bus facility. Share autorickshaws charge ₹15 per head.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Kumbalangi Integrated Tourism Village|9.8798|76.2835",
+   "f": "desc",
+   "a": "India's first eco-tourist village, this award-winning initiative allows tourists to explore and enjoy the authentic rural culture with the cooperation of natives without disturbing their natural…",
+   "b": "India's first eco-tourist village, this award-winning initiative allows tourists to explore and enjoy the authentic rural culture.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Latin Church|11.8023|76.0048",
+   "f": "desc",
+   "a": "This church is on a hilltop in the exact middle of Mananthavady town. Unfortunately the ancient church is now 'renovated' into a concrete building.",
+   "b": "This church is on a hilltop in the exact middle of Mananthavady town.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Malayattoor Church|10.1667|76.4333",
+   "f": "desc",
+   "a": "An important Christanity pilgrimage center near Angamaly. It is believed that St. Thomas held his first sole prayer at this spot after being attacked by some tribes when he landed in Kerala. Due to…",
+   "b": "An important Christanity pilgrimage center near Angamaly. It is believed that St. Thomas held his first sole prayer at this spot. Due to…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Manalar Mosque|10.5354|76.6936",
+   "f": "desc",
+   "a": "There is a cute and photogenic little trishul temple in front of the mosque.",
+   "b": "There is a photogenic trishul temple in front of the mosque.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Maniar Matth|25.0333|85.4167",
+   "f": "desc",
+   "a": "Dating 1st century CE, the Maniar Matth is said to be a monastery of a cult which worshipped snakes. Several snake and cobra figurins have been found in the vicinity in excavations.",
+   "b": "Dating 1st century CE, the Maniar Matth is said to be a monastery. Several snake and cobra figurins have been found in the vicinity in excavations.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Mankameshwar Mandir|25.4441|81.8445",
+   "f": "desc",
+   "a": "The temple is at the bank of Yamuna river near Triveni Sangam. You can't miss it as it has flashy neon animations at its entrance.",
+   "b": "The temple is at the bank of Yamuna river near Triveni Sangam. You can't miss it as it has neon animations at its entrance.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Nadapuram Mudi|11.61|75.59",
+   "f": "desc",
+   "a": "Nadapuram Mudi is a lesser known scenic area in the forest areas of Kannur, Kozhikode and Wayanad. Since this place has very few visitors, not even the natives know much about this place. One can see…",
+   "b": "Nadapuram Mudi is a lesser known scenic area in the forest areas of Kannur, Kozhikode and Wayanad. One can see…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Narad Ghat|25.3022|83.0078",
+   "f": "desc",
+   "a": "The ghat on which bathing with spouse is not advised because of the myth of contention.",
+   "b": "The ghat on which bathing with spouse is not advised.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Nellikunnu Uppappa Mosque|12.5004|74.9785",
+   "f": "desc",
+   "a": "Cute structure with attached Madhrassa and Dargah. Spacious lawn and majestic steps. Famous for Uroos festival.",
+   "b": "Structure with attached Madhrassa and Dargah. Spacious lawn and majestic steps. Famous for Uroos festival.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Pajaka Kshetra|13.2715|74.7921",
+   "f": "desc",
+   "a": "The birthplace of Madhvacharya, considered a holy place by believers. Has a temple dedicated to Durga, a memorial dedicated to Madhvacharya and some ponds, bathing in which supposedly cleanses one of…",
+   "b": "The birthplace of Madhvacharya, considered a holy place by believers. Has a temple dedicated to Durga, a memorial dedicated to Madhvacharya and some ponds.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Picnic at Chinnada Gudi Hundi|12.1167|76.6833",
+   "f": "desc",
+   "a": "You can take a train to this little railway station surrounded by lush greenery and cute little farmer huts. There is a photogenic temple on the north side of the railway cross and it is called…",
+   "b": "You can take a train to this little railway station surrounded by lush greenery and farmer huts. There is a photogenic temple on the north side of the railway cross and it is called…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Post Office Road Walk|11.555|76.1349",
+   "f": "desc",
+   "a": "Start from the Meppadi junction and select the third road from the fork. The first junction is called Nalam Number where there is a small cute mosque. Turning right takes you to Patham Number village…",
+   "b": "Start from the Meppadi junction and select the third road from the fork. The first junction is called Nalam Number where there is a small mosque. Turning right takes you to Patham Number village…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Puthiyangam Bhagavathy Temple|10.642|76.545",
+   "f": "desc",
+   "a": "cute, sylvan and photogenic temple.",
+   "b": "Sylvan and photogenic temple.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Rama Mandira|11.9832|76.8779",
+   "f": "desc",
+   "a": "Cute little building with green pillars and red roof.",
+   "b": "Building with green pillars and red roof.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Shanakaracharya Math|30.5506|79.566",
+   "f": "desc",
+   "a": "This is the Math established by Adi Shankaracharya in North India. It has a temple of Badrinarayan and Rajrajeshwari Devi, and a sacred cave where Adi Shankaracharya supposedly undertook tapasya.",
+   "b": "This is the Math established by Adi Shankaracharya in North India. It has a temple of Badrinarayan and Rajrajeshwari Devi, and a sacred cave.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Shrine of St. Mary|9.7|76.7",
+   "f": "desc",
+   "a": "You would not miss this tall granite shrine with its massive statue of Jesus Christ at the top, reminding you of the one in Rio de Janeiro (ignore the size difference!). If you happen to visit Palai…",
+   "b": "You would not miss this tall granite shrine with its massive statue of Jesus Christ at the top, reminding you of the one in Rio de Janeiro. If you happen to visit Palai…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Shrine of Yangthang Rinpoche|27.3694|88.2174",
+   "f": "desc",
+   "a": "Yangthang Rinpoche is said to be the incarnation of Lama Lutsum Chembo. The shrine is topped with a giant statue of Yangthang Rinpoche. The bare-bodied statue has a brown skin colour along white…",
+   "b": "Yangthang Rinpoche is said to be the incarnation of Lama Lutsum Chembo. The shrine is topped with a giant statue of Yangthang Rinpoche.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Thavinchal Dargah|11.8|76",
+   "f": "desc",
+   "a": "If you are not spiritually inclined, the scenic surroundings will be sufficient for a spiritual lifting.",
+   "b": "The scenic surroundings will be sufficient for a spiritual lifting.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Visit the Cute Srambia|10.9932|76.461",
+   "f": "desc",
+   "a": "Look for the cute mosque built on wooden pillars inside a banana plantation which is near Syed Abdulla makham, Kappu parambu, Amminikkad.",
+   "b": "Look for the mosque built on wooden pillars inside a banana plantation which is near Syed Abdulla makham, Kappu parambu, Amminikkad.",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Visit the Cute Srambia|10.9932|76.461",
+   "f": "name",
+   "a": "Visit the Cute Srambia",
+   "b": "Srambia",
+   "why": "respectful wording"
+  },
+  {
+   "k": "0|Vivekananda Sarovar|21.2328|81.6334",
+   "f": "desc",
+   "a": "A large statue in the center of a somewhat shabby lake (under refurbishment). Built in honour of Swami Vivekanada who was chief disciple of the 19th-century Indian mystic Ramakrishna and is credited…",
+   "b": "A large statue in the center of a lake (under refurbishment). Built in honour of Swami Vivekanada who was chief disciple of the 19th-century Indian mystic Ramakrishna and is credited…",
+   "why": "respectful wording"
+  },
+  {
+   "k": "17049788|Bhoga Nandeeshwara Temple|13.3868|77.698",
+   "f": "desc",
+   "a": "Hindi temple complex in India",
+   "b": "Temple complex in India",
+   "why": "respectful wording"
+  },
+  {
+   "k": "124302320|Birla Mandir|22.7872|86.2241",
+   "f": "desc",
+   "a": "Hindy temple in Jamshedpur",
+   "b": "Temple in Jamshedpur",
+   "why": "respectful wording"
+  },
+  {
+   "k": "104858929|Nandmahar Dham|26.3251|81.7495",
+   "f": "desc",
+   "a": "Hindi temple in Uttar Pradesh, India",
+   "b": "Temple in Uttar Pradesh, India",
+   "why": "respectful wording"
+  },
+  {
+   "k": "121734000|Manikarneswar Devalaya|26.2071|91.748",
+   "f": "desc",
+   "a": "Temple dedicated to mother god Shiva",
+   "b": "Temple dedicated to god Shiva",
+   "why": "respectful wording"
+  },
+  {
+   "k": "97946352|Bhangi Gate|22.3618|75.3938",
+   "f": "name",
+   "a": "Bhangi Gate",
+   "b": "Old gate of Mandu",
+   "why": "respectful wording"
+  },
+  {
+   "k": "15233884|Karni Mata Temple|27.791|73.3411",
+   "f": "desc",
+   "a": "Located at Deshnok, 32 kilometres from Bikaner. This is a temple of a local deity, \"Karni Mata\". It is believed that the \"Karni Mata\" used to take care of the Rajputana family. This temple has a rat…",
+   "b": "The temple of Karni Mata at Deshnok, 32 km from Bikaner, where the kabas (rats) are held sacred and cared for.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "3154|Gyanvapi Mosque|25.3113|83.0104",
+   "f": "desc",
+   "a": "A mosque built during the rule of Mughal Emperor Aurangzeb. It is believed among the Hindus that the Gyanvapi Mosque is the original site of Kashi Vishwanath Temple. Photography…",
+   "b": "A 17th-century mosque beside the Kashi Vishwanath Temple. Check locally for entry and photography rules.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "1572188|Ziarati Hazrati Youza Asouph|34.0942|74.8163",
+   "f": "desc",
+   "a": "This tomb, also known as Roza Bal, is believed by some to be the tomb of Jesus (part of the larger theory that he survived the crucifixion and made his way to Kashmir where he lived until at least…",
+   "b": "The shrine of the saint Youza Asouph in old Srinagar, also known as Roza Bal. Please dress modestly and ask before taking photographs.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "3630417|Manikarnika Ghat|25.3109|83.0141",
+   "f": "desc",
+   "a": "The main cremation ghat; remain quiet and avoid taking photographs. There's a 74 m temple on the ghat called Ratneshwar Temple…",
+   "b": "One of the holiest ghats of Kashi, where families come for last rites. Please keep silent and do not take photographs. The leaning Ratneshwar temple stands beside it.",
+   "why": "respectful wording; the 74 m given for the temple is false (Wikipedia: about 13 m)"
+  },
+  {
+   "k": "1531614|Bull Temple|12.9418|77.5679",
+   "f": "desc",
+   "a": "A typical Dravidian-style temple, famous for its mammoth bull statue that was carved from a single boulder. Legend has it that the temple was built to appease a marauding bull that stole local crops…",
+   "b": "A temple to Nandi, Lord Shiva's vahana, whose great form is carved from a single boulder.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "24908179|Mahaparinirvana Temple|26.7392|83.8906",
+   "f": "desc",
+   "a": "This site marks the exact location of Buddha's death. A 1965 built temple stands above the ancient ruins, The temple consists of a shrine and stupa was built to commemorate the 2,500th anniversary of…",
+   "b": "The place where the Buddha is believed to have attained Mahaparinirvana. The present temple, with a shrine and a stupa, stands above the ancient ruins.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "5087986|Chattarbhuj Temple|24.8251|79.931",
+   "f": "desc",
+   "a": "Built in 1100 AD, is well known for its architecture, and is also the only temple to be devoid of any erotic sculpture. 3 km away from the Eastern Group. Facing West, have to take 10 steps to reach…",
+   "b": "Known for its tall, serene image of Vishnu. It faces west and stands about 3 km from the Eastern Group.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "24906782|Kaal Bhairav Temple|25.3177|82.9739",
+   "f": "desc",
+   "a": "It is the temple for Kaal Bhairav - a form of Lord Shiva symbolising death. It is a tradition to buy black threads (costs about ₹15 per 50 threads as of Sep 2009), keep it in the shrine and…",
+   "b": "Kaal Bhairav is the fierce form of Lord Shiva, revered as the guardian (Kotwal) of Kashi. Many devotees take home a black thread blessed at the shrine.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "2776493|Hutheesing Jain Temple|23.0411|72.5896",
+   "f": "desc",
+   "a": "An impressive white structure, the Jain temple built of white marble and elaborately carved is dedicated to Dharmanath: the 15th Jina or Jain Apostle. Similar to all Jain temples, this temple is rich…",
+   "b": "An elaborately carved Jain temple of white marble, dedicated to Dharmanatha, the 15th Tirthankara.",
+   "why": "checked fact about the faith"
+  },
+  {
+   "k": "25543168|Ahinsa Sthal|28.5203|77.19",
+   "f": "desc",
+   "a": "It is a 4.3 m statue of Jain prophet Mahavira who professed ahimsa (nonviolence).",
+   "b": "A 4.3 m statue of Lord Mahavira, the 24th Tirthankara, who taught ahimsa (non-violence).",
+   "why": "checked fact about the faith"
+  },
+  {
+   "k": "7037794|Nimtala Ghat|22.5935|88.3517",
+   "f": "desc",
+   "a": "One of the largest crematoria in India, and one of the holiest for Hindus, similar to the Manikarnika Ghat in Varanasi. It is believed that the soul attains moksha (মোক্ষ mōkshyo) in this…",
+   "b": "One of the holiest ghats on the Hooghly for last rites. Many Hindus believe that the soul attains moksha here. Please keep silent and do not take photographs.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "5619988|Tarn Taran Sahib|31.4514|74.9239",
+   "f": "desc",
+   "a": "Mughal architectural style. There is a big holy tank and believed that its water has magical healing power. Amavas, or no moon day, is the most popular Feast, also Diwali, Baishakhi and the various…",
+   "b": "A historic gurdwara with a very large sarovar, whose water many devotees hold to be healing. Amavas (the day of the new moon), Diwali and Baisakhi draw the most visitors.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "7710629|Thanthania Kalibari|22.5808|88.3656",
+   "f": "desc",
+   "a": "One of the oldest Kali temples in Kolkata, where hundreds of devotees gather at the temple for worship on the occasions of Kali Puja, Kaushiki Amavasya and Phalaharini Amavasya. Animal sacrifice is…",
+   "b": "One of the oldest Kali temples in Kolkata, where hundreds of devotees gather at the temple for worship on the occasions of Kali Puja, Kaushiki Amavasya and Phalaharini Amavasya.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "13113602|Jain Temple, Sulthan Bathery|11.6602|76.2506",
+   "f": "desc",
+   "a": "The temple is believed to be built in the 13th century was a place of commerce and worship until Tipu Sultan made it his military hangout where he placed a battery and hence the name Sultan Battery…",
+   "b": "An old Jain temple, believed to be of the 13th century, later used as an ammunition store in Tipu Sultan's time.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "6749618|Manikeshwari Temple|19.906|83.1694",
+   "f": "desc",
+   "a": "A temple, where animal sacrifice is offered at Dussehra festival.",
+   "b": "A temple to Goddess Manikeshwari, well known for its Dussehra festival.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "16168962|Solomon's Temple|23.7478|92.6885",
+   "f": "desc",
+   "a": "Large church that has quickly turned into a tourist attraction.",
+   "b": "A large church in Aizawl.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "7877918|Ugratara Devalaya|26.1891|91.7538",
+   "f": "desc",
+   "a": "A temple dedicated to the deity Tara. The goddess in the sanctum sanctorum is not an idol but a pit of water.",
+   "b": "A temple to Goddess Tara, who is worshipped here in the form of sacred water in the sanctum.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "67629327|Cossipore Burning Ghat|22.6311|88.3652",
+   "f": "desc",
+   "a": "Another major Hindu crematorium along the Hooghly River after Nimtala Ghat. It is where Sri Ramakrishna was cremated in 1886, and his remains are kept at \"Sri Ramkrishna Paramhanshadev…",
+   "b": "A sacred ghat on the Hooghly for last rites, where Sri Ramakrishna was cremated in 1886. Please keep silent and do not take photographs.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "56173168|Mosque of Pandua|23.074|88.2846",
+   "f": "desc",
+   "a": "A mosque built by Shamsuddin Yusuf Shah in 1477 to replace the Shrinkhala Devi temple he destroyed. The area is considered one of the 51 Shakti Pithas.",
+   "b": "A mosque built under Shamsuddin Yusuf Shah in 1477.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "0|Tarapith Burning Ghat|24.1145|87.7956",
+   "f": "desc",
+   "a": "Named after Sadhak Banakshyapa.",
+   "b": "A sacred ghat for last rites near the Tarapith temple, linked with the saint Bamakhepa. Please keep silent and do not take photographs.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "19809635|Mannargudi Mallinatha Swamy Jain Temple|10.6738|79.4388",
+   "f": "desc",
+   "a": "Hindu Temple in Mannargudi, Tamil Nadu",
+   "b": "Jain temple in Mannargudi, Tamil Nadu",
+   "why": "checked fact about the faith"
+  },
+  {
+   "k": "41725692|Arang Jain temples|21.1951|81.9696",
+   "f": "desc",
+   "a": "Hindu Temple in Arang, Chhattisgarh",
+   "b": "Jain temples in Arang, Chhattisgarh",
+   "why": "checked fact about the faith"
+  },
+  {
+   "k": "97440411|Two storeyed Jaina temple and cave at Meguti hill|16.0177|75.8842",
+   "f": "desc",
+   "a": "Buddhist monument and cave in Aihole, Karnataka",
+   "b": "Jain temple and cave in Aihole, Karnataka",
+   "why": "checked fact about the faith"
+  },
+  {
+   "k": "5620491|Gurudwara Sis Ganj Sahib|28.6558|77.2325",
+   "f": "desc",
+   "a": "An important Sikh place of worship. Built on the spot where their ninth guru, Guru Tegh Bahadur, was beheaded on the orders of the Mughal emperor Aurangzeb. The trunk of the tree beneath which the…",
+   "b": "An important Sikh place of worship, built on the spot where the ninth Guru, Guru Tegh Bahadur, attained martyrdom.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "6933628|Muktidham|19.9519|73.8366",
+   "f": "desc",
+   "a": "A big marble temple and picnic spot at Nashik Road.",
+   "b": "A big marble temple at Nashik Road.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "4867584|Basistha Temple|26.095|91.7844",
+   "f": "desc",
+   "a": "A place of pilgrimage and a picnic spot near the Sandhychal hills. It lies at the confluence of the three streams Sandhya, Lalita and Kanta, names of the wives of legendary sage Vashishtha who had…",
+   "b": "A place of pilgrimage near the Sandhychal hills. It lies at the confluence of the three streams Sandhya, Lalita and Kanta.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "16141203|Ramabhar Stupa|26.736|83.9049",
+   "f": "desc",
+   "a": "This is the site of the cremation of Buddha. After his death, his mortal remains were cremated about a km east of his death place. Later a giant stupa was built at the location which was unearthed…",
+   "b": "The place where the Buddha was cremated. A great stupa was later built here.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "0|Papnash Temple|17.9287|77.4919",
+   "f": "desc",
+   "a": "It is believed that Lord Sri Rama, on the way to Ayodhya from Lanka after defeating Ravana, visited this place and that resulted in the temple which would wash off his act of killing Ravana who is a…",
+   "b": "A Shiva temple. Many believe that Lord Sri Rama came here on the way to Ayodhya from Lanka.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "13115097|Shri Siddhivinayak Temple|19.0169|72.8304",
+   "f": "desc",
+   "a": "One of the most famous temples in Mumbai is a shrine to Lord Ganesha, the elephant-headed god who is said to be the destroyer of obstacles. Many devout Hindus walk from their homes to this temple…",
+   "b": "One of the most famous temples in Mumbai, dedicated to Lord Ganesha, the remover of obstacles. Many devotees walk from their homes to this temple.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "3595527|Ranganathaswamy Temple|12.4249|76.6792",
+   "f": "desc",
+   "a": "Temple of Lord Vishnu in the sleeping posture on the great snake Ananta is one of the largest temples in the state.",
+   "b": "Temple of Lord Vishnu, reclining on Ananta (Adi Shesha). One of the largest temples in the state.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "124256588|Shri Naina Devi Temple|31.3063|76.5365",
+   "f": "desc",
+   "a": "The temple of Shri Naina Devi Ji is situated on a hilltop in the Bilaspur District. There are several mythologies associated with the temple's creation. A nine-day festival is held here each year.",
+   "b": "The temple of Shri Naina Devi Ji stands on a hilltop in the Bilaspur district. A nine-day festival is held here each year.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "20581098|Pambummekkatu Mana|10.2575|76.2626",
+   "f": "desc",
+   "a": "Famous snake worship Temple in Kerala",
+   "b": "Famous Kerala shrine of the Naga deities",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "0|Vellattu Bhagavathy Temple|9.967|76.583",
+   "f": "desc",
+   "a": "An ancient snake temple (sarpakaavu) modified into a new temple complex with 5 deities in the middle of nice natural ambience",
+   "b": "An old sarpakavu (sacred grove of the Nagas) that has grown into a temple complex with 5 deities, in natural surroundings",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "0|Vedi Temple|25.1475|73.5831",
+   "f": "desc",
+   "a": "A sacrificial temple, this was also built by Rana Kumbha and is a three storeyed Jain temple. The structure was later renovated by Maharana Fateh Singh and is also the only remnant to have survived…",
+   "b": "Built by Rana Kumbha, a three-storeyed Jain temple, later renovated by Maharana Fateh Singh.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "97440907|Vithala Temple|15.3422|76.4753",
+   "f": "desc",
+   "a": "Dedicated to Vithoba, an avatar (incarnation) of the gods Vishnu and Krishna. The famous Stone Chariot is here as well as the Musical Pillars.",
+   "b": "Dedicated to Vithoba, a form of Lord Vishnu and Lord Krishna. The famous Stone Chariot is here as well as the Musical Pillars.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "67629327|Cossipore Burning Ghat|22.6311|88.3652",
+   "f": "name",
+   "a": "Cossipore Burning Ghat",
+   "b": "Cossipore Mahasmashan",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "0|Tarapith Burning Ghat|24.1145|87.7956",
+   "f": "name",
+   "a": "Tarapith Burning Ghat",
+   "b": "Tarapith Mahasmashan",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "0|Picnic @ V.C.Road|11.8|76",
+   "f": "desc",
+   "a": "The Valliyoorkkavu Temple area is ideal for unpacking your picnic basket as the whole locality looks like a lush green lawn. There are two ancient temples, one orthodox church, foot bridge and river…",
+   "b": "Green, open country around the Valliyoorkkavu Temple, with two old temples, an Orthodox church, a foot bridge and the river. Please keep the temple grounds clean and quiet.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "0|Picnic @ V.C.Road|11.8|76",
+   "f": "name",
+   "a": "Picnic @ V.C.Road",
+   "b": "Valliyoorkkavu and its surroundings",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "0|Picnic at Sosale village|12.21|76.906",
+   "f": "desc",
+   "a": "The temple at Sosale village is only at a distance of three kilometers and the temple premises are ideal for a picnic as there absolute silence and a vast expanse of paddy fields surround you. The…",
+   "b": "A quiet village three kilometres from the town, with its temple among wide paddy fields. Please dress modestly and keep the grounds clean.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "0|Picnic at Sosale village|12.21|76.906",
+   "f": "name",
+   "a": "Picnic at Sosale village",
+   "b": "Sosale village and its temple",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "0|Picnic at Thandavapura village|12.1167|76.6833",
+   "f": "desc",
+   "a": "Thandavapura has Agni Nethramma Temple with sylvan backgrounds suitable for a picnic. This temple has three other temples nearby. Ask for the temple near the highschool.",
+   "b": "The Agni Nethramma Temple stands in green country, with three other temples nearby. Please dress modestly and keep the grounds clean.",
+   "why": "respectful wording for a sacred place"
+  },
+  {
+   "k": "0|Picnic at Thandavapura village|12.1167|76.6833",
+   "f": "name",
+   "a": "Picnic at Thandavapura village",
+   "b": "Thandavapura village and the Agni Nethramma Temple",
+   "why": "respectful wording for a sacred place"
   }
  ],
  "blank": [
@@ -5677,6 +6622,11 @@
    "k": "0|Fatehprakash Palace|24.5777|73.6998",
    "f": "desc",
    "why": "the text is about the hotel"
+  },
+  {
+   "k": "115659914|Johar Monument, Chanderi|24.7108|78.1406",
+   "f": "desc",
+   "why": "respectful wording"
   }
  ],
  "swapHoursPrice": [

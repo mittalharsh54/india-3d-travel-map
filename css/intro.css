@@ -81,11 +81,11 @@ body.night .lab span{font-weight:600}
 .lm.cur span{display:block;max-width:200px;padding:3px 10px;border-radius:10px;background:#fff;box-shadow:0 1px 6px #0b2a3350;text-shadow:none;translate:calc(-50% + var(--dx,0px))}
 .lm.cur.pa span{bottom:27px}.lm.cur.pb span{top:27px}body.night .lm.cur span{background:#0b2a33}
 #areabtn{max-width:calc(100vw - var(--pw) - 150px)}#areabtn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#zhome span{display:none}
+#ctl button{width:100%;min-width:48px}#ctl #zhome{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:auto;height:auto;min-height:52px;padding:5px 7px 6px}#zhome span{display:block;max-width:70px;font-size:13px;font-weight:600;line-height:1.15;text-align:center}   /* a house alone does not say "All India" */
 
 /* ---- the panel: search row, kinds of place, list ---- */
 .srow{position:sticky;top:0;z-index:2;box-shadow:0 -14px 0 var(--panel);grid-template-columns:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:auto;margin:0 calc(-1*var(--px,20px)) 2px;padding:0 var(--px,20px) 8px;background:var(--panel)}
-#lucky{position:relative;width:44px;padding:0;justify-content:center}#lucky span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#lucky{padding:0 12px 0 10px;gap:6px;justify-content:center;font-size:14.5px;font-weight:600}   /* its words are always shown: the sign alone told nobody what it does */
 #tourbtn{display:none;min-height:44px;padding:0 12px 0 10px;gap:6px;background:var(--tint);color:var(--acc2);font-size:14.5px;font-weight:600;white-space:nowrap}#tourbtn svg{width:19px;height:19px}
 #q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin:0 -2px 0 4px;border-radius:50%;cursor:pointer;background:var(--soft) linear-gradient(45deg,transparent 45%,var(--mut) 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,var(--mut) 45% 55%,transparent 55%);background-size:10px 10px;background-position:center;background-repeat:no-repeat}
 /* while the search field holds text, the results start right under it */
@@ -148,21 +148,22 @@ body.night #stage::after{background:radial-gradient(ellipse 100% 62% at 50% 44%,
 #legend.open{left:10px;right:auto;top:auto;bottom:calc(var(--sheet,160px) + 64px);max-height:calc(100vh - var(--sheet,160px) - 140px);max-height:calc(100dvh - var(--sheet,160px) - 140px);padding:10px 13px 6px;font-size:14px}
 #legend.open #how{display:inline-flex;min-height:44px}
 #ctl{top:auto;right:10px;bottom:calc(var(--sheet,160px) + 12px);transition:bottom .34s cubic-bezier(.2,.8,.2,1)}
-#ctl #zhome{display:inline-flex;align-items:center;gap:6px;width:auto;height:44px;padding:0 14px 0 11px;font-size:14.5px;font-weight:600;white-space:nowrap}#zhome span{display:inline}
+#ctl #zhome{display:inline-flex;flex-direction:row;align-items:center;gap:6px;width:auto;height:44px;min-height:0;padding:0 14px 0 11px;font-size:14.5px;font-weight:600;white-space:nowrap}#zhome span{display:inline;max-width:none;font-size:inherit;line-height:inherit}
 #room{top:122px}#toast{top:124px}
-#maphint{top:74px;bottom:auto;font-size:14.5px}
+#maphint{top:74px;bottom:auto;font-size:14.5px;text-wrap:balance}
 body[data-sheet=tall] :is(#maphint,#legbtn,#legend,#ctl,#areabtn){visibility:hidden}
 #areabtn{bottom:min(var(--sheet,50dvh) + 66px,100dvh - 136px);transition:bottom .34s cubic-bezier(.2,.8,.2,1)}
 /* the three steps: one quiet line, until the first place has been opened or searched for */
 #hello:not([hidden]){justify-content:flex-start;gap:0 7px;margin:0 0 8px;padding:0;border-radius:0;background:none;color:var(--mut)}#hello li{gap:7px;font-size:13.5px;font-weight:500}#hello li::before{content:none}#hello li+li::before{content:"›";display:inline;width:auto;height:auto;background:none;color:inherit;font-size:13.5px;font-weight:500}
 /* with the sheet at rest the row of tours is out of sight: its button stands beside the search field */
-body[data-sheet=peek] #tourbtn{display:inline-flex}
+body[data-sheet=peek] #tourbtn{display:inline-flex;justify-content:center}
+body[data-sheet=peek] .srow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:row}body[data-sheet=peek] .srow>div{grid-column:1/-1}   /* the search field, and under it the two buttons side by side, each with its words */
 #explore,#plan{padding-bottom:calc(24px + env(safe-area-inset-bottom) + var(--kb,0px))}   /* --kb: the height of the keyboard on the screen (js/intro.js) */
 }
 /* a mouse in the sheet layout (a slim pane): the zoom buttons stay, and "All India" is a third button of their size */
 @media(hover:hover) and (pointer:fine) and (max-width:560px),(hover:hover) and (pointer:fine) and (max-width:760px) and (min-height:521px),(hover:hover) and (pointer:fine) and (max-width:900px) and (orientation:portrait){
 #ctl button:nth-child(-n+2){display:grid}#ctl button+button{border-top:1px solid var(--line)}
-#ctl #zhome{display:grid;width:48px;height:46px;padding:0}#zhome span{display:none}
+#ctl #zhome{display:flex;flex-direction:column;gap:1px;width:auto;height:auto;min-height:52px;padding:5px 7px 6px}#zhome span{display:block;max-width:70px;font-size:13px;line-height:1.15;white-space:normal;text-align:center}
 #grip{cursor:pointer}
 }
 /* the sheet on a phone, and the low panel of a phone on its side: the kinds of place, Filters and the order of the list are one row of chips that is swiped */
@@ -177,7 +178,6 @@ body[data-sheet=peek] #tourbtn{display:inline-flex}
 /* a wider sheet (a slim pane, an upright tablet): the eight kinds fit in one row, the list runs in two columns and a card does not stretch */
 @media(min-width:561px) and (max-width:760px) and (min-height:521px),(min-width:561px) and (max-width:900px) and (orientation:portrait){
 .tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;overflow:visible;margin:0 0 10px;padding:0}.tiles button{width:auto}
-#lucky{width:auto;padding:0 13px}#lucky span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
 }
 @media(min-width:600px) and (max-width:760px) and (min-height:521px),(min-width:600px) and (max-width:900px) and (orientation:portrait){
 #list,#lmore .near.local{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px;align-items:stretch}#list li+li{border-top:0}#list li{border-bottom:1px solid var(--line)}
@@ -185,7 +185,7 @@ body[data-sheet=peek] #tourbtn{display:inline-flex}
 }
 /* a short phone with a card open and the sheet at half: the strip of map that is left holds the place itself, so the button for the list of the area waits until the sheet is lowered */
 @media(max-width:560px) and (max-height:699px){body[data-sheet=half]:has(#explore:not([hidden]) #card:not([hidden])) #areabtn{display:none}}
-@media(max-width:360px){body[data-sheet=peek] #lucky{display:none}#tourbtn{padding:0 10px 0 8px;font-size:14px}}
+@media(max-width:360px){#tourbtn,#lucky{padding:0 9px 0 7px;font-size:14px}}
 /* a phone on its side, or a low window: the panel stands at the left edge from top to bottom, and the map keeps the rest with the time bar along its foot */
 @media(max-height:520px) and (min-width:561px){
 :root{--pw:min(46vw,340px)}
@@ -203,10 +203,11 @@ body[data-sheet=peek] #tourbtn{display:inline-flex}
 #panel #explore #trailbar:has(#trnext.again){flex-wrap:wrap}#trailbar:has(#trnext.again) #trhead{flex:1 1 calc(100% - 50px)}#trailbar:has(#trnext.again) #trplay{display:none}#trailbar:has(#trnext.again) #tradd{display:inline-flex}   /* at the last stop: Start again and Add all to my trip */
 #areabtn{bottom:76px;max-width:calc(100vw - var(--pw) - 130px)}#stopfollow{bottom:76px}
 }
-@media(max-height:520px) and (min-width:561px) and (pointer:coarse){#ctl button:nth-child(-n+2){display:none}#ctl button+button{border-top:0}}   /* fingers pinch: only "Show all of India" stays */
+@media(max-height:520px) and (min-width:561px) and (pointer:coarse){#ctl button:nth-child(-n+2){display:none}#maphint,#areabtn{bottom:128px}#ctl button+button{border-top:0}#ctl #zhome{flex-direction:row;gap:6px;height:44px;min-height:0;padding:0 14px 0 11px;font-size:14.5px;font-weight:600;white-space:nowrap}#zhome span{max-width:none;font-size:inherit}}   /* fingers pinch: only "Show all of India" stays */
 /* at 360 px the words in the search field were cut off at the end */
 @media(max-width:380px){#q{padding:0 9px}}
 @media(max-width:380px){#timelabel{font-size:13px}}
+#timelabel .dnum,#timelabel.tighter .dmo{display:none}#timelabel.tighter .dnum{display:inline}#timelabel.tighter{font-size:12px;letter-spacing:-.01em}#timelabel.tight .dow{display:none}#timelabel.tightest :is(.dcm,.dnum){display:none}   /* a language with longer words: the day of the week gives way, then the month's name becomes a number (js/app.js measures) */
 @media(max-width:340px){#timelabel .dow{display:none}#now{padding:0 11px}}   /* the narrowest phones: the time and the date fit whole without the day of the week */
 /* the link that ends a cut description is a finger high */
 #card p.desc>a{display:inline-flex;align-items:center;min-height:44px;margin:-2px 0 0;position:relative;z-index:1}

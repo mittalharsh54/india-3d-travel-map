@@ -20,7 +20,7 @@ import { createRequire } from 'module'; import fs from 'fs'; import path from 'p
 const require = createRequire(import.meta.url), ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let acorn, walk; try { acorn = require('acorn'); walk = require('acorn-walk'); } catch { console.error('acorn and acorn-walk are needed: see the top of this file'); process.exit(2); }
 const PARTS = {
-  ui: ['index.html', 'js/app.js', 'js/nearby.js', 'js/tour.js', 'js/walk.js', 'js/intro.js', 'js/trails.js', 'js/trip.js', 'js/crowd.js', 'js/pano.js', 'js/dom.js', 'js/map.js', 'js/sound.js', 'js/ask.js', 'js/scenes.js', 'js/gen/index.js', 'js/gen/common.js'],
+  ui: ['index.html', 'js/app.js', 'js/nearby.js', 'js/tour.js', 'js/walk.js', 'js/intro.js', 'js/trails.js', 'js/trip.js', 'js/crowd.js', 'js/pano.js', 'js/dom.js', 'js/map.js', 'js/sound.js', 'js/ask.js', 'js/trips.js', 'js/scenes.js', 'js/gen/index.js', 'js/gen/common.js'],
   places: ['js/places.js'],
   guide: ['js/guide.js', 'js/fees.js', 'js/kids.js', 'js/access.js', 'js/footfall.js', 'js/climate.js'],
   gen: fs.readdirSync(path.join(ROOT, 'js/gen')).filter(f => f.endsWith('.js') && !/^(index|common)\.js$/.test(f)).sort().map(f => 'js/gen/' + f),

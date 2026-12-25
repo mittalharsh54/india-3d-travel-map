@@ -143,7 +143,7 @@ function finish() {
   // It comes through the engine's fade. The last stop stays the last one reached, so "Next" still leads to the first stop.
   if (W?.on && W.s?.start && W.s.stops?.length) { const wide = s => Math.hypot(s[2] - s[0], s[4] - s[1]), last = W.stop != null ? W.s.stops[W.stop] : null, best = [W.s.start, ...W.s.stops].reduce((a, s) => wide(s) > wide(a) ? s : a), g = gen;
     if (!last || wide(last) < .7 * wide(best)) W.ui.fade(() => { if (g === gen && mode === 'end' && W.on) W.place(...best); }); }
-  caption('End of the guided tour', P.gen ? `Those were the ${P.see.length} stops of this typical model. Walk on by yourself, or go somewhere else.` : `Those were the ${P.see.length} stops of ${P.n}. Walk on by yourself, or go somewhere else.`); paint();
+  caption('End of the guided tour', P.gen ? `Those were the ${P.see.length} stops of this typical model. Walk on by yourself, or choose another place.` : `Those were the ${P.see.length} stops of ${P.n}. Walk on by yourself, or choose another place.`); paint();
 }
 
 // ---- what the bar shows ----

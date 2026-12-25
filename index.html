@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>India 3D travel map</title>
-<meta name="claude:search" content="Interactive 3D map of India: 121 tourist places to walk through in 3D with typical weather by month, plus thousands of local sights nearby, each with a typical model of that kind of place to step inside. Estimated crowds by hour, climate, tickets, permits, advice for visiting with children, and a trip planner with route, day plan, budget and packing list.">
+<meta name="claude:search" content="Interactive 3D map of India: 121 tourist places to walk through in 3D with typical weather by month, plus thousands of local sights nearby, each with a typical model of that kind of place to step inside. Estimated crowds by hour, climate, tickets, permits, advice for visiting with children, and a trip planner with trains, route, day plan, budget, packing list, saved trips and a trip by email. In English and ten Indian languages.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,6 +54,7 @@
         <label class="check"><input id="fseen" type="checkbox"><span>Places I have stepped inside</span></label>
         <button id="fclear" type="button" class="btn" hidden>Clear filters</button>
       </div>
+      <p id="fwor" class="note" hidden>Places of worship welcome every age. Open a card for its tips for families.</p>
       <p id="count" role="status"></p>
       <ul id="list"></ul>
       <div id="lmore"></div>
@@ -141,14 +142,14 @@
   <h3>Stepping inside</h3>
   <p>The walk-through places are simplified 3D models made from each place’s known layout and style. They are not surveys or scans, so details will differ from the real thing. The hills, valleys and coast around them come from real elevation data.</p>
   <p>A local sight can be stepped inside too, but what you walk through there is a typical model of that kind of place: a temple, a fort, a lake and so on, in the building style of its region. It is not a likeness of the sight itself, because no 3D survey of these places exists, and the screen says so. The land around it is real at coarse detail: one height reading every 600 metres, so small hills and steps are missing. Its weather is borrowed from the nearest of the 121 places at a similar height, and the people in it are there for scale only.</p>
-  <p>The month and hour you choose set the sun, the light and how many people are about. “Typical weather” turns the climate averages for that month into rain, snow, mist or clear sky with a rule of thumb. It is not a forecast. Sound is made in the browser rather than recorded at the place, and the guide is read out by your device’s own voice.</p>
+  <p>The month and hour you choose set the sun, the light and how many people are about. “Typical weather” turns the climate averages for that month into rain, snow, mist or clear sky with a rule of thumb. It is not a forecast. Sound is made in the browser rather than recorded at the place, and the guide’s voice was prepared in advance: it is <a href="https://github.com/AI4Bharat/Indic-TTS" target="_blank" rel="noopener">Indic-TTS</a> by AI4Bharat at IIT Madras, a computer voice trained on recordings of Indian speakers, in English and nine Indian languages. Lines without a recording, and Urdu, are read by the Claude voice or by a voice of your device.</p>
   <p id="photonote">For real pictures use the Street View and Google Maps links on each place.</p>
   <h3>Weather and climate</h3>
   <p id="climnote">Monthly averages cover 1991 to 2020 for most places. They are long-run averages, not a forecast.</p>
   <h3>Tickets, permits and rules</h3>
   <p>Prices, permit rules and age limits were collected in December 2026 from search results, because the official sites could not be opened from where this map was built. Each one names its source and none was checked at the counter. Prices change often: confirm before you go.</p>
   <h3>With children</h3>
-  <p>The ratings and the “Extra care with toddlers” signs are this map’s own judgement from what a place is like, plus warnings worked out from height and climate. Where a published rule exists it is quoted with its source. None of it is medical advice.</p>
+  <p>The advice for families is this map’s own, from what a place is like, its height and its climate. Places of worship, resting places and memorials carry no children’s rating. Where a published rule exists it is quoted with its source. None of it is medical advice.</p>
   <h3>Local sights</h3>
   <p id="localnote">The smaller sights around each place come from Wikivoyage and Wikidata, which volunteers write. They have not been checked one by one.</p>
   <h3>Distances, times and hours</h3>

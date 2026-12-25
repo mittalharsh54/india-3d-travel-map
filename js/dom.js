@@ -18,7 +18,7 @@ export const icon = d => { const s = h('svg', { viewBox: '0 0 24 24', 'aria-hidd
 export const link = (u, t) => h('a', { href: u, target: '_blank', rel: 'noopener' }, t);
 export const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem('india3d.' + k)) ?? d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem('india3d.' + k, JSON.stringify(v)); } catch { } },
+  set(k, v) { try { localStorage.setItem('india3d.' + k, JSON.stringify(v)); return true; } catch { return false; } },
 };
 // A section that opens on demand: a title, a one-line digest that stays visible while it is closed, and the body.
 // Which sections are open is remembered, so the next place opens the same way.

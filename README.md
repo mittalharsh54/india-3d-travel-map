@@ -4,9 +4,10 @@ An interactive 3D map of India for choosing places, stepping inside them and pla
 
 - **121 headline places** in every state and union territory, each with a walk-through 3D scene on real terrain,
   an estimate of how busy it is hour by hour, a visitor guide (climate by month, what to pack, tickets, how to get
-  there, permits, tips), real photographs where freely licensed ones were found, a rating for visits with children
-  and a clear "Extra care with toddlers" sign where a visit is demanding with a small child (a caution with its
-  reason, never a ban).
+  there, permits, tips), real photographs where freely licensed ones were found, advice for visits with children.
+  Places of worship, resting places and memorials (`SACRED` in `js/kids.js`) never carry a children's rating or a
+  warning sign: they show calm "Tips for families". Elsewhere only good ratings are shown ("Good with children",
+  "Children love it"), and "Extra care with toddlers" gives its reason.
 - **21,500 local sights** around them (temples, forts, museums, lakes, waterfalls, parks, viewpoints), shown as
   "Worth visiting nearby", as dots when you zoom in, in search, and addable to a trip. They carry facts and links,
   and every one of them can be stepped inside as well: not a model of the sight itself, which nobody has surveyed,
@@ -22,12 +23,17 @@ An interactive 3D map of India for choosing places, stepping inside them and pla
   fly from place to place and can be added to a trip in one go.
 - **A trip planner**: pick places, get them put in order, a day-by-day plan with travel legs, a budget, a packing
   list, permits to arrange, and exports (text, calendar file, Google Maps route). A trip can start from any of 517
-  Indian cities, or at its first stop (then no journey from home is counted, and none back).
+  Indian cities (21 main ones, Surat among them, head the list), or at its first stop (then no journey from home is
+  counted, and none back). Long journeys go by train unless the visitor chooses flights or whichever is quickest.
 - **Ten Indian languages** besides English: Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia and
-  Malayalam, chosen with the "A अ" button. The guide speaks in an Indian voice where the device has one, and in the
-  page's language where a voice for it exists (see Languages below).
+  Malayalam, chosen with the "A अ" button. The guide speaks with recorded Indian voices (see The guide's voice below).
+- **Trains first**: long legs go by train where a train makes sense, with the stations, the hours a direct train took in
+  the 2016 timetable and a link to look up today's trains. Air stays a choice for every leg.
+- **Saved trips** (`js/trips.js`): any number of trips, each under a name of the visitor's own, kept in that browser.
+  Changes to a saved trip are kept as they are made, and an unsaved trip is saved before another one opens.
+- **Email this trip** opens the visitor's own mail app or Gmail with the plan filled in. The page sends nothing itself.
 - **Opened as a Claude artifact** the page can also answer a question about a place from a web search, turn a trip
-  described in one sentence into a route, read the guide in a Claude voice, and show how many people have the map
+  described in one sentence into a route, and show how many people have the map
   open. Opened anywhere else those parts stay hidden.
 
 ## Run it
@@ -50,13 +56,14 @@ Then open `http://localhost:8123`. Any static web server or host works the same 
 | Walk-through scenes of the 121 places | **Models, not scans.** Simplified 3D reconstructions from each place's known layout and style (`js/scenes.js`), standing on real elevation data. |
 | Step inside a local sight | **A typical model, not a likeness.** The row is sorted into a kind of place from its own name and description (`js/gen/index.js`); a faith is shown only where those words name it, otherwise a plain place of worship or visitor site stands in. The buildings follow the region's usual style and are generated in the browser (`js/gen/`). The land is real but coarse: one height every 600 m (`assets/lt`). The first stop reads out the row's own description with its source; nothing else said inside is a fact about that sight. Where the description speaks of ruin or abandonment and the model shows a whole building, the note inside says so. Weather is borrowed from the nearest headline place within 120 km and 400 m of height, and says so; where there is none, a clear day is shown. The people are there for scale: no visitor estimate exists for these sights. Animals other than birds appear only where the row's own text names them. |
 | Photographs and 360° photographs | **Real**, from Wikimedia Commons, each with its author and licence on screen. See below for how they were chosen. |
-| Weather in the walk-through | **Typical, not forecast.** The month's climate averages are turned into clear sky, cloud, rain, snow or mist with a rule of thumb (`typical()` in `js/guide.js`). Sound is synthesised in the browser; the guide is read in a Claude voice where the page is a Claude artifact that offers one, otherwise by the device's own voice. |
+| Weather in the walk-through | **Typical, not forecast.** The month's climate averages are turned into clear sky, cloud, rain, snow or mist with a rule of thumb (`typical()` in `js/guide.js`). Sound is synthesised in the browser; the guide's lines were prepared in advance with a computer voice trained on Indian speakers (see The guide's voice). |
 | Climate by month | Long-run averages, mostly 1991 to 2020. For 69 places: India Meteorological Department station normals as given in Wikipedia climate tables (`js/climate_obs.js`), not checked against the Department's own publications; six tables cover older years and three carry a caveat on the card. For the rest: NASA POWER, corrected for altitude and nudged towards nearby NOAA GHCN stations (`js/climate.js`); hill and mountain places without a station nearby are marked as rough estimates. |
 | Tickets, permits, age rules | Collected by web search in December 2026 and read from search-result text, because the official sites could not be opened from the build machine. Each carries its source (`data/*.json`, `js/fees.js`). **Not checked at the counter: confirm before you go.** |
-| "Good with children", "Extra care with toddlers" | **This map's own judgement** (`js/kids.js`), plus warnings worked out from height and climate. Published rules are quoted with their source where one was found. Not medical advice. |
+| "Good with children", "Extra care with toddlers", "Tips for families" | **This map's own judgement** (`js/kids.js`), plus warnings worked out from height and climate. Published rules are quoted with their source where one was found. Not medical advice. |
 | Themed tours | **This map's own pick** of places to start with, not a ranking. The children's tour is drawn from the same judgement as the rating. |
 | Answers to a question about a place, a trip from one sentence | Written by Claude when the visitor asks, from a web search where the page may search, with its sources listed. Shown as plain text. Not checked by anyone: treat it as a starting point. |
-| Road distances | Real routes on OpenStreetMap roads between the headline places (OSRM). Driving **times are assumptions**: 25 km/h (22 in the hills) for the first 15 km of a drive, then 54 km/h on the plains or 34 km/h in the hills. A local sight counts as hill country when a headline hill place lies within 25 km. Train and flight legs are rough estimates. Inside the Andaman and the Lakshadweep islands, two stops more than 12 km apart that no routed road joins become a **"boat or road" leg**: the straight-line distance, at an assumed 20 km/h plus an hour at the jetties. The map has no ferry timetable, and the plan says so. |
+| Road distances | Real routes on OpenStreetMap roads between the headline places (OSRM). Driving **times are assumptions**: 25 km/h (22 in the hills) for the first 15 km of a drive, then 54 km/h on the plains or 34 km/h in the hills. A local sight counts as hill country when a headline hill place lies within 25 km. Flight legs are rough estimates. Inside the Andaman and the Lakshadweep islands, two stops more than 12 km apart that no routed road joins become a **"boat or road" leg**: the straight-line distance, at an assumed 20 km/h plus an hour at the jetties. The map has no ferry timetable, and the plan says so. |
+| Train journeys | The quickest direct train between two station areas in **DataMeet's copy of the 2016 timetable** (`tools/bake_trains.py`, `assets/trains.json`), or one change with two hours between trains. Where the data holds none, an estimate from the distance, marked as such. A few stations opened later are added by hand. Trains have changed since: the plan says to check and book on IRCTC. |
 | Airports and stations | OurAirports and a 2016 list of Indian Railways stations. Newer ones may be missing, and a listed airport may have few flights. |
 | Local sights | Wikivoyage "See" and "Do" listings and Wikidata items in India of the kinds a visitor looks for (with or without an English Wikipedia article), written by volunteers. A listing without coordinates stands at its town's point and says so on its card. See below for what was left out. **Not checked place by place:** opening times, tickets, permits, and whether a sight is open to visitors at all. Hours and prices are shown "as written on Wikivoyage". Coverage is thinner in the North-East, Ladakh and small towns, and village-level sights that only OpenStreetMap records are not in the list. |
 
@@ -142,7 +149,9 @@ a first visit the page starts in the device's own language if it is one of the t
 
 **How the translations were made.** By Claude, working from a term list for each language, and then read entry by entry
 against the English by a second, independent Claude pass that corrected what it found. Every table was also checked by
-script: nothing missing, the same holes, the same numbers, the right script. **No native speaker has read them.** Treat
+script: nothing missing, the same holes, the same numbers, the right script. In December 2026 every text was read once
+more for words that nobody says (English jargon spelled in local letters, word-for-word phrases) and for respect
+towards places of worship; the Hindi by two readers. All of them were Claude: **no native speaker has read them.** Treat
 them as a careful machine translation, and tell us where one reads wrong.
 
 **What is translated.** The page's own controls and messages; the names and descriptions of the 121 headline places; the
@@ -155,10 +164,10 @@ Latin letters); the names of the 517 start cities; photo captions, authors and l
 sources; and what Claude answers in "Ask the guide" (Claude is asked to answer in the page's language). Digits stay
 Western. Urdu is set right to left line by line; the layout of the page is not mirrored.
 
-**The spoken guide.** The guide reads a line in the page's language only where something can speak it: a voice for that
-language on the device, or the Claude voice where it lists the language. Otherwise it reads the English line in the
-Indian English voice and the voice menu says why. Which languages a device speaks differs from phone to phone and could
-not be tested here.
+**The spoken guide** has recordings in English and nine of the ten languages; Urdu is read by the Claude voice or the
+device. See The guide's voice.
+
+**Hours** are written the way each language says them (रात 10:24 बजे, not "10:24 pm"): `DAY` in `js/i18n.js`.
 
 **How it works.** The rest of the code knows nothing about languages and goes on writing English. `js/i18n.js` watches
 the page and looks every text up in the chosen language's table (`js/lang/<code>.js`, in the order of
@@ -182,20 +191,30 @@ tables are built again; until then that text shows in English.
 
 ## The guide's voice
 
-The guide is read aloud only when the visitor turns sound on. The voice is chosen like this (`js/sound.js`, checked
-by `node tools/check_voice.mjs` with made-up device voices):
+The guide is read aloud only when the visitor turns sound on.
 
-- **A line in an Indian language** (the page is in that language and the line is translated in full): a voice of the
-  device for that language, such as a `hi-IN` voice for Hindi; else the Claude voice, where the page runs as a Claude
-  artifact that offers reading aloud and lists that language. If neither exists the guide reads the
-  English line instead, and the voice menu says why.
-- **A line in English**: a device voice for Indian English (`en-IN`) first; else the Claude voice (a fixed set of
-  voices with no Indian accent to choose, and the menu says so); else a Hindi voice of the device reading the English
-  text; else any English voice of the device.
+**The recordings.** The guide's lines were prepared in advance with [Indic-TTS](https://github.com/AI4Bharat/Indic-TTS)
+by AI4Bharat at IIT Madras (MIT licence, copyright 2023 AI4Bharat): a computer voice trained on recordings of Indian
+speakers, one female voice for each language. **It is not a live person**, and nobody has listened to every line: a
+sample of clips was checked with speech recognition. In English and Hindi the recordings cover the 121 headline places
+and the sentences of the typical models of local sights; in Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Odia and
+Malayalam the headline places. There is no Urdu voice in that project.
 
-Options in a walk-through lists the voices found and lets the visitor pick one; the choice is remembered. Which voices
-exist depends on the phone or computer and on the voice data installed on it. None of this could be listened to or
-tried on a real device here.
+They sit in `assets/voice`: one long MP3 a language and part, and `index.json`, which says where each line lies.
+`js/clips.js` fetches only the bytes of the lines it needs. A line is found by a hash of its English text, so a line
+that is reworded in the code simply has no recording until it is made again:
+
+```
+node tools/voice_units.mjs WORK                       # the lines; spoken forms (numbers in words) from data/i18n/spoken
+python tools/bake_voice.py say WORK MODELS hi head    # one MP3 a line; head: the 121 places, gen: the typical models
+python tools/bake_voice.py pack WORK assets/voice
+```
+
+**Lines without a recording** (`js/sound.js`, checked by `node tools/check_voice.mjs` with made-up device voices) are read
+by a good Indian voice of the device for that language, else by the Claude voice where the page runs as a Claude artifact
+that offers it, else by any voice of the device for the language; an English line may also be read by a Hindi voice. What a
+local sight's first stop quotes from Wikivoyage or Wikidata stands on the screen and is not read by the recorded voice.
+Options in a walk-through lets the visitor pick another voice; the choice is remembered.
 
 ## As a Claude artifact
 
@@ -205,7 +224,7 @@ The page declares four capabilities, and works without any of them:
 - `downloads`: the calendar file of a trip, and "Save a picture" in the walk-through.
 - `sample` (with web search): "Ask about this place" and "Describe your trip" (`js/ask.js`). Nothing is sent until
   the visitor presses the button.
-- `tts`: the guide read in a Claude voice (`js/sound.js`).
+- `tts`: lines of the guide that have no recording, read in a Claude voice (`js/sound.js`).
 
 Looking around a 360° photograph by moving the phone would need `motion`. It is left undeclared on purpose, because a
 page that declares it may not be shareable by public link; the viewer is dragged with a finger instead.
@@ -214,7 +233,7 @@ page that declares it may not be shareable by public link; the viewer is dragged
 (files and removals together) and 64 MiB. That is why small things are packed: the list pictures of the 121 places
 are cut from five sheets (`assets/thumbs/s/<k>.jpg`, mapped by `js/thumbs.js`), the terrain of the 121 places sits
 eight to a file (`assets/terrain/<k>.png`, mapped by `assets/terrain.json`), and the terrain of the local sights
-256 to a file (`assets/lt`). The page as built holds 493 files. Count before adding any (`find . -type f` over the
+256 to a file (`assets/lt`). The page as built holds up to 512 files, the most one version may have. Count before adding any (`find . -type f` over the
 page's folders), and put a new per-place asset into a pack rather than into files of its own.
 
 ## Settings
@@ -247,7 +266,7 @@ js/ask.js        the two helpers that ask Claude
 js/i18n.js       the page in ten Indian languages     js/lang/   their tables (written by tools/i18n_build.mjs)
 js/cities.js     the 517 cities a trip can start from (written by tools/bake_cities.py)
 js/local_thumbs.js   which tile of assets/local_thumbs.webp pictures which kind of typical model
-js/sound.js      synthetic ambience and spoken guide
+js/sound.js      synthetic ambience and spoken guide      js/clips.js  the guide's recorded lines
 js/post.js people.js   contact shading, visitors
 js/footfall.js climate.js climate_obs.js access.js fees.js kids.js local.js photos.js   data
 js/thumbs.js     where each place's small picture sits in the sheets (written by tools/bake_small.py)
@@ -271,10 +290,12 @@ Each script says in its header what it reads and needs. All use open data and no
 | `tools/bake_climate.py` | `js/climate.js` | NASA POWER, NOAA GHCN-Daily |
 | `tools/bake_climate_obs.py` | `js/climate_obs.js` | Wikipedia climate tables (IMD normals) |
 | `tools/bake_access.py` | `js/access.js` | OurAirports, DataMeet railways |
+| `tools/bake_trains.py` | `assets/trains.json` | DataMeet railways (timetable of 2016), and the later stations listed in the script |
 | `tools/bake_roads.py` | `assets/roads.json` | public OSRM server (OpenStreetMap) |
 | `tools/bake_cities.py` | `js/cities.js` | GeoNames, Wikidata, OurAirports: every city of 100,000 people or more, every state and union-territory capital, every town with scheduled flights, each with its nearest such airport |
 | `node tools/bake_local_thumbs.mjs` | `assets/local_thumbs.webp`, `js/local_thumbs.js` | the typical models themselves: one picture for each kind that some sight uses (needs Playwright and the local server; about five minutes) |
 | `node tools/i18n_extract.mjs`, then `node tools/i18n_build.mjs` | `data/i18n/src.json`, then `js/lang/*` | the page's own code and `data/i18n/<language>.json` (see Languages) |
+| `node tools/voice_units.mjs`, then `tools/bake_voice.py` | `assets/voice` | the guide's lines and Indic-TTS (see The guide's voice) |
 | `tools/build_info.py` | `js/fees.js` | `data/*.json` |
 | `tools/bake_local.py --wide`, then `node tools/clean_local.mjs` | `js/local.js` | Wikivoyage, Wikidata; the second step applies the read-through decisions in `data/local_review.json` |
 | `tools/bake_local_terrain.py` | `assets/lt/*.png`, `index.json` | Terrain Tiles on AWS: a 17 x 17 grid of heights over 9.6 km for every row of `js/local.js` |
@@ -293,6 +314,7 @@ its builder.
 Checks (all but the first three need Playwright and the local server):
 
 - `node tools/check_scenes.mjs` builds every scene of the 121 places and reports broken geometry.
+- `node tools/check_trips.mjs` checks saved trips and the email text (`--logic` for the part without a browser).
 - `node tools/check_trip.mjs` checks the visitor model against the published counts and plans the ready-made routes.
 - `node tools/check_local.mjs` builds every local sight (below).
 - `node tools/check_intro.mjs` checks the opening of the map, the hints and the phone sheet.
@@ -356,8 +378,9 @@ turn when two renders are already running on the machine.
   the picture on a local sight's dot and card shows the typical model of its kind, and says so.
 - The ten translations were made and checked by Claude, not by native speakers. Local sights' own names and
   descriptions, city names and photo credits stay in English.
-- Whether the guide can speak a language, and with what accent, depends on the voices of the visitor's device.
-- Sound has been checked for levels and errors only, not by ear.
+- The recorded voice is a computer voice. Urdu, and lines without a recording, depend on the Claude voice or the device.
+- Sound has been checked for levels, errors and (a sample of the speech) with speech recognition, not by ear.
+- Train times come from a 2016 timetable: check every train on IRCTC.
 - Fees and rules come from search-result text and can be out of date.
 - The parts that need Claude (asking about a place, a trip from one sentence, the Claude voice, the count of people,
   saving files) have not been tried inside the hosted page by anyone but the visitor.

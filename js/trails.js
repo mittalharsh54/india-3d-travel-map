@@ -39,7 +39,7 @@ const LIST = [
   ['south', 'The south: temples, hills and backwaters', 'mysore hampi meenakshi thanjavur munnar alleppey fortkochi rameswaram'],
   ['northeast', 'The north-east', 'kaziranga majuli kamakhya tawang rootbridge nohkalikai kohima loktak'],
   ['water', 'Waterfalls and lakes', 'dudhsagar jog chitrakote nohkalikai pangong chilika loktak nainital'],
-  ['children', 'Good with children', children, () => 'This map’s own judgement of what suits children, not official advice.'],
+  ['children', 'Good with children', children, () => 'This map’s own suggestions for families with children, not official advice.'],
 ];
 // a stop that js/places.js does not have is left out, and so is a tour with fewer than two stops
 export const TOURS = LIST.map(([id, n, s, note]) => { let ids = []; try { ids = [...new Set(typeof s === 'function' ? s() : s.split(' '))].filter(d => BY[d]); } catch (e) { console.warn('A themed tour could not be worked out', e); } return { id, n, ids, note: (note && note(ids.length)) || '' }; }).filter(t => t.ids.length > 1);
