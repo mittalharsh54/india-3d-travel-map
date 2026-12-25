@@ -515,7 +515,7 @@ function museum(k, p, g) {
   Q.done();
   return {
     R, ground: set.ground,
-    ...g.stops([g.at(0, zg - 3, 0, z, M.lookY), g.at(sd * (pw / 2 - .5), ez + 2.6, sd * (ex + 1), ez - 1.6, 1.3), [0, M.zi0 - 1.3, 0, ph + 1.5, M.z1], g.at(0, gz - 1.5, -sd * 5, tz - 40, 1.2)], g.at(0, zg + 5.5, 0, z, M.lookY)),
+    ...g.stops([g.at(0, zg - 3, 0, z, M.lookY), g.at(sd * (pw / 2 - .5), Math.min(ez + 2.6, zg - 4.8), sd * (ex + 1), ez - 1.6, 1.3), [0, M.zi0 - 1.3, 0, ph + 1.5, M.z1], g.at(0, gz - 1.5, -sd * 5, tz - 40, 1.2)], g.at(0, zg + 5.5, 0, z, M.lookY)),
     see: g.tell(['The gate', ['The lawn', LAWN[theme] + ' The pieces of this model are plain shapes, not copies of anything kept here.'],
       ['The gallery', theme === 'art' ? 'A picture gallery is usually a tall, evenly lit room with benches down the middle. The frames of this model are left as plain fields of colour, because this map does not know the pictures that hang here.' : 'A typical gallery keeps small finds such as pots, tools and coins under glass and larger pieces on open stands. Nothing in this model is labelled, because this map does not know what the real cases hold.'],
       ['The garden behind', manner(g, look) + LAND]])
@@ -591,7 +591,7 @@ function campus(k, p, g) {
 }
 // an observatory: telescopes under white domes that turn, or, where the name says so, the great masonry instruments of the eighteenth century
 function observatory(k, p, g) {
-  const st = g.style, set = g.set, s = g.size, Q = tools(k, g), { S, W, Tw } = Q, sd = g.chance(.5) ? 1 : -1, bare = isBare(set), old = g.named('jantar', 'mantar', 'vedhshala', 'vedh', 'yantra'), R = 68, zg = old ? 31 : 25, hx = 31, stoneC = mix(st.stone, STONE, .5), green = g.snow ? set.grass : mix(set.grass, '#5f9a3c', .35), wt = '#efe9dc';
+  const st = g.style, set = g.set, s = g.size, Q = tools(k, g), { S, W, Tw } = Q, sd = g.chance(.5) ? 1 : -1, bare = isBare(set), old = g.named('jantar', 'mantar', 'vedhshala', 'vedh', 'yantra'), R = 68, zg = old ? 31 : 25, hx = 31, stoneC = mix(st.stone, STONE, .5), green = g.snow ? set.grass : mix(set.grass, '#5f9a3c', set.dry ? .15 : .35), wt = '#efe9dc';
   compound(Q, k, g, { zg, zback: -40, hx, pw: 3.2, base: stoneC }); const lawn = (x, z, w, d) => bare ? g.patch(x, z, w, d, mix(set.ground, '#b9ad95', .45)) : g.lawn(x, z, w, d, green);
   let stops, see;
   if (old) {
@@ -599,14 +599,14 @@ function observatory(k, p, g) {
     g.path([[0, R - 4], [0, 15]], 3.2).path([[-L / 2 - 5.1, 15], [L / 2 + 5.1, 15]], 2.2).path([[-L / 2 - 4, 15], [-L / 2 - 4, zc - 9]], 2.2).path([[-L / 2 - 5.1, zc - 9], [L / 2 + 5.1, zc - 9]], 2.2).path([[L / 2 + 4, zc - 9], [L / 2 + 4, 15]], 2.2); for (const q of [-1, 1]) lawn(q * 11.1, 22.5, 17.8, 11);
     // the great gnomon: a stepped triangular wall between two parapets, and a curved scale on either side of it
     for (let i = 0; i < n; i++) W.box(-L / 2 + (i + .5) * L / n, 0, zc, L / n, (i + 1) * H / n, 2.4, pc); k.block(0, zc, L + .4, 2.8, 0, H); g.keep(0, zc, L / 2 + 2);
-    for (const q of [-1, 1]) { const zz = zc + q * 1.2, F = [[-L / 2, 0, zz], [L / 2, H, zz], [L / 2, H + .75, zz], [-L / 2, .75, zz]]; S.slab(q > 0 ? F : F.slice().reverse(), .24, wt);
+    for (const q of [-1, 1]) { const zz = zc + q * 1.3, F = [[-L / 2, 0, zz], [L / 2, H, zz], [L / 2, H + .75, zz], [-L / 2, .75, zz]]; S.slab(q > 0 ? F : F.slice().reverse(), .24, wt);
       for (let j = 0; j < 8; j++) { const pt = (t, e) => { const c = Math.cos(t) * rq; return [C[0] + c * Math.sin(al) + e * Math.cos(al), C[1] - c * Math.cos(al) + e * Math.sin(al), zc + q * (1.2 + Math.sin(t) * rq)]; }, t0 = .26 + j * .164, t1 = t0 + .164, A = [pt(t0, -.45), pt(t0, .45), pt(t1, .45), pt(t1, -.45)], m = pt((t0 + t1) / 2, 0);
         S.slab(q < 0 ? A : A.slice().reverse(), .22, wt, pc); W.box(m[0], 0, m[2], 1.1, Math.max(.1, m[1] - .3), Math.abs(pt(t1, 0)[2] - pt(t0, 0)[2]) + .02, pc); k.block(m[0], m[2], 1.1, .9, 0, m[1]); } }
     // a bowl sunk in a round platform under two crossed wires; a ring of pillars round a post
     W.lathe(bx, 0, bz, [[r + .5, 0], [r + .5, .7], [r + .42, .72]], pc, 20, true, false); S.lathe(bx, .72, bz, [[r + .42, 0], [r, .001]], wt, 20, true, false).lathe(bx, 0, bz, Array.from({ length: 7 }, (_, i) => { const q = 1 - i / 6; return [Math.max(.001, r * q), .72 - .6 * (1 - q * q)]; }), '#e6dcc6', 20, false, false);
     S.rod([bx - r, .8, bz], [bx + r, .8, bz], .02, IRON, 4).rod([bx, .8, bz - r], [bx, .8, bz + r], .02, IRON, 4).post(bx, .78, bz, .12, .04, '#b08d3c', .12, 8); k.block(bx, bz, 2 * r + 1, 2 * r + 1, 0, 1.4); g.keep(bx, bz, r + 1.6);
     for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, x = rx + Math.cos(a) * r, z = bz + Math.sin(a) * r; W.box(x, 0, z, .55, 3, .55, pc, -a); k.block(x, z, .6, .6, 0, 3); } Tw.lathe(rx, 3, bz, [[r - .32, 0], [r + .32, 0], [r + .32, .4], [r - .32, .4], [r - .32, 0]], wt, 24, true, false); S.post(rx, 0, bz, .25, 1.1, wt, .2, 8).post(rx, 1.1, bz, .5, .06, pc, .5, 12); k.block(rx, bz, .6, .6, 0, 1.2); g.keep(rx, bz, r + 1.4);
-    Q.bench(-4.5, 17.2, PI).bench(4.5, 17.2, PI).lamp(-2.2, 27).lamp(2.2, 27);
+    Q.bench(-4.5, 17.2, PI).bench(4.5, 17.2, PI).lamp(-7.5, 28.5).lamp(7.5, 28.5);
     stops = g.stops([g.at(0, zg - 3, 2, zc, H * .45), g.at(-L / 2 - 3.2, zc + 5.5, L * .1, zc - 1, H * .5), g.at(bx + sd * 4.6, bz - 3.2, bx - sd * .5, bz + .5, .5), g.at(rx - sd * 5.2, bz - 3.4, rx + sd, bz + .6, 1.7)], g.at(0, zg + 5.5, 2, zc, H * .45));
     see = g.tell(['The gate', ['The gnomon', 'Masonry observatories of the eighteenth century in India usually have one great gnomon: a triangular wall whose sloping edge points at the pole of the sky, with a curved scale on either side on which its shadow tells the time. The scales of this model carry no marks.'],
       ['The bowl', 'A bowl sunk into a platform is another usual instrument of such observatories: the shadow of a marker hung over its middle falls on lines cut inside, which map the sky upside down.'], ['The ring of pillars', 'Round instruments open to the sky were usually used to read the height and the bearing of a star or of the sun against the pillars and the floor.' + LAND]]);
@@ -631,7 +631,7 @@ function observatory(k, p, g) {
     const tz = -42; g.pave(0, tz, 12, 6); for (const [x1, z1, x2, z2] of [[-6, tz - 3, 6, tz - 3], [-6, tz - 3, -6, tz + 3], [6, tz - 3, 6, tz + 3]]) Q.wallLow(x1, z1, x2, z2, stoneC, .55); Q.bench(-3.6, tz + 1.8, PI).bench(3.6, tz + 1.8, PI);
     // a small telescope on a tripod and a mast with wind cups stand on it
     const ux = sd * 2.2, uz = tz - 1.2, vx = -sd * 1.5, vz = tz - 2.4; for (let i = 0; i < 3; i++) S.rod([ux + Math.cos(i * 2.1) * .5, 0, uz + Math.sin(i * 2.1) * .5], [ux, 1.3, uz], .025, '#5a4630', 4); S.rod([ux - sd * .45, 1.1, uz + .35], [ux + sd * .5, 1.75, uz - .4], .07, '#e9e6df', 8).rod([ux + sd * .5, 1.75, uz - .4], [ux + sd * .58, 1.8, uz - .46], .085, '#3a3d40', 8); k.block(ux, uz, .9, .9, 0, 1.8);
-    S.post(vx, 0, vz, .06, 4.2, '#8b8982', .04, 6); for (let i = 0; i < 3; i++) { const q = i * 2.094 + .4, ex = vx + Math.cos(q) * .45, ez = vz + Math.sin(q) * .45; S.rod([vx, 4.2, vz], [ex, 4.2, ez], .012, '#55585a', 3).lathe(ex, 4.12, ez, BALL(.08, 4), '#3a3d40', 6); } k.block(vx, vz, .3, .3, 0, 4);
+    S.post(vx, 0, vz, .06, 2.9, '#8b8982', .04, 6); for (let i = 0; i < 3; i++) { const q = i * 2.094 + .4, ex = vx + Math.cos(q) * .45, ez = vz + Math.sin(q) * .45; S.rod([vx, 2.9, vz], [ex, 2.9, ez], .014, '#55585a', 3).lathe(ex, 2.8, ez, BALL(.1, 4), '#3a3d40', 6); } k.block(vx, vz, .3, .3, 0, 2.9);
     stops = g.stops([g.at(0, zg - 3, 0, cz, hw * .8), g.at(dxs - sd * 2.4, dzs + 6.5, dxs + sd * 4, cz, 2.4), [cx, cz + r * .55, cx - Math.sin(psi) * 2, 3.3, cz - r * .5], g.at(-sd * 1.2, tz + 1.6, sd * 30, tz - 60, 2.2)], g.at(0, zg + 5.5, 0, cz, hw * .8));
     see = g.tell(['The gate', ['The garden', 'Observatories usually keep a few simple instruments out of doors: a sundial, and a white louvred box on legs that shades the thermometers. The dial of this model is blank.'],
       ['Under the dome', 'A telescope usually stands on a heavy pier of its own, apart from the floor, under a dome that turns so that its slit can face any part of the sky. The instrument of this model is a plain shape, not a copy of the one kept here.'], ['The terrace', 'Observatories are usually built on high or dry ground away from the lights and the dust of towns, which is why so many of them look out over open country.' + LAND]]);
@@ -679,7 +679,7 @@ function court(Q, k, g, x, z, wc, tc, rc, rough) {
 }
 const FRONT = { classical: 'Older town houses of Bengal usually have tall louvred shutters, often painted green, which keep out the sun and let the air through, and a columned porch on the street.', haveli: 'Town houses of Rajasthan often turn a carved stone front to the street, with balconies that hang out over it, pierced screens in the windows and a raised seat on each side of the door.',
   tibetan: MANNER.tibetan, kerala: 'Traditional houses of Kerala usually have steep tiled roofs with deep eaves, timber posts along a verandah with a seat built into it, and rooms set round a small court open to the sky.', hill: 'Houses of the hill stations usually have stone or timber-framed walls, a steep roof of metal sheets or slate, chimneys, and a verandah that faces the view.',
-  assam: 'Older houses of the north-east are usually of a light timber frame filled with plastered reed panels under a roof of metal sheets, a way of building that stands up well to heavy rain and to earthquakes.', plain: 'A bungalow of the colonial period is usually a single tall storey under a wide tiled roof, with a deep verandah where much of the day was spent.' };
+  assam: 'Older houses of the north-east are usually of a light timber frame filled with plastered reed panels under a roof of metal sheets, a way of building that stands up well to heavy rain and to earthquakes.', plain: 'Older houses in the plains of India often have a deep verandah along the front under a wide tiled roof: a shaded place where much of the day is spent and where visitors are received.' };
 function house(k, p, g) {
   const st = g.style, set = g.set, s = g.size, K = st.key, Q = tools(k, g), { S, W, Gl, Au } = Q, sd = g.chance(.5) ? 1 : -1, bare = isBare(set);
   const look = K === 'bengal' ? 'classical' : K === 'maru' ? 'haveli' : K === 'tibetan' ? 'tibetan' : 'pitched', col = colours(g, look === 'haveli' ? 'saracenic' : look), two = look === 'pitched' ? false : look === 'tibetan' ? s > .3 : s > .15 || g.chance(.6), kind = look !== 'pitched' ? look : K === 'kerala' ? 'kerala' : K === 'assam' ? 'assam' : K === 'himalaya' ? 'hill' : 'plain';
@@ -809,11 +809,11 @@ function waterColumn(Q, k, x, z, q, c) {
   const { S } = Q; S.post(x, 0, z, .3, .3, c, .2, 8).post(x, .3, z, .14, 3, c, .11, 8).post(x, 3.3, z, .19, .16, c, .19, 8).rod([x, 3.38, z], [x + q * 1.9, 3.38, z], .085, c, 6).rod([x, 2.3, z], [x + q * 1.15, 3.3, z], .028, c, 4).rod([x + q * 1.9, 3.36, z], [x + q * 1.96, 2.2, z], .1, '#5a4a3a', 6, .07).post(x, 1.1, z + .2, .1, .04, '#a3322a', .1, 6);
   k.block(x, z, .5, .5, 0, 3.4); return Q;
 }
-function semaphore(Q, k, x, z, q) {
+function semaphore(Q, k, x, z, q) {   // the arm stands out across the line (towards q along z), as a driver sees it
   const { S, Gl } = Q, c = '#e9e6dc', d = '#55585a'; S.box(x, 0, z, .5, .2, .5, '#8b8982').post(x, .2, z, .15, 6.2, c, .085, 6).lathe(x, 6.4, z, [[.11, 0], [.03, .3], [.001, .5]], '#a3322a', 6);
-  S.box(x + q * .78, 5.5, z + .1, 1.5, .28, .04, '#a3322a').box(x + q * 1.22, 5.5, z + .125, .16, .28, .02, '#f1ece0').box(x - q * .12, 5.42, z + .1, .32, .44, .05, '#26282a'); Gl.box(x - q * .12, 5.52, z + .13, .14, .14, .02, '#d94a3a');
-  for (const u of [-.16, .16]) S.rod([x + u, 0, z - .42], [x + u, 5.5, z - .16], .018, d, 4); for (let i = 1; i < 14; i++) S.box(x, i * .39, z - .42 + i * .0185, .32, .02, .02, d);
-  k.block(x, z - .15, .5, .8, 0, 6); return Q;
+  S.box(x + .1, 5.5, z + q * .78, .04, .28, 1.5, '#a3322a').box(x + .125, 5.5, z + q * 1.22, .02, .28, .16, '#f1ece0').box(x + .075, 5.5, z + q * 1.22, .02, .28, .16, '#26282a').box(x + .1, 5.42, z - q * .12, .05, .44, .32, '#26282a'); Gl.box(x + .13, 5.52, z - q * .12, .02, .14, .14, '#d94a3a');
+  for (const u of [-.16, .16]) S.rod([x - .42, 0, z + u], [x - .16, 5.5, z + u], .018, d, 4); for (let i = 1; i < 14; i++) S.box(x - .42 + i * .0185, i * .39, z, .02, .02, .32, d);
+  k.block(x - .15, z, .8, .5, 0, 6); return Q;
 }
 // the deck runs along z from z0 (over the platform, whose floor is at yN) to z1 (on the ground beyond the tracks); a flight of steps
 // leads down from each end towards sd; zl is where the legs between the tracks stand
@@ -832,7 +832,7 @@ function footbridge(Q, k, g, xb, z0, z1, sd, yN, c, base, zl) {
 function station(k, p, g) {
   const st = g.style, set = g.set, s = g.size, Q = tools(k, g), { S, W, Gl } = Q, sd = g.chance(.5) ? 1 : -1, C = colours(g, 'pitched'), { wall, trim, base, shut, timber } = C, rc = Q.roof(C.roof), iron = g.pick(['#3f5548', '#5a3a30', '#3d4650']), stoneC = mix(st.stone, STONE, .5);
   const P = plan(g, { n: 1 + Math.round(s * 2), fl: s > .6 ? 2 : 1, cw: 7.6 + s * 3, wd: 6.6 + s * 1.6, hG: 4.2, hU: 3.6, ph: .55 }), { n, fl, bw, ww, wd, cw, ph, hG, wh } = P, Wd = P.W, sl = C.sl, rise = wd / 2 * sl, hh = wh + rise + .35, rh = cw / 2 * Math.min(sl, .62), top = ph + wh;
-  const z = -3, pdp = 4.8, zt = z + pdp + 1.15, zt2 = zt + 3.5, zb = z - wd, R = clamp(Wd / 2 + 44, 62, 80), run = ph * 1.55, hilly = set.biome === 'hills' || set.biome === 'mountain' || set.biome === 'alpine' || set.high;
+  const z = -3, pdp = 4.8, zt = z + pdp + 1.15, zt2 = zt + 3.5, zb = z - wd, R = clamp(Wd / 2 + 60, 78, 96), run = ph * 1.55, hilly = set.biome === 'hills' || set.biome === 'mountain' || set.biome === 'alpine' || set.high, idle = g.named('abandoned', 'abondoned', 'disused', 'derelict', 'deserted', 'ruined', 'ruins');
   const M = massing(Q, k, g, { ...P, z, hd: wd, hh, hi: Math.min(hh - .3, wh + .6), vd: 0, fw: 0, dw: 2.4, dh: 3, kind: 'f', back: 1, wall, base, smooth: !C.rough }), Fh = M.hf, a = M.a, y0 = ph + .04;
   // the roofs, a clock without figures in the gable over the platform, windows and doors
   for (const q of [-1, 1]) wingRoof(S, q, cw / 2 - .05, cw / 2 + ww, M.zw, wd, top, rise, rc, .7, !C.gab, wall);
@@ -856,30 +856,36 @@ function station(k, p, g) {
   for (const [xr, q] of [[xa, -sd], [xe, sd]]) { const x2 = xr + q * 3; W.poly(q > 0 ? [[xr, ph, zf1], [x2, .02, zf1], [x2, .02, zf0], [xr, ph, zf0]] : [[x2, .02, zf1], [xr, ph, zf1], [xr, ph, zf0], [x2, .02, zf0]], base).poly(q > 0 ? [[xr, 0, zf1], [x2, 0, zf1], [xr, ph, zf1]] : [[x2, 0, zf1], [xr, 0, zf1], [xr, ph, zf1]], base); k.floor(xr + q * 1.5, zpc, 3, pdp - .25, q > 0 ? ph : 0, q > 0 ? 0 : ph, 'x'); }
   // two tracks, the train at the platform, a boarded crossing, the water column and the signal
   track(Q, -(R - 3), R - 3, zt); track(Q, -(R - 3), R - 3, zt2); for (const zz of [zt, zt2]) S.box(0, .2, zz, 2.6, .12, 2.6, '#6b5a48');
-  const lc = g.pick(['#2f5d8a', '#3f6b4a', '#26282a']), c1 = g.pick(['#2f5d8a', '#7a2f2a', '#3f6b4a']); loco(Q, k, sd * 5.4, .24, zt, -sd * PI / 2, lc); coach(Q, k, sd * 11.15, .24, zt, -sd * PI / 2, c1); coach(Q, k, sd * 17, .24, zt, -sd * PI / 2, c1);
-  g.path([[0, R - 4], [0, zt2 + 1.35]], 2.6).path([[0, zt2 - 1.35], [0, zt + 1.35]], 2.6); waterColumn(Q, k, sd * 2.3, zt + 1.75, sd, iron); semaphore(Q, k, -sd * 6, zt2 + 2.3, -sd);
+  const lc = g.pick(['#2f5d8a', '#3f6b4a', '#26282a']), c1 = g.pick(['#2f5d8a', '#7a2f2a', '#3f6b4a']); if (!idle) { loco(Q, k, sd * 5.4, .24, zt, -sd * PI / 2, lc); coach(Q, k, sd * 11.15, .24, zt, -sd * PI / 2, c1); coach(Q, k, sd * 17, .24, zt, -sd * PI / 2, c1); }
+  else for (let i = 0; i < 18; i++) Q.plant('grass', (g.r() - .5) * 64, .14, (i % 2 ? zt : zt2) + (g.r() - .5) * 1.3, .7 + g.r() * .5);   // where the name calls the station abandoned: no train, and grass between the rails
+  g.path([[0, R - 4], [0, zt2 + 1.35]], 2.6).path([[0, zt2 - 1.35], [0, zt + 1.35]], 2.6); waterColumn(Q, k, sd * 2.3, zt + 1.75, sd, iron); semaphore(Q, k, -sd * clamp(.41 * (Wd / 2 + 1.2), 4.4, 7.4), zt2 + 2.05, 1);
+  // a white fence along the far side of the line, with a pair of gates standing open where the path crosses
+  const zfn = zt2 + 5.2, wc = '#ece8dc', fl2 = R - 8; for (const q of [-1, 1]) { const cx = q * (1.9 + fl2 / 2); S.box(cx, .5, zfn, fl2, .08, .05, wc).box(cx, .98, zfn, fl2, .08, .05, wc); for (let x = 1.9; x <= 1.9 + fl2; x += 3.2) S.box(q * x, 0, zfn, .12, x < 2 ? 1.5 : 1.15, .12, wc); S.lathe(q * 1.9, 1.5, zfn, BALL(.1, 4), wc, 6); k.block(cx, zfn, fl2, .2, 0, 1.1);
+    const A = (u, e) => [q * (1.9 + u * .17), e, zfn + u * .985]; for (const e of [.3, .65, 1]) S.rod(A(.1, e), A(1.7, e), .025, wc, 4); S.rod(A(.1, .2), A(.1, 1.1), .03, wc, 4).rod(A(1.7, .2), A(1.7, 1.1), .03, wc, 4).rod(A(.1, .3), A(1.7, 1), .022, wc, 4); k.block(q * 2.05, zfn + .9, .3, 1.7, 0, 1.1); }
+  if (Q.tall) for (const q of [-1, 1]) for (const dz of [-3.6, 1.75, 7.4]) g.plant(Q.tall, q * (R - 1.5 - g.r() * 2.5), zt + dz, 1 + g.r() * .3);
   const xb = -sd * (Wd / 2 + 9); footbridge(Q, k, g, xb, z + 1.2, zt2 + 3.4, sd, ph, iron, base, (zt + zt2) / 2);
   // on the platform: benches, lamps, a blank name board, a trolley with luggage
   for (const q of [-1, 1]) Q.bench(q * (cw / 2 + ww / 2), z + .75, 0, ph); Q.lamp(sd * (Wd / 2 + 3.2), z + .9, 3.6, ph).lamp(xa + sd * 1.4, z + pdp / 2, 3.6, ph).lamp(xe - sd * 1.4, z + .9, 3.6, ph);
   const nb = sd * (Wd / 2 + 6.4); for (const e of [-1, 1]) S.box(nb + e * 1.25, ph, z + .9, .12, 2, .12, '#3a3d3e'); S.box(nb, ph + 1.05, z + .9, 2.7, .95, .07, '#2a2522').box(nb, ph + 1.11, z + .94, 2.56, .83, .02, '#e2c24a'); k.block(nb, z + .9, 2.7, .3, ph, ph + 2);
-  const tx = sd * (Wd / 2 + 1.7), tz = z + 2.7; S.box(tx, ph + .3, tz, 1.7, .08, .9, WOOD).rod([tx - sd * .85, ph + .36, tz], [tx - sd * 1.5, ph + .9, tz], .025, '#3a3d3e', 4).box(tx - .3, ph + .38, tz, .8, .42, .55, '#6b4a30').box(tx + .45, ph + .38, tz + .05, .55, .3, .45, '#4f5f4a').box(tx - .25, ph + .8, tz, .6, .26, .42, '#8a3f33');
-  for (const u of [-.6, .6]) for (const v of [-.4, .4]) S.rod([tx + u, ph + .17, tz + v - .03], [tx + u, ph + .17, tz + v + .03], .17, '#3a3d3e', 8); k.block(tx, tz, 1.8, 1, ph, ph + 1.2);
-  // inside the hall: a booking window, benches, a blank board, a weighing machine, luggage
+  if (!idle) { const tx = sd * (Wd / 2 + 1.7), tz = z + 2.7; S.box(tx, ph + .3, tz, 1.7, .08, .9, WOOD).rod([tx - sd * .85, ph + .36, tz], [tx - sd * 1.5, ph + .9, tz], .025, '#3a3d3e', 4).box(tx - .3, ph + .38, tz, .8, .42, .55, '#6b4a30').box(tx + .45, ph + .38, tz + .05, .55, .3, .45, '#4f5f4a').box(tx - .25, ph + .8, tz, .6, .26, .42, '#8a3f33');
+  for (const u of [-.6, .6]) for (const v of [-.4, .4]) S.rod([tx + u, ph + .17, tz + v - .03], [tx + u, ph + .17, tz + v + .03], .17, '#3a3d3e', 8); k.block(tx, tz, 1.8, 1, ph, ph + 1.2); }
+  // inside the hall: a booking window, benches, a blank board, a weighing machine, a row of fire buckets, luggage
   const Fk = face(S, -sd * a, M.zh, sd * PI / 2); Fk.rect(0, ph + 1.05, 1.3, 1.1, '#241f1b', .03).box(0, ph + .98, 1.7, .07, .32, WOOD).box(0, ph + 2.15, 1.6, .1, .08, WOOD); for (let i = -2; i <= 2; i++) Fk.rect(i * .26, ph + 1.05, .03, 1.1, '#8a8f92', .05); for (const e of [-1, 1]) Fk.box(e * .72, ph + 1.05, .1, 1.1, .08, WOOD);
   for (const e of [-1, 1]) Q.bench(sd * (a - .42), M.zh + e * 1.25, -sd * PI / 2, y0); face(S, sd * a, M.zh, -sd * PI / 2).rect(0, ph + 1.6, 2.2, 1.2, '#3a2c20', .03).rect(0, ph + 1.68, 2.04, 1.04, '#e7dfcc', .05);
   const wx = -sd * (a - .55), wz = M.zi1 + .6; S.box(wx, y0, wz, .55, .12, .7, '#8a2f2a').box(wx, y0 + .12, wz - .22, .16, 1.25, .16, '#8a2f2a').rod([wx, y0 + 1.5, wz - .3], [wx, y0 + 1.5, wz - .14], .24, '#8a2f2a', 12).rod([wx, y0 + 1.5, wz - .14], [wx, y0 + 1.5, wz - .13], .2, '#f1ece0', 12); k.block(wx, wz, .6, .75, ph, ph + 1.8);
-  S.box(sd * (a - .6), y0, M.zi1 + .5, .9, .45, .55, '#4f5f4a').box(sd * (a - .6), y0 + .45, M.zi1 + .5, .7, .3, .45, '#6b4a30'); k.block(sd * (a - .6), M.zi1 + .5, .9, .55, ph, ph + .8);
+  const fx = -sd * (1.5 + a) / 2, fn = a > 4 ? 4 : 3, fy = ph + 2.3; S.box(fx, fy, M.zi1 + .05, fn * .5 + .2, .09, .07, WOOD); for (let i = 0; i < fn; i++) { const x = fx + (i - (fn - 1) / 2) * .5; S.rod([x, fy, M.zi1 + .08], [x, fy - .12, M.zi1 + .2], .012, IRON, 4).lathe(x, fy - .44, M.zi1 + .2, [[.001, 0], [.09, .04], [.14, .3], [.15, .32]], '#b3261e', 8); }
+  if (!idle) S.box(sd * (a - .6), y0, M.zi1 + .5, .9, .45, .55, '#4f5f4a').box(sd * (a - .6), y0 + .45, M.zi1 + .5, .7, .3, .45, '#6b4a30'); if (!idle) k.block(sd * (a - .6), M.zi1 + .5, .9, .55, ph, ph + .8);
   S.box(0, ph + M.hi - .9, M.zh, .02, .9, .02, IRON); Gl.lathe(0, ph + M.hi - 1.22, M.zh, [[.1, 0], [.15, .16], [.1, .32]], '#ffe2a6', 6); hallLights(Q, M, 'f', trim);
   // the town side: steps, a paved yard, a tree on a round seat, the road away
   g.steps(0, zb - .25 - run, 2.6, 0, ph, 'N', base); g.pave(0, zb - 6.5, 16, 10).path([[0, zb - 11], [0, -(R - 4)]], 3); if (Q.tall) Q.treeSeat(sd * 10.5, zb - 7, stoneC, 1.9, 1.15); Q.lamp(-sd * 6.5, zb - 2.2).lamp(sd * 6.5, zb - 2.2).bench(-sd * 4.6, zb - 1.2, PI);
   for (const q of [-1, 1]) Q.wallLow(q * 8.6, zb - 11.6, q * (Wd / 2 + 5), zb - 11.6, base, .9);
-  const ok = (x, zz) => zz < zt - 3 || zz > zt2 + 3; g.trees(22 + Math.round(s * 10), 26, R + 34, { ok }).scatter('bush', 8, 24, R - 2, { ok }).birds(4);
+  const ok = (x, zz) => zz < zt - 3 || zz > zt2 + 6.2; g.trees(22 + Math.round(s * 10), 26, R + 34, { ok }).scatter('bush', 8, 24, R - 2, { ok }).birds(4);
   Q.done();
   return {
     R, ground: set.ground,
-    ...g.stops([g.at(0, zt2 + 4.6, sd * 1.5, z, 2.6), g.at(-sd * .7, z + pdp - 1.6, sd * 9, zt - .4, 1.9), [0, M.zi0 - 1.2, -sd * a * .5, ph + 1.4, M.zi1], [xb, (zt + zt2) / 2, sd * 5, 1.5, zt - 1.5]], g.at(0, zt2 + 10.5, sd * 1.5, z, 2.6)),
-    see: g.tell(['Across the line', ['The platform', 'Stations on India\'s branch and hill lines usually have a low platform under a canopy on iron posts, with the name of the station on a board at each end. A water column beside the track filled the tank of a steam locomotive. The boards of this model are blank, and its engine and coaches are plain shapes, not copies of any that run here.'],
-      ['The booking hall', 'The hall of a small station usually holds a booking window, a bench or two and a board for the timetable; a weighing machine often stands in a corner.' + (hilly ? ' Many hill lines in India were built to a narrow gauge so that the track could turn tightly round the slopes.' : '')],
+    ...g.stops([g.at(0, zt2 + 3.9, sd * 1.5, z, 2.6), g.at(-sd * .7, z + pdp - 1.6, sd * 9, zt - .4, 1.9), [0, M.zi0 - 1.2, -sd * a * .5, ph + 1.4, M.zi1], [xb, (zt + zt2) / 2, sd * 5, 1.5, zt - 1.5]], g.at(0, zt2 + 11, sd * 1.5, z, 2.6)),
+    see: g.tell(['Across the line', ['The platform', 'Stations on India\'s branch and hill lines usually have a low platform under a canopy on iron posts, with the name of the station on a board at each end. A water column beside the track filled the tank of a steam locomotive. The boards of this model are blank' + (idle ? ', and no train stands at its platform.' : ', and its engine and coaches are plain shapes, not copies of any that run here.')],
+      ['The booking hall', 'The hall of a small station usually holds a booking window, a bench or two and a board for the timetable; a weighing machine often stands in a corner, and red fire buckets usually hang in a row somewhere about the station.' + (hilly ? ' Many hill lines in India were built to a narrow gauge so that the track could turn tightly round the slopes.' : '')],
       ['The footbridge', 'A footbridge of iron lattice often crosses the line at one end of the platform. From it the whole station can be seen: the line beside the platform, a loop where trains can pass each other, and the signal that guards them.' + LAND]])
   };
 }

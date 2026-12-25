@@ -129,7 +129,7 @@ const HINT = [   // 5. weaker signs in a name. They count only while the descrip
 ];
 const DEITY = W('shiva|siva|vishnu|krishna|rama|hanuman|ganesha|ganesh|durga|kali|lakshmi|parvati|murugan|kartikeya|subramanya|ayyappa|venkateshwara|venkateswara|narasimha|jagannath|vinayaka|mahadev|mahadeva|radha');
 function worship(n, d, row) {
-  if (CAVE.test(n)) return ['cave', ROCKCUT.test(n + ' ' + d) ? 'rockcut' : '', 'name']; if (W('ghat|ghats').test(n)) return ['ghat', '', 'name'];
+  if (CAVE.test(n)) return ['cave', ROCKCUT.test(n + ' ' + d) ? 'rockcut' : '', 'name']; if (W('ghat|ghats').test(n) && !TEMPLE.test(n) && !BUILDING.some(b => b[2].test(n))) return ['ghat', '', 'name'];   // a river ghat, unless the name also has the word for the building ("Gurdwara Gai Ghat", "Deval Ghat Shiva Temple")
   const m = apart(n); {
     for (const [a, v, re] of BUILDING) if (re.test(m)) return [a, v, 'name'];
     let q = groups(m);
@@ -179,7 +179,7 @@ const RULES = [   // [archetype, variant, words in the name, kinds the rule is f
   ['stepwell', '', 'step ?wells?|vav|vaav|baoli|baolis|baori|bawdi|bawri|bavdi|baodi'],
   ['cave', '', CAVE],
   ['lighthouse', '', 'light ?house'],
-  ['bridge', '', 'bridge|bridges|overbridge|flyover(?! (park|garden))|setu|sethu|viaduct|aqueduct|causeway|sea link|pul'],
+  ['bridge', '', 'bridge|bridges|overbridge|flyover(?! (park|garden))|setu|sethu|viaduct|aqueduct|causeway|sea link|pul(?! \\w+ village)'],
   ['zoo', '', ZOO],
   ['wild', '', WILD],
   ['viewpoint', '', 'view ?point|viewpoint|sunset|sunrise|promenade|sea ?face|marine drive|top station'],
@@ -204,7 +204,7 @@ const RULES = [   // [archetype, variant, words in the name, kinds the rule is f
   ['golf', '', 'golf'],
   ['funpark', '', 'amusement|water ?park|theme park|fun ?city|fun ?world|fun blast|adventure (park|zone)|snow ?world|water ?world|water kingdom|wonder ?land|dream ?world|wonderla|essel ?world|imagica'],
   ['dam', '', 'dam|dams|barrage|anicut|anaicut|weir'],
-  ['ghat', '', 'ghat|ghats|river ?front', ['water', 'other', 'monument', 'fun']],
+  ['ghat', '', 'ghat(?! ki (?:gooni|guni))|ghats|river ?front', ['water', 'other', 'monument', 'fun'], /^(?:(?:the|a|an) )?(?:memorial (?:to|of|for)|mountain pass|waterfalls?|(?:famous )?open air laundry)\b/],   // not Raj Ghat ("The memorial to ..."), Bhor Ghat ("A mountain pass ..."), a waterfall or the Dhobi Ghat laundry: their own text opens by saying what they are; "Ghat ki Guni" is a valley of old houses
   ['pass', '', 'ghat|ghats|churam', NV],
   ['spring', '', 'kund|kunda|hot springs?|springs?|chashma', ['water', 'nature', 'other']],
   ['island', '', 'island|islands|isle|islet|dweep'],
@@ -219,6 +219,7 @@ const RULES = [   // [archetype, variant, words in the name, kinds the rule is f
   ['viewpoint', '', 'point|view|lookout|nose|seat|echo|ropeway|cable car|watch ?tower|dunes?|desert', ['view', 'nature', 'fun', 'other']],
   ['peak', 'valley', 'valley|valleys|meadow|meadows|bugyal|marg', NV],
   ['station', '', 'railway(?! (headquarters|workshop|overbridge|tunnel))|toy train', ['fun', 'other', 'monument']],   // before the hill rules: "Nilgiri Mountain Railway"; offices, bridges and tunnels of the railway are not stations
+  ['market', '', /^(?:the )?mall$/, ['other', 'fun', 'monument']],   // "The Mall" of a hill station is its promenade of shops
   ['hall', '', 'cinema|cinemas|theatre|theater|auditorium|club|mall|multiplex|opera|town hall|convention|kala kendra|rangmanch', ['fun', 'other', 'monument']],
   ['peak', '', 'hill station|hill|hills|peak|peaks|rock|rocks|mount|mountain|mountains|parvat|parbat|giri|betta|malai|mala|mudi|dhar|tibba|top|trek|trail|glacier|konda|gutta|pahar|pahad|tekdi|hillock|ridge|plateau|cliff|dongar', ['nature', 'view', 'fun']],
   ['peak', '', 'hill station|hill|hills|peak|peaks|mountain|mountains|hillock', ['other']],
@@ -232,15 +233,16 @@ const RULES = [   // [archetype, variant, words in the name, kinds the rule is f
   ['site', '', 'mela|fair|festival|utsav|utsavam|pooram|vela|jatra|carnival|harbour|harbor|jetty|wharf|dock|docks|dockyard|pier|fishing nets', ['fun', 'other', 'view', 'nature']],   // an event or a working waterfront
   ['market', '', 'square|circle|emporium|shopping', ['other', 'fun']],
   ['village', '', 'village|villages|gaon|hamlet', ['other', 'nature', 'fun']],
+  ['campus', '', 'jantar mantar|vedh ?shala', ['monument', 'other', 'view', 'fun']],   // the masonry observatories of Jai Singh: the campus builder draws an observatory for these names
   ['campus', '', 'institute|university|college|school|academy|library|court|secretariat|bhavan|bhawan|sadan|soudha|vidhana|assembly|observatory|laboratory|centre|center|office|headquarters|hospital|mint|bank|building|complex|society|madrasa|madrasah', MO]
-].map(([a, v, w, k, not]) => [a, v, w === null || w instanceof RegExp ? w : W(w), k, not && W(not)]);
+].map(([a, v, w, k, not]) => [a, v, w === null || w instanceof RegExp ? w : W(w), k, not && (not instanceof RegExp ? not : W(not))]);
 // The same for descriptions, kind by kind: a description may say which sort of monument or water a sight is, but it does not move it to
 // another family. A rule that ends in 1 looks only at the opening words ("Village in Kerala, India"): such words mean little further on.
 const TEXT = {
   monument: [['fort', '', 'fort|forts|fortress|citadel|fortification|fortifications|fortified'], ['tomb', 'chhatri', 'cenotaph|cenotaphs|samadhi|chhatri|chhatris'], ['tomb', '', 'tomb|tombs|mausoleum'], ['stepwell', '', 'step ?wells?|stepped well'], ['palace', '', 'palace|mansion|mansions|haveli'],
     ['cemetery', '', 'cemetery|graveyard'], ['memorial', 'statue', 'statue|statues|busts'], ['memorial', '', 'fountain'], ['tower', '', 'tower|minaret|watchtower'], ['gate', '', 'gate|gateway'], ['ruins', 'stones', 'inscription|inscriptions|megalith\\w*|hero stones?|bas relief|edicts?|tumuli'],
     ['ruins', '', 'archaeological|archeological|ruins|ruined|excavat\\w*|ancient city|mound|remains|remnants'], ['memorial', '', 'memorial|memorials|pillar|commemorat\\w*|monument (to|for|marking|dedicated)'], ['house', '', 'residence|bungalow|house|ancestral home']],
-  water: [['waterfall', '', 'waterfalls?'], ['dam', '', 'dam|barrage'], ['ghat', '', 'ghat|ghats'], ['stepwell', '', 'step ?well|stepped tank'], ['spring', '', 'hot springs?|hot water springs?|spring|springs'], ['lake', 'tank', 'tank|pond'], ['lake', '', 'lake|lakes|reservoir|lagoon'],
+  water: [['waterfall', '', 'waterfalls?'], ['dam', '', 'dam|barrage'], ['pass', '', 'mountain pass', 1], ['site', '', 'laundry', 1], ['ghat', '', 'ghat|ghats'], ['memorial', '', 'memorial', 1], ['stepwell', '', 'step ?well|stepped tank'], ['spring', '', 'hot springs?|hot water springs?|spring|springs'], ['lake', 'tank', 'tank|pond'], ['lake', '', 'lake|lakes|reservoir|lagoon'],
     ['ghat', 'bank', 'river|rivers|stream|confluence|canal|tributary']],
   nature: [['cave', '', 'cave|caves'], ['island', '', 'island|islands|atoll|islet'], ['waterfall', '', 'waterfalls?'], ['spring', '', 'hot springs?|hot water springs?'], ['pass', '', 'pass|mountainous section'], ['peak', 'valley', 'valley|meadow|meadows'],
     ['peak', '', 'hill station|mountain|mountains|peak|peaks|hill|hills|hillocks?|summit|ridge|plateau|cliff|cliffs|rock formations?|rocks|boulders|trek|trekking'], ['viewpoint', '', 'view ?point|scenic view|dunes?'], ['forest', '', 'forest|forests|grove|mangrove|mangroves'],

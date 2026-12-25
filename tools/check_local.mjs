@@ -8,7 +8,7 @@
 // all four stops can be walked to from the start (the engine's own standing rule, water is not ground), the four titles and
 // texts are there, a second build gives the very same scene, and the budgets hold: 60,000 triangles, 150 top-level kit calls, 4 lights.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { Worker, isMainThread, parentPort } from 'worker_threads';
-const FILE = fileURLToPath(import.meta.url), ROOT = path.resolve(path.dirname(FILE), '..'), MAX_TRIS = 60000, MAX_CALLS = 150, MAX_LIGHTS = 4, SLOW = 60;
+const FILE = fileURLToPath(import.meta.url), ROOT = path.resolve(path.dirname(FILE), '..'), MAX_TRIS = 60000, MAX_ITRIS = 150000, MAX_CALLS = 150, MAX_LIGHTS = 4, SLOW = 60;
 
 async function setup() {
   const G = await import('../js/gen/index.js'), { LOCAL } = await import('../js/local.js'), K = await import('../js/kit.js'), C = await import('../js/gen/common.js');
@@ -22,6 +22,8 @@ async function worker() {
   // count the kit calls a builder makes itself: a call made inside another kit call is not counted
   let depth = 0, calls = 0; for (const n of Object.getOwnPropertyNames(Kit.prototype)) { const f = Kit.prototype[n]; if (n === 'constructor' || typeof f !== 'function' || ['build', 'block', 'floor'].includes(n)) continue; Kit.prototype[n] = function (...a) { if (!depth) calls++; depth++; try { return f.apply(this, a); } finally { depth--; } }; }
   const TRI = {}, tri = n => TRI[n] ??= (g => (g.index ? g.index.count : g.attributes.position.count) / 3)(model(n));
+  // the planter's own table of model weights (js/gen/common.js TRI_OF) must be the truth, or its budget means nothing
+  for (const n of Object.keys(MODELS)) if (C.TRI_OF[n] !== Math.round(tri(n))) throw new Error(`js/gen/common.js TRI_OF.${n} is ${C.TRI_OF[n]}, the model has ${Math.round(tri(n))} triangles: correct the table`);
   // Can a visitor walk from the start to every stop? Best-first search over a 1 m grid, every move made in quarter-metre steps with the engine's own rule.
   const reach = (W, r) => {
     const [sx, sz] = r.start, sy = W.floorAt(sx, sz, 999), miss = [];
@@ -51,7 +53,7 @@ async function worker() {
     let inst = 0, itris = 0; for (const [n, L] of k.inst) { if (!MODELS[n]) { fail.push('unknown model: ' + n); continue; } inst += L.length; itris += L.length * tri(n); for (const q of L) if (q[0] !== q[0] || q[2] !== q[2]) nan++; }
     for (const s of [...k.solids, ...k.floors.map(f => f.slice(0, 6))]) if (s.some(v => v !== v)) nan++;
     Object.assign(out, { tris: Math.round(tris), inst, itris: Math.round(itris), lights: k.lights.length, R: r.R });
-    if (nan) fail.push(nan + ' NaN values in the geometry'); if (tris > MAX_TRIS) fail.push(`${Math.round(tris)} triangles (budget ${MAX_TRIS})`); if (out.calls > MAX_CALLS) fail.push(`${out.calls} top-level kit calls (budget ${MAX_CALLS})`); if (k.lights.length > MAX_LIGHTS) fail.push(k.lights.length + ' lights');
+    if (nan) fail.push(nan + ' NaN values in the geometry'); if (tris > MAX_TRIS) fail.push(`${Math.round(tris)} triangles (budget ${MAX_TRIS})`); if (itris > MAX_ITRIS) fail.push(`${Math.round(itris)} triangles in planted and repeated models (budget ${MAX_ITRIS})`); if (out.calls > MAX_CALLS) fail.push(`${out.calls} top-level kit calls (budget ${MAX_CALLS})`); if (k.lights.length > MAX_LIGHTS) fail.push(k.lights.length + ' lights');
     if (!(r.R >= 55 && r.R <= 120)) fail.push('R is ' + r.R);
     const W = C.walker(k, r), pts = [...(Array.isArray(r.stops) ? r.stops : []), r.start]; if (!Array.isArray(r.stops) || r.stops.length !== 4) fail.push('not exactly four stops');
     pts.forEach((s, q) => { const name = q < 4 ? 'stop ' + (q + 1) : 'start'; if (!Array.isArray(s) || s.length !== 5 || s.some(v => typeof v !== 'number' || !isFinite(v))) fail.push(name + ' is not five finite numbers'); else if (Math.hypot(s[0], s[1]) >= r.R) fail.push(name + ' is outside R'); else if (C.standAt(W, s[0], s[1]) === null) fail.push(name + ' is not on ground a person can stand on'); });
@@ -88,7 +90,7 @@ async function main() {
   const good = done.filter(r => r.tris != null), keys = count(r => r.key, good); console.log('\nbuilder            rows  triangles avg/max  instances max  kit calls max  ms avg/max');
   for (const [key, n] of keys) { const L = good.filter(r => r.key === key), mx = f => Math.max(...L.map(f)), av = f => L.reduce((s, r) => s + f(r), 0) / n; console.log(key.padEnd(18), String(n).padStart(5), `${Math.round(av(r => r.tris))}/${mx(r => r.tris)}`.padStart(17), String(mx(r => r.inst)).padStart(13), String(mx(r => r.calls)).padStart(14), `${av(r => r.ms).toFixed(1)}/${mx(r => r.ms).toFixed(0)}`.padStart(11)); }
   const top = (f, u) => [...good].sort((a, b) => f(b) - f(a)).slice(0, 5).map(r => `${r.i} ${r.n} [${r.key}] ${u(f(r))}`).join('; ');
-  console.log('\nheaviest: ' + top(r => r.tris, v => v + ' triangles')); console.log('slowest:  ' + top(r => r.ms, v => v.toFixed(0) + ' ms'));
+  console.log('\nheaviest: ' + top(r => r.tris, v => v + ' triangles')); console.log('planted:  ' + top(r => r.itris || 0, v => v + ' triangles in planted and repeated models')); console.log('slowest:  ' + top(r => r.ms, v => v.toFixed(0) + ' ms'));
   const slow = good.filter(r => r.ms > SLOW).length; if (slow) console.log(`${slow} rows took more than ${SLOW} ms to build on this run (a warning, not a failure: the time depends on the machine)`);
   const warns = count(w => w, done.flatMap(r => r.warn.map(w => `[${r.key}] ${w.replace(/\d+(\.\d+)? m\b/, 'N m')}`))); if (warns.length) { console.log('\nwarnings:'); for (const [w, n] of warns.slice(0, 30)) console.log(`  ${n} x ${w}`); }
   const flat = done.filter(r => r.terrain === false).length; if (flat) console.log(`\n${flat} rows had no terrain and were built on flat land`);

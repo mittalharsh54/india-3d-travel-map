@@ -35,7 +35,7 @@ const LIST = [
   ['himalaya', 'Himalayan heights', 'srinagar gulmarg leh pangong manali shimla darjeeling gangtok'],
   ['coast', 'Coast and islands', 'goabeach gokarna varkala kanyakumari pondicherry radhanagar lakshadweep'],
   ['wild', 'Wild India', 'corbett ranthambore kaziranga sundarbans kanha bandhavgarh gir periyar'],
-  ['faiths', 'Sacred places of six faiths', 'amritsar varanasi bodhgaya meenakshi mountabu oldgoa lotus hemis'],
+  ['faiths', 'Sacred places of many faiths', 'amritsar lotus fatehpur varanasi bodhgaya meenakshi oldgoa mountabu'],   // Sikh, Baha'i, Muslim (the great mosque and Salim Chishti's shrine at Fatehpur Sikri), Hindu, Buddhist, Hindu, Christian, Jain
   ['south', 'The south: temples, hills and backwaters', 'mysore hampi meenakshi thanjavur munnar alleppey fortkochi rameswaram'],
   ['northeast', 'The north-east', 'kaziranga majuli kamakhya tawang rootbridge nohkalikai kohima loktak'],
   ['water', 'Waterfalls and lakes', 'dudhsagar jog chitrakote nohkalikai pangong chilika loktak nainital'],

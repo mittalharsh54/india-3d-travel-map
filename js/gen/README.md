@@ -164,10 +164,16 @@ from `r.label` if you return one, or from `fn.label` on the builder function. A 
 | | Limit | Reference: `temple` in `base.js` |
 |---|---|---|
 | Triangles | 60,000 (fails above) | 18,800 at most |
+| Triangles in scattered models (`k.scatter`: trees, bushes and whatever else a builder repeats) | 150,000 (fails above); counted as copies x triangles of the model | the check prints the largest as `planted:` |
 | Top-level kit calls | 150 (fails above) | 119 at most |
 | Lights | 4 (`k.light`, `g.room`, `g.lampPost(.., { light: 1 })`; more are dropped with a warning) | 3 |
 | Build time in Node | about 60 ms (reported, not failed) | 6 ms on average |
 | `R` | 55 to 120 (clamped) | 82 |
+
+Plants asked for by number (`g.trees`, `g.scatter`) are thinned evenly by the engine when a scene would pass 140,000 scattered triangles
+(the check then lists "plants thinned to N %" as a warning). Models set out by hand (`k.scatter`, `g.plant`) are never thinned, so a builder
+that scatters many heavy models itself can still fail the 150,000 limit. `TRI_OF` in `common.js` holds the weight of each model; the check
+compares it with the models themselves.
 
 A kit call made inside another kit call is not counted. `parts()` turns any number of boxes and posts into **one** call:
 use it for railings, mouldings, rows of windows and the like. Instanced models (`k.scatter`) cost one call per kind.

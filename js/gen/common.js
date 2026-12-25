@@ -198,6 +198,10 @@ export function context(k, p, o) {
 }
 
 // Called for every scene once its builder has returned: lays the ground, sets out the plants, checks the stops and fills what is missing.
+// Triangles of each kit model, for the planter's budget below. tools/check_local.mjs compares this table with the models themselves and fails when
+// they differ, so a changed model cannot go unnoticed.
+export const TRI_OF = { elephant: 6964, tiger: 5320, rhino: 4320, lion: 3352, deer: 2236, camel: 1744, cow: 1728, tree: 588, palm: 572, mangrove: 404, dry: 332, jeep: 284, coffee: 260, cypress: 240, flower: 224, head: 208, berry: 200,
+  pine: 192, bush: 160, tea: 160, lily: 120, grass: 108, house: 108, boat: 94, bird: 92, far: 80, person: 72, far0: 20 }, ITRIS = 140000;
 export function finish(k, p, g, r) {
   const S = g._, set = g.set, st = g.style, warn = t => S.warn.push(t);
   if (!r || typeof r !== 'object') throw new Error('the builder returned nothing');
@@ -255,7 +259,13 @@ export function finish(k, p, g, r) {
     for (const [vx, vz, lx, , lz] of V) { const dx = x - vx, dz = z - vz; if (Math.hypot(dx, dz) < 3 + pad) return true; if (!TALL[kind]) continue; const l = Math.hypot(lx - vx, lz - vz) || 1, f = (dx * (lx - vx) + dz * (lz - vz)) / l; if (f > 0 && f < Math.min(l + 4, 46) && Math.abs(dx * (lz - vz) - dz * (lx - vx)) / l < 2 + pad * .5 + f * .1) return true; }
     return false;
   };
-  for (const q of S.plants) { let n = 0; for (const [kind, x, z, s, a] of q.L) { if (n >= q.n) break; if (!grows(kind, set)) { n++; continue; } if ((q.ok && !q.ok(x, z)) || bad(kind, x, z)) continue; (by[kind] ||= []).push([x, q.y ?? NaN, z, s * (set.flora === 'scrub' && kind === 'bush' ? .5 : 1), a]); n++; } }
+  const hold = {};   // plants set out one by one (g.plant) are never thinned
+  for (const q of S.plants) { let n = 0; for (const [kind, x, z, s, a] of q.L) { if (n >= q.n) break; if (!grows(kind, set)) { n++; continue; } if ((q.ok && !q.ok(x, z)) || bad(kind, x, z)) continue; ((q.fixed ? hold : by)[kind] ||= []).push([x, q.y ?? NaN, z, s * (set.flora === 'scrub' && kind === 'bush' ? .5 : 1), a]); n++; } }
+  // The budget for scattered models (tools/check_local.mjs fails above 150,000 triangles): what the builder set out by hand stays, and what it
+  // asked for by number (g.trees, g.scatter) is thinned evenly, every kind alike, until the scene fits. A phone has to draw all of it.
+  { const w = n => TRI_OF[n] || 600, sum = o => Object.keys(o).reduce((t, n) => t + o[n].length * w(n), 0), room = ITRIS - k.inst.reduce((t, e) => t + e[1].length * w(e[0]), 0) - sum(hold), want = sum(by);
+    if (want > room) { const f = Math.max(0, room) / want; for (const n in by) by[n] = by[n].filter((_, j) => Math.floor((j + 1) * f) > Math.floor(j * f)); warn(`plants thinned to ${Math.round(f * 100)} % to keep the scene light`); }
+    for (const n in hold) by[n] = [...hold[n], ...(by[n] || [])]; }
   for (const e of k.inst) if (e[1].length && !grows(e[0], set)) { warn(`${e[0]} does not grow in this setting (removed)`); e[1].length = 0; }   // only plants a builder set out by hand come here: g.scatter, g.trees and g.plant leave them out quietly
   for (const kind in by) k.scatter(kind, by[kind]);
   if (g.snow) for (const e of k.inst) if (UNDER_SNOW.includes(e[0])) e[1].length = 0;   // small plants lie under the snow
