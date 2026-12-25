@@ -10,7 +10,7 @@ import fs from 'fs';
 const root = new URL('..', import.meta.url).pathname, file = root + 'js/photos.js';
 const { PHOTOS, PHOTO_CANDIDATES } = await import(file + '?t=' + Date.now());
 const R = JSON.parse(fs.readFileSync(root + 'data/photo_review.json', 'utf8'));
-const drop = new Set(R.drop.map(d => d.id + '|' + d.title)), plain = new Set(R.plainCaption.map(d => d.id + '|' + d.title)), seen = new Set(R.seen || []), own = new Map((R.caption || []).map(d => [d.id + '|' + d.title, d.cap]));
+const drop = new Set(R.drop.map(d => d.id + '|' + d.title)), plain = new Set(R.plainCaption.map(d => d.id + '|' + d.title)), seen = new Set(R.seen || []), own = new Map((R.caption || []).map(d => [d.id + '|' + d.title, d.cap])), changed = new Map((R.cover || []).map(d => [d.title, d.note])), byHand = new Map((R.credit || []).map(d => [d.title, d.by]));   // cover: 360° photographs whose lowest part tools/pano_cover.py covers; the note is shown with the credit
 const neat = s => s.replace(/[\u200B-\u200F\u202A-\u202E\u2060\uFEFF]/g, '').replace(/\s+/g, ' ').replace(/\s+([,.;:!?)\]])/g, '$1').replace(/([(\[])\s+/g, '$1').trim();
 // a file's own name as a caption, unless it is only a camera's number (DSC 0241, IMG 1234 and the like): then no caption
 const fromTitle = t => { const s = neat(t.replace(/^File:/, '').replace(/\.\w{3,4}$/, '').replace(/_/g, ' ')); return /[A-Za-z]{4}/.test(s.replace(/\b(DSC[NF]?|IMG|PIC|P|DJI|GOPR|MVIMG|PANO|WP)\b/gi, '')) ? s : ''; };
@@ -25,7 +25,7 @@ function caption(id, x) { let c = x.cap || ''; if (own.has(id + '|' + x.title)) 
   c = c.replace(/\s*(Camera|Object) location\b.*$/i, '').replace(/\s*View this and other nearby images.*$/i, '').replace(/https?:\/\/\S+/g, ' ').replace(/\S+@\S+/g, ' ').replace(/\s+/g, ' ').trim();
   c = neat(c); return c.length < 8 ? fromTitle(x.title) : c; }
 let nDrop = 0, nBy = 0, nCap = 0, nHeld = 0;
-const fix = (id, list) => (list || []).filter(x => { if (drop.has(id + '|' + x.title)) { nDrop++; return false; } return true; }).map(x => { const by = author(x.by), cap = caption(id, x); if (by !== x.by) nBy++; if (cap !== (x.cap || '')) nCap++; return { ...x, by, cap }; });
+const fix = (id, list) => (list || []).filter(x => { if (drop.has(id + '|' + x.title)) { nDrop++; return false; } return true; }).map(x => { const by = byHand.get(x.title) ?? author(x.by), cap = caption(id, x); if (by !== x.by) nBy++; if (cap !== (x.cap || '')) nCap++; const o = { ...x, by, cap }; if (changed.has(x.title)) o.mod = changed.get(x.title); else delete o.mod; return o; });
 const looked = list => list.filter(x => seen.has(x.title) || (nHeld++, false));
 const P = {}, C = {}; for (const id in PHOTOS) P[id] = { ...PHOTOS[id], pics: looked(fix(id, PHOTOS[id].pics)), pano: looked(fix(id, PHOTOS[id].pano)) };
 for (const id in PHOTO_CANDIDATES) C[id] = { pics: fix(id, PHOTO_CANDIDATES[id].pics), pano: fix(id, PHOTO_CANDIDATES[id].pano) };

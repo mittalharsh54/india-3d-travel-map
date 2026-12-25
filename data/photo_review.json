@@ -1,153 +1,1428 @@
 {
- "note": "Decisions about the pictures in js/photos.js. 2026-12-24: titles, captions and credits read. 2026-12-25: every downloaded picture looked at twice by independent checkers (does it show the place and is it a good picture; people, privacy and sensitive scenes), every flagged picture looked at a third time, and the contact sheets looked at once more; anything doubtful was left out (entries with \"seen\": 1). \"caption\" holds captions rewritten after looking at the picture, where the uploader's text was wrong, unclear or a file number. Applied by tools/clean_photos.mjs; tools/bake_photos.py skips the dropped files.",
+ "note": "Decisions about the pictures in js/photos.js. 2026-12-24: titles, captions and credits read. 2026-12-25: every downloaded picture looked at twice by independent checkers (does it show the place and is it a good picture; people, privacy and sensitive scenes), every flagged picture looked at a third time, and the contact sheets looked at once more; anything doubtful was left out (entries with \"seen\": 1). \"caption\" holds captions rewritten after looking at the picture, where the uploader's text was wrong, unclear or a file number. Applied by tools/clean_photos.mjs; tools/bake_photos.py skips the dropped files. Second download, same day: 188 more pictures looked at the same way (two independent looks, a third for anything flagged, and the contact sheets once more): 99 left out. Two 360-degree photographs stay only with a change to the bundled file, listed under \"cover\" and applied by tools/pano_cover.py (the lowest part of one view is covered, one face in the other is blurred); the viewer says so beside the credit. \"credit\" holds an author name put right by hand.",
  "drop": [
-  { "id": "amber", "title": "File:Force Traveller Kuoni ambulance, 2008.JPG", "why": "shows an ambulance, not the fort" },
-  { "id": "darjeeling", "title": "File:A ground spiral firework captured in long exposure.jpg", "why": "a firework close-up that does not show the place" },
-  { "id": "kaziranga", "title": "File:King Kong statue at the Summit Hotel Kaziranga, Assam , India.jpg", "why": "a hotel's statue, not the national park" },
-  { "id": "jaisalmer", "title": "File:Nathmal Ji ki Haveli.jpg", "why": "a different building in the town, not the fort" },
-  { "id": "rameswaram", "title": "File:Kothandaramar temple.jpg", "why": "a different temple from the one the place is about" },
-  { "id": "dwarka", "title": "File:Dwarkadhish Group of Temples Mul Dwarka-Dwarka-Gujarat-DSC 0241.jpg", "why": "captioned Mul Dwarka, which may be a different temple site" },
-  { "id": "coorg", "title": "File:Internal service roads in Ayatana resort, Coorg.jpg", "why": "a private resort's service road" },
-  { "id": "taj", "title": "File:Fountain Facing Assembly Hall - Taj Mahal Complex - Agra 2014-05-14 3810.JPG", "why": "Sharp, but the subject is a dry, grime-stained sunken fountain tank with only a plinth wall behind, so nothing reads as the Taj Mahal.", "seen": 1 },
-  { "id": "taj", "title": "File:Taj gate.jpg", "why": "A tree fills the right half, a pointing hand pokes in at the left edge, and the subject is a side pavilion rather than the Taj or its gateway.", "seen": 1 },
-  { "id": "agrafort", "title": "File:Machchi Bhawan Agra Fort India 2.jpg", "why": "A strong yellow-brown colour cast turns the white marble arcade mustard and the sky grey-green, with about a third of the frame in near-black shadow.", "seen": 1 },
-  { "id": "varanasi", "title": "File:Interior design of Sarnath Temple.jpg", "why": "Only a plain cream ceiling with three chandeliers, showing neither the Varanasi riverfront nor anything recognisable of Sarnath.", "seen": 1 },
-  { "id": "sarnath", "title": "File:Interior design of Sarnath Temple.jpg", "why": "Only a plain cream ceiling with three chandeliers, showing neither the Varanasi riverfront nor anything recognisable of Sarnath.", "seen": 1 },
-  { "id": "kashi", "title": "File:Shri Kashi Vishwanath Temple 4.jpg", "why": "The foreground is filled with close-up passers-by whose faces are recognisable, plus official SDM jeeps, a traffic-police barricade and a readable…", "seen": 1 },
-  { "id": "sarnath", "title": "File:Sarnath park.jpg", "why": "Only trees, a bench and bare dusty ground with some litter; no stupa, ruin or temple of Sarnath appears.", "seen": 1 },
-  { "id": "redfort", "title": "File:Inside red fort 2017.jpg", "why": "Confirmed: a soft phone snapshot dominated by a roped pipe barrier and empty paving, with the pavilion tiny in the distance and the sky burnt out.", "seen": 1 },
-  { "id": "qutub", "title": "File:QutubMinar Complex.jpg", "why": "Good view of the minar, but visitors cut off along the bottom edge have faces that can be made out, including a young girl facing the camera;…", "seen": 1 },
-  { "id": "humayun", "title": "File:Mughals architecture ceiling in humayun tomb.jpg", "why": "Dull brown cast with near-black vignetted corners, and most of the frame is a blank plaster dome with a cable hanging across it.", "seen": 1 },
-  { "id": "indiagate", "title": "File:India Gate ceiling.jpg", "why": "A burned-in frame line is measurable on all four edges (the outer 1-2 px are about 13-25 levels darker than the picture), and the stone looks…", "seen": 1 },
-  { "id": "indiagate", "title": "File:India Gate Delhi with middle of trees.jpg", "why": "the gate is tiny behind bushes", "seen": 1 },
-  { "id": "lotus", "title": "File:Lotus Temple-Delhi-view in April 2026 by Vijayan Rajapuram 01.jpg", "why": "Shows rubble-stone ruins, a pillared colonnade and lawns (it looks like the Qutb complex); no Lotus Temple is in the frame.", "seen": 1 },
-  { "id": "akshardham", "title": "File:Akshardham temple gardens,delhi - panoramio.jpg", "why": "Confirmed: hazy distant view in which blown-out white sky covers over half the frame (54% of pixels) and the temple is small and soft.", "seen": 1 },
-  { "id": "akshardham", "title": "File:Delhi aerial photo 04-2016 img7.jpg", "why": "High-altitude aerial of the Yamuna and east Delhi under cloud with a near-black corner; the Akshardham temple cannot be picked out.", "seen": 1 },
-  { "id": "amritsar", "title": "File:Harmandir Sahib, Amritsar, India.jpg", "why": "A clearly recognisable man in soaked clothes, wading chest-deep, is the foreground subject rather than a small or incidental figure.", "seen": 1 },
-  { "id": "amber", "title": "File:Outside scene amber fort.jpg", "why": "Shows a monkey on a terrace ledge above the dense city of Jaipur (a Nahargarh-style view), with no Amber Fort architecture at all, so it is…", "seen": 1 },
-  { "id": "hawamahal", "title": "File:Hawa Mahal Puppet show.jpg", "why": "Two performers with clearly recognisable faces are the subject; the palace is only a plain wall behind them.", "seen": 1 },
-  { "id": "hawamahal", "title": "File:Hawa Mahal Inside view 1.jpg", "why": "Sharp and well exposed, but about 60% of the frame really is a dark foreground stone screen and the palace shows only through two openings, so it…", "seen": 1 },
-  { "id": "samdunes", "title": "File:Rajasthan Folk Music.jpg", "why": "Frame-filling portrait of one clearly identifiable musician; the dunes are only the backdrop.", "seen": 1 },
-  { "id": "ranthambore", "title": "File:Ranthambore Fort Jain Temple.jpg", "why": "Shows an overgrown old temple under a blown-out white sky rather than the wildlife park, and its own caption places it outside the national park.", "seen": 1 },
-  { "id": "ranthambore", "title": "File:Ranthambore nation park fort.jpg", "why": "Distorted wide-angle snapshot looking down from the fort, with a rope and metal post across the frame and a cut-off person in the corner; no clear…", "seen": 1 },
-  { "id": "ranthambore", "title": "File:Aerial roots of a tree (India, 2016).jpg", "why": "Confirmed: very dark (mean brightness 40 of 255, 62% of pixels near black) with a heavy yellow-olive cast; only shadowed banyan roots and a barely…", "seen": 1 },
-  { "id": "pushkar", "title": "File:SHIVRATRI PUSHKAR STREET 1.jpg", "why": "Heavy teal-and-orange grade, and a religious procession with recognisable worshippers fills the frame instead of the town's lake or temples.", "seen": 1 },
-  { "id": "pushkar", "title": "File:Pushkar India 05.jpg", "why": "Confirmed: a bazaar street full of readable private business adverts (hotel-restaurant board picturing a man, pharmacy, guest-house, hotel, clinic…", "seen": 1 },
-  { "id": "mountabu", "title": "File:Dilwara temple in mount abu.jpg", "why": "A crowd of visitors with many identifiable faces at close range fills the frame, and no temple architecture is shown, only a signboard and a…", "seen": 1 },
-  { "id": "srinagar", "title": "File:Village inside dal lake.jpg", "why": "Pleasant lakeside houses, but clearly heavily graded: sky and corners burned close to black, boosted colours and light halos around the bare trees.", "seen": 1 },
-  { "id": "srinagar", "title": "File:Early morning view of Dal Lake ,Srinagar.jpg", "why": "An elderly boatman sits at the centre of the frame looking at the camera with a recognisable face, and a houseboat business name is readable at…", "seen": 1 },
-  { "id": "gulmarg", "title": "File:Gulmarg - Srinagar views 13.JPG", "why": "Confirmed: a close-up of a pink geranium; Gulmarg appears only as a blurred background of people, sheds and a gondola cabin.", "seen": 1 },
-  { "id": "vaishno", "title": "File:Vaishno Devi wayout.jpg", "why": "Out-of-focus, dull view of an empty tin-roofed walkway beside a rock cutting, with a blurred cut-off figure at the right edge and no shrine in sight.", "seen": 1 },
-  { "id": "pangong", "title": "File:Pangong Tso scenic.jpg", "why": "The lake is only a sliver at the far right edge; nearly half the frame is bare grey gravel with a tiny distant stupa and hut.", "seen": 1 },
-  { "id": "shimla", "title": "File:Himachal Pradesh State Library - Ridge - Shimla 2014-05-07 0974.JPG", "why": "About twenty passers-by fill the foreground and several faces are sharp enough to recognise, including a man walking straight at the camera in the…", "seen": 1 },
-  { "id": "spiti", "title": "File:Kee monastery Spiti Valley.JPG", "why": "Verified as the same photograph as 2b02ed0926f10bcf (it matches that file after a 3 degree rotation), so only that levelled edit should stay to…", "seen": 1 },
-  { "id": "rishikesh", "title": "File:Sunset - Lakshman Jhula.jpg", "why": "Grainy, haloed HDR tone-mapping, and a pale strip runs along the right and bottom edges (the last pixel column and last three rows measure…", "seen": 1 },
-  { "id": "rishikesh", "title": "File:Forested Hills of the Himalayan Foothills, Rishikesh, Uttarakhand.jpg", "why": "Only an anonymous forested slope under a hazy pinkish sky, with no river, ghat or bridge, so it does not fit a Rishikesh card.", "seen": 1 },
-  { "id": "haridwar", "title": "File:Ganga river at haridwar.jpg", "why": "No face can be made out, but the nearest steps show men in underwear and people changing, and the foreground is cluttered by street-lamp heads, a…", "seen": 1 },
-  { "id": "haridwar", "title": "File:View of Har Ki Pauri.jpg", "why": "Foreground bathers fill the bottom third, including a man in only briefs facing the camera and shirtless men changing, with faces discernible at…", "seen": 1 },
-  { "id": "kedarnath", "title": "File:Kedarnath Temple in Rainy season.jpg", "why": "The temple is well framed but the picture is visibly over-processed: blotchy electric-blue sky, blue-tinted rock and snow, a halo along the ridge…", "seen": 1 },
-  { "id": "kedarnath", "title": "File:Kedarnath temple, Uttrakhand 06.jpg", "why": "Confirmed: a bright HDR halo runs along the left ridge under a blotchy sky, and a close-range crowd fills the lower third with several…", "seen": 1 },
-  { "id": "kedarnath", "title": "File:Majestic view of kedarnath.jpg", "why": "Heavy teal-and-orange grading with streak and ray effects, and a clearly recognisable woman in sunglasses walks at the camera in the centre…", "seen": 1 },
-  { "id": "badrinath", "title": "File:Badrinath Temple Interior view.jpg", "why": "Night snapshot dominated by a darshan queue at close range, with a clearly recognisable man beside the camera and a cut-off donation box in the…", "seen": 1 },
-  { "id": "nainital", "title": "File:Boat-Man at Naini Lake.jpg", "why": "It is a close portrait of one clearly identifiable boatman who fills the centre of the frame, with the lake and town only as backdrop.", "seen": 1 },
-  { "id": "bodhgaya", "title": "File:Decorative Panels on Votive Stupas - Mahabodhi Temple Complex (1).jpg", "why": "Sharp but very tight close-up of one small carved panel on a mossy base; nothing of the Mahabodhi Temple itself can be recognised, and the place…", "seen": 1 },
-  { "id": "nalanda", "title": "File:Temple 13 - Nalanda Mahavihara (5).jpg", "why": "Sharp and well lit, but it is only a texture close-up of stepped brick courses, so nothing identifies it as the Nalanda ruins.", "seen": 1 },
-  { "id": "darjeeling", "title": "File:Darjeeling Sadar-Top View 02.jpg", "why": "Confirmed: a flat, fog-greyed snapshot with roadside weeds filling roughly the lower 40% and cables cutting across the roofs, not an attractive…", "seen": 1 },
-  { "id": "howrah", "title": "File:A view of howrah bridge by boat.jpg", "why": "Only a cut-off slice of the bridge shows behind large trees, with crunchy HDR-style processing and a dark boat roof cutting into the top-right corner.", "seen": 1 },
-  { "id": "howrah", "title": "File:Howrah Bridge side view.jpg", "why": "Confirmed: soft, low-resolution phone picture with blocky compression noise and flat grey dusk colour, and onlookers' heads cut into the bottom edge.", "seen": 1 },
-  { "id": "sundarbans", "title": "File:The Sundarban Landscape as seen from Boat.jpg", "why": "Almost the whole frame is flat grey water and hazy sky with the mangrove shore only a thin strip at the left; grainy and nearly colourless.", "seen": 1 },
-  { "id": "konark", "title": "File:13th Century stone curvings at Konark Sun Temple Puri district, Odisha, India 5.jpg", "why": "Sharp, clean photograph with no watermark, but its centre is a carving of a nude couple in an embrace flanked by bare-chested figures, which stays…", "seen": 1 },
-  { "id": "konark", "title": "File:Konark Sun Temple Architecture9.jpg", "why": "Scaffolding wraps the whole upper roof and the left side under a blank white sky; a cleaner view should replace it.", "seen": 1 },
-  { "id": "puri", "title": "File:Shri Jagannath temple.jpg", "why": "Heavy HDR processing leaves an obvious bright halo around the tower against a darkened sky, and the lower frame is a festival crowd with deities,…", "seen": 1 },
-  { "id": "puri", "title": "File:Jagganth temple.jpg", "why": "The spire is hazy and flat and is crossed by dozens of overhead wires and a pole crossbar, hemmed in by buildings and a restaurant sign.", "seen": 1 },
-  { "id": "chilika", "title": "File:Trees around Chilika Lake.jpg", "why": "Out-of-focus shot of a clump of trees on a sandy bank; the lake itself is not in the picture.", "seen": 1 },
-  { "id": "kaziranga", "title": "File:Corvus macrorhynchos, Kaziranga, Assam, India.jpg", "why": "A small crow among bare branches against a blank sky; nothing of Kaziranga is visible.", "seen": 1 },
-  { "id": "kamakhya", "title": "File:The statues of Hindu Deities at Kamakhya Temple, Guwahati.JPG", "why": "Washed-out, hazy upward shot of the wall carvings with a yellow cast and a burnt-out white sky.", "seen": 1 },
-  { "id": "majuli", "title": "File:Majuli - The largest river island.jpg", "why": "Heavy pink-violet-blue grading and painterly smoothing make the river scene look artificial.", "seen": 1 },
-  { "id": "nohkalikai", "title": "File:Nohkalikai Falls in Meghalaya, India.jpg", "why": "The view of the falls is sharp and complete, but the colours are visibly pushed (lime-neon foliage, teal distant hills, a colour channel clipped…", "seen": 1 },
-  { "id": "tawang", "title": "File:Bhavachakra or the Buddhist Wheel of Life at Tawang Monastery, Tawang, Arunachal Pradesh, India.jpg", "why": "The entire frame is a head-on reproduction of a painted Wheel of Life mural with no view of the monastery, and a dark head intrudes at the…", "seen": 1 },
-  { "id": "tawang", "title": "File:Tawang Monastery, AP (64).jpg", "why": "No people or watermark, but my own web search also found travel guides split on whether photography is allowed inside the prayer hall (the guide…", "seen": 1 },
-  { "id": "loktak", "title": "File:Chinese Rubythroat Calliope tschebaiewi, male, Loktak Lake, Manipur DSC 8987 (12).jpg", "why": "Sharp bird close-up on soil against a blurred backdrop; Loktak Lake itself is not visible anywhere in the frame.", "seen": 1 },
-  { "id": "loktak", "title": "File:A view of Loktak Lake.jpg", "why": "The lake and phumdis are there, but it is a flat, hazy snapshot with a legible 'DO NOT LITTER' signboard on a stump and a red bucket rim in the…", "seen": 1 },
-  { "id": "kohima", "title": "File:Hornbill Festival,Nagaland 2.jpg", "why": "Enlarged, several visitors facing the camera are individually recognisable and the group fills the bottom band of the frame, in front of an empty,…", "seen": 1 },
-  { "id": "kohima", "title": "File:Rengma Nagas at Kisama Heritage Village, Nagaland.jpg", "why": "The gathering of people in Naga shawls is the subject with several recognisable faces, and the picture is strongly tone-mapped and oversaturated.", "seen": 1 },
-  { "id": "sanchi", "title": "File:View from Sanchi.jpg", "why": "It is a hazy outward view of fields and low hills with only a corner of brick ruins; the stupa does not appear anywhere in the frame.", "seen": 1 },
-  { "id": "kanha", "title": "File:Village in Kanha.jpg", "why": "Heavily filtered, with a flat pinkish-mauve sky, neon-green foliage and crushed shadows, and it shows village houses and cattle rather than the park.", "seen": 1 },
-  { "id": "kanha", "title": "File:Morning view in buffer zone of Kanha National Park.jpg", "why": "Pleasant misty scene, but its subject is village houses with washing lines in the buffer zone, not the national park's forest, meadows or wildlife.", "seen": 1 },
-  { "id": "bandhavgarh", "title": "File:Tigress in Bandhavgarh NP.jpg", "why": "Right subject, but the tigress and track are visibly smeared and painterly from heavy processing with boosted contrast, in a very wide banner crop.", "seen": 1 },
-  { "id": "bandhavgarh", "title": "File:In Bandhavgarh landscape there are temples for Rakshi devi A.J.T.Johnsingh, DSCN0675.jpg", "why": "Close-up of a painted goddess-on-tiger idol at a small wayside shrine with offerings, which shows neither the national park nor its wildlife and…", "seen": 1 },
-  { "id": "gwalior", "title": "File:Gwalior Fort - Morning View.jpg", "why": "The sky has been erased to flat white with speckle remnants, and the palace colours are pushed to unnatural saturation.", "seen": 1 },
-  { "id": "orchha", "title": "File:Old tree, Orchha.jpg", "why": "Shows only a bare baobab tree in a wheat field beside village houses, with none of Orchha's palaces, temples or cenotaphs, so it does not fit the…", "seen": 1 },
-  { "id": "ujjain", "title": "File:Shri Mahakaleshwar Temple Ujjain - panoramio (2).jpg", "why": "The temple spire is recognisable, but the whole frame has a heavy purple-magenta cast, is dim, and has a scaffold staircase against the building.", "seen": 1 },
-  { "id": "bhimbetka", "title": "File:Back to the age of dinosaurs in the 21st century.jpg", "why": "The rock shelter is largely hidden behind a tangle of bare branches, and the image is harshly over-sharpened with white fringes and a blown-out sky.", "seen": 1 },
-  { "id": "betla", "title": "File:Dassam fall, ranchi.jpg", "why": "Heavily filtered: electric-blue sky, over-saturated yellow rocks, blown-out water and crunchy halos.", "seen": 1 },
-  { "id": "gateway", "title": "File:Behind the Grill is the Inside of the Gateway.JPG", "why": "Confirmed: an iron railing in sharp focus fills the frame and the Gateway's interior is only an out-of-focus blur behind it.", "seen": 1 },
-  { "id": "gateway", "title": "File:The Gateway of India at Golden Hour.jpg", "why": "The concern is real and not trivial: shot into the sun, the Gateway's facade is dim, with flare streaks and a flare ghost over the main arch and a…", "seen": 1 },
-  { "id": "ajanta", "title": "File:Ajanta Caves Exterior View-51.jpg", "why": "A bare foreground tree covers most of the frame, leaving the cave fronts small, partly hidden and hard to read against the dark cliff.", "seen": 1 },
-  { "id": "ajanta", "title": "File:Details of a Chaitya Hall, Ajanta Caves.jpg", "why": "Heavy HDR-style processing confirmed on enlargement: crunchy over-sharpened carving, halos, blown yellow highlights and exaggerated blue.", "seen": 1 },
-  { "id": "ellora", "title": "File:Interiors of Cave no 34, Ellora Caves , Maharashtra, India 01.jpg", "why": "The fully nude Tirthankara relief is the central subject; it is sacred art, but on a family map it can be misread, and the dim frame with a…", "seen": 1 },
-  { "id": "shirdi", "title": "File:Annapoornadevi Idol at Saibaba temple, Shirdi, Maharastra (2).jpg", "why": "Shows only a small garlanded side-shrine idol behind steel queue railings, not the Sai Baba temple, and a woman and two men at the frame edges are…", "seen": 1 },
-  { "id": "shirdi", "title": "File:Shiridi2.jpg", "why": "Soft night snapshot that is mostly black, with the gilded spire partly hidden by a tree branch and two glaring street lamps, one of them right…", "seen": 1 },
-  { "id": "mahabaleshwar", "title": "File:Strawberry Stall 2.jpg", "why": "Close-up of strawberries with nothing of Mahabaleshwar in view, and the carton at lower left shows a trade name and two readable mobile numbers.", "seen": 1 },
-  { "id": "mahabaleshwar", "title": "File:MAHABALESWAR LANDSCAPE.jpg", "why": "Saturation and vignetting are heavy (corners far darker than the centre, sky and fields pushed hard), so it reads as a filtered image rather than…", "seen": 1 },
-  { "id": "statueunity", "title": "File:Highly close view of statue of Unity.jpg", "why": "Date stamp '2021/03/12 18:09' is burned into the lower right, and the frame is only the statue's feet behind a tour group with a masked woman…", "seen": 1 },
-  { "id": "gir", "title": "File:Gir forest national park (1).jpg", "why": "Painted concrete lion statues on a plinth in a fenced garden with benches and visitors, not Gir's forest or wildlife.", "seen": 1 },
-  { "id": "gir", "title": "File:Gir National Park Landscape.jpg", "why": "An orange date stamp '01/02/2016' is burned into the lower right and a blurred finger intrudes at the left edge.", "seen": 1 },
-  { "id": "gir", "title": "File:Beautiful gir.jpg", "why": "Hazy, washed-out snapshot with a blank white sky and an orange lens-flare blob, showing crop fields, a power line and a brick hut rather than Gir…", "seen": 1 },
-  { "id": "somnath", "title": "File:Guj21 Somnath Temple view through side arch.jpg", "why": "Dim dusk shot dominated by the underside of a gateway arch and a closed gate; the spire is small and partly behind a tree, with a lit sign board…", "seen": 1 },
-  { "id": "somnath", "title": "File:\"Aerial view of Somnath temple 01, Prabhas Patan Gujarat.jpg", "why": "Enlarged, it is plainly an upscaled video frame: the temple carving and the town behind it are smeared into blocky, over-sharpened mush, so it…", "seen": 1 },
-  { "id": "goabeach", "title": "File:Beach shack at sunset, Palolem, Goa.jpg", "why": "Shot from inside a shack: over a third of the frame is black silhouette, the sky is flat grey and the beach is only a thin strip.", "seen": 1 },
-  { "id": "goabeach", "title": "File:Palolem Beach, South Goa.jpg", "why": "Two toddlers at play and the two women with them are the nearest subjects with faces visible, so they are not clearly incidental.", "seen": 1 },
-  { "id": "goabeach", "title": "File:Arabian sea - panoramio (1).jpg", "why": "Confirmed: nearly colourless grey backlit sea and rocks (mean saturation 16 of 255) with no beach in frame, so it is a dull picture for a Palolem…", "seen": 1 },
-  { "id": "dudhsagar", "title": "File:DudhSagarTripImg1.jpg", "why": "Heavily filtered, near-monochrome close-up of water running over rocks with a person cut off at the top edge; the Dudhsagar waterfall itself is…", "seen": 1 },
-  { "id": "dudhsagar", "title": "File:Dudhsagar falls Entry gate Goa.jpg", "why": "It is the painted entry-arch signboard on brick pillars in dim forest; no waterfall appears anywhere in the frame.", "seen": 1 },
-  { "id": "mysore", "title": "File:মহীশূর প্রাসাদের হাতি ফটক.jpg", "why": "Heavy saturation filter confirmed: flat cyan sky, neon yellow-green lawn, clipped colours and pale halos around the domes.", "seen": 1 },
-  { "id": "badami", "title": "File:Cave ceiling art3.jpg", "why": "Soft, pink-cast close-up of a single ceiling medallion of an embracing couple with a bare-breasted figure; nothing of the caves is recognisable.", "seen": 1 },
-  { "id": "coorg", "title": "File:Kakkabbe town, Coorg.jpg", "why": "Confirmed: a balcony snapshot of an ordinary village street with a readable lodging advert, parked cars with rear plates facing the camera and a…", "seen": 1 },
-  { "id": "jog", "title": "File:Jog Falls at Shimoga.jpg", "why": "All four cascades are well framed, but the colours are clearly pushed (neon yellow-green foliage, cream sky) and the detail is soft and…", "seen": 1 },
-  { "id": "gokarna", "title": "File:Gokarna.JPG", "why": "Recognisable people dominate the foreground: a bearded man in profile at left, two women in saris walking toward the camera and a young stall…", "seen": 1 },
-  { "id": "gokarna", "title": "File:Gokarna, February, 2018-5.jpg", "why": "The chariots are well shown, but the near left third is a shop front of mannequin torsos in bras and briefs beside a large adidas-logo shirt; it…", "seen": 1 },
-  { "id": "charminar", "title": "File:Charminar - Distant view of the main facade framed by bustling historic market streets.jpg", "why": "Good view of the monument, but the nearest figure at lower left looks straight into the lens with a sharp, well-lit face about 25 px wide that is…", "seen": 1 },
-  { "id": "charminar", "title": "File:Charminar Morning View.jpg", "why": "Both front minarets are caged in scaffolding, the colours are heavily graded, and recognisable faces line the bottom edge.", "seen": 1 },
-  { "id": "golconda", "title": "File:Road to Golconda Fort (12270).jpg", "why": "The picture is a rusted traffic signal and a weathered army-unit signboard in long grass by a compound wall; Golconda Fort is not shown at all.", "seen": 1 },
-  { "id": "tirupati", "title": "File:A View of Tirumala Venkateswara Temple.JPG", "why": "Confirmed: it is the Tirumala temple front, but a strong olive-green cast (mean RGB 106/113/88) greys the white gopuram, the plaza is dark and…", "seen": 1 },
-  { "id": "tirupati", "title": "File:A decoration at Tirumala Tirupati temple.jpg", "why": "It shows beaded hanging decorations at a stall rather than the temple, and the photographer's name is written in script across the lower-right corner.", "seen": 1 },
-  { "id": "araku", "title": "File:Borra Cave.jpg", "why": "Plainly a stalactite cave, but enlarged it is a harsh flash shot with crunchy over-sharpening, blocky compression and a burnt-out white patch at…", "seen": 1 },
-  { "id": "lepakshi", "title": "File:Lepakshi temple corridor.jpg", "why": "Ultra-wide distortion is strong (leaning corridor and walls), a dark roof edge and deep shadow cut into the right-hand corners, and a bare tree…", "seen": 1 },
-  { "id": "mahabalipuram", "title": "File:4 scenes at Mahabalipuram monuments 2.jpg", "why": "It is a collage of four separate photographs set inside a thick orange frame, not a single photograph.", "seen": 1 }
+  {
+   "id": "amber",
+   "title": "File:Force Traveller Kuoni ambulance, 2008.JPG",
+   "why": "shows an ambulance, not the fort"
+  },
+  {
+   "id": "darjeeling",
+   "title": "File:A ground spiral firework captured in long exposure.jpg",
+   "why": "a firework close-up that does not show the place"
+  },
+  {
+   "id": "kaziranga",
+   "title": "File:King Kong statue at the Summit Hotel Kaziranga, Assam , India.jpg",
+   "why": "a hotel's statue, not the national park"
+  },
+  {
+   "id": "jaisalmer",
+   "title": "File:Nathmal Ji ki Haveli.jpg",
+   "why": "a different building in the town, not the fort"
+  },
+  {
+   "id": "rameswaram",
+   "title": "File:Kothandaramar temple.jpg",
+   "why": "a different temple from the one the place is about"
+  },
+  {
+   "id": "dwarka",
+   "title": "File:Dwarkadhish Group of Temples Mul Dwarka-Dwarka-Gujarat-DSC 0241.jpg",
+   "why": "captioned Mul Dwarka, which may be a different temple site"
+  },
+  {
+   "id": "coorg",
+   "title": "File:Internal service roads in Ayatana resort, Coorg.jpg",
+   "why": "a private resort's service road"
+  },
+  {
+   "id": "taj",
+   "title": "File:Fountain Facing Assembly Hall - Taj Mahal Complex - Agra 2014-05-14 3810.JPG",
+   "why": "Sharp, but the subject is a dry, grime-stained sunken fountain tank with only a plinth wall behind, so nothing reads as the Taj Mahal.",
+   "seen": 1
+  },
+  {
+   "id": "taj",
+   "title": "File:Taj gate.jpg",
+   "why": "A tree fills the right half, a pointing hand pokes in at the left edge, and the subject is a side pavilion rather than the Taj or its gateway.",
+   "seen": 1
+  },
+  {
+   "id": "agrafort",
+   "title": "File:Machchi Bhawan Agra Fort India 2.jpg",
+   "why": "A strong yellow-brown colour cast turns the white marble arcade mustard and the sky grey-green, with about a third of the frame in near-black shadow.",
+   "seen": 1
+  },
+  {
+   "id": "varanasi",
+   "title": "File:Interior design of Sarnath Temple.jpg",
+   "why": "Only a plain cream ceiling with three chandeliers, showing neither the Varanasi riverfront nor anything recognisable of Sarnath.",
+   "seen": 1
+  },
+  {
+   "id": "sarnath",
+   "title": "File:Interior design of Sarnath Temple.jpg",
+   "why": "Only a plain cream ceiling with three chandeliers, showing neither the Varanasi riverfront nor anything recognisable of Sarnath.",
+   "seen": 1
+  },
+  {
+   "id": "kashi",
+   "title": "File:Shri Kashi Vishwanath Temple 4.jpg",
+   "why": "The foreground is filled with close-up passers-by whose faces are recognisable, plus official SDM jeeps, a traffic-police barricade and a readable…",
+   "seen": 1
+  },
+  {
+   "id": "sarnath",
+   "title": "File:Sarnath park.jpg",
+   "why": "Only trees, a bench and bare dusty ground with some litter; no stupa, ruin or temple of Sarnath appears.",
+   "seen": 1
+  },
+  {
+   "id": "redfort",
+   "title": "File:Inside red fort 2017.jpg",
+   "why": "Confirmed: a soft phone snapshot dominated by a roped pipe barrier and empty paving, with the pavilion tiny in the distance and the sky burnt out.",
+   "seen": 1
+  },
+  {
+   "id": "qutub",
+   "title": "File:QutubMinar Complex.jpg",
+   "why": "Good view of the minar, but visitors cut off along the bottom edge have faces that can be made out, including a young girl facing the camera;…",
+   "seen": 1
+  },
+  {
+   "id": "humayun",
+   "title": "File:Mughals architecture ceiling in humayun tomb.jpg",
+   "why": "Dull brown cast with near-black vignetted corners, and most of the frame is a blank plaster dome with a cable hanging across it.",
+   "seen": 1
+  },
+  {
+   "id": "indiagate",
+   "title": "File:India Gate ceiling.jpg",
+   "why": "A burned-in frame line is measurable on all four edges (the outer 1-2 px are about 13-25 levels darker than the picture), and the stone looks…",
+   "seen": 1
+  },
+  {
+   "id": "indiagate",
+   "title": "File:India Gate Delhi with middle of trees.jpg",
+   "why": "the gate is tiny behind bushes",
+   "seen": 1
+  },
+  {
+   "id": "lotus",
+   "title": "File:Lotus Temple-Delhi-view in April 2026 by Vijayan Rajapuram 01.jpg",
+   "why": "Shows rubble-stone ruins, a pillared colonnade and lawns (it looks like the Qutb complex); no Lotus Temple is in the frame.",
+   "seen": 1
+  },
+  {
+   "id": "akshardham",
+   "title": "File:Akshardham temple gardens,delhi - panoramio.jpg",
+   "why": "Confirmed: hazy distant view in which blown-out white sky covers over half the frame (54% of pixels) and the temple is small and soft.",
+   "seen": 1
+  },
+  {
+   "id": "akshardham",
+   "title": "File:Delhi aerial photo 04-2016 img7.jpg",
+   "why": "High-altitude aerial of the Yamuna and east Delhi under cloud with a near-black corner; the Akshardham temple cannot be picked out.",
+   "seen": 1
+  },
+  {
+   "id": "amritsar",
+   "title": "File:Harmandir Sahib, Amritsar, India.jpg",
+   "why": "A clearly recognisable man in soaked clothes, wading chest-deep, is the foreground subject rather than a small or incidental figure.",
+   "seen": 1
+  },
+  {
+   "id": "amber",
+   "title": "File:Outside scene amber fort.jpg",
+   "why": "Shows a monkey on a terrace ledge above the dense city of Jaipur (a Nahargarh-style view), with no Amber Fort architecture at all, so it is…",
+   "seen": 1
+  },
+  {
+   "id": "hawamahal",
+   "title": "File:Hawa Mahal Puppet show.jpg",
+   "why": "Two performers with clearly recognisable faces are the subject; the palace is only a plain wall behind them.",
+   "seen": 1
+  },
+  {
+   "id": "hawamahal",
+   "title": "File:Hawa Mahal Inside view 1.jpg",
+   "why": "Sharp and well exposed, but about 60% of the frame really is a dark foreground stone screen and the palace shows only through two openings, so it…",
+   "seen": 1
+  },
+  {
+   "id": "samdunes",
+   "title": "File:Rajasthan Folk Music.jpg",
+   "why": "Frame-filling portrait of one clearly identifiable musician; the dunes are only the backdrop.",
+   "seen": 1
+  },
+  {
+   "id": "ranthambore",
+   "title": "File:Ranthambore Fort Jain Temple.jpg",
+   "why": "Shows an overgrown old temple under a blown-out white sky rather than the wildlife park, and its own caption places it outside the national park.",
+   "seen": 1
+  },
+  {
+   "id": "ranthambore",
+   "title": "File:Ranthambore nation park fort.jpg",
+   "why": "Distorted wide-angle snapshot looking down from the fort, with a rope and metal post across the frame and a cut-off person in the corner; no clear…",
+   "seen": 1
+  },
+  {
+   "id": "ranthambore",
+   "title": "File:Aerial roots of a tree (India, 2016).jpg",
+   "why": "Confirmed: very dark (mean brightness 40 of 255, 62% of pixels near black) with a heavy yellow-olive cast; only shadowed banyan roots and a barely…",
+   "seen": 1
+  },
+  {
+   "id": "pushkar",
+   "title": "File:SHIVRATRI PUSHKAR STREET 1.jpg",
+   "why": "Heavy teal-and-orange grade, and a religious procession with recognisable worshippers fills the frame instead of the town's lake or temples.",
+   "seen": 1
+  },
+  {
+   "id": "pushkar",
+   "title": "File:Pushkar India 05.jpg",
+   "why": "Confirmed: a bazaar street full of readable private business adverts (hotel-restaurant board picturing a man, pharmacy, guest-house, hotel, clinic…",
+   "seen": 1
+  },
+  {
+   "id": "mountabu",
+   "title": "File:Dilwara temple in mount abu.jpg",
+   "why": "A crowd of visitors with many identifiable faces at close range fills the frame, and no temple architecture is shown, only a signboard and a…",
+   "seen": 1
+  },
+  {
+   "id": "srinagar",
+   "title": "File:Village inside dal lake.jpg",
+   "why": "Pleasant lakeside houses, but clearly heavily graded: sky and corners burned close to black, boosted colours and light halos around the bare trees.",
+   "seen": 1
+  },
+  {
+   "id": "srinagar",
+   "title": "File:Early morning view of Dal Lake ,Srinagar.jpg",
+   "why": "An elderly boatman sits at the centre of the frame looking at the camera with a recognisable face, and a houseboat business name is readable at…",
+   "seen": 1
+  },
+  {
+   "id": "gulmarg",
+   "title": "File:Gulmarg - Srinagar views 13.JPG",
+   "why": "Confirmed: a close-up of a pink geranium; Gulmarg appears only as a blurred background of people, sheds and a gondola cabin.",
+   "seen": 1
+  },
+  {
+   "id": "vaishno",
+   "title": "File:Vaishno Devi wayout.jpg",
+   "why": "Out-of-focus, dull view of an empty tin-roofed walkway beside a rock cutting, with a blurred cut-off figure at the right edge and no shrine in sight.",
+   "seen": 1
+  },
+  {
+   "id": "pangong",
+   "title": "File:Pangong Tso scenic.jpg",
+   "why": "The lake is only a sliver at the far right edge; nearly half the frame is bare grey gravel with a tiny distant stupa and hut.",
+   "seen": 1
+  },
+  {
+   "id": "shimla",
+   "title": "File:Himachal Pradesh State Library - Ridge - Shimla 2014-05-07 0974.JPG",
+   "why": "About twenty passers-by fill the foreground and several faces are sharp enough to recognise, including a man walking straight at the camera in the…",
+   "seen": 1
+  },
+  {
+   "id": "spiti",
+   "title": "File:Kee monastery Spiti Valley.JPG",
+   "why": "Verified as the same photograph as 2b02ed0926f10bcf (it matches that file after a 3 degree rotation), so only that levelled edit should stay to…",
+   "seen": 1
+  },
+  {
+   "id": "rishikesh",
+   "title": "File:Sunset - Lakshman Jhula.jpg",
+   "why": "Grainy, haloed HDR tone-mapping, and a pale strip runs along the right and bottom edges (the last pixel column and last three rows measure…",
+   "seen": 1
+  },
+  {
+   "id": "rishikesh",
+   "title": "File:Forested Hills of the Himalayan Foothills, Rishikesh, Uttarakhand.jpg",
+   "why": "Only an anonymous forested slope under a hazy pinkish sky, with no river, ghat or bridge, so it does not fit a Rishikesh card.",
+   "seen": 1
+  },
+  {
+   "id": "haridwar",
+   "title": "File:Ganga river at haridwar.jpg",
+   "why": "No face can be made out, but the nearest steps show men in underwear and people changing, and the foreground is cluttered by street-lamp heads, a…",
+   "seen": 1
+  },
+  {
+   "id": "haridwar",
+   "title": "File:View of Har Ki Pauri.jpg",
+   "why": "Foreground bathers fill the bottom third, including a man in only briefs facing the camera and shirtless men changing, with faces discernible at…",
+   "seen": 1
+  },
+  {
+   "id": "kedarnath",
+   "title": "File:Kedarnath Temple in Rainy season.jpg",
+   "why": "The temple is well framed but the picture is visibly over-processed: blotchy electric-blue sky, blue-tinted rock and snow, a halo along the ridge…",
+   "seen": 1
+  },
+  {
+   "id": "kedarnath",
+   "title": "File:Kedarnath temple, Uttrakhand 06.jpg",
+   "why": "Confirmed: a bright HDR halo runs along the left ridge under a blotchy sky, and a close-range crowd fills the lower third with several…",
+   "seen": 1
+  },
+  {
+   "id": "kedarnath",
+   "title": "File:Majestic view of kedarnath.jpg",
+   "why": "Heavy teal-and-orange grading with streak and ray effects, and a clearly recognisable woman in sunglasses walks at the camera in the centre…",
+   "seen": 1
+  },
+  {
+   "id": "badrinath",
+   "title": "File:Badrinath Temple Interior view.jpg",
+   "why": "Night snapshot dominated by a darshan queue at close range, with a clearly recognisable man beside the camera and a cut-off donation box in the…",
+   "seen": 1
+  },
+  {
+   "id": "nainital",
+   "title": "File:Boat-Man at Naini Lake.jpg",
+   "why": "It is a close portrait of one clearly identifiable boatman who fills the centre of the frame, with the lake and town only as backdrop.",
+   "seen": 1
+  },
+  {
+   "id": "bodhgaya",
+   "title": "File:Decorative Panels on Votive Stupas - Mahabodhi Temple Complex (1).jpg",
+   "why": "Sharp but very tight close-up of one small carved panel on a mossy base; nothing of the Mahabodhi Temple itself can be recognised, and the place…",
+   "seen": 1
+  },
+  {
+   "id": "nalanda",
+   "title": "File:Temple 13 - Nalanda Mahavihara (5).jpg",
+   "why": "Sharp and well lit, but it is only a texture close-up of stepped brick courses, so nothing identifies it as the Nalanda ruins.",
+   "seen": 1
+  },
+  {
+   "id": "darjeeling",
+   "title": "File:Darjeeling Sadar-Top View 02.jpg",
+   "why": "Confirmed: a flat, fog-greyed snapshot with roadside weeds filling roughly the lower 40% and cables cutting across the roofs, not an attractive…",
+   "seen": 1
+  },
+  {
+   "id": "howrah",
+   "title": "File:A view of howrah bridge by boat.jpg",
+   "why": "Only a cut-off slice of the bridge shows behind large trees, with crunchy HDR-style processing and a dark boat roof cutting into the top-right corner.",
+   "seen": 1
+  },
+  {
+   "id": "howrah",
+   "title": "File:Howrah Bridge side view.jpg",
+   "why": "Confirmed: soft, low-resolution phone picture with blocky compression noise and flat grey dusk colour, and onlookers' heads cut into the bottom edge.",
+   "seen": 1
+  },
+  {
+   "id": "sundarbans",
+   "title": "File:The Sundarban Landscape as seen from Boat.jpg",
+   "why": "Almost the whole frame is flat grey water and hazy sky with the mangrove shore only a thin strip at the left; grainy and nearly colourless.",
+   "seen": 1
+  },
+  {
+   "id": "konark",
+   "title": "File:13th Century stone curvings at Konark Sun Temple Puri district, Odisha, India 5.jpg",
+   "why": "Sharp, clean photograph with no watermark, but its centre is a carving of a nude couple in an embrace flanked by bare-chested figures, which stays…",
+   "seen": 1
+  },
+  {
+   "id": "konark",
+   "title": "File:Konark Sun Temple Architecture9.jpg",
+   "why": "Scaffolding wraps the whole upper roof and the left side under a blank white sky; a cleaner view should replace it.",
+   "seen": 1
+  },
+  {
+   "id": "puri",
+   "title": "File:Shri Jagannath temple.jpg",
+   "why": "Heavy HDR processing leaves an obvious bright halo around the tower against a darkened sky, and the lower frame is a festival crowd with deities,…",
+   "seen": 1
+  },
+  {
+   "id": "puri",
+   "title": "File:Jagganth temple.jpg",
+   "why": "The spire is hazy and flat and is crossed by dozens of overhead wires and a pole crossbar, hemmed in by buildings and a restaurant sign.",
+   "seen": 1
+  },
+  {
+   "id": "chilika",
+   "title": "File:Trees around Chilika Lake.jpg",
+   "why": "Out-of-focus shot of a clump of trees on a sandy bank; the lake itself is not in the picture.",
+   "seen": 1
+  },
+  {
+   "id": "kaziranga",
+   "title": "File:Corvus macrorhynchos, Kaziranga, Assam, India.jpg",
+   "why": "A small crow among bare branches against a blank sky; nothing of Kaziranga is visible.",
+   "seen": 1
+  },
+  {
+   "id": "kamakhya",
+   "title": "File:The statues of Hindu Deities at Kamakhya Temple, Guwahati.JPG",
+   "why": "Washed-out, hazy upward shot of the wall carvings with a yellow cast and a burnt-out white sky.",
+   "seen": 1
+  },
+  {
+   "id": "majuli",
+   "title": "File:Majuli - The largest river island.jpg",
+   "why": "Heavy pink-violet-blue grading and painterly smoothing make the river scene look artificial.",
+   "seen": 1
+  },
+  {
+   "id": "nohkalikai",
+   "title": "File:Nohkalikai Falls in Meghalaya, India.jpg",
+   "why": "The view of the falls is sharp and complete, but the colours are visibly pushed (lime-neon foliage, teal distant hills, a colour channel clipped…",
+   "seen": 1
+  },
+  {
+   "id": "tawang",
+   "title": "File:Bhavachakra or the Buddhist Wheel of Life at Tawang Monastery, Tawang, Arunachal Pradesh, India.jpg",
+   "why": "The entire frame is a head-on reproduction of a painted Wheel of Life mural with no view of the monastery, and a dark head intrudes at the…",
+   "seen": 1
+  },
+  {
+   "id": "tawang",
+   "title": "File:Tawang Monastery, AP (64).jpg",
+   "why": "No people or watermark, but my own web search also found travel guides split on whether photography is allowed inside the prayer hall (the guide…",
+   "seen": 1
+  },
+  {
+   "id": "loktak",
+   "title": "File:Chinese Rubythroat Calliope tschebaiewi, male, Loktak Lake, Manipur DSC 8987 (12).jpg",
+   "why": "Sharp bird close-up on soil against a blurred backdrop; Loktak Lake itself is not visible anywhere in the frame.",
+   "seen": 1
+  },
+  {
+   "id": "loktak",
+   "title": "File:A view of Loktak Lake.jpg",
+   "why": "The lake and phumdis are there, but it is a flat, hazy snapshot with a legible 'DO NOT LITTER' signboard on a stump and a red bucket rim in the…",
+   "seen": 1
+  },
+  {
+   "id": "kohima",
+   "title": "File:Hornbill Festival,Nagaland 2.jpg",
+   "why": "Enlarged, several visitors facing the camera are individually recognisable and the group fills the bottom band of the frame, in front of an empty,…",
+   "seen": 1
+  },
+  {
+   "id": "kohima",
+   "title": "File:Rengma Nagas at Kisama Heritage Village, Nagaland.jpg",
+   "why": "The gathering of people in Naga shawls is the subject with several recognisable faces, and the picture is strongly tone-mapped and oversaturated.",
+   "seen": 1
+  },
+  {
+   "id": "sanchi",
+   "title": "File:View from Sanchi.jpg",
+   "why": "It is a hazy outward view of fields and low hills with only a corner of brick ruins; the stupa does not appear anywhere in the frame.",
+   "seen": 1
+  },
+  {
+   "id": "kanha",
+   "title": "File:Village in Kanha.jpg",
+   "why": "Heavily filtered, with a flat pinkish-mauve sky, neon-green foliage and crushed shadows, and it shows village houses and cattle rather than the park.",
+   "seen": 1
+  },
+  {
+   "id": "kanha",
+   "title": "File:Morning view in buffer zone of Kanha National Park.jpg",
+   "why": "Pleasant misty scene, but its subject is village houses with washing lines in the buffer zone, not the national park's forest, meadows or wildlife.",
+   "seen": 1
+  },
+  {
+   "id": "bandhavgarh",
+   "title": "File:Tigress in Bandhavgarh NP.jpg",
+   "why": "Right subject, but the tigress and track are visibly smeared and painterly from heavy processing with boosted contrast, in a very wide banner crop.",
+   "seen": 1
+  },
+  {
+   "id": "bandhavgarh",
+   "title": "File:In Bandhavgarh landscape there are temples for Rakshi devi A.J.T.Johnsingh, DSCN0675.jpg",
+   "why": "Close-up of a painted goddess-on-tiger idol at a small wayside shrine with offerings, which shows neither the national park nor its wildlife and…",
+   "seen": 1
+  },
+  {
+   "id": "gwalior",
+   "title": "File:Gwalior Fort - Morning View.jpg",
+   "why": "The sky has been erased to flat white with speckle remnants, and the palace colours are pushed to unnatural saturation.",
+   "seen": 1
+  },
+  {
+   "id": "orchha",
+   "title": "File:Old tree, Orchha.jpg",
+   "why": "Shows only a bare baobab tree in a wheat field beside village houses, with none of Orchha's palaces, temples or cenotaphs, so it does not fit the…",
+   "seen": 1
+  },
+  {
+   "id": "ujjain",
+   "title": "File:Shri Mahakaleshwar Temple Ujjain - panoramio (2).jpg",
+   "why": "The temple spire is recognisable, but the whole frame has a heavy purple-magenta cast, is dim, and has a scaffold staircase against the building.",
+   "seen": 1
+  },
+  {
+   "id": "bhimbetka",
+   "title": "File:Back to the age of dinosaurs in the 21st century.jpg",
+   "why": "The rock shelter is largely hidden behind a tangle of bare branches, and the image is harshly over-sharpened with white fringes and a blown-out sky.",
+   "seen": 1
+  },
+  {
+   "id": "betla",
+   "title": "File:Dassam fall, ranchi.jpg",
+   "why": "Heavily filtered: electric-blue sky, over-saturated yellow rocks, blown-out water and crunchy halos.",
+   "seen": 1
+  },
+  {
+   "id": "gateway",
+   "title": "File:Behind the Grill is the Inside of the Gateway.JPG",
+   "why": "Confirmed: an iron railing in sharp focus fills the frame and the Gateway's interior is only an out-of-focus blur behind it.",
+   "seen": 1
+  },
+  {
+   "id": "gateway",
+   "title": "File:The Gateway of India at Golden Hour.jpg",
+   "why": "The concern is real and not trivial: shot into the sun, the Gateway's facade is dim, with flare streaks and a flare ghost over the main arch and a…",
+   "seen": 1
+  },
+  {
+   "id": "ajanta",
+   "title": "File:Ajanta Caves Exterior View-51.jpg",
+   "why": "A bare foreground tree covers most of the frame, leaving the cave fronts small, partly hidden and hard to read against the dark cliff.",
+   "seen": 1
+  },
+  {
+   "id": "ajanta",
+   "title": "File:Details of a Chaitya Hall, Ajanta Caves.jpg",
+   "why": "Heavy HDR-style processing confirmed on enlargement: crunchy over-sharpened carving, halos, blown yellow highlights and exaggerated blue.",
+   "seen": 1
+  },
+  {
+   "id": "ellora",
+   "title": "File:Interiors of Cave no 34, Ellora Caves , Maharashtra, India 01.jpg",
+   "why": "The fully nude Tirthankara relief is the central subject; it is sacred art, but on a family map it can be misread, and the dim frame with a…",
+   "seen": 1
+  },
+  {
+   "id": "shirdi",
+   "title": "File:Annapoornadevi Idol at Saibaba temple, Shirdi, Maharastra (2).jpg",
+   "why": "Shows only a small garlanded side-shrine idol behind steel queue railings, not the Sai Baba temple, and a woman and two men at the frame edges are…",
+   "seen": 1
+  },
+  {
+   "id": "shirdi",
+   "title": "File:Shiridi2.jpg",
+   "why": "Soft night snapshot that is mostly black, with the gilded spire partly hidden by a tree branch and two glaring street lamps, one of them right…",
+   "seen": 1
+  },
+  {
+   "id": "mahabaleshwar",
+   "title": "File:Strawberry Stall 2.jpg",
+   "why": "Close-up of strawberries with nothing of Mahabaleshwar in view, and the carton at lower left shows a trade name and two readable mobile numbers.",
+   "seen": 1
+  },
+  {
+   "id": "mahabaleshwar",
+   "title": "File:MAHABALESWAR LANDSCAPE.jpg",
+   "why": "Saturation and vignetting are heavy (corners far darker than the centre, sky and fields pushed hard), so it reads as a filtered image rather than…",
+   "seen": 1
+  },
+  {
+   "id": "statueunity",
+   "title": "File:Highly close view of statue of Unity.jpg",
+   "why": "Date stamp '2021/03/12 18:09' is burned into the lower right, and the frame is only the statue's feet behind a tour group with a masked woman…",
+   "seen": 1
+  },
+  {
+   "id": "gir",
+   "title": "File:Gir forest national park (1).jpg",
+   "why": "Painted concrete lion statues on a plinth in a fenced garden with benches and visitors, not Gir's forest or wildlife.",
+   "seen": 1
+  },
+  {
+   "id": "gir",
+   "title": "File:Gir National Park Landscape.jpg",
+   "why": "An orange date stamp '01/02/2016' is burned into the lower right and a blurred finger intrudes at the left edge.",
+   "seen": 1
+  },
+  {
+   "id": "gir",
+   "title": "File:Beautiful gir.jpg",
+   "why": "Hazy, washed-out snapshot with a blank white sky and an orange lens-flare blob, showing crop fields, a power line and a brick hut rather than Gir…",
+   "seen": 1
+  },
+  {
+   "id": "somnath",
+   "title": "File:Guj21 Somnath Temple view through side arch.jpg",
+   "why": "Dim dusk shot dominated by the underside of a gateway arch and a closed gate; the spire is small and partly behind a tree, with a lit sign board…",
+   "seen": 1
+  },
+  {
+   "id": "somnath",
+   "title": "File:\"Aerial view of Somnath temple 01, Prabhas Patan Gujarat.jpg",
+   "why": "Enlarged, it is plainly an upscaled video frame: the temple carving and the town behind it are smeared into blocky, over-sharpened mush, so it…",
+   "seen": 1
+  },
+  {
+   "id": "goabeach",
+   "title": "File:Beach shack at sunset, Palolem, Goa.jpg",
+   "why": "Shot from inside a shack: over a third of the frame is black silhouette, the sky is flat grey and the beach is only a thin strip.",
+   "seen": 1
+  },
+  {
+   "id": "goabeach",
+   "title": "File:Palolem Beach, South Goa.jpg",
+   "why": "Two toddlers at play and the two women with them are the nearest subjects with faces visible, so they are not clearly incidental.",
+   "seen": 1
+  },
+  {
+   "id": "goabeach",
+   "title": "File:Arabian sea - panoramio (1).jpg",
+   "why": "Confirmed: nearly colourless grey backlit sea and rocks (mean saturation 16 of 255) with no beach in frame, so it is a dull picture for a Palolem…",
+   "seen": 1
+  },
+  {
+   "id": "dudhsagar",
+   "title": "File:DudhSagarTripImg1.jpg",
+   "why": "Heavily filtered, near-monochrome close-up of water running over rocks with a person cut off at the top edge; the Dudhsagar waterfall itself is…",
+   "seen": 1
+  },
+  {
+   "id": "dudhsagar",
+   "title": "File:Dudhsagar falls Entry gate Goa.jpg",
+   "why": "It is the painted entry-arch signboard on brick pillars in dim forest; no waterfall appears anywhere in the frame.",
+   "seen": 1
+  },
+  {
+   "id": "mysore",
+   "title": "File:মহীশূর প্রাসাদের হাতি ফটক.jpg",
+   "why": "Heavy saturation filter confirmed: flat cyan sky, neon yellow-green lawn, clipped colours and pale halos around the domes.",
+   "seen": 1
+  },
+  {
+   "id": "badami",
+   "title": "File:Cave ceiling art3.jpg",
+   "why": "Soft, pink-cast close-up of a single ceiling medallion of an embracing couple with a bare-breasted figure; nothing of the caves is recognisable.",
+   "seen": 1
+  },
+  {
+   "id": "coorg",
+   "title": "File:Kakkabbe town, Coorg.jpg",
+   "why": "Confirmed: a balcony snapshot of an ordinary village street with a readable lodging advert, parked cars with rear plates facing the camera and a…",
+   "seen": 1
+  },
+  {
+   "id": "jog",
+   "title": "File:Jog Falls at Shimoga.jpg",
+   "why": "All four cascades are well framed, but the colours are clearly pushed (neon yellow-green foliage, cream sky) and the detail is soft and…",
+   "seen": 1
+  },
+  {
+   "id": "gokarna",
+   "title": "File:Gokarna.JPG",
+   "why": "Recognisable people dominate the foreground: a bearded man in profile at left, two women in saris walking toward the camera and a young stall…",
+   "seen": 1
+  },
+  {
+   "id": "gokarna",
+   "title": "File:Gokarna, February, 2018-5.jpg",
+   "why": "The chariots are well shown, but the near left third is a shop front of mannequin torsos in bras and briefs beside a large adidas-logo shirt; it…",
+   "seen": 1
+  },
+  {
+   "id": "charminar",
+   "title": "File:Charminar - Distant view of the main facade framed by bustling historic market streets.jpg",
+   "why": "Good view of the monument, but the nearest figure at lower left looks straight into the lens with a sharp, well-lit face about 25 px wide that is…",
+   "seen": 1
+  },
+  {
+   "id": "charminar",
+   "title": "File:Charminar Morning View.jpg",
+   "why": "Both front minarets are caged in scaffolding, the colours are heavily graded, and recognisable faces line the bottom edge.",
+   "seen": 1
+  },
+  {
+   "id": "golconda",
+   "title": "File:Road to Golconda Fort (12270).jpg",
+   "why": "The picture is a rusted traffic signal and a weathered army-unit signboard in long grass by a compound wall; Golconda Fort is not shown at all.",
+   "seen": 1
+  },
+  {
+   "id": "tirupati",
+   "title": "File:A View of Tirumala Venkateswara Temple.JPG",
+   "why": "Confirmed: it is the Tirumala temple front, but a strong olive-green cast (mean RGB 106/113/88) greys the white gopuram, the plaza is dark and…",
+   "seen": 1
+  },
+  {
+   "id": "tirupati",
+   "title": "File:A decoration at Tirumala Tirupati temple.jpg",
+   "why": "It shows beaded hanging decorations at a stall rather than the temple, and the photographer's name is written in script across the lower-right corner.",
+   "seen": 1
+  },
+  {
+   "id": "araku",
+   "title": "File:Borra Cave.jpg",
+   "why": "Plainly a stalactite cave, but enlarged it is a harsh flash shot with crunchy over-sharpening, blocky compression and a burnt-out white patch at…",
+   "seen": 1
+  },
+  {
+   "id": "lepakshi",
+   "title": "File:Lepakshi temple corridor.jpg",
+   "why": "Ultra-wide distortion is strong (leaning corridor and walls), a dark roof edge and deep shadow cut into the right-hand corners, and a bare tree…",
+   "seen": 1
+  },
+  {
+   "id": "mahabalipuram",
+   "title": "File:4 scenes at Mahabalipuram monuments 2.jpg",
+   "why": "It is a collage of four separate photographs set inside a thick orange frame, not a single photograph.",
+   "seen": 1
+  },
+  {
+   "id": "ajanta",
+   "title": "File:Flying Buffaloes Ajanta Cave 1.jpg",
+   "why": "Genuine mural detail, but visibly out of focus, flat and dim (lowest sharpness and contrast of the batch), and it shows nothing of the caves.",
+   "seen": 1
+  },
+  {
+   "id": "bandhavgarh",
+   "title": "File:Forest camp inside Khitauli zone..JPG",
+   "why": "People at a camp building and a date stamp on the picture",
+   "seen": 1
+  },
+  {
+   "id": "lakshadweep",
+   "title": "File:Bangaram Island (5799661931).jpg",
+   "why": "Sharp, but the island is only a thin strip on the horizon and about four-fifths of the frame is dark open sea.",
+   "seen": 1
+  },
+  {
+   "id": "kodaikanal",
+   "title": "File:Moir Point, Kodaikanal.jpg",
+   "why": "A text-filled name board dominates the middle with a fence and car park behind it; there is no view from the viewpoint.",
+   "seen": 1
+  },
+  {
+   "id": "gwalior",
+   "title": "File:Gwalior cannon.jpg",
+   "why": "Close-up of a single cannon under a heavy orange, lifted-black colour filter; none of the fort is shown.",
+   "seen": 1
+  },
+  {
+   "id": "hawamahal",
+   "title": "File:Puppet show inside Hawa Mahal.jpg",
+   "why": "Shows puppets, not the building",
+   "seen": 1
+  },
+  {
+   "id": "ranthambore",
+   "title": "File:Ranthambore national park broad view.jpg",
+   "why": "Underexposed phone shot with a strong blue cast; the ruins are small behind a mass of dark scrub.",
+   "seen": 1
+  },
+  {
+   "id": "rameswaram",
+   "title": "File:Ramanathaswamy temple1.JPG",
+   "why": "Soft, flat, dim corridor snapshot with lamp glare and yellow barriers, taken inside a working temple where photography is restricted.",
+   "seen": 1
+  },
+  {
+   "id": "srinagar",
+   "title": "File:LAKE- MIRROR REFLECTING TRUE BEAUTIES.jpg",
+   "why": "Ducks on water; tells little of the place",
+   "seen": 1
+  },
+  {
+   "id": "nainital",
+   "title": "File:Nainital.Lake 03.jpg",
+   "why": "Tilted, hazy, washed-out snapshot from a rowing boat with a yellow oar and the boat's edge across the foreground.",
+   "seen": 1
+  },
+  {
+   "id": "chilika",
+   "title": "File:StonefromSeashell.jpg",
+   "why": "A hand holding a shell; not the lake",
+   "seen": 1
+  },
+  {
+   "id": "spiti",
+   "title": "File:Key Monastery.jpg",
+   "why": "It is the third gallery picture, so it shows whole and the card crop does not apply, but the grungy tone-mapped look of the clouds, with a…",
+   "seen": 1
+  },
+  {
+   "id": "kohima",
+   "title": "File:Rengma Community.jpg",
+   "why": "A group of people is the subject of the picture",
+   "seen": 1
+  },
+  {
+   "id": "varanasi",
+   "title": "File:Mapillary (skysign) 2026-02-18 03H43M56S717 (1251959013538153 at HKDsNAl2bxTtPujqrQ1Vef).jpg",
+   "why": "360-degree view of a street crossing from a car roof; not the temple",
+   "seen": 1
+  },
+  {
+   "id": "kashi",
+   "title": "File:Mapillary (skysign) 2026-02-18 03H43M56S717 (1251959013538153 at HKDsNAl2bxTtPujqrQ1Vef).jpg",
+   "why": "360-degree view of a street crossing from a car roof; not the temple",
+   "seen": 1
+  },
+  {
+   "id": "araku",
+   "title": "File:Pristine Borra cave 03.jpg",
+   "why": "A soft old film scan of a rock cleft with a heavy pink-magenta cast (mean colour 173/138/141) and no sharp detail even at bundled size.",
+   "seen": 1
+  },
+  {
+   "id": "sabarimala",
+   "title": "File:ശബരിമല ക്ഷേത്രം.JPG",
+   "why": "Pilgrims fill the foreground at close range",
+   "seen": 1
+  },
+  {
+   "id": "taj",
+   "title": "File:Northern Octagonal Tower - West View - Assembly Hall - Taj Mahal Complex - Agra 2014-05-14 3817.JPG",
+   "why": "Sharp and clean with no stamp or border, but it shows only a red sandstone corner tower, so nothing reads as the Taj Mahal and it would be half of…",
+   "seen": 1
+  },
+  {
+   "id": "araku",
+   "title": "File:The main entrance of Borra cave, Andhra Pradesh 01.jpg",
+   "why": "A parking area; poor picture",
+   "seen": 1
+  },
+  {
+   "id": "agrafort",
+   "title": "File:Musamman Burj Agra Fort India.jpg",
+   "why": "The grade is strong, not trivial: 93% of the pixels sit in one orange-yellow hue band with next to no blue or green, the marble reads tan, and the…",
+   "seen": 1
+  },
+  {
+   "id": "amber",
+   "title": "File:Amber Fort and Palace Jaipur - panoramio.jpg",
+   "why": "A dark passage with silhouettes; poor picture",
+   "seen": 1
+  },
+  {
+   "id": "tawang",
+   "title": "File:Prayer Hall of the Tawang Monastery.jpg",
+   "why": "The doubt stands: my own web search found most guides saying photography inside the prayer hall is restricted or prohibited, with no official rule…",
+   "seen": 1
+  },
+  {
+   "id": "gateway",
+   "title": "File:Gatewayof India Pradeep2.jpg",
+   "why": "Well framed but clearly underexposed: 95% of pixels are below level 120 of 255, the sunlit stone measures only about 81/72/64 and the shadowed…",
+   "seen": 1
+  },
+  {
+   "id": "shirdi",
+   "title": "File:Boundary wall of Shirdi temple.jpg",
+   "why": "A date stamp on the picture",
+   "seen": 1
+  },
+  {
+   "id": "alleppey",
+   "title": "File:Alleppey canals 005.jpg",
+   "why": "Sharp, but it is a town canal half covered in water hyacinth, with a tangle of overhead cables and a wire sagging across the foreground water, not…",
+   "seen": 1
+  },
+  {
+   "id": "fortkochi",
+   "title": "File:Fort Kochi - Mural of Na'vi.jpg",
+   "why": "A wall painting of a film character",
+   "seen": 1
+  },
+  {
+   "id": "golconda",
+   "title": "File:Road to Golconda Fort (12807).jpg",
+   "why": "A tank on display, not the fort",
+   "seen": 1
+  },
+  {
+   "id": "rameswaram",
+   "title": "File:Rameswaram coral beach.jpg",
+   "why": "A featureless snapshot of wet sand and surf with the horizon sloping about 4 degrees (measured) and a cut-off concrete structure in the corner;…",
+   "seen": 1
+  },
+  {
+   "id": "fatehpur",
+   "title": "File:Fatehpur Sikri DSC 0137.JPG",
+   "why": "Shows a metal plate, not the place",
+   "seen": 1
+  },
+  {
+   "id": "akshardham",
+   "title": "File:Akshardham temple,delhi - panoramio (1).jpg",
+   "why": "Burnt-out white sky fills about 48% of the frame (measured) and the temple is small, hazy and soft.",
+   "seen": 1
+  },
+  {
+   "id": "rootbridge",
+   "title": "File:Double decker living root bridge 02.jpg",
+   "why": "Fine view of the bridge, but the wading group sits at the centre with one woman's face towards the camera discernible when enlarged, and a large…",
+   "seen": 1
+  },
+  {
+   "id": "varanasi",
+   "title": "File:Dashashwamedh Ghat, Varanasi 1A0A7787.jpg",
+   "why": "Cremation pyres are in view",
+   "seen": 1
+  },
+  {
+   "id": "tirupati",
+   "title": "File:Tirumala Venkateswara Temple, Tirupati (24338261275).jpg",
+   "why": "A dark, underexposed picture (the temple-front band averages about 45 of 255 in brightness) in which the temple is a small band behind queue…",
+   "seen": 1
+  },
+  {
+   "id": "darjeeling",
+   "title": "File:Kabi uaia.jpg",
+   "why": "A dull overcast view of a muddy river in a forested gorge with branches across the right side; no Darjeeling town, tea slopes or peaks are in view.",
+   "seen": 1
+  },
+  {
+   "id": "munnar",
+   "title": "File:Indian White-Eye about to take bird bath.jpg",
+   "why": "Close-up of a bird; tells nothing of the place",
+   "seen": 1
+  },
+  {
+   "id": "gir",
+   "title": "File:Gir forest view.jpg",
+   "why": "Washed-out and hazy with a blank white sky, an orange flare patch and a power line, and it shows a crop field with faint hills rather than Gir's…",
+   "seen": 1
+  },
+  {
+   "id": "kamakhya",
+   "title": "File:The Kamakhya Temple, 2025.jpg",
+   "why": "Fine temple picture, but the worshippers in the lower-left foreground are near enough that two or three faces can be made out at full size, with…",
+   "seen": 1
+  },
+  {
+   "id": "gokarna",
+   "title": "File:Western Ghats, Gokarna.jpg",
+   "why": "A plain grassy laterite slope under a white overcast sky with blurred weeds in front; no beach, sea or temple, so it does not read as Gokarna.",
+   "seen": 1
+  },
+  {
+   "id": "radhanagar",
+   "title": "File:Radhanagar Beach (Swaraj Dweep), Andaman and Nicobar Island.jpg",
+   "why": "The camera date stamp \"2019.02.28 10:34\" is burned into the bottom-right corner and shows in the full-picture view; the beachgoers are tiny and…",
+   "seen": 1
+  },
+  {
+   "id": "rishikesh",
+   "title": "File:Tapovan ghat, covering Tryambakeshwar Temple.jpg",
+   "why": "Mostly sky, with the riverside buildings a dim strip, the tall temple cut off and leaning at the right edge, and the 16:9 card crop cutting the…",
+   "seen": 1
+  },
+  {
+   "id": "kurukshetra",
+   "title": "File:Shri Krishna Chariot Front view.jpg",
+   "why": "Dark, soft night phone shot with a floodlight flaring in the corner and the lit chariot statue small and burnt out.",
+   "seen": 1
+  },
+  {
+   "id": "orchha",
+   "title": "File:Raja Mahal located in Orchha, Madhya Pradesh.jpg",
+   "why": "The palace is small behind dark overhanging branches, with power lines across the view and a black covered object and a post in the bottom-right…",
+   "seen": 1
+  },
+  {
+   "id": "wayanad",
+   "title": "File:View from the Edakkal caves.jpg",
+   "why": "A hazy, blue-cast long view of a town and hills from the caves' hill; the caves are not in it and the picture is only middling.",
+   "seen": 1
+  },
+  {
+   "id": "indiagate",
+   "title": "File:India Gate - Architecture inside.jpg",
+   "why": "A stone detail that does not show the monument",
+   "seen": 1
+  },
+  {
+   "id": "radhanagar",
+   "title": "File:Sunrise at Radhanagar Beach.jpg",
+   "why": "The sun sits on the sea horizon under a caption of a 4.55 AM sunrise, which does not match west-facing Radhanagar, the rocky shallows, moored…",
+   "seen": 1
+  },
+  {
+   "id": "ooty",
+   "title": "File:Horse in grass.jpg",
+   "why": "A horse, tilted; tells nothing of the place",
+   "seen": 1
+  },
+  {
+   "id": "loktak",
+   "title": "File:Chinese Rubythroat Calliope tschebaiewi, male, Loktak Lake, Manipur DSC 8987 (14).jpg",
+   "why": "Close-up of a bird; tells nothing of the lake",
+   "seen": 1
+  },
+  {
+   "id": "varanasi",
+   "title": "File:Mapillary (skysign) 2026-02-04 02H59M56S198 (911929541284387 at Xz7swohR26S1cAOKEUtjmf.jpg",
+   "why": "360-degree view of a plain main road from a car roof; tells nothing of the place",
+   "seen": 1
+  },
+  {
+   "id": "shimla",
+   "title": "File:Ridge - Eastern Viewpoint - Shimla 2014-05-08 1500.JPG",
+   "why": "A man's black silhouette stands dead centre at over a third of the frame height, railings cross the view and the dark pavilion takes much of the…",
+   "seen": 1
+  },
+  {
+   "id": "vaishno",
+   "title": "File:KATRA TOWN ,J&K.jpg",
+   "why": "Hazy, blue-cast distant view of Katra town with a bush across the foreground and a blown-out sky; it does not show the shrine.",
+   "seen": 1
+  },
+  {
+   "id": "kanyakumari",
+   "title": "File:Kanyakumari street view JEG1843.jpg",
+   "why": "A shopping street with passers-by; not a sight",
+   "seen": 1
+  },
+  {
+   "id": "redfort",
+   "title": "File:20191203 Czerwony Fort w Delhi 0528 6405 DxO.jpg",
+   "why": "Well-made photo, but a large tree fills most of the frame and only a plain arcaded wall shows behind it, so it does not read as the Red Fort.",
+   "seen": 1
+  },
+  {
+   "id": "pushkar",
+   "title": "File:View of Pushkar and Pushkar fair 2026 from Savitri Mata temple. 01.jpg",
+   "why": "Hazy long shot with half the frame empty sky; the town is a thin washed-out strip around a small sandy pond and the fairground, with no ghats or…",
+   "seen": 1
+  },
+  {
+   "id": "ajanta",
+   "title": "File:Interior sculpture of Ajanta Caves 08 16 16 794000.jpeg",
+   "why": "Bare rock; does not show what the title says",
+   "seen": 1
+  },
+  {
+   "id": "konark",
+   "title": "File:13th Century stone curvings at Konark Sun Temple Puri district, Odisha, India 1.jpg",
+   "why": "Sharp carving detail, but one of its main panels is a couple in a sexual embrace and the central niche holds a nude female figure, which is not…",
+   "seen": 1
+  },
+  {
+   "id": "kashi",
+   "title": "File:Shri Kashi Vishwanath Temple 3.jpg",
+   "why": "Passers-by fill the foreground with faces close to the camera",
+   "seen": 1
+  },
+  {
+   "id": "hemis",
+   "title": "File:Hemismonastery89.jpg",
+   "why": "Nearly all bare rock with a tiny Buddha statue at the bottom edge and no monastery in the frame, and the flag's gold swastika emblem is plainly…",
+   "seen": 1
+  },
+  {
+   "id": "khajuraho",
+   "title": "File:Side view temple of khajuraho.jpg",
+   "why": "Four visitors posing for the camera",
+   "seen": 1
+  },
+  {
+   "id": "sabarimala",
+   "title": "File:Dense forest of the Periyar tiger reserve around the Sabarimala temple.jpg",
+   "why": "A good misty-forest photo with no people or marks, but it holds only anonymous trees with no temple, shrine, steps or pilgrims, so the doubt about…",
+   "seen": 1
+  },
+  {
+   "id": "diu",
+   "title": "File:Diu Fortress, entrance locking, Dez. 2016.jpg",
+   "why": "A door lock, with a person cut off by the frame",
+   "seen": 1
+  },
+  {
+   "id": "kodaikanal",
+   "title": "File:Kodaikanal Wildlife Sanctuary-Bombay Shola-WUS05001.jpg",
+   "why": "A gaur seen from behind on a forest road with dumped sacks at the verge; nothing of the hill station shows, and it would be the card's lead picture.",
+   "seen": 1
+  },
+  {
+   "id": "kedarnath",
+   "title": "File:Micknik.jpg",
+   "why": "Temple and snow peaks show and no face is legible, but rubble and a tangle of rusty wire mesh fill the lower left, a pole and signboard stand…",
+   "seen": 1
+  },
+  {
+   "id": "redfort",
+   "title": "File:Inside red fort, entrance.jpg",
+   "why": "An underexposed snapshot of a dim red wall and stairs under a blank grey sky, with two visitors' backs in the near foreground.",
+   "seen": 1
+  },
+  {
+   "id": "mahabaleshwar",
+   "title": "File:Strawberry Farm, Mahabaleshwar 2.jpg",
+   "why": "Sharp, but it is rows of plastic-sheeted strawberry beds under a shade net with a building behind and no hill scenery, and it would be the lead…",
+   "seen": 1
+  },
+  {
+   "id": "varanasi",
+   "title": "File:Sanctum sanctorum (68177).jpg",
+   "why": "A shrine that the caption does not place; not the ghats",
+   "seen": 1
+  },
+  {
+   "id": "shirdi",
+   "title": "File:Indian folk culture 86.jpg",
+   "why": "Visitors with clear faces; the title misleads",
+   "seen": 1
+  },
+  {
+   "id": "unakoti",
+   "title": "File:Unakoti 1.jpg",
+   "why": "Right subject and sharp, but a colour filter does turn the stone bluish and the foliage teal under a blank white sky, and a cut-off signboard sits…",
+   "seen": 1
+  },
+  {
+   "id": "puri",
+   "title": "File:Naga Warrior.jpg",
+   "why": "A festival figure, not the temple",
+   "seen": 1
+  },
+  {
+   "id": "darjeeling",
+   "title": "File:Darjeeling Sadar-Top View 01.jpg",
+   "why": "Dull, hazy snapshot with a blank grey sky over the top of the frame and power lines cutting across the town, not good enough for the card.",
+   "seen": 1
+  },
+  {
+   "id": "badrinath",
+   "title": "File:उत्तराखंड में भगवान बद्रीनाथ के दर्शन करते श्रद्धालु .. बद्रीनाथ धाम में.jpg",
+   "why": "Worshippers fill the close foreground with several recognisable faces (a woman facing the camera, men at left), and the temple colours are heavily…",
+   "seen": 1
+  },
+  {
+   "id": "rishikesh",
+   "title": "File:A saint in a deep meditative mode near Ganga in Rishikesh 01.jpg",
+   "why": "A person at prayer is the subject of the picture",
+   "seen": 1
+  },
+  {
+   "id": "kumbhalgarh",
+   "title": "File:A view of a walled city of kumbhalgarh.jpg",
+   "why": "Heavily filtered: a neon-blue sky at the limit of saturation fills the top half, and the fort wall and temples are soft and smeared at full size.",
+   "seen": 1
+  },
+  {
+   "id": "haridwar",
+   "title": "File:Har ki pauri 01.jpg",
+   "why": "The bathers and priests are small enough to be fine, but readable advertising boards (two brand adverts, a hotel sign and an event poster with a…",
+   "seen": 1
+  },
+  {
+   "id": "badami",
+   "title": "File:View from Badami cave.jpg",
+   "why": "More than half the frame is near-black cave ceiling, and in the map's 16:9 card crop the lit cliffs and temple shrink to the bottom third, so it…",
+   "seen": 1
+  },
+  {
+   "id": "charminar",
+   "title": "File:Charminar at Hyderabad, June 2017.jpg",
+   "why": "A man's face is large and sharp in the foreground with a woman beside him, and a hoarding of leaders' portraits and temple banners with saffron…",
+   "seen": 1
+  },
+  {
+   "id": "cellular",
+   "title": "File:Corridors-10-cellular jail-andaman-India.jpg",
+   "why": "A visitor is prominent in the picture",
+   "seen": 1
+  },
+  {
+   "id": "amritsar",
+   "title": "File:Sikh pilgrim at the Golden Temple (Harmandir Sahib) in Amritsar, India.jpg",
+   "why": "A pilgrim is the subject of the picture",
+   "seen": 1
+  },
+  {
+   "id": "cellular",
+   "title": "File:Wide picture of the cellular jail.jpg",
+   "why": "Sensor dust shows in the blue sky (a curved hair-like mark mid-frame plus two spots at left, still visible at card size) and a dark roof corner…",
+   "seen": 1
+  },
+  {
+   "id": "somnath",
+   "title": "File:Somnath temple Gujarat India.jpg",
+   "why": "A \"© SPL\" watermark is burned into the bottom-right corner and does not match the credited author.",
+   "seen": 1
+  },
+  {
+   "id": "varkala",
+   "title": "File:Pink Hibiscus at Varkala.jpg",
+   "why": "Close-up of a flower; tells nothing of the place",
+   "seen": 1
+  },
+  {
+   "id": "gateway",
+   "title": "File:Gateway of India - Ashwin.jpg",
+   "why": "Harsh tone-mapped look with a blotchy grey sky, and two passers-by with recognisable faces are cut off at the bottom-right edge.",
+   "seen": 1
+  },
+  {
+   "id": "alleppey",
+   "title": "File:Alappuzha loves Wikimedia IMG 7617.JPG",
+   "why": "Shows a temple gateway tower and sandy forecourt in town with no water at all, so it does not fit the backwaters card.",
+   "seen": 1
+  },
+  {
+   "id": "lepakshi",
+   "title": "File:Lepakshi temple roof top.jpg",
+   "why": "Strong orange cast and burnt-out pillar brackets down both sides (about 7% of the frame is featureless cream-white and 16% has the red channel…",
+   "seen": 1
+  },
+  {
+   "id": "statueunity",
+   "title": "File:Inside of Statue of Unity (2).jpg",
+   "why": "A view through a grille with a date stamp",
+   "seen": 1
+  },
+  {
+   "id": "mountabu",
+   "title": "File:Kalpavruksha page.jpg",
+   "why": "Wrong place: the carving is identical to Commons reference photos of the Kalpavriksha medallion at Ranakpur Jain Temple, not Dilwara (no other…",
+   "seen": 1
+  },
+  {
+   "id": "gulmarg",
+   "title": "File:Gulmarg - Jannat on Earth.jpg",
+   "why": "Dull, soft overcast snapshot with a flat grey sky, mist over the peaks and a stone-pillared gate and fence across the foreground (no other picture…",
+   "seen": 1
+  },
+  {
+   "id": "ujjain",
+   "title": "File:Mahakal madir ujjain.jpg",
+   "why": "Lettering added on the picture",
+   "seen": 1
+  },
+  {
+   "id": "dwarka",
+   "title": "File:N-GJ-126 Dwarkadhish Temple, Dwarka Temple Tower Closeup.jpg",
+   "why": "Borderline: a real tower close-up, but visibly over-sharpened and contrast-boosted (bright fringes along the outline, crunchy stone) and cropped…",
+   "seen": 1
+  },
+  {
+   "id": "sarnath",
+   "title": "File:Golden seated Buddha in Pralambapadasana inside temple, Sarnath 03 (2025-04-19).jpg",
+   "why": "The main Buddha's head is cut off at the eyes by the top edge, three visitors sit in the near foreground, and the donation box carries what looks…",
+   "seen": 1
+  },
+  {
+   "id": "humayun",
+   "title": "File:From Humayun's tomb 2017.jpg",
+   "why": "Grass and a wall; tells little of the place",
+   "seen": 1
+  },
+  {
+   "id": "loktak",
+   "title": "File:The Karang Island in the Loktak lake.jpg",
+   "why": "Hazy, smeared phone snapshot with a burnt-out sky (about 29% of pixels near white), brush and tin roofs across the lower half, and the island only…",
+   "seen": 1
+  },
+  {
+   "id": "sundarbans",
+   "title": "File:Fisherman in Sundarbans National Park February 2026 by Paramanu Sarkar 02.jpg",
+   "why": "A person is the subject of the picture",
+   "seen": 1
+  },
+  {
+   "id": "ellora",
+   "title": "File:Interiors of Cave no 34, Ellora Caves , Maharashtra, India 02.jpg",
+   "why": "The full-length nude Tirthankara relief is the central subject, which stays a judgement call on a family map (the near-identical frame 01 was…",
+   "seen": 1
+  },
+  {
+   "id": "kedarnath",
+   "title": "File:Kedarnath temple, Uttrakhand 02.jpg",
+   "why": "Strong temple view, but a close-range group in the right foreground shows faces in profile about 20 px wide that can be made out, the crowd fills…",
+   "seen": 1
+  },
+  {
+   "id": "haridwar",
+   "title": "File:Ganges flowing at Har-Ki-Pauri (Haridwar).jpg",
+   "why": "Over half the frame is near-black (55% of pixels), the water is smeared and the colours heavily saturated, and only the lit red footbridges show,…",
+   "seen": 1
+  },
+  {
+   "id": "dudhsagar",
+   "title": "File:DudhSagarTripImg2.jpg",
+   "why": "A rocky forest stream on the approach path with burnt-out patches and smeared detail; the waterfall is not in the frame.",
+   "seen": 1
+  },
+  {
+   "id": "fortkochi",
+   "title": "File:Fort Emmanuel cannon at Fort Kochi 2026-09-07.jpg",
+   "why": "Cluttered snapshot: the cannon is small among weeds under a legible red 'Drone prohibited area' sign, a lamp post cuts through the frame, and…",
+   "seen": 1
+  },
+  {
+   "id": "mehrangarh",
+   "title": "File:Mehrangarh Fort (39178500674).jpg",
+   "why": "360-degree view with several visitors, some of them young, clear at close range",
+   "seen": 1
+  }
  ],
  "plainCaption": [
-  { "id": "sarnath", "title": "File:Remains of Pillars in Sarnath.jpg", "why": "caption contradicts the title" },
-  { "id": "pushkar", "title": "File:SHIVRATRI PUSHKAR STREET 1.jpg", "why": "caption advertises the photographer's gallery and equipment" },
-  { "id": "nainital", "title": "File:Boat-Man at Naini Lake.jpg", "why": "caption is an anecdote about a private person" },
-  { "id": "bandhavgarh", "title": "File:In Bandhavgarh landscape there are temples for Rakshi devi A.J.T.Johnsingh, DSCN0675.jpg", "why": "caption carries an uploader's remark about a made-up date" },
-  { "id": "mahabalipuram", "title": "File:4 scenes at Mahabalipuram monuments 2.jpg", "why": "caption is file-provenance text" },
-  { "id": "agrafort", "title": "File:A Balcony in Agra Fort Overlooking Yamuna.jpg", "why": "Leftover Commons template text (\"Wikidata has entry ... UNESCO World Heritage Site\"), not a description; the picture shows an inlaid marble…" },
-  { "id": "fatehpur", "title": "File:Mosque near Salim Chishti's Tomb.jpg", "why": "Possibly inexact, not confirmed: the building shown, ringed with small domed kiosks and closed with jali screens, looks like the tomb of Islam…" },
-  { "id": "qutub", "title": "File:Pillars and Qutub Minar.jpg", "why": "Leftover Commons template text (\"Wikidata has entry ... UNESCO World Heritage\"), not a description; the picture shows the floodlit Qutub Minar at…" },
-  { "id": "humayun", "title": "File:Humayun's Tomb Side View, Delhi 03.jpg", "why": "Leftover Commons template text (\"Wikidata has entry ... UNESCO World Heritage Site\"), not a description; the picture shows the red sandstone…" },
-  { "id": "amritsar", "title": "File:Hamandir Sahib (Golden Temple).jpg", "why": "Shrine name is misspelt (\"Hamandir\" for \"Harmandir\") and the text is cut off just before the city name. Separately, the credit line is leftover…" },
-  { "id": "mehrangarh", "title": "File:Mehrangarh Fort 2, Jodhpur, Rajasthan, India.jpg", "why": "Caption is fine. The credit line reads \"Yann ( talk )\", which is leftover wiki markup and should be just \"Yann\". Also a 1-px pale sliver of scan…" },
-  { "id": "mehrangarh", "title": "File:Mehrangarh Fort.jpg", "why": "Minor: stray space before the comma ('Jodhpur ,'), left over from stripped link markup; should read 'Mehrangarh Fort in Jodhpur, in the Indian…" },
-  { "id": "samdunes", "title": "File:Sam dunes (Jaisalmer).jpg", "why": "Promotional and cut off mid-sentence ('by far Rajasthan number 1 desert dune region ... more than a million…'); the picture simply shows rippled…" },
-  { "id": "gulmarg", "title": "File:Gulmarg Maharani Shiv ji Temple View.jpg", "why": "Reads as if the picture shows the Maharani (Shiv) temple, but no temple is in it: it shows hotels, green-roofed huts and a mosque (tiered spire…" },
-  { "id": "leh", "title": "File:Lehpalace3.jpg", "why": "'inside view' is misleading and 'leh palace' is uncapitalised: the picture is an outer wall with wooden balconies seen from a courtyard, not an…" },
-  { "id": "manali", "title": "File:Solang valley mountain view.jpg", "why": "An encyclopedia sentence about where the name comes from, cut off mid-sentence ('It…'); it does not describe the picture (snow slopes with the…" },
-  { "id": "shimla", "title": "File:Ridge, Shimla.JPG", "why": "'An elevated view' is vague and does not match: this is a ground-level view along the snow-covered Ridge, with Christ Church and Jakhu hill…" },
-  { "id": "spiti", "title": "File:Kee monastery Spiti Valley (edited).jpg", "why": "An encyclopedia sentence cut off mid-sentence ('located at an elevation of…'). Suggest 'Key Monastery in winter'. The credit line also carries a…" },
-  { "id": "dharamshala", "title": "File:Woods of McLoed gunj.jpg", "why": "Gushing and uninformative (\"nothing can match the beauty of our mother nature\") and cut off mid-sentence (\"Its at…\"); it does not say what the…" },
-  { "id": "valleyflowers", "title": "File:\"Flowers Blossom at Valley of Flowers Chamoli, India\" 58.jpg", "why": "Minor: the park name is garbled ('Nanda Devi valley of Flowers National Park' - it is the Valley of Flowers National Park) and 'in the month of…" },
-  { "id": "victoria", "title": "File:Victoria Memorial, Kolkata at night.jpg", "why": "Not a caption: leftover Commons template text ('Wikidata has entry ... Object location 22° 33′ N ...'). Suggest: 'Victoria Memorial lit up at night'." },
-  { "id": "chilika", "title": "File:Chilika Lake 2.jpg", "why": "Upload-campaign boilerplate ('This media file is uploaded with Odia loves Wikipedia'), not a description; the picture shows a tourist boat on the…" },
-  { "id": "kamakhya", "title": "File:Maa Kamakhya temple.jpg", "why": "Calls Guwahati 'the capital city' (Assam's capital is Dispur, a part of Guwahati) and is cut off before its main clause ends ('…is revered as the…')." },
-  { "id": "rootbridge", "title": "File:Double decker living root bridge at Meghalaya.jpg", "why": "Opens with a subjectless, awkward claim ('Till now only found in Meghalaya of India.') and is cut off mid-sentence; it never says plainly that…" },
-  { "id": "khajuraho", "title": "File:2023 Khajuraho Temple.jpg", "why": "Caption is leftover Commons boilerplate ('Wikidata has entry … Object location 24° 51′…'), not a caption. Its 'Kandariya Mahadeva' label also…" },
-  { "id": "orchha", "title": "File:Jahangir mahal, Orchha.jpg", "why": "Leftover template text, not a caption: a Wikidata notice (Q6123161) and map coordinates. The picture shows Jahangir Mahal's courtyard seen through…" },
-  { "id": "statueunity", "title": "File:Statue of Unity, Kevadiya, Gujarat.jpg", "why": "'Amazing Statue!' is praise, not a description; the picture shows the floodlit statue at dusk beside the canopied walkway (e.g. 'Statue of Unity…" },
-  { "id": "dwarka", "title": "File:Dwarka - Temple 2.jpg", "why": "Minor: the trailing '2' in 'Dwarka - Temple 2' is a file serial number and reads as if there were a 'Temple 2'; the picture shows the spire and…" },
-  { "id": "golgumbaz", "title": "File:Interiors of gol gumbaz.jpg", "why": "Leftover Commons template text (Wikidata entry and object coordinates), not a caption; the picture shows the interior of Gol Gumbaz with the dome…" },
-  { "id": "jog", "title": "File:JOG FALLS.jpg", "why": "Says 'different views' but the picture is a single view of the falls; it also starts in lower case." },
-  { "id": "charminar", "title": "File:Charminar - Double-tiered arched balconies wrap around the ornate corner of the upper gallery facade.jpg", "why": "Cut off mid-sentence (ends '...of the upper…') and never names the Charminar." }
+  {
+   "id": "sarnath",
+   "title": "File:Remains of Pillars in Sarnath.jpg",
+   "why": "caption contradicts the title"
+  },
+  {
+   "id": "pushkar",
+   "title": "File:SHIVRATRI PUSHKAR STREET 1.jpg",
+   "why": "caption advertises the photographer's gallery and equipment"
+  },
+  {
+   "id": "nainital",
+   "title": "File:Boat-Man at Naini Lake.jpg",
+   "why": "caption is an anecdote about a private person"
+  },
+  {
+   "id": "bandhavgarh",
+   "title": "File:In Bandhavgarh landscape there are temples for Rakshi devi A.J.T.Johnsingh, DSCN0675.jpg",
+   "why": "caption carries an uploader's remark about a made-up date"
+  },
+  {
+   "id": "mahabalipuram",
+   "title": "File:4 scenes at Mahabalipuram monuments 2.jpg",
+   "why": "caption is file-provenance text"
+  },
+  {
+   "id": "agrafort",
+   "title": "File:A Balcony in Agra Fort Overlooking Yamuna.jpg",
+   "why": "Leftover Commons template text (\"Wikidata has entry ... UNESCO World Heritage Site\"), not a description; the picture shows an inlaid marble…"
+  },
+  {
+   "id": "fatehpur",
+   "title": "File:Mosque near Salim Chishti's Tomb.jpg",
+   "why": "Possibly inexact, not confirmed: the building shown, ringed with small domed kiosks and closed with jali screens, looks like the tomb of Islam…"
+  },
+  {
+   "id": "qutub",
+   "title": "File:Pillars and Qutub Minar.jpg",
+   "why": "Leftover Commons template text (\"Wikidata has entry ... UNESCO World Heritage\"), not a description; the picture shows the floodlit Qutub Minar at…"
+  },
+  {
+   "id": "humayun",
+   "title": "File:Humayun's Tomb Side View, Delhi 03.jpg",
+   "why": "Leftover Commons template text (\"Wikidata has entry ... UNESCO World Heritage Site\"), not a description; the picture shows the red sandstone…"
+  },
+  {
+   "id": "amritsar",
+   "title": "File:Hamandir Sahib (Golden Temple).jpg",
+   "why": "Shrine name is misspelt (\"Hamandir\" for \"Harmandir\") and the text is cut off just before the city name. Separately, the credit line is leftover…"
+  },
+  {
+   "id": "mehrangarh",
+   "title": "File:Mehrangarh Fort 2, Jodhpur, Rajasthan, India.jpg",
+   "why": "Caption is fine. The credit line reads \"Yann ( talk )\", which is leftover wiki markup and should be just \"Yann\". Also a 1-px pale sliver of scan…"
+  },
+  {
+   "id": "mehrangarh",
+   "title": "File:Mehrangarh Fort.jpg",
+   "why": "Minor: stray space before the comma ('Jodhpur ,'), left over from stripped link markup; should read 'Mehrangarh Fort in Jodhpur, in the Indian…"
+  },
+  {
+   "id": "samdunes",
+   "title": "File:Sam dunes (Jaisalmer).jpg",
+   "why": "Promotional and cut off mid-sentence ('by far Rajasthan number 1 desert dune region ... more than a million…'); the picture simply shows rippled…"
+  },
+  {
+   "id": "gulmarg",
+   "title": "File:Gulmarg Maharani Shiv ji Temple View.jpg",
+   "why": "Reads as if the picture shows the Maharani (Shiv) temple, but no temple is in it: it shows hotels, green-roofed huts and a mosque (tiered spire…"
+  },
+  {
+   "id": "leh",
+   "title": "File:Lehpalace3.jpg",
+   "why": "'inside view' is misleading and 'leh palace' is uncapitalised: the picture is an outer wall with wooden balconies seen from a courtyard, not an…"
+  },
+  {
+   "id": "manali",
+   "title": "File:Solang valley mountain view.jpg",
+   "why": "An encyclopedia sentence about where the name comes from, cut off mid-sentence ('It…'); it does not describe the picture (snow slopes with the…"
+  },
+  {
+   "id": "shimla",
+   "title": "File:Ridge, Shimla.JPG",
+   "why": "'An elevated view' is vague and does not match: this is a ground-level view along the snow-covered Ridge, with Christ Church and Jakhu hill…"
+  },
+  {
+   "id": "spiti",
+   "title": "File:Kee monastery Spiti Valley (edited).jpg",
+   "why": "An encyclopedia sentence cut off mid-sentence ('located at an elevation of…'). Suggest 'Key Monastery in winter'. The credit line also carries a…"
+  },
+  {
+   "id": "dharamshala",
+   "title": "File:Woods of McLoed gunj.jpg",
+   "why": "Gushing and uninformative (\"nothing can match the beauty of our mother nature\") and cut off mid-sentence (\"Its at…\"); it does not say what the…"
+  },
+  {
+   "id": "valleyflowers",
+   "title": "File:\"Flowers Blossom at Valley of Flowers Chamoli, India\" 58.jpg",
+   "why": "Minor: the park name is garbled ('Nanda Devi valley of Flowers National Park' - it is the Valley of Flowers National Park) and 'in the month of…"
+  },
+  {
+   "id": "victoria",
+   "title": "File:Victoria Memorial, Kolkata at night.jpg",
+   "why": "Not a caption: leftover Commons template text ('Wikidata has entry ... Object location 22° 33′ N ...'). Suggest: 'Victoria Memorial lit up at night'."
+  },
+  {
+   "id": "chilika",
+   "title": "File:Chilika Lake 2.jpg",
+   "why": "Upload-campaign boilerplate ('This media file is uploaded with Odia loves Wikipedia'), not a description; the picture shows a tourist boat on the…"
+  },
+  {
+   "id": "kamakhya",
+   "title": "File:Maa Kamakhya temple.jpg",
+   "why": "Calls Guwahati 'the capital city' (Assam's capital is Dispur, a part of Guwahati) and is cut off before its main clause ends ('…is revered as the…')."
+  },
+  {
+   "id": "rootbridge",
+   "title": "File:Double decker living root bridge at Meghalaya.jpg",
+   "why": "Opens with a subjectless, awkward claim ('Till now only found in Meghalaya of India.') and is cut off mid-sentence; it never says plainly that…"
+  },
+  {
+   "id": "khajuraho",
+   "title": "File:2023 Khajuraho Temple.jpg",
+   "why": "Caption is leftover Commons boilerplate ('Wikidata has entry … Object location 24° 51′…'), not a caption. Its 'Kandariya Mahadeva' label also…"
+  },
+  {
+   "id": "orchha",
+   "title": "File:Jahangir mahal, Orchha.jpg",
+   "why": "Leftover template text, not a caption: a Wikidata notice (Q6123161) and map coordinates. The picture shows Jahangir Mahal's courtyard seen through…"
+  },
+  {
+   "id": "statueunity",
+   "title": "File:Statue of Unity, Kevadiya, Gujarat.jpg",
+   "why": "'Amazing Statue!' is praise, not a description; the picture shows the floodlit statue at dusk beside the canopied walkway (e.g. 'Statue of Unity…"
+  },
+  {
+   "id": "dwarka",
+   "title": "File:Dwarka - Temple 2.jpg",
+   "why": "Minor: the trailing '2' in 'Dwarka - Temple 2' is a file serial number and reads as if there were a 'Temple 2'; the picture shows the spire and…"
+  },
+  {
+   "id": "golgumbaz",
+   "title": "File:Interiors of gol gumbaz.jpg",
+   "why": "Leftover Commons template text (Wikidata entry and object coordinates), not a caption; the picture shows the interior of Gol Gumbaz with the dome…"
+  },
+  {
+   "id": "jog",
+   "title": "File:JOG FALLS.jpg",
+   "why": "Says 'different views' but the picture is a single view of the falls; it also starts in lower case."
+  },
+  {
+   "id": "charminar",
+   "title": "File:Charminar - Double-tiered arched balconies wrap around the ornate corner of the upper gallery facade.jpg",
+   "why": "Cut off mid-sentence (ends '...of the upper…') and never names the Charminar."
+  }
  ],
  "seen": [
   "File:\"000 Inside Rani Ki Vav, Patan, Gujarat\".jpg",
@@ -258,35 +1533,465 @@
   "File:Vizag Borra Caves2.jpg",
   "File:Votive Stupas - Mahabodhi Temple Complex - Bodh Gaya (13).jpg",
   "File:Walls of Kumbhalgarh.jpg",
-  "File:Woods of McLoed gunj.jpg"
+  "File:Woods of McLoed gunj.jpg",
+  "File:Paved paths for strolling inside the Agra Fort.jpg",
+  "File:Mulagandha Kuti Vihara, Sarnath (42810).jpg",
+  "File:Qutb Minar seen from Qutb Complex.jpg",
+  "File:Open Ceiling of Iltutmish tomb.jpg",
+  "File:India Gate front (top part).jpg",
+  "File:Lotus temple, delhi.jpg",
+  "File:DelhiAkshardhamTempleR02.jpg",
+  "File:Golden Temple, Amritsar 02.jpg",
+  "File:East facade Hawa Mahal Jaipur from ground level (July 2022) - img 01.jpg",
+  "File:City Palace Udaipur Front.jpg",
+  "File:A view of the Mehrangarh Fort, Jodhpur, Rajasthan.jpg",
+  "File:Sunset Sand Dunes Jaisalmer Dec14 DSC 6540.jpg",
+  "File:Beautifully carved Adbhutanath Ji Temple.jpg",
+  "File:Ranthambore lack.jpg",
+  "File:Pushkar, India, Panoramic view of Pushkar.jpg",
+  "File:Pushkar India 03.jpg",
+  "File:Morning view of Dal Lake ,Srinagar.jpg",
+  "File:Pangong admirer.jpg",
+  "File:Hemis Monastery 02.jpg",
+  "File:Hemis Monastery 360 Degree View.jpg",
+  "File:Solang Valley, Paragliding, India.jpg",
+  "File:Main Street Temple - McLeod Ganj - Himachal Pradesh - India (26207379983).jpg",
+  "File:085 Indian white-eye in Jim Corbett National Park Photo by Giles Laurent.jpg",
+  "File:Naini Lake, Nainital, Uttarakhand, India.jpg",
+  "File:Valley of flowers national park, Uttarakhand, India 03 (edit).jpg",
+  "File:Mahabodhi Temple South Wall (2).jpg",
+  "File:Ratanaghara alias the place of basic contemplation inside premises of Mahabodhi temple at Bodhgaya in the state of Bihar 01.jpg",
+  "File:Temple 3 - Sariputta Stupa - Brick Votive Stupas - Nalanda Mahavihara (7).jpg",
+  "File:TheHowrahBridge Babu Ghat.jpg",
+  "File:A Beautiful Architecture of Konark Sun Temple.jpg",
+  "File:Lord Jagannath temple at night.jpg",
+  "File:The family of Gentle Elephant.jpg",
+  "File:Pastures of Majuli 2.jpg",
+  "File:Kandukuru Nagarjun, Ravana, Majuli.jpg",
+  "File:Nohkalikai Falls in dry season.jpg",
+  "File:Tawang Monastery (Tibetan Buddhist).jpg",
+  "File:Gangtok view.jpg",
+  "File:Buddhist Monuments at Sanchi, Bhopal Interior View.jpg",
+  "File:Close-up. Sanchi Stupa at Vidhisa, Madhya Pradesh, India.jpg",
+  "File:Kanha National Park 02.jpg",
+  "File:Landscape at dawn (51083881847).jpg",
+  "File:Bengal tiger (Panthera tigris tigris), Bandhavgarh National Park.jpg",
+  "File:Gwalior Fort Main building.jpg",
+  "File:Turtle rock, bhimbetka rock shelters.jpg",
+  "File:Pano-20230403-Gateway-of-India.jpg",
+  "File:Elephanta Caves in Maharashtra, Clicked in January.jpg",
+  "File:Ajanta Caves Exterior View-52.jpg",
+  "File:Mahabaleshwar views- vrvbsatara102k23iph (100).jpg",
+  "File:Gir forest national park (21).jpg",
+  "File:Somanath mandir (cropped).jpg",
+  "File:Rani Ki Vaav.jpg",
+  "File:Arabian Sea in Goa- India.JPG",
+  "File:Arabian sea - panoramio (2).jpg",
+  "File:Church of St. Francis Xavier, old goa.JPG",
+  "File:Hampi, India, Granite boulders of Matanga Hill.jpg",
+  "File:Mysore Palace Windows.jpg",
+  "File:A Courtyard of Amba Vilas Palace (Mysuru Palace), during day.jpg",
+  "File:A beautiful scenic view of the western ghats during golden hour.jpg",
+  "File:Nalnad palace, coorg.jpg",
+  "File:Jog Falls - September 2024 11.jpg",
+  "File:Jog falls closeup 03.jpg",
+  "File:Gokarna, February, 2018-7.jpg",
+  "File:Charminar - Ornate wall clock framed symmetrically by multi-tiered arched balconies and intricate stone jaali screens (1).jpg",
+  "File:Tirumala View from srivari padalu.jpg",
+  "File:COURTYARD LEPAKSHI TEMPLE AP - panoramio.jpg",
+  "File:Gopi’s Churn03.jpg",
+  "File:Dharmaraja mandapam, Mahabalipuram.jpg",
+  "File:Meenakshi Temple, Gopuram, Madurai, India.jpg",
+  "File:Le temple de Brihadishwara (Tanjore, Inde) (14354574611).jpg",
+  "File:Where Stone Speaks History – The timeless carvings of Brihadisvara Temple in Thanjavur showcase the unmatched brilliance of Chola architecture.jpg",
+  "File:Kanyakumari Church 1.JPG",
+  "File:Ooty aerial view.JPG",
+  "File:Long Pier, Pondicherry.jpg",
+  "File:Seafront promenade, Pondicherry (2) (37256459540).jpg",
+  "File:Munnar Overview.jpg",
+  "File:Varkala cliff 01.jpg",
+  "File:Varkala beach - cliff view.JPG",
+  "File:Kochi, Fishing nets 2, Kerala, India.jpg",
+  "File:Periyar National Park 01.jpg",
+  "File:Periyar National Park-WUS07544.jpg",
+  "File:Edakkal Caves 0429.jpg",
+  "File:On Sukhna Lake 11.jpg",
+  "File:Sukhna gallery, Chandigarh, India.jpg",
+  "File:Sunrise over Sukhna.jpg",
+  "File:Brahama Sarovar,Kurukshtra.JPG",
+  "File:Diu fort Diu india.jpg",
+  "File:Reiek.JPG",
+  "File:View from Reiek top.jpg",
+  "File:Front View of Cellular Jail, Port Blair.JPG",
+  "File:Sea off Bangaram island, Lakshadweep.jpg"
  ],
  "caption": [
-  { "id": "darjeeling", "title": "File:Himalaya 8 (138880119).jpeg", "cap": "Prayer flags above hazy Himalayan foothills" },
-  { "id": "coorg", "title": "File:Road leading to View point hill near Ayatana resort, Coorg.jpg", "cap": "A stony track up a scrub-covered hill in Coorg" },
-  { "id": "dwarka", "title": "File:Dwarkadhish Temple - Jagat Mandir - Dwarakadheesh and surroundings during Dwaraka DWARASPDB 2015 (12).jpg", "cap": "The carved dome and part of the spire of the Dwarkadhish Temple" },
-  { "id": "dwarka", "title": "File:Dwarka - Temple 2.jpg", "cap": "The spire and flag of the temple at Dwarka" },
-  { "id": "gulmarg", "title": "File:Gulmarg Maharani Shiv ji Temple View.jpg", "cap": "Green-roofed huts and hotels at Gulmarg" },
-  { "id": "unakoti", "title": "File:Gods of Unakoti.jpg", "cap": "Rock carvings at Unakoti, Tripura" },
-  { "id": "howrah", "title": "File:Howrah Bridge12.jpg", "cap": "Howrah Bridge over the Hooghly river" },
-  { "id": "fatehpur", "title": "File:Mosque near Salim Chishti's Tomb.jpg", "cap": "A red sandstone building with rooftop kiosks near Salim Chishti’s tomb, Fatehpur Sikri" },
-  { "id": "leh", "title": "File:Lehpalace3.jpg", "cap": "Wooden balconies on the walls of Leh Palace" },
-  { "id": "corbett", "title": "File:Elephants Grass Sal Dhikala Corbett Reserve Dec2019 R16 02266.jpg", "cap": "Elephant herd in grasslands with sal forests in the background, Dhikala, Corbett Tiger Reserve, Uttarakhand, India" },
-  { "id": "bodhgaya", "title": "File:Animesh Lochan Chaitya, Mahabodhi temple complex, Bodhgaya, India.jpg", "cap": "A shrine in the Mahabodhi Temple complex, with the temple tower behind" },
-  { "id": "gwalior", "title": "File:Gwalior fort piller view 003.jpg", "cap": "Carved frieze and blue tilework on a round tower at Gwalior Fort" },
-  { "id": "ellora", "title": "File:Top view of Cave no 30, Ellora, Maharashtra, India 18.jpg", "cap": "Cave no 30, Ellora, seen from above" },
-  { "id": "dudhsagar", "title": "File:Amazing Waterfall Gushing Down the Valley.jpg", "cap": "Dudhsagar waterfall in the Braganza Ghats, Goa" },
-  { "id": "badami", "title": "File:The Badami cave temples in Karnataka (20).jpg", "cap": "The lake and town of Badami seen from the cave temples" },
-  { "id": "golgumbaz", "title": "File:Gol Gumbaj2.JPG", "cap": "Gol Gumbaz" },
-  { "id": "golconda", "title": "File:Golkonda Fort 12.jpg", "cap": "Golkonda Fort" },
-  { "id": "rootbridge", "title": "File:Living root bridges of Nongriat village in East Khasi Hills district, Meghalaya JEG7387.jpg", "cap": "Double-decker living root bridges of Nongriat village in East Khasi Hills district, Meghalaya" },
-  { "id": "amritsar", "title": "File:Hamandir Sahib (Golden Temple).jpg", "cap": "Harmandir Sahib (Golden Temple)" },
-  { "id": "jog", "title": "File:JOG FALLS.jpg", "cap": "Jog Falls" },
-  { "id": "dharamshala", "title": "File:Woods of McLoed gunj.jpg", "cap": "Woods of McLeod Ganj" },
-  { "id": "chilika", "title": "File:Chilika Lake 2.jpg", "cap": "Chilika Lake" },
-  { "id": "valleyflowers", "title": "File:\"Flowers Blossom at Valley of Flowers Chamoli, India\" 58.jpg", "cap": "Flowers in blossom at the Valley of Flowers, Chamoli" },
-  { "id": "khajuraho", "title": "File:2023 Khajuraho Temple.jpg", "cap": "Khajuraho temple, 2023" },
-  { "id": "mehrangarh", "title": "File:Mehrangarh Fort 2, Jodhpur, Rajasthan, India.jpg", "cap": "Mehrangarh Fort, Jodhpur, Rajasthan, India" },
-  { "id": "humayun", "title": "File:Humayun's Tomb Side View, Delhi 03.jpg", "cap": "Humayun’s Tomb from the side, Delhi" },
-  { "id": "elephanta", "title": "File:History keeps itself.jpg", "cap": "Elephanta Caves, near Mumbai, Maharashtra" }
+  {
+   "id": "darjeeling",
+   "title": "File:Himalaya 8 (138880119).jpeg",
+   "cap": "Prayer flags above hazy Himalayan foothills"
+  },
+  {
+   "id": "coorg",
+   "title": "File:Road leading to View point hill near Ayatana resort, Coorg.jpg",
+   "cap": "A stony track up a scrub-covered hill in Coorg"
+  },
+  {
+   "id": "dwarka",
+   "title": "File:Dwarkadhish Temple - Jagat Mandir - Dwarakadheesh and surroundings during Dwaraka DWARASPDB 2015 (12).jpg",
+   "cap": "The carved dome and part of the spire of the Dwarkadhish Temple"
+  },
+  {
+   "id": "dwarka",
+   "title": "File:Dwarka - Temple 2.jpg",
+   "cap": "The spire and flag of the temple at Dwarka"
+  },
+  {
+   "id": "gulmarg",
+   "title": "File:Gulmarg Maharani Shiv ji Temple View.jpg",
+   "cap": "Green-roofed huts and hotels at Gulmarg"
+  },
+  {
+   "id": "unakoti",
+   "title": "File:Gods of Unakoti.jpg",
+   "cap": "Rock carvings at Unakoti, Tripura"
+  },
+  {
+   "id": "howrah",
+   "title": "File:Howrah Bridge12.jpg",
+   "cap": "Howrah Bridge over the Hooghly river"
+  },
+  {
+   "id": "fatehpur",
+   "title": "File:Mosque near Salim Chishti's Tomb.jpg",
+   "cap": "A red sandstone building with rooftop kiosks near Salim Chishti’s tomb, Fatehpur Sikri"
+  },
+  {
+   "id": "leh",
+   "title": "File:Lehpalace3.jpg",
+   "cap": "Wooden balconies on the walls of Leh Palace"
+  },
+  {
+   "id": "corbett",
+   "title": "File:Elephants Grass Sal Dhikala Corbett Reserve Dec2019 R16 02266.jpg",
+   "cap": "Elephant herd in grasslands with sal forests in the background, Dhikala, Corbett Tiger Reserve, Uttarakhand, India"
+  },
+  {
+   "id": "bodhgaya",
+   "title": "File:Animesh Lochan Chaitya, Mahabodhi temple complex, Bodhgaya, India.jpg",
+   "cap": "A shrine in the Mahabodhi Temple complex, with the temple tower behind"
+  },
+  {
+   "id": "gwalior",
+   "title": "File:Gwalior fort piller view 003.jpg",
+   "cap": "Carved frieze and blue tilework on a round tower at Gwalior Fort"
+  },
+  {
+   "id": "ellora",
+   "title": "File:Top view of Cave no 30, Ellora, Maharashtra, India 18.jpg",
+   "cap": "Cave no 30, Ellora, seen from above"
+  },
+  {
+   "id": "dudhsagar",
+   "title": "File:Amazing Waterfall Gushing Down the Valley.jpg",
+   "cap": "Dudhsagar waterfall in the Braganza Ghats, Goa"
+  },
+  {
+   "id": "badami",
+   "title": "File:The Badami cave temples in Karnataka (20).jpg",
+   "cap": "The lake and town of Badami seen from the cave temples"
+  },
+  {
+   "id": "golgumbaz",
+   "title": "File:Gol Gumbaj2.JPG",
+   "cap": "Gol Gumbaz"
+  },
+  {
+   "id": "golconda",
+   "title": "File:Golkonda Fort 12.jpg",
+   "cap": "Golkonda Fort"
+  },
+  {
+   "id": "rootbridge",
+   "title": "File:Living root bridges of Nongriat village in East Khasi Hills district, Meghalaya JEG7387.jpg",
+   "cap": "Double-decker living root bridges of Nongriat village in East Khasi Hills district, Meghalaya"
+  },
+  {
+   "id": "amritsar",
+   "title": "File:Hamandir Sahib (Golden Temple).jpg",
+   "cap": "Harmandir Sahib (Golden Temple)"
+  },
+  {
+   "id": "jog",
+   "title": "File:JOG FALLS.jpg",
+   "cap": "Jog Falls"
+  },
+  {
+   "id": "dharamshala",
+   "title": "File:Woods of McLoed gunj.jpg",
+   "cap": "Woods of McLeod Ganj"
+  },
+  {
+   "id": "chilika",
+   "title": "File:Chilika Lake 2.jpg",
+   "cap": "Chilika Lake"
+  },
+  {
+   "id": "valleyflowers",
+   "title": "File:\"Flowers Blossom at Valley of Flowers Chamoli, India\" 58.jpg",
+   "cap": "Flowers in blossom at the Valley of Flowers, Chamoli"
+  },
+  {
+   "id": "khajuraho",
+   "title": "File:2023 Khajuraho Temple.jpg",
+   "cap": "Khajuraho temple, 2023"
+  },
+  {
+   "id": "mehrangarh",
+   "title": "File:Mehrangarh Fort 2, Jodhpur, Rajasthan, India.jpg",
+   "cap": "Mehrangarh Fort, Jodhpur, Rajasthan, India"
+  },
+  {
+   "id": "humayun",
+   "title": "File:Humayun's Tomb Side View, Delhi 03.jpg",
+   "cap": "Humayun’s Tomb from the side, Delhi"
+  },
+  {
+   "id": "elephanta",
+   "title": "File:History keeps itself.jpg",
+   "cap": "Elephanta Caves, near Mumbai, Maharashtra"
+  },
+  {
+   "id": "lotus",
+   "title": "File:Lotus temple, delhi.jpg",
+   "cap": "A closer look at the Lotus Temple, Delhi"
+  },
+  {
+   "id": "akshardham",
+   "title": "File:DelhiAkshardhamTempleR02.jpg",
+   "cap": "Swaminarayan Akshardham temple, Delhi"
+  },
+  {
+   "id": "srinagar",
+   "title": "File:Morning view of Dal Lake ,Srinagar.jpg",
+   "cap": "Morning view of Dal Lake, Srinagar"
+  },
+  {
+   "id": "pangong",
+   "title": "File:Pangong admirer.jpg",
+   "cap": "Pangong Lake, Ladakh"
+  },
+  {
+   "id": "hemis",
+   "title": "File:Hemis Monastery 360 Degree View.jpg",
+   "cap": "The courtyard of Hemis Monastery"
+  },
+  {
+   "id": "manali",
+   "title": "File:Solang Valley, Paragliding, India.jpg",
+   "cap": "Paragliding in Solang Valley"
+  },
+  {
+   "id": "corbett",
+   "title": "File:085 Indian white-eye in Jim Corbett National Park Photo by Giles Laurent.jpg",
+   "cap": "Indian white-eye (Zosterops palpebrosus) on an Indian coral tree in Jim Corbett National Park"
+  },
+  {
+   "id": "valleyflowers",
+   "title": "File:Valley of flowers national park, Uttarakhand, India 03 (edit).jpg",
+   "cap": "A flower meadow in the Valley of Flowers National Park, Uttarakhand"
+  },
+  {
+   "id": "howrah",
+   "title": "File:TheHowrahBridge Babu Ghat.jpg",
+   "cap": "Howrah Bridge over the Hooghly, with a ferry"
+  },
+  {
+   "id": "konark",
+   "title": "File:A Beautiful Architecture of Konark Sun Temple.jpg",
+   "cap": "Konark Sun Temple"
+  },
+  {
+   "id": "puri",
+   "title": "File:Lord Jagannath temple at night.jpg",
+   "cap": "Jagannath Temple, Puri, in the evening"
+  },
+  {
+   "id": "kaziranga",
+   "title": "File:The family of Gentle Elephant.jpg",
+   "cap": "An elephant family in tall grass, Kaziranga National Park"
+  },
+  {
+   "id": "majuli",
+   "title": "File:Kandukuru Nagarjun, Ravana, Majuli.jpg",
+   "cap": "A ten-headed Ravana figure reflected in a pond, Majuli"
+  },
+  {
+   "id": "nohkalikai",
+   "title": "File:Nohkalikai Falls in dry season.jpg",
+   "cap": "Nohkalikai Falls in the dry season"
+  },
+  {
+   "id": "tawang",
+   "title": "File:Tawang Monastery (Tibetan Buddhist).jpg",
+   "cap": "Tawang Monastery, Arunachal Pradesh"
+  },
+  {
+   "id": "sanchi",
+   "title": "File:Buddhist Monuments at Sanchi, Bhopal Interior View.jpg",
+   "cap": "Stairway and railing of the stupa at Sanchi"
+  },
+  {
+   "id": "sanchi",
+   "title": "File:Close-up. Sanchi Stupa at Vidhisa, Madhya Pradesh, India.jpg",
+   "cap": "A carved gateway with the stupa dome behind, Sanchi"
+  },
+  {
+   "id": "bandhavgarh",
+   "title": "File:Bengal tiger (Panthera tigris tigris), Bandhavgarh National Park.jpg",
+   "cap": "Bengal tiger (Panthera tigris tigris), Bandhavgarh National Park"
+  },
+  {
+   "id": "gwalior",
+   "title": "File:Gwalior Fort Main building.jpg",
+   "cap": "Man Singh Palace with its blue-tiled front, Gwalior Fort"
+  },
+  {
+   "id": "bhimbetka",
+   "title": "File:Turtle rock, bhimbetka rock shelters.jpg",
+   "cap": "The turtle-shaped rock at Bhimbetka"
+  },
+  {
+   "id": "gateway",
+   "title": "File:Pano-20230403-Gateway-of-India.jpg",
+   "cap": "Gateway of India and the square in front of it, Mumbai"
+  },
+  {
+   "id": "mahabaleshwar",
+   "title": "File:Mahabaleshwar views- vrvbsatara102k23iph (100).jpg",
+   "cap": "Forested hill ridges seen from a viewpoint, Mahabaleshwar"
+  },
+  {
+   "id": "ranikivav",
+   "title": "File:Rani Ki Vaav.jpg",
+   "cap": "Looking down into the carved terraces of Rani ki Vav"
+  },
+  {
+   "id": "goabeach",
+   "title": "File:Arabian Sea in Goa- India.JPG",
+   "cap": "A palm-topped headland and the sea at Palolem, Goa"
+  },
+  {
+   "id": "oldgoa",
+   "title": "File:Church of St. Francis Xavier, old goa.JPG",
+   "cap": "Basilica of Bom Jesus, Old Goa"
+  },
+  {
+   "id": "coorg",
+   "title": "File:A beautiful scenic view of the western ghats during golden hour.jpg",
+   "cap": "Twilight haze over the Western Ghats from Raja's Seat, Coorg"
+  },
+  {
+   "id": "charminar",
+   "title": "File:Charminar - Ornate wall clock framed symmetrically by multi-tiered arched balconies and intricate stone jaali screens (1).jpg",
+   "cap": "Clock and stone screens on one face of the Charminar"
+  },
+  {
+   "id": "lepakshi",
+   "title": "File:COURTYARD LEPAKSHI TEMPLE AP - panoramio.jpg",
+   "cap": "Courtyard of Lepakshi temple, Andhra Pradesh"
+  },
+  {
+   "id": "meenakshi",
+   "title": "File:Meenakshi Temple, Gopuram, Madurai, India.jpg",
+   "cap": "The Golden Lotus tank and a gopuram of the Meenakshi Temple, Madurai"
+  },
+  {
+   "id": "thanjavur",
+   "title": "File:Le temple de Brihadishwara (Tanjore, Inde) (14354574611).jpg",
+   "cap": "The vimana tower of Brihadeeswara Temple, Thanjavur"
+  },
+  {
+   "id": "thanjavur",
+   "title": "File:Where Stone Speaks History – The timeless carvings of Brihadisvara Temple in Thanjavur showcase the unmatched brilliance of Chola architecture.jpg",
+   "cap": "Carved wall pilasters and niches, Brihadeeswara Temple, Thanjavur"
+  },
+  {
+   "id": "kanyakumari",
+   "title": "File:Kanyakumari Church 1.JPG",
+   "cap": "View over Kanyakumari, Tamil Nadu"
+  },
+  {
+   "id": "ooty",
+   "title": "File:Ooty aerial view.JPG",
+   "cap": "View over Ooty from a wooded hillside"
+  },
+  {
+   "id": "pondicherry",
+   "title": "File:Seafront promenade, Pondicherry (2) (37256459540).jpg",
+   "cap": "Seafront promenade, Puducherry"
+  },
+  {
+   "id": "munnar",
+   "title": "File:Munnar Overview.jpg",
+   "cap": "View over Munnar town"
+  },
+  {
+   "id": "sukhna",
+   "title": "File:On Sukhna Lake 11.jpg",
+   "cap": "Sukhna Lake, Chandigarh"
+  },
+  {
+   "id": "kurukshetra",
+   "title": "File:Brahama Sarovar,Kurukshtra.JPG",
+   "cap": "Brahma Sarovar, Kurukshetra"
+  },
+  {
+   "id": "diu",
+   "title": "File:Diu fort Diu india.jpg",
+   "cap": "Diu Fort"
+  },
+  {
+   "id": "agrafort",
+   "title": "File:Paved paths for strolling inside the Agra Fort.jpg",
+   "cap": "Agra Fort"
+  },
+  {
+   "id": "gir",
+   "title": "File:Gir forest national park (21).jpg",
+   "cap": "Gir Forest National Park"
+  },
+  {
+   "id": "cellular",
+   "title": "File:Front View of Cellular Jail, Port Blair.JPG",
+   "cap": "Front view of the Cellular Jail, Port Blair"
+  }
+ ],
+ "cover": [
+  {
+   "title": "File:Hemis Monastery 360 Degree View.jpg",
+   "f": "assets/pano/hemis-1.jpg",
+   "from": 0.765,
+   "note": "the lowest part of the view is covered (it showed the photographer and a signature)"
+  },
+  {
+   "title": "File:Pano-20230403-Gateway-of-India.jpg",
+   "f": "assets/pano/gateway-1.jpg",
+   "blur": [
+    [
+     0.624,
+     0.587,
+     0.637,
+     0.618
+    ]
+   ],
+   "note": "one passer-by's face is blurred"
+  }
+ ],
+ "credit": [
+  {
+   "title": "File:Hemis Monastery 02.jpg",
+   "by": "Bernard Gagnon"
+  }
  ]
 }

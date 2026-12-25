@@ -34,6 +34,7 @@ export function around(lat, lon, rad, keep = i => !twin.has(i)) {
   return out;
 }
 const best = (lat, lon, rad) => around(lat, lon, rad).sort((x, y) => RK[y[0]] * (1 - .45 * y[1] / rad) - RK[x[0]] * (1 - .45 * x[1] / rad));
+export const bestNear = (lat, lon, rad, skip) => L ? best(lat, lon, rad).find(([i]) => !skip?.(i)) : undefined;   // [row, km] of the best-known sight within rad km that skip() does not rule out
 export function search(q, max = 24) { q = q.trim().toLowerCase(); if (!L || q.length < 3) return []; const out = []; for (let i = 0; i < L.length; i++) { if (twin.has(i)) continue; const n = L[i][NAME].toLowerCase(), at = n.indexOf(q); if (at >= 0) out.push([i, (at === 0 ? 2 : n[at - 1] === ' ' ? 1 : 0) * 1e6 + RK[i]]); } return out.sort((a, b) => b[1] - a[1]).slice(0, max).map(x => x[0]); }
 function stateOf(r) { const S = A.map?.geo?.states; if (!S) return ''; const x = r[LON], y = r[LAT]; for (const s of S) for (const ring of s.p) { let inside = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside; } if (inside) return s.n; }
   // a few hundred sights on beaches, jetties and islets lie just outside every outline: they belong to the state whose boundary is nearest
@@ -44,7 +45,8 @@ export function asPlace(i) { const r = L[i], k = kindOf(r); return { id: idOf(i)
 export const find = id => L ? IDS.indexOf(id) : -1;
 // ---- lists ----
 const dist = d => d < 1 ? `${Math.round(d * 10) * 100 || 100} m` : d < 10 ? `${d.toFixed(1)} km` : `${Math.round(d)} km`;
-const row = (i, d, from) => { const r = L[i], k = kindOf(r); return h('li', null, h('button', { type: 'button', on: { click: () => show(i, from) } }, h('i', { class: 'lk' }, icon(k[1])), h('b', null, r[NAME]), h('small', null, `${k[0]}${d != null ? `, ${dist(d)} away` : ''}`), r[DESC] ? h('span', null, r[DESC]) : null)); };
+const row = (i, d, from) => { const r = L[i], k = kindOf(r); return h('li', null, h('button', { type: 'button', on: { click: () => show(i, from) } }, h('i', { class: 'lk' }, icon(k[1])), h('b', null, r[NAME]), h('small', null, `${k[0]}${d != null ? `, ${dist(d)} away` : ''}`), r[DESC] ? h('span', null, r[DESC]) : null),
+  h('button', { type: 'button', class: 'rin', 'aria-label': `Step inside a typical model for ${r[NAME]}`, on: { click: () => A.stepLocal(i, from) } }, icon(ICON.walk), h('span', null, 'Step inside'))); };   // Step inside straight from the row: a control of its own, so the row still opens the card
 const credit = () => h('p', { class: 'note' }, 'Local sights come from ', link('https://en.wikivoyage.org/wiki/India', 'Wikivoyage'), ' (CC BY-SA) and ', link('https://www.wikidata.org/', 'Wikidata'), ' (CC0), written by volunteers. Opening times, access and permits have not been checked, and some may have closed or moved.');
 export const rows = (I, from = {}) => h('ul', { class: 'near local' }, I.map(i => row(i, null, from)));
 // the "worth visiting nearby" section of a headline place card

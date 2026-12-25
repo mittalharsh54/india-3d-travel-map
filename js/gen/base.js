@@ -3,6 +3,8 @@
 // by exporting the same key. Every text here is either the row's own description or a statement about such places in general.
 import { T, PI, TAU, Y, parts, dk, lt, mix, deity, lingam } from './common.js';
 
+const SHIVA = ['shiva', 'shiv', 'siva', 'sivan', 'mahadev', 'mahadeva', 'mahadeo', 'shankar', 'jyotirlinga', 'lingam', 'linga'];
+const OTHER_GODS = ['vishnu', 'krishna', 'rama', 'ram', 'hanuman', 'ganesh', 'ganesha', 'ganapati', 'durga', 'kali', 'lakshmi', 'laxmi', 'devi', 'mata', 'murugan', 'narasimha', 'jagannath', 'balaji', 'venkateswara', 'surya', 'saraswati', 'parvati', 'amman', 'bhagavathi', 'ayyappa'];
 const VIEW = 'The hills, plain or water beyond the site follow the real land around this place at coarse detail: one height every 600 metres.';
 
 // ---- site: open ground with a court, a shelter and a terrace to look out from. Nothing here belongs to any faith. ----
@@ -38,7 +40,7 @@ function shrine(k, p, g) {
   g.trees(26, 30, R + 30).scatter('bush', 10, 27, R - 4).birds(4);
   return {
     R, ground: set.ground, ...g.stops([g.at(0, 31, 0, 18, 3), g.at(0, 11, 0, hz, 3.4), [0, hz - 1.6, 0, y + 1.5, 18], g.at(sd * 12, 4.4, 0, hz, 4)], g.at(0, R - 18, 0, 18, 3)),
-    see: g.tell(['The gateway', ['The courtyard', 'A walled court and a plain hall stand in for this place of worship. The data does not say which faith it belongs to, so nothing here carries the signs of any one.'],
+    see: g.tell(['The gateway', ['The courtyard', 'A walled court and a plain hall stand in for this place of worship. ' + (g.why === 'mixed' ? 'Its name and description do not point to one faith alone, so this model shows none.' : g.arch !== 'shrine' || g.why === 'name' ? 'This map has no model of its own for this kind of place of worship, so nothing here carries the signs of any one faith.' : 'The data does not say which faith it belongs to, so nothing here carries the signs of any one.')],
       ['The hall', 'The hall is left bare on purpose. At the real place you would find what its own community has put there.'],
       ['The tank', 'At a real place of worship, dress modestly, follow what the people there do and ask before you take photographs.']])
   };
@@ -46,7 +48,7 @@ function shrine(k, p, g) {
 
 // ---- temple in the North Indian (nagara) form: gateway, court, pillared hall and a curved tower over the sanctum ----
 function temple(k, p, g) {
-  const st = g.style, set = g.set, R = 82, sd = g.chance(.5) ? 1 : -1, C = st.stone, L = lt(C, .22), jain = g.variant === 'jain', big = g.size > .45, home = st.key === 'nagara';
+  const st = g.style, set = g.set, R = 82, sd = g.chance(.5) ? 1 : -1, C = st.stone, L = lt(C, .22), jain = g.variant === 'jain', big = g.size > .45, home = st.key === 'nagara' || st.key === 'maru';   // Rajasthan and Gujarat build the same curved tower
   const w = big ? 9.5 : 8, sh = big ? 6.4 : 5.6, H = Math.round(14 + g.size * 9), cz = -27, pw = w + 14, pd = 36, pz = -17;
   g.path([[0, R - 12], [0, 24.4]], 3.6).pave(0, -11, 54.2, 68.2); g.wall(0, -11, 56, 70, 3, C, { gate: 'S' });
   const y = g.plinth(0, pz, pw, pd, 1.3, L, { steps: 'S', sw: 7 });
@@ -56,7 +58,7 @@ function temple(k, p, g) {
   k.shikhara(0, y + sh + .6, cz, w * .94, H, C, { gold: 1, flag: jain ? 0 : st.accent });
   // what stands in the sanctum is only what the row's own words allow: a lingam where it names Shiva, nothing at all in a Jain temple
   if (jain) { parts().box(0, y, cz - w * .22, 2.4, .9, 1.5, L).box(0, y + .9, cz - w * .22, 1.9, .12, 1.2, st.accent).add(k, 'smooth'); }
-  else if (g.has('shiva', 'shiv', 'siva', 'sivan', 'mahadev', 'mahadeva', 'mahadeo', 'shankar', 'jyotirlinga', 'lingam', 'linga')) lingam(k, 0, y, cz - .6, .8); else deity(k, 0, y, cz - w * .26, .78);
+  else if (g.named(...SHIVA) || (!g.named(...OTHER_GODS) && g.opens(...SHIVA))) lingam(k, 0, y, cz - .6, .8); else deity(k, 0, y, cz - w * .26, .78);   // a passing mention further on in the text is not enough
   k.light(0, y + sh * .62, cz + .8, '#ffb050', 70, 16); for (const s of [-1, 1]) k.lamp(s * (w / 2 - 1.3), y + 2.2, cz + w / 2 - 1);
   // pillared hall in front of it, under a stepped roof
   const nx = big ? 4 : 3, nz = 3, sp = 3.3, hz = cz + w / 2 + .9 + (nz - 1) * sp / 2 + .6, hh = 4.3; k.hall(0, y, hz, nx, nz, sp, hh, .3, L, { sq: 1, rc: C, skip: (i, j) => nx === 3 && i === 1 && j === 1 });

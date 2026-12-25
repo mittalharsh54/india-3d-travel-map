@@ -56,7 +56,7 @@ async function worker() {
     const W = C.walker(k, r), pts = [...(Array.isArray(r.stops) ? r.stops : []), r.start]; if (!Array.isArray(r.stops) || r.stops.length !== 4) fail.push('not exactly four stops');
     pts.forEach((s, q) => { const name = q < 4 ? 'stop ' + (q + 1) : 'start'; if (!Array.isArray(s) || s.length !== 5 || s.some(v => typeof v !== 'number' || !isFinite(v))) fail.push(name + ' is not five finite numbers'); else if (Math.hypot(s[0], s[1]) >= r.R) fail.push(name + ' is outside R'); else if (C.standAt(W, s[0], s[1]) === null) fail.push(name + ' is not on ground a person can stand on'); });
     if (!Array.isArray(r.see) || r.see.length !== 4 || r.see.some(q => !Array.isArray(q) || q.length !== 2 || q.some(t => typeof t !== 'string' || !t.trim()))) fail.push('see is not four pairs of title and text');
-    else if (r.see[0][1] !== C.firstText({ desc: row[5] || '', wv: row[6] || '' })) fail.push('the text of stop 1 is not the description of the row');
+    else if (r.see[0][1] !== C.firstText({ desc: row[5] || '', wv: row[6] || '', src: row[14] })) fail.push('the text of stop 1 is not the description of the row');
     if (typeof gen.label !== 'string' || !gen.label.trim()) fail.push('no label');
     for (const w of gen.warn) if (/^animal/.test(w)) fail.push(w);
     if (!fail.length) { const miss = reach(W, r); if (miss.length) fail.push(`stop ${miss.join(', ')} cannot be reached on foot from the start`); }

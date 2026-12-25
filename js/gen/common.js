@@ -52,10 +52,11 @@ const FIRST = ['The approach', 'The middle of the site', 'A closer look', 'The f
 export const ANIMALS = { tiger: 'tiger|tigers', lion: 'lion|lions', elephant: 'elephant|elephants', rhino: 'rhino|rhinos|rhinoceros|rhinoceroses', deer: 'deer|blackbuck|blackbucks|chital|sambar|antelope|antelopes|hangul|barasingha|chinkara|nilgai',
   camel: 'camel|camels', cow: 'cow|cows|cattle|gaushala|goshala|bull|bulls|buffalo|buffaloes|yak|yaks' };
 const SNOW = '#eef3f6', UNDER_SNOW = ['flower', 'grass', 'lily', 'berry', 'tea', 'coffee'];   // what a fall of snow covers
+const NAMED_PLACE = /\b(tiger|lion|elephant|rhino|deer|camel|cow|bull|yak)s? (hill|hills|falls|fall|point|cave|caves|rock|rocks|gate|fort|temple|nose|head|valley|lake|beach|island|top|view|peak|stone|stables?|pillars?|statues?|figures?|trail)\b/g;
 export const NO_DESC = 'No description of this sight is available in the open data this map uses.';
 // The first stop always speaks the row's own words and says where they come from; nothing else in a scene may claim a fact about this sight.
 // where the words come from: the list records it per row ("v" a Wikivoyage listing, "d" the Wikidata item); older lists only say whether a listing exists
-export const firstText = row => row.desc ? `From ${row.src === 'v' ? 'Wikivoyage' : row.src === 'd' ? 'Wikidata' : row.wv ? 'Wikivoyage' : 'Wikidata'}: ${row.desc}` : NO_DESC;
+export const firstText = row => row.desc ? `From ${row.src === 'v' ? 'Wikivoyage' : row.src === 'd' ? 'Wikidata' : row.wv ? 'Wikivoyage or Wikidata' : 'Wikidata'}: ${row.desc}` : NO_DESC;
 
 // The object every builder gets as its third argument. o: { row, arch, variant, key, style, set, size, snow }
 export function context(k, p, o) {
@@ -64,7 +65,12 @@ export function context(k, p, o) {
     k, p, _: S, r: R, rg: (a, b) => a + R() * (b - a), ri: (a, b) => a + Math.floor(R() * (b - a + 1)), pick: L => L[Math.floor(R() * L.length)], chance: q => R() < q,
     row: o.row, arch: o.arch, variant: o.variant, key: o.key, style: st, set, size: o.size, snow: !!o.snow,
     has: (...w) => { const re = words(w.map(clean).filter(Boolean).join('|')); return re.test(NM) || re.test(DS); },
-    animal: kind => !!ANIMALS[kind] && words(ANIMALS[kind]).test(NM + ' ' + DS),   // may this animal be shown? only when the row itself names it
+    // may this animal be shown? only when the row's own description names it, or its name does and the sight is a reserve or a zoo:
+    // "Tiger Hill", "Elephant Falls" and "Lion Pillar" are names, not animals
+    animal: kind => !!ANIMALS[kind] && (words(ANIMALS[kind]).test(DS.replace(NAMED_PLACE, ' ')) || (['wild', 'zoo'].includes(o.arch) && words(ANIMALS[kind]).test(NM))),
+    named: (...w) => words(w.map(clean).filter(Boolean).join('|')).test(NM),   // the name alone
+    opens: (...w) => words(w.map(clean).filter(Boolean).join('|')).test(DS.split(' ').slice(0, 8).join(' ')),   // the first words of the description, where it says what the sight is
+    why: o.why || '',
     white: (c, t = .9) => o.snow ? mix(c, SNOW, t) : c   // the colour of open ground: itself, or nearly white when snow lies (g.snow)
   };
   const turnBlock = (x, z, w, d, ry, y0, y1) => { const q = Math.abs(Math.sin(ry)); q < .02 ? k.block(x, z, w, d, y0, y1) : q > .98 ? k.block(x, z, d, w, y0, y1) : k.block(x, z, Math.max(w, d) * .75, Math.max(w, d) * .75, y0, y1); };

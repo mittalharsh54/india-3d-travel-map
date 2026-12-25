@@ -27,7 +27,9 @@ With --wide the list is widened so that far fewer real places are left out. Ever
      same_words; if places elsewhere in India carry the name too, within 10 km). The row keeps its own position;
   m. the other listings without coordinates become rows AT THE POINT OF THEIR ARTICLE when that is a city, town,
      district or park article with coordinates of its own that agree within 10 km with those of its Wikidata item.
-     Such a row has a 14th field, at: the article's title (its last part for a district such as "Mumbai/South").
+     Such a row names the article in its 14th field, at (the last part of the title for a district such as
+     "Mumbai/South"); on every other row of a --wide file at is "". A 15th field, from, says where the description of
+     a row comes from: "v" a Wikivoyage listing, "d" the Wikidata item, "" there is none.
      Positions are never spread, shifted or guessed. Listings of region articles and of articles without a sound
      point are still left out, and counted, and so are those whose name fits more than one row nearby;
   n. rows of the plain build are not lost: a listing row gains the id of an item only --wide knows when the two have
@@ -402,6 +404,24 @@ def article_point(text):
             if len(p) >= 2 and abs(float(p[0])) <= 90 and abs(float(p[1])) <= 180: return float(p[0]), float(p[1])
         except ValueError: pass
     return None
+
+
+BOLD = re.compile(r"'''(.+?)'''")
+VERB = re.compile(r"\b(?:is|are|was|were|lies|has|have|had|can|refers|means|serves|stands|sits|offers|covers|consists|comprises|forms|houses)\b|\n\n|\. ")
+
+
+def also_named(text):
+    """The names an article gives its place in bold before the first verb of its opening sentence: 'Shimoga' and
+    'Shivamogga', 'Kozhikode' and 'Calicut'. (--wide, rule 10: a listing may give its distance from either.)"""
+    lead = re.split(r'\n==', text, maxsplit=1)[0]
+    lead = re.sub(r'\{\{[^{}]*\}\}|<!--.*?-->|\[\[(?:File|Image):[^\]]*\]\]', ' ', lead, flags=re.S | re.I)
+    m = BOLD.search(lead)
+    if not m: return []
+    out = []
+    for x in BOLD.findall(VERB.split(lead[m.start():], maxsplit=1)[0]):
+        x = re.sub(r'\[\[(?:[^|\]]*\|)?([^\]]*)\]\]', r'\1', x); x = re.sub(r'\[https?://\S+\s+([^\]]*)\]', r'\1', x).strip(" ,.;:'")
+        if len(norm(x)) >= 3 and x not in out: out.append(x)
+    return out
 
 
 def degrees(s, hemi):
@@ -843,6 +863,52 @@ def india_states():
     return states
 
 
+# Words that tell two things apart when only one of two names has them: 'Old Aguada Lighthouse', 'Cenotaph of Kishore
+# Singh's Wife', 'Guard House attached to Jodh Bai's Palace', 'Uttar Sitarampur Shitala Temple' (uttar: north).
+APART = set('old new upper lower north south east west northeast northwest southeast southwest northern southern eastern western uttar dakshin '
+            'paschim purba purva big small great little chhota chhoti bada bara badi junior senior wife queen rani maharani raja maharaja king son '
+            'daughter mother father brother sister near attached front behind opposite below above beside between next outside inside within close '
+            'towards adjacent adjoining remains ruins site compound'.split())
+HONORIFIC = set('swamy swami lord ji'.split())               # not part of the name itself
+FEATURE = set('lake falls river hill beach island peak pass valley reservoir cave'.split())      # 'Vishansar' is 'Vishansar Lake'
+
+
+def one_name(a, b, feature=False):
+    """Rule 6: one sight under two spellings? Numbers must be the same and no word of APART may stand in one name only.
+    Then, filler apart, every word must have its partner in the other name: the same word, or for a distinctive word
+    one beginning with the same letter and all but the same (alike), or two or three words of the other name written
+    together ('Dharmashastha' and 'Dharma Sastha'). An honorific may be left over, and so may one word on each side
+    if the two are close ('Diwan' and 'Dewan', 'Archaeological' and 'Archaeology'). With feature, 'Vishansar' is also 'Vishansar Lake'. A part after a comma may be missing in one name ('Lal Masjid' and
+    'Lal Masjid, Tijara'). So 'Jaysagar Tank' is 'Joysagar Tank', but 'Kaleshwar Temple' is not 'Jaleshwar Temple',
+    'Baunlat Shiv Temple' not 'Baunlat Hari Temple', 'Temple No. 5' not 'Temple No. 4', 'Makai Kothar' not 'Makai
+    Gate' and 'Chak Borhanpur Maji Para Kali Temple' not 'Chak Borhanpur Adak Para Kali Temple'."""
+    every = lambda x: [w for w in norm(x.replace('(', ' ').replace(')', ' ')).split() if w not in FILLER]
+    numbers = lambda ws: sorted(w for w in ws if w.isdigit() or re.fullmatch('[ivx]+', w))
+    fa, fb = every(a), every(b)
+    if not fa or not fb or numbers(fa) != numbers(fb) or (set(fa) ^ set(fb)) & APART: return False
+
+    def match(x, y):
+        ra, rb = ([w for w in norm(s).split() if w not in FILLER] for s in (x, y))
+        if not ra or not rb: return False
+        ka, kb = set(ra) & KIND_WORDS, set(rb) & KIND_WORDS
+        close = lambda u, v, least: u[0] == v[0] and difflib.SequenceMatcher(None, u, v, False).ratio() >= least
+        for w in list(ra):                                      # word for word
+            hit = w if w in rb else next((v for v in rb if v[0] == w[0] and alike(w, v)), None)
+            if hit: ra.remove(w); rb.remove(hit)
+        for one, other in ((ra, rb), (rb, ra)):                 # a word that is two or three words of the other name written together
+            for w in list(one):
+                run = next(((i, k) for k in (2, 3) for i in range(len(other) - k + 1) if close(w, ''.join(other[i:i + k]), 0.85)), None)
+                if run: one.remove(w); del other[run[0]:run[0] + run[1]]
+        ra, rb = ([w for w in ws if w not in HONORIFIC] for ws in (ra, rb))
+        if feature and len(ra) + len(rb) == 1 and (ra + rb)[0] in FEATURE and not (kb if ra else ka): return True
+        if len(ra) == 1 and len(rb) == 1: return close(ra[0], rb[0], 0.8)
+        return not ra and not rb
+
+    if match(a, b): return True
+    (sa, ta), (sb, tb) = ((short(x), norm(x.partition(',')[2])) for x in (a, b))
+    return (bool(ta) or bool(tb)) and match(sa, sb) and (not ta or not tb or match(ta, tb))
+
+
 def same_sight(a, b):
     """Rule 8: do a row at its article's point and a row with coordinates up to 30 km away carry the same name? Both
     or neither must say what kind of place it is, in the same word ('Krishnagiri' is not 'Krishnagiri Museum'); what
@@ -851,7 +917,7 @@ def same_sight(a, b):
     for x in (a, b):
         if x not in WORDS_OF: WORDS_OF[x] = tuple(w for w in norm(x).split() if w not in FILLER)
     wa, wb = WORDS_OF[a], WORDS_OF[b]
-    if not wa or not wb or {w for w in wa if w in KIND_WORDS} != {w for w in wb if w in KIND_WORDS}: return False
+    if not wa or not wb or {w for w in wa if w in KIND_WORDS} != {w for w in wb if w in KIND_WORDS} or (set(wa) ^ set(wb)) & APART: return False
     ca, cb = ([w for w in ws if w not in KIND_WORDS] for ws in (wa, wb))
     if not ca or not cb: return sorted(wa) == sorted(wb)
     if sorted(ca) != sorted(cb) and ''.join(ca)[0] != ''.join(cb)[0]: return False
@@ -877,22 +943,25 @@ def cut_phone(r):
 EVENT = re.compile(r"\b(?:festivals?|fests?|fairs?|melas?|utsavs?|utsavam|mahotsavs?|mahotsavam|jatra|(?:rath |ratha )?yatra(?! niwas)|pujas?|poojas?|pooram|"
                    r"nercha|urs|uroos|carnivals?|anniversar(?:y|ies)|celebrations?|jayanti|tournaments?|marathons?|boat races?|new year|dasara|"
                    r"dussehra|dusshera|diwali|deepavali|holi|onam|pongal|(?:maha ?)?shivarath?ri|navarath?ri|navratri|ganesh chaturthi|kumbh|"
-                   r"christmas|eid|muharram|thaipusam|vishu|bihu|lohri|baisakhi|teej|chhath)\b", re.I)
+                   r"christmas|eid|muharram|thaipusam|vishu|bihu|lohri|baisakhi|teej|chhath|processions?|flower shows?|auspicious days?)\b", re.I)
 VENUE = WHAT | set('ground grounds maidan hall mandap pandal cinema cinemas mall niwas bhavan bhawan complex center stadium chowk road street '
-                   'bazaar area village point club'.split())
+                   'bazaar area village point club manalpura manalpuram manappuram'.split())
 ACTIVITY = set('trekking trek treks hiking hike hikes boating rafting kayaking canoeing shopping walk walks walking tour tours paragliding '
                'parasailing camping fishing angling cycling biking swimming surfing diving snorkelling snorkeling skiing photography '
                'birdwatching birding picnic picnics sightseeing massage massages yoga meditation ayurveda cruise cruises ride rides riding '
-               'safari safaris excursion excursions climbing mountaineering watching sports activities adventure adventures scuba '
-               'horseriding'.split())
+               'safari safaris excursion excursions climbing mountaineering watching sports activities scuba horseriding games stroll show '
+               'shows programme'.split())
 DOING = re.compile(r"(?:watch(?!\s*towers?\b)|enjoy|experience(?!\s+cent)|learn|play(?!\s*(?:area|arena|ground|zone|park|school|house|world|land)\b)|relax|"
-                   r"participate|attend|join|get\s+(?:a|an|the|some)|see\s+(?:an?\s+|the\s+)?(?:[a-z]+\s+)?(?:films?|movies?))\b", re.I)
+                   r"participate|attend|join|get\s+(?:a|an|the|some)|visit\s+(?:a\s+|an\s+|the\s+)?(?:local|traditional|nearby)|see\s+(?:an?\s+|the\s+)?(?:[a-z]+\s+)?(?:films?|movies?))\b", re.I)
 MOVING = set('ride drive swim trek walk climb take go hike cycle sail'.split())
-TRANSPORT = set('bus train ferry boat jeep taxi auto rickshaw tram tonga cab bicycle bike'.split())
+TRANSPORT = set('bus train ferry boat jeep taxi auto rickshaw tram tonga cab bicycle bike jankar'.split())
+RIDE, AWAY = set('ride rides trip trips tour tours journey'.split()), set('to from through across towards into along'.split())
 AFTER = set('a an the on in at to into through across up towards with by from for around along'.split())
 NO_PLACE = GENERIC | ACTIVITY | MOVING | TRANSPORT | AFTER | set(
     'nature jungle jungles forest forests mountain mountains night morning evening cultural guided elephant camel horse bullock cart bamboo '
-    'coracle houseboat backwater backwaters sea local locals nearby bath dip and or one two three half full day days hour hours'.split())
+    'coracle houseboat backwater backwaters sea local locals nearby bath dip and or one two three half full day days hour hours adventure '
+    'arabian harbour harbor plantation plantations estate estates tea coffee spice quad paddy paddyfield field fields green pine kathakali '
+    'dance music puppet light sound flower'.split())
 
 
 def at_event(name):
@@ -914,6 +983,7 @@ def at_activity(name, town):
     if not words: return ''
     verb = words[0] in MOVING
     if verb and any(w in TRANSPORT for w in words[1:]): return 'an activity (a ride)'
+    if any(a in TRANSPORT and b in RIDE and c in AWAY for a, b, c in zip(raw, raw[1:], raw[2:])): return 'an activity (a ride)'      # 'Jankar ride to Tirur'
     if not (verb or any(w in ACTIVITY for w in words)) or not all(w in NO_PLACE for w in words): return ''
     phrase = any(a in ACTIVITY | MOVING and b in AFTER for a, b in zip(raw, raw[1:]))
     return 'an activity with no fixed place' if verb or phrase or words[-1] in ACTIVITY else ''
@@ -926,24 +996,59 @@ def at_town_name(name, towns):
     return bool(ws) and not any(w in KIND_WORDS for w in ws) and any(ws == core(t) for t in towns)
 
 
-KM_FROM = re.compile(r"(\d+(?:\.\d+)?)\s*(?:km|kms|kilometres?|kilometers?)\b\.?\s*(?:\([^)]{0,25}\)\s*)?(?:(away|out of town|outside town|from here)\b|"
-                     r"(?:away\s+|out\s+)?(?:from|off|outside|out of|(?:to the\s+)?(?:north|south|east|west)(?:[- ]?(?:east|west))?\s+of)\s+(?:the\s+)?"
-                     r"((?:(?:main|city|town|village|centre|center|heart)\s+(?:of\s+)?)*)([A-Za-z][A-Za-z.' -]{1,40}))", re.I)
-KM_BARE = re.compile(r"(?:^|[.;]\s+)\(?(\d+(?:\.\d+)?)\s*kms?\)?\s*(?:$|[.,;:–-]|[A-Z])|\((\d+(?:\.\d+)?)\s*kms?\)")
+KM = r"(\d+(?:\.\d+)?)\s*(?:km|kms|kilometres?|kilometers?)\b"
+LENGTH = r"(?:long|wide|high|deep|tall|in\s+length|in\s+circumference|around|radius|stretch)\b"
+PLACE = r"(?:the\s+|this\s+)?((?:(?:main|city|town|village|centre|center|heart)\s+(?:of\s+)?)*)([A-Za-z][A-Za-z.' -]{1,40})"
+KM_FROM = re.compile(KM + r"\.?\s*(?:\([^)]{0,25}\)\s*)?(?:(away(?!\s+(?:from|to|of)\b)|out of town|outside town|from here)\b|(?!" + LENGTH + r")"
+                     r"(?:[A-Za-z'-]+\s+){0,5}?(?:from|off|outside|out\s+of|(?:north|south|east|west)[\w-]*\s+of)\s+" + PLACE + ")", re.I)
+FROM_KM = re.compile(r"\bfrom\s+(?:the\s+|this\s+)?([A-Za-z][A-Za-z.' -]{1,40}?)\s*[,:(–-]?\s*(?:it\s+is\s+|is\s+)?(?:about\s+|around\s+|approx\w*\.?\s+|nearly\s+|only\s+)?" + KM, re.I)
+KM_BARE = re.compile(r"(?:^|[.;]\s+)\(?(\d+(?:\.\d+)?)\s*kms?\)?\s*(?:$|[.,;:–-]|[A-Z])|\((?:[^()]{0,24}?[/,;]\s*)?(\d+(?:\.\d+)?)\s*kms?\)")
+KM_ANY = re.compile(r"(?<![\d.])" + KM + r"(?!\.?\s*(?:\([^)]{0,25}\)\s*)?" + LENGTH + ")", re.I)
+NOT_FAR = re.compile(r"(?:within|less than|under|up to|radius of|every|per|first|last|next)\s*(?:about\s+|a\s+)?$", re.I)
 HERE = ('here', 'town', 'city', 'centre', 'center', 'downtown', 'busstand', 'busstation', 'railwaystation', 'station')
+COMPASS = set('north south east west northern southern eastern western central upper lower old new great greater little mount port fort saint'.split())
 
 
-def far_text(text, towns):
-    """Rule 10: the words in which a listing's text puts the place 10 km or more from the town of its article ('25 km
-    from Sringeri', '21 km out of town', '(50 km)'), else ''. A distance from another place, an area or a length does
-    not count; of several distances from the town the largest does."""
-    squash = lambda x: norm(x).replace(' ', '')
-    towns = [squash(t) for t in towns if t]; best = (0.0, '')
-    for m in KM_FROM.finditer(text):
-        t = squash(m.group(4) or ''); first = (norm(m.group(4) or '').split() or [''])[0]
-        if m.group(2) or t.startswith(HERE) or any(t.startswith(x) or (len(first) >= 5 and x.startswith(first)) for x in towns):
-            best = max(best, (float(m.group(1)), ' '.join(m.group(0).split()[:7])))
-    for m in KM_BARE.finditer(text): best = max(best, (float(m.group(1) or m.group(2)), m.group(0).strip(' .;')))
+def far_text(fields, towns):
+    """Rule 10: the words in which a listing (its text, its directions) puts the place 10 km or more from the town of
+    its article ('25 km from Sringeri', '21 km out of town', 'From Goregaon 13 km', '(50 km)', directions that say
+    '16 km on Ranchi-Khunti Road'), else ''. towns: the names of the article's place. A distance from another place,
+    'within 10 km' and a length do not count. Of several distances from the town the largest counts; of bare ones only
+    the first of a field ('Murukady (6 km), Odamade (8 km), Vellaramkunnu (10 km)' is 6); in the directions the first
+    distance counts unless it is from another place."""
+    names = [w for w in (norm(t).split() for t in towns if t) if len(''.join(w)) >= 3 and not (len(w) == 1 and w[0] in COMPASS)]     # not 'South' of Mumbai/South
+
+    def here(place):
+        pw = norm(place).split(); t = ''.join(pw)
+        if not pw: return False
+        if t.startswith(HERE): return True
+        for tw in names:
+            x = ''.join(tw); two = len(tw) > 1 and tw[0] in COMPASS
+            if pw[:len(tw)] == tw or (len(x) >= 6 and t.startswith(x)): return True
+            if two: continue                                    # 'South Mumbai' is not every place that begins with 'South'
+            if len(tw[0]) >= 5 and pw[0] == tw[0]: return True
+            if min(len(tw[0]), len(pw[0])) >= 6 and tw[0][0] == pw[0][0] and difflib.SequenceMatcher(None, tw[0], pw[0], False).ratio() >= 0.88: return True
+        return False
+
+    best = (0.0, ''); say = lambda m: ' '.join(re.split(r'\.\s+(?=[A-Z])', m.group(0))[0].split()[:8]).strip(' .;,')
+    for n, text in enumerate(fields):
+        judged = set()                                          # distances that the text gives from a named place
+        for m in KM_FROM.finditer(text):
+            if re.search(r'\.\s+[A-Z]', text[m.end(1):m.start(4) if m.group(4) else m.end()]): continue     # a new sentence begins in between
+            judged.add(m.start(1))
+            if NOT_FAR.search(text[:m.start()]): continue
+            town = m.group(3) and m.group(4)[:1].islower() and not m.group(3).rstrip().lower().endswith(' of')     # 'from the town on the road to ...'
+            if m.group(2) or town or here(m.group(4)): best = max(best, (float(m.group(1)), say(m)))
+        for m in FROM_KM.finditer(text):
+            if m.start(2) in judged: continue                   # '5 km from Nileshwar and 17 km from Kanhangad'
+            judged.add(m.start(2))
+            if here(m.group(1)): best = max(best, (float(m.group(2)), say(m)))
+        m = (KM_ANY if n else KM_BARE).search(text)
+        if m and (n == 0 or (m.start(1) not in judged and not NOT_FAR.search(text[:m.start()]))):
+            a, b = max(0, m.start() - 30), m.end() + 30; words = text[a:b]                 # the words around it, whole
+            if a: words = words.split(' ', 1)[-1]
+            if b < len(text): words = words.rsplit(' ', 1)[0]
+            best = max(best, (float(m.group(1) or m.group(2)), words.strip(' .;,') if n else m.group(0).strip(' .;')))
     return best[1] if best[0] >= 10 else ''
 
 
@@ -1143,7 +1248,7 @@ def main():
         if not pt:
             n['listings dropped: ' + (why or 'no coordinates')] += 1
             if not why:                                        # --wide looks at these again below (rule 10 reads all the text and the directions)
-                if wide: row['text'] = ' '.join(x for x in (clean(l['content']), clean(l['where'])) if x)
+                if wide: row['text'] = (clean(l['content']), clean(l['where']))
                 nowhere.append(row)
             continue
         if not l['pt'] or pt != tuple(l['pt']): n['listings with coordinates taken from Wikidata'] += 1
@@ -1182,6 +1287,7 @@ def main():
     rich = lambda r: len(r['desc']) + 50 * bool(r['img']) + 20 * bool(r['hours']) + 20 * bool(r['price'])
 
     def merge(keep, r):
+        if not keep['desc'] and r['desc']: keep['from'] = r.get('from', 'v')       # where the text comes from (see the enrichment below)
         for f in ('desc', 'hours', 'price', 'img', 'alt'): keep[f] = keep[f] or r[f]
         keep['un'] = keep['un'] or r['un']
 
@@ -1307,10 +1413,12 @@ def main():
                      'src': 'wikidata' if q in base and sight(d, False) else 'wikidata-heritage' if not (set(d['type']) - set(NOT_SIGHTS.values())) & wanted else 'wikidata-no-enwiki'})
     for r in rows:
         d = det.get(r['q']); r['sl'] = d['sl'] if d else 0; r['types'] = d['type'] if d else []
+        r['from'] = 'v' if r['desc'] else ''                    # up to here every description is the text of a Wikivoyage listing
         if d:
             r['wp'] = d['wp']; r['img'] = r['img'] or (d['img'][0] if d['img'] else '')
             r['un'] = bool(r['un'] or UNESCO in d['her'] or UNESCO in d['type'])
             r['desc'] = r['desc'] or cut(cap(clean(d['desc'])), 200)
+            r['from'] = r['from'] or ('d' if r['desc'] else '')     # else it is the description of the Wikidata item
 
     # p. --wide: the rules. Only a row the plain build does not have (fresh) is ever left out.
     rule, left = collections.Counter(), []
@@ -1340,8 +1448,8 @@ def main():
             elif alone and GRAVE in ts and not her: leave(r, '3 single grave without a heritage designation', 'a grave')
             elif alone and cat and not her: leave(r, '3 catalogue item without a heritage designation', cat)
             else:
-                if alone and LAGOON.fullmatch(r['desc']) and not by_the_sea(land, r['pt']): r['desc'] = ''; rule['1 description "Lagoon in India" blanked on an inland row'] += 1
-                if alone and ELSEWHERE.fullmatch(r['desc']) and on_land(land, r['pt'][0], r['pt'][1]): r['desc'] = ''; rule['4 description naming another country blanked on a row in India'] += 1
+                if alone and LAGOON.fullmatch(r['desc']) and not by_the_sea(land, r['pt']): r['desc'] = r['from'] = ''; rule['1 description "Lagoon in India" blanked on an inland row'] += 1
+                if alone and ELSEWHERE.fullmatch(r['desc']) and on_land(land, r['pt'][0], r['pt'][1]): r['desc'] = r['from'] = ''; rule['4 description naming another country blanked on a row in India'] += 1
                 stay.append(r)
         rows = stay
 
@@ -1384,25 +1492,27 @@ def main():
     n['rows removed: one of the headline places'] = len(gone)
 
     if wide:
-        # Rule 6: a fresh row made from an item without an English Wikipedia article, within 150 m of a row with a
-        # similar name, is the same sight twice or a part of it: it is left out unless it has an image of its own. If it
-        # has one and the other row has none, the image goes to that row and the fresh row is left out, but only when
-        # the two names are the same (same_name): a lighthouse's picture is not given to the beach it stands on.
+        # Rule 6: a fresh row made from an item without an English Wikipedia article, within 150 m of a row with the
+        # same name (one_name), is the same sight twice: it is left out unless it has an image of its own. If it has one
+        # and the other row has none, the image goes to that row and the fresh row is left out. A row whose name is only
+        # similar stays: it is another monument of the group or a part of the place ('Temple No. 5', 'Guard House
+        # attached to Jodh Bai's Palace'), and a place a visitor can go to.
         own, town = [r for r in rows if not r.get('at')], [r for r in rows if r.get('at')]
         sure = lambda r: not fresh(r) or bool(r['wv'] or r['wp'])
         grid, rows = Grid(), []
         for r in sorted(own, key=lambda r: (not sure(r), not r['img'], -r['sl'], -rich(r), r['name'], r['pt'], r['q'])):
-            near = [] if sure(r) else sorted(((dist, x['name'], x['pt'], x) for dist, x in grid.near(r['pt'], 0.15) if similar(r['name'], x['name'])), key=lambda t: t[:3])
+            near = [] if sure(r) else sorted(((dist, x['name'], x['pt'], x) for dist, x in grid.near(r['pt'], 0.15) if one_name(r['name'], x['name'], True)), key=lambda t: t[:3])
             if near and not r['img']:
-                leave(r, '6 within 150 m of a row with a similar name, no article or image of its own', f'"{near[0][1]}" is {round(near[0][0] * 1000)} m away'); continue
-            twin = next(((dist, x) for dist, _, _, x in near if not x['img'] and same_name(r['name'], x['name'])), None)
+                leave(r, '6 the same name within 150 m, no article or image of its own', f'"{near[0][1]}" is {round(near[0][0] * 1000)} m away'); continue
+            twin = next(((dist, x) for dist, _, _, x in near if not x['img']), None)
             if twin:
-                twin[1]['img'] = r['img']; rule['6 image given to the row that is kept'] += 1
-                leave(r, '6 the same place within 150 m, its image given to the row kept', f'"{twin[1]["name"]}" is {round(twin[0] * 1000)} m away and had no image'); continue
+                twin[1]['img'] = r['img']
+                leave(r, '6 the same name within 150 m, its image given to the row kept', f'"{twin[1]["name"]}" is {round(twin[0] * 1000)} m away and had no image'); continue
             grid.add(r['pt'], r); rows.append(r)
 
         # Rules 9, 10, 8 and 11: the rows that stand at the point of their article, the richer first.
         spots, towns = Grid(0.5), Grid(0.5)
+        also = collections.defaultdict(list, {t: also_named(text[t]) for t in dest})        # 'Shivamogga' for Shimoga
         for r in rows: spots.add(r['pt'], r)
         for r in sorted(town, key=lambda r: (-rich(r), r['name'], r['pt'], r['wv'])):
             titles = [r['wv'], r['at'], r['wv'].split('/')[0]]
@@ -1411,7 +1521,7 @@ def main():
             why = at_activity(r['name'], {w for t in titles for w in norm(t).split()})
             if why: leave(r, '9 at: an activity with no fixed place', why); continue
             if at_town_name(r['name'], titles): leave(r, '9 at: named like the town itself', 'the article is ' + r['wv']); continue
-            far = far_text(r.get('text') or r['desc'], titles)
+            far = far_text(r.get('text') or (r['desc'],), titles + also[r['wv']] + also[r['wv'].split('/')[0]])
             if far: leave(r, '10 at: the text says 10 km or more from the town', f'"{far}" (article {r["wv"]})'); continue
             twin = None
             for dist, _, _, x in sorted(((dist, x['name'], x['pt'], x) for dist, x in spots.near(r['pt'], NEAR_KM)), key=lambda t: t[:3]):
@@ -1450,7 +1560,8 @@ def main():
         # (--wide: so is a protected monument of no other kind, among the items the plain build does not have: its rows keep their kind)
     rows.sort(key=lambda r: (-r['score'], r['name'], r['pt']))
     line = lambda r: js([r['name'], round(r['pt'][0], 4), round(r['pt'][1], 4), r['kind'], r['score'], r['desc'], r['wv'],
-                         int(r['q'][1:]) if r['q'] else 0, r['wp'], r['hours'], r['price'], r['img'], 1 if r['un'] else 0] + ([r['at']] if r.get('at') else []))
+                         int(r['q'][1:]) if r['q'] else 0, r['wp'], r['hours'], r['price'], r['img'], 1 if r['un'] else 0]
+                        + ([r.get('at', ''), r['from'] if r['desc'] else ''] if wide else []))      # --wide: every row has the 14th and 15th field
     max_rows, max_bytes = (MAX_ROWS_WIDE, MAX_BYTES_WIDE) if wide else (MAX_ROWS, MAX_BYTES)
     for least in range(0 if wide else 1, 400):                  # --wide starts without a threshold
         out = [r for r in rows if r['wv'] or r['sl'] >= least]
@@ -1517,14 +1628,17 @@ export const LOCAL = [
 //          have coordinates and an English name, with or without an English Wikipedia article, and everything there
 //          that carries a heritage designation (protected monuments). Images are file names on Wikimedia Commons, each
 //          under its own licence.
-// Row:     [name, lat, lon, kind, score, desc, wv, q, wp, hours, price, img, un] and, on some rows, a 14th field: at
+// Row:     [name, lat, lon, kind, score, desc, wv, q, wp, hours, price, img, un, at, from]
 //          kind  monument | worship | museum | nature | view | water | beach | wild | fun | other
 //          desc  Wikivoyage listing text (200 characters at most), else the Wikidata description
 //          wv    Wikivoyage article title; q  Wikidata id without the Q (0: none); wp  English Wikipedia title
 //          hours, price  from the Wikivoyage listing; img  Commons file name; un  1: UNESCO World Heritage Site
-//          at    only on rows whose Wikivoyage listing gives no coordinates: the article (a town, a city district or
-//                a park) at whose point the row stands. lat and lon are then that article's, shared by every such row
-//                of the article: the sight is somewhere in or around it. A row without at stands at its own coordinates.
+//          at    "" on most rows. Set on a row whose Wikivoyage listing gives no coordinates: the article (a town, a city
+//                district or a park) at whose point the row stands. lat and lon are then that article's, shared by every
+//                such row of the article: the sight is somewhere in or around it. A row without at stands at its own
+//                coordinates.
+//          from  where desc comes from: "v" the text of a Wikivoyage listing, "d" the description of the Wikidata item,
+//                "" the row has no description (a row with wv set can have "d": its listing has no text)
 // Score:   30 if from a Wikivoyage listing + min(50, round(12 * ln(1 + Wikidata sitelinks))) + 10 if it has an image
 //          + 10 if UNESCO World Heritage. Rows are sorted by score, highest first.
 // Wikidata-only rows need at least minSitelinks sitelinks (0: none is left out for that).

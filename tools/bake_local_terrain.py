@@ -104,8 +104,8 @@ def main():
         if old.endswith('.bin') or old.endswith('.png'):
             os.remove(f'{out}/{old}')
     for k in range(0, len(P), CHUNK):
-        rows = packed[k:k + CHUNK]
-        Image.frombytes('L', (size, len(rows)), b''.join(rows)).save(f'{out}/{k // CHUNK}.png', optimize=True)
+        part = packed[k:k + CHUNK]          # not "rows": that is the function above, and a local of that name hides it in all of main()
+        Image.frombytes('L', (size, len(part)), b''.join(part)).save(f'{out}/{k // CHUNK}.png', optimize=True)
     key = hashlib.sha256(json.dumps(P, separators=(',', ':')).encode()).hexdigest()[:16]
     json.dump({'count': len(P), 'chunk': CHUNK, 'grid': G, 'half': R, 'bytes': size, 'ext': 'png', 'coords': key,
                'source': 'Terrain Tiles on AWS (terrarium, zoom 10), 600 m between samples'}, open(f'{out}/index.json', 'w'), separators=(',', ':'))

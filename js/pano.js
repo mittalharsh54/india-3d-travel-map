@@ -4,7 +4,7 @@
 import * as T from '../vendor/three.min.js';
 import { h, icon, link, put, ICON } from './dom.js';
 const R = Math.PI / 180, E = new T.Euler(), Q0 = new T.Quaternion(), Q1 = new T.Quaternion(-Math.SQRT1_2, 0, 0, Math.SQRT1_2), QY = new T.Quaternion(), ZZ = new T.Vector3(0, 0, 1), YY = new T.Vector3(0, 1, 0), F = new T.Vector3();
-export const creditOf = p => ['Photo: ', p.by || 'author not stated', ', ', p.licUrl ? link(p.licUrl, p.lic || 'licence') : (p.lic || 'licence not stated'), ', via ', p.page ? link(p.page, 'Wikimedia Commons') : 'Wikimedia Commons', '.'];
+export const creditOf = p => ['Photo: ', p.by || 'author not stated', ', ', p.licUrl ? link(p.licUrl, p.lic || 'licence') : (p.lic || 'licence not stated'), ', via ', p.page ? link(p.page, 'Wikimedia Commons') : 'Wikimedia Commons', '.', p.mod ? ` Changed from the original: ${p.mod}.` : ''];   // p.mod: what data/photo_review.json says was changed in the bundled file
 export class Pano {
   constructor(r, el) {
     this.r = r; this.el = el; this.on = false; this.S = new T.Scene(); this.cam = new T.PerspectiveCamera(72, 1, .1, 200); this.yaw = this.pitch = 0; this.auto = true; this.max = 1.45; this.keys = {};
