@@ -27,6 +27,10 @@ An interactive 3D map of India for choosing places, stepping inside them and pla
   counted, and none back). Long journeys go by train unless the visitor chooses flights or whichever is quickest.
 - **Ten Indian languages** besides English: Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia and
   Malayalam, chosen with the "A अ" button. The guide speaks with recorded Indian voices (see The guide's voice below).
+- **People** in the walk-throughs have photographed faces, skin and clothes and walk with recorded human movement. Women
+  mostly wear western clothes, and saris or salwar suits at temples and other religious places. Dress follows the region:
+  Punjabi and Rajasthani turbans, dhotis in the south, cream-and-gold saris in Kerala and Assam, Himachali caps, warm
+  jackets in the hills. The nearest are drawn in detail, the rest in a lighter version.
 - **Trains first**: long legs go by train where a train makes sense, with the stations, the hours a direct train took in
   the 2016 timetable and a link to look up today's trains. Air stays a choice for every leg.
 - **Saved trips** (`js/trips.js`): any number of trips, each under a name of the visitor's own, kept in that browser.
@@ -258,6 +262,7 @@ js/tour.js       the walk-through screen: guided tour, way-finding on foot, Opti
 js/trails.js     the ten themed tours
 js/scenes.js     42 scene builders          js/kit.js    building blocks for them
 js/places.js     the 121 places             js/crowd.js  the visitor estimate
+js/people.js     the visitors in the walk-throughs (figures from assets/people.json)
 js/guide.js      visitor guide sections     js/trip.js   routing, schedule, budget, exports
 js/nearby.js     local-sights layer         js/pano.js   360° viewer and photo gallery
 js/gen/          typical walk-throughs of local sights: index.js (sorting, style, terrain), common.js (helpers),
@@ -314,6 +319,7 @@ its builder.
 Checks (all but the first three need Playwright and the local server):
 
 - `node tools/check_scenes.mjs` builds every scene of the 121 places and reports broken geometry.
+- `node tools/check_people.mjs` checks the people of the walk-throughs (`--file` for the part without a browser).
 - `node tools/check_trips.mjs` checks saved trips and the email text (`--logic` for the part without a browser).
 - `node tools/check_trip.mjs` checks the visitor model against the published counts and plans the ready-made routes.
 - `node tools/check_local.mjs` builds every local sight (below).
@@ -386,3 +392,39 @@ turn when two renders are already running on the machine.
   saving files) have not been tried inside the hosted page by anyone but the visitor.
 - Tested in headless Chromium at nine emulated screen sizes, with touch simulated. Not tested on real phones,
   Safari or Firefox.
+
+## The people
+
+The figures, their pictures and the recorded movements come from the Microsoft Rocketbox avatar library
+(github.com/microsoft/Microsoft-Rocketbox). `tools/bake_people.py` combines heads and bodies, warms the skin tones, makes
+garments dyeable, and adds saris, dupattas, dhotis, turbans and caps. Two files result: `assets/people.json` (light
+versions, small pictures, movement; loaded first) and `assets/people_near.json` (full detail for those close by).
+Who wears what, and where, is set in `js/people.js` (`ODDS`, `FAITH`, `REGION`). It is typical dress, not a survey.
+
+```
+pip install numpy scipy pillow trimesh embreex bpy
+python3 -I tools/read_people.py LIBRARY WORK
+python3 -I tools/bake_people.py LIBRARY WORK assets/people
+```
+
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
