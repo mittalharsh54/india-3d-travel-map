@@ -330,7 +330,11 @@ export function styleOf(row, state, alt) { const key = state === 'Puducherry' &&
 // outline: it gets the state of the nearest outline point (the nearest centre would put Haji Ali in Daman), unless the boundary line of
 // another state passes more than a kilometre nearer than that state's own (Tharangambadi lies 300 m off the Tamil Nadu line, and the
 // nearest corner point belongs to the Karaikal enclave).
+// Four small territories that the outlines in assets/india.json miss: Diu has no ring of its own, the Lakshadweep islands have one (at Minicoy), and the
+// rings of Mahe and Yanam do not hold their towns. Tested before the outlines; the same rule as territory() in js/nearby.js.
+export const territory = (lat, lon) => lat > 20.69 && lat < 20.745 && lon > 70.86 && lon < 71.02 ? 'Dadra and Nagar Haveli and Daman and Diu' : lon < 74.2 && lat > 8 && lat < 12.6 ? 'Lakshadweep' : (lat > 11.6935 && lat < 11.708 && lon > 75.526 && lon < 75.546) || (lat > 16.685 && lat < 16.75 && lon > 82.2 && lon < 82.24) ? 'Puducherry' : '';
 export function stateAt(states, lat, lon) {
+  const small = territory(lat, lon); if (small) return small;
   if (!states) return '';
   for (const s of states) for (const ring of s.p) { let inside = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside; } if (inside) return s.n; }
   let best = 1e9, name = ''; const c = Math.cos(lat * Math.PI / 180), E = {};

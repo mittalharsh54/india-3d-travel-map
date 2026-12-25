@@ -104,9 +104,11 @@ const LIVE = new Map();
 const liveNodes = (c, d) => [h('p', { class: 'livewx' }, h('b', null, `${r0(c.temperature_2m)}°C now`), `, ${WMO[c.weather_code] || 'weather code ' + c.weather_code}, wind ${r0(c.wind_speed_10m)} km/h, humidity ${r0(c.relative_humidity_2m)}%.`), h('p', { class: 'note' }, d.time.map((t, i) => `${i ? new Date(t + 'T00:00:00Z').toLocaleDateString('en-IN', { weekday: 'short', timeZone: 'UTC' }) : 'Today'} ${r0(d.temperature_2m_min[i])} to ${r0(d.temperature_2m_max[i])}°C${d.precipitation_probability_max?.[i] != null ? `, rain chance ${d.precipitation_probability_max[i]}%` : ''}`).join('. ') + '. Live weather from ', link('https://open-meteo.com/', 'Open-Meteo'), '.')];
 export async function liveWeather(p, on) { if (!on || window.claude?.use || !document.getElementById('livewx')) return;
   const show = v => { const B = document.getElementById('livewx'); if (B && (B.dataset.for || '') === (p.id || '')) B.replaceChildren(...liveNodes(v.c, v.d)); };
-  const had = LIVE.get(p.id); if (had && Date.now() - had.at < 6e5) return show(had);
-  try { const j = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=3`)).json();
-    if (!j.current || !j.daily?.time) return; const v = { at: Date.now(), c: j.current, d: j.daily }; if (p.id) LIVE.set(p.id, v); show(v); } catch { } }
+  const had = LIVE.get(p.id); if (had && Date.now() - had.at < 6e5) return had.v ? show(had.v) : had.wait?.then(v => v && show(v));   // also while the request is on its way, and after one that failed
+  const rec = { at: Date.now() }; if (p.id) LIVE.set(p.id, rec);
+  rec.wait = (async () => { const j = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=3`)).json();
+    if (!j.current || !j.daily?.time) return null; return rec.v = { c: j.current, d: j.daily }; })().catch(() => null);
+  const v = await rec.wait; if (v) show(v); }
 
 // ---- tickets and costs ----
 export function feeDigest(id) { const f = own(FEES, id), a = adultFee(id); if (!f) return 'No prices collected'; if (f.free) return f.rows.length ? 'Free entry, extras charged' : 'Free entry';
