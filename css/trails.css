@@ -3,7 +3,7 @@
 
 /* ---- the row: small cards that scroll sideways, right under the search field ---- */
 #trails{margin:0 0 10px}
-#trailsh{font:700 14px/1.3 var(--body);margin:0 0 4px}
+#trailsh{font:700 14px/1.3 var(--body)}
 #trailrow{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 var(--px,20px);margin:0 calc(-1*var(--px,20px));padding:2px var(--px,20px) 6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 #trailrow li{flex:none;display:flex;scroll-snap-align:start}
 /* a card: the picture of the first stop, the title on one or two lines, the number of places. All cards are one size. */
@@ -13,14 +13,24 @@
 .trcard b{grid-column:2;align-self:end;font-weight:600;font-size:14px;line-height:1.2;text-wrap:balance}
 .trcard span{grid-column:2;align-self:start;font-size:13px;line-height:1.25;color:var(--mut)}
 #trailnote{font-size:13px;line-height:1.3;color:var(--mut);margin-top:2px}
+/* a mouse cannot swipe: two small round buttons beside the heading move the row by about a card. Not shown to touch screens. */
+#trailtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 4px}
+#trailnav{display:none;gap:10px}
+.trnav{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
+.trnav::after{content:"";position:absolute;inset:-5px}   /* the round button is 34 px to look at and 44 px to press */
+.trnav:hover{background:var(--tint);color:var(--acc2)}.trnav:disabled{opacity:.35;cursor:default;background:var(--soft);color:var(--ink)}.trnav svg{width:18px;height:18px}
+@media(hover:hover) and (pointer:fine){#trailnav{display:flex}}
+/* while the visitor is searching, the results come first: the row steps aside until the field is empty again */
+#finder:has(#q:not(:placeholder-shown)) #trails{display:none}
 /* a finger swipes the row: no scrollbar there */
 @media(pointer:coarse){#trailrow{scrollbar-width:none;padding-bottom:2px}#trailrow::-webkit-scrollbar{display:none}#trailnote{margin-top:3px}}
 
 /* ---- the bar. First line: the tour, under it "2 of 8" and the place, and Close at the end. Second line: the buttons. ---- */
 /* It stays at the top of the panel while the card scrolls under it. The panel's own top padding is taken away while a tour */
-/* runs, so that the bar starts at the very top; the bar's bottom margin gives the card the same distance back. */
+/* runs, so that the bar starts at the very top (its own white top edge keeps it off the tabs, also while the card scrolls); */
+/* the bar's bottom margin gives the card the same distance back. */
 #explore.touring{padding-top:0}
-#trailbar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 calc(-1*var(--px,20px)) var(--pt,14px);padding:7px 10px 8px;background:var(--tint);border-bottom:1px solid var(--line);outline-offset:-3px}
+#trailbar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 calc(-1*var(--px,20px)) var(--pt,14px);padding:7px 10px 8px;background:var(--tint);border-top:6px solid var(--panel);border-bottom:1px solid var(--line);outline-offset:-3px}
 #trhead{order:1;flex:1 1 calc(100% - 50px);min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"t t" "c n";column-gap:7px;align-items:baseline;white-space:nowrap;line-height:1.25}
 #trtitle{grid-area:t;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:600;color:var(--mut)}
 #trcount{grid-area:c;font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -31,8 +41,8 @@
 .trb:hover,#tradd:hover{background:var(--soft)}.trb:disabled{opacity:.4;cursor:default;box-shadow:none}.trb:disabled:hover{background:var(--panel)}
 .trb svg{flex:none;width:21px;height:21px}
 #trplay{background:var(--acc);color:var(--on)}#trplay:hover{background:var(--acc2)}#trplay svg{fill:currentColor}
-#trnext span:empty{display:none}#trnext.again{padding:0 13px 0 10px}
-#tradd{flex:1 1 0;min-width:0;padding:0 10px;text-wrap:balance}#tradd svg{flex:none;width:18px;height:18px;color:var(--acc)}#tradd.done{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+#trnext span:empty{display:none}#trnext.again{padding:0 11px 0 8px}
+#tradd{flex:1 1 0;min-width:0;padding:0 8px;text-wrap:balance}#tradd svg{flex:none;width:18px;height:18px;color:var(--acc)}#tradd.done{background:none;box-shadow:inset 0 0 0 1px var(--line)}
 /* Close: a plain cross at the end of the first line. It is 44 px to press and reaches a little into the padding around it. */
 #trclose{order:2;margin:-5px -2px -5px 0;background:none;box-shadow:none}#trclose:hover{background:var(--panel)}
 /* the one-line note of a tour, at its first stop, under the buttons: they stay where they are when it goes */
@@ -41,12 +51,14 @@
 #trprog{position:absolute;left:0;right:0;top:0;height:3px;display:none}#trailbar.playing #trprog{display:block}
 #trprog u{display:block;height:100%;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;transition:transform .2s linear}
 #trsay{left:0;top:0}
+/* while a tour runs the app's toast may be as wide as its sentence ("7 places added to your trip. 1 was already in it."), not half the screen */
+body:has(#trailbar:not([hidden])) #toast{width:max-content;text-align:center;text-wrap:balance}
 
 @media(max-width:760px){
-#trailbar{gap:5px;padding:6px 8px 7px}
+#trailbar{gap:5px;padding:6px 8px 7px;border-top-width:4px}
 #trhead{flex-basis:calc(100% - 49px)}
 /* the sheet at peek shows one row: Play, Next, the place over "2 of 8" and the tour, and Close. Previous, the trip button and the note wait until the sheet is lifted. */
-body[data-sheet=peek] #trailbar{flex-wrap:nowrap;padding:10px 8px}
+body[data-sheet=peek] #trailbar{flex-wrap:nowrap;padding:6px 8px 9px}
 body[data-sheet=peek] #trprev,body[data-sheet=peek] #tradd,body[data-sheet=peek] #trnote,body[data-sheet=peek] #trnext span{display:none}
 body[data-sheet=peek] #trplay{order:1}body[data-sheet=peek] #trnext{order:2}body[data-sheet=peek] #trclose{order:4;margin:0}
 body[data-sheet=peek] #trhead{order:3;flex:1 1 0;grid-template-areas:"n n" "c t";padding-left:4px}

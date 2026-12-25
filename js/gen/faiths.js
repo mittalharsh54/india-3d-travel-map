@@ -59,13 +59,14 @@ function mk() {
 }
 
 // ---- shapes built from the collector ----
-// the curve of an arch from its right springing over the crown to its left: 'p' the pointed arch of Indian mosques, 'g' the two-centred
-// Gothic arch, 'r' round, 'f' a flat lintel. ow wide, oh to the crown, sp: height of the jambs
+// the curve of an arch from its right springing over the crown to its left: 'p' the pointed arch of Indian mosques, 'c' the same with cusps,
+// 'g' the two-centred Gothic arch, 'r' round, 'f' a flat lintel. ow wide, oh to the crown, sp: height of the jambs
 function archPts(kind, ow, oh, sp) {
   const a = ow / 2, L = [];
   if (kind === 'f') return [[a, oh], [-a, oh]];
   if (kind === 'r') { const s0 = sp ?? Math.max(0, oh - a); for (let i = 0; i <= 10; i++) { const t = i / 10 * PI; L.push([a * Math.cos(t), s0 + (oh - s0) * Math.sin(t)]); } return L; }
   if (kind === 'g') { const s0 = Math.min(sp ?? oh * .56, oh - a * 1.02), h = oh - s0, r = (a * a + h * h) / (2 * a), th = Math.asin(Math.min(1, h / r)); for (let i = 0; i <= 6; i++) { const t = i / 6 * th; L.push([a - r + r * Math.cos(t), s0 + r * Math.sin(t)]); } for (let i = 5; i >= 0; i--) L.push([-L[i][0], L[i][1]]); return L; }
+  if (kind === 'c') { const s0 = sp ?? oh * .6, cy = s0 + (oh - s0) * .72, yc = s0 * .8; for (let i = 0; i <= 14; i++) { const t = i / 14, f = 1 - .1 * (1 - Math.abs(Math.sin(t * 3.5 * PI))), y = s0 * (1 - t) * (1 - t) + 2 * cy * t * (1 - t) + oh * t * t; L.push([a * (1 - t * t) * f, yc + (y - yc) * f]); } for (let i = 13; i >= 0; i--) L.push([-L[i][0], L[i][1]]); return L; }
   const s0 = sp ?? oh * .62, cy = s0 + (oh - s0) * .72; for (let i = 0; i <= 5; i++) { const t = i / 5; L.push([a * (1 - t * t), s0 * (1 - t) * (1 - t) + 2 * cy * t * (1 - t) + oh * t * t]); } for (let i = 4; i >= 0; i--) L.push([-L[i][0], L[i][1]]); return L;
 }
 // a wall w wide, h high and t thick standing on (x, y, z) and facing along ry, with real openings through it. opens: [u, v, ow, oh, kind, sp]:
@@ -154,8 +155,8 @@ function sceneKit(k, g) {
   // goods: colours of the heaps; flat: the goods are folded cloth instead of heaps
   Q.stall = (x, z, side, cloth, goods, flat) => {
     const tx = side === 0, w = tx ? 3 : 2.4, d = tx ? 2.4 : 3; S.box(x, 0, z, w, .95, d, '#9b7450'); for (const a of [-1, 1]) for (const b of [-1, 1]) S.box(x + a * (w / 2 - .06), 0, z + b * (d / 2 - .06), .08, 2.5, .08, '#6a4d34');
-    const lo = 2.25, hi = 2.85, o = .35, P = tx ? [[x - w / 2 - o, lo, z + d / 2 + o], [x + w / 2 + o, lo, z + d / 2 + o], [x + w / 2 + o, hi, z - d / 2 - o], [x - w / 2 - o, hi, z - d / 2 - o]] : side > 0 ? [[x + w / 2 + o, lo, z + d / 2 + o], [x + w / 2 + o, lo, z - d / 2 - o], [x - w / 2 - o, hi, z - d / 2 - o], [x - w / 2 - o, hi, z + d / 2 + o]] : [[x - w / 2 - o, lo, z - d / 2 - o], [x - w / 2 - o, lo, z + d / 2 + o], [x + w / 2 + o, hi, z + d / 2 + o], [x + w / 2 + o, hi, z - d / 2 - o]];
-    S.poly(P, cloth); S.poly(P.slice().reverse().map(q => [q[0], q[1] - .04, q[2]]), dk(cloth, .3));
+    const lo = 2.15, hi = 2.95, o = .35, P = tx ? [[x - w / 2 - o, lo, z + d / 2 + o], [x + w / 2 + o, lo, z + d / 2 + o], [x + w / 2 + o, hi, z - d / 2 - o], [x - w / 2 - o, hi, z - d / 2 - o]] : side > 0 ? [[x + w / 2 + o, lo, z + d / 2 + o], [x + w / 2 + o, lo, z - d / 2 - o], [x - w / 2 - o, hi, z - d / 2 - o], [x - w / 2 - o, hi, z + d / 2 + o]] : [[x - w / 2 - o, lo, z - d / 2 - o], [x - w / 2 - o, lo, z + d / 2 + o], [x + w / 2 + o, hi, z + d / 2 + o], [x + w / 2 + o, hi, z - d / 2 - o]];
+    S.poly(P, cloth); S.poly(P.slice().reverse().map(q => [q[0], q[1] - .04, q[2]]), dk(cloth, .3)); const V = [P[0], P[1], [P[1][0], lo - .34, P[1][2]], [P[0][0], lo - .34, P[0][2]]]; S.poly(V, lt(cloth, .12)); S.poly(V.slice().reverse(), dk(cloth, .1));
     for (let j = 0; j < 6; j++) { const gx = x + ((j % 3) - 1) * w * .28, gz = z + (Math.floor(j / 3) - .5) * d * .42, c = goods[j % goods.length]; flat ? S.box(gx, .95, gz, w * .22, .1 + (j % 3) * .06, d * .3, c) : S.lathe(gx, .95, gz, [[.3, 0], [.24, .14], [.001, .24]], c, 6); }
     k.block(x, z, w, d, 0, 1.2); g.keep(x, z, 2.6); return Q;
   };
@@ -269,7 +270,7 @@ function churchPort(k, p, g, chapel, sz) {
   const cwd = nw * .62, cd = 4.5, chh = nh * .76; S.box(0, y0, zb - cd / 2, cwd, chh, cd, WHITE); gable(S, 0, y0 + chh, zb - cd / 2, cwd, cd, cwd * .3, RC, true, WHITE, .5); k.block(0, zb - cd / 2, cwd, cd, 0, 60); face(S, 0, zb - cd, PI).win(0, y0 + chh * .4, 1, chh * .36, 'r', GLASS, PL, { shut: SH });
   house(Q, sxc, szc, 4 * f, 6.4 * f, 3.1 * f, WHITE, { M: S, y: y0, roof: 'hip', rc: RC, rise: 1.3 * f, ov: .5, door: '', fr: PL, shut: SH, blank: sd > 0 ? 'E' : 'W' });
   // the forecourt: the cross on its steps, lamps, benches, a blank board; in Kerala a brass flagstaff as well
-  const cz = fz + Math.min(9.6, 3.72 + (zgo - 3.72) * .52); yardCross(Q, 0, cz, ker ? '#b5b0a6' : WHITE, BASE, (2.4 + .8 * sz) * (chapel ? .8 : 1), chapel ? .75 : 1); Q.lamp(-(cw / 2 + 1.5), fz + 4.4).lamp(cw / 2 + 1.5, fz + 4.4).bench(-(cw / 2 + 5.4), fz + zgo * .62, PI / 2).bench(cw / 2 + 5.4, fz + zgo * .62, -PI / 2).board(sd * 5.6, zg + 2.6, -sd * .35);
+  const cz = fz + Math.min(9.6, 3.72 + (zgo - 3.72) * .52); yardCross(Q, 0, cz, ker ? '#b5b0a6' : WHITE, BASE, (2.4 + .8 * sz) * (chapel ? .8 : 1), chapel ? .75 : 1); Q.lamp(-(hw + 1.2), fz + 3.8).lamp(hw + 1.2, fz + 3.8).bench(-(cw / 2 + 5.4), fz + zgo * .62, PI / 2).bench(cw / 2 + 5.4, fz + zgo * .62, -PI / 2).board(sd * 8.2, zg + 2.2, -sd * .5);
   g.bed(-(cw / 2 + 5.4), fz + zgo * .62 - 3.4, 1.5, 3.4, 8).bed(cw / 2 + 5.4, fz + zgo * .62 - 3.4, 1.5, 3.4, 8);
   if (ker) { const mx = -sd * 3.6, mz = fz + 5.2, mh = 8.5 + 3 * sz; S.box(mx, 0, mz, 1.3, .5, 1.3, st.stone); Au.lathe(mx, .5, mz, [[.2, 0], [.13, .3], [.1, mh * .5], [.075, mh], null, [.2, mh], [.24, mh + .12], [.001, mh + .5]], '#c9a13a', 10); for (let i = 1; i < 7; i++) Au.lathe(mx, .5 + mh * i / 7.5, mz, [[.15, 0], [.17, .05], [.15, .1]], '#c9a13a', 10); k.block(mx, mz, 1.3, 1.3, 0, 9); g.keep(mx, mz, 1.4); }
   k.light(0, y0 + 3, fz + 4.5, '#ffd9a0', 12, 14);
@@ -281,8 +282,8 @@ function churchPort(k, p, g, chapel, sz) {
   const sx4 = -sd * (hw + 13), side = (zf + zb) / 2 + 2;
   return {
     R, ground: set.ground, label: chapel ? 'chapel' : ker ? 'Kerala church' : 'church in the Portuguese style',
-    ...g.stops([g.at(sd * 3.4, zg - 2.4, -sd * .8, fz, top * .38), g.at(sd * (yw - 4.5), zg - 3.2, 0, fz - 3, top * .36), g.at(0, zf - 1.6, 0, zb, y0 + 2.2), g.at(sx4, side, 0, (zf + zb) / 2 + 3, nh * .75)], g.at(0, R - 14, 0, fz, top * .45)),
-    see: g.tell(['The gate', [chapel ? 'The chapel front' : 'The church front', (ker ? 'Old churches of Kerala usually show a tall whitewashed front built up in tiers, with a cross at the top and little or no tower. Many keep a stone cross on a stepped base and a brass flagstaff in the forecourt, as the temples of the region do.' : 'Churches along this coast often follow a fashion the Portuguese brought: a tall whitewashed front built up in tiers under a gable, with the bells in a tower at the side or in a pair of towers. A cross on a stepped base usually stands in the forecourt.') + (chapel ? ' A chapel is a small church, often built for a village, a family or a hilltop, and may be opened only on certain days.' : '')],
+    ...g.stops([g.at(sd * 5.2, zg - 1.5, -sd * (2.2 - 2.2 * sz), fz + 1, top * .38), g.at(sd * (yw - 4.5), zg - 3.2, 0, fz - 3, top * .36), g.at(0, zf - 1.6, 0, zb, y0 + 2.2), g.at(sx4, side, 0, (zf + zb) / 2 + 3, nh * .75)], g.at(0, R - 14, 0, fz, top * .45)),
+    see: g.tell(['The forecourt', [chapel ? 'The chapel front' : 'The church front', (ker ? 'Old churches of Kerala usually show a tall whitewashed front built up in tiers, with a cross at the top and little or no tower. Many keep a stone cross on a stepped base and a brass flagstaff in the forecourt, as the temples of the region do.' : 'Churches along this coast often follow a fashion the Portuguese brought: a tall whitewashed front built up in tiers under a gable, with the bells in a tower at the side or in a pair of towers. A cross on a stepped base usually stands in the forecourt.') + (chapel ? ' A chapel is a small church, often built for a village, a family or a hilltop, and may be opened only on certain days.' : '')],
       ['Inside', CH_IN], ['The long side', 'Behind the tall front the church itself is usually a long, plain room under a roof of clay tiles. The whitewash is typically renewed after the monsoon, often in time for the yearly feast of the church, when stalls fill the forecourt and a procession goes round it.']])
   };
 }
@@ -498,19 +499,21 @@ function timberHall(Q, x, zc, w, h, y0, sz, RC, o = {}) {
   return ys + sh + 1.35;
 }
 const KASHMIR_ROOF = 'In place of a dome the roof climbs in tiers to an open pavilion, from which the call to prayer was once given, and ends in a slender spire. Mosques and the shrines of saints share this outline in the valley. The roofs were once often covered with birch bark and earth, on which flowers grew in spring; today most are of sheet metal.';
-function mosqueKashmir(k, p, g, sz) {
+function mosqueKashmir(k, p, g, sz, shrine) {
   const st = g.style, set = g.set, Q = sceneKit(k, g), { W, S } = Q, sd = g.chance(.5) ? 1 : -1, pk = g.ri(0, 2), jama = g.has('jama', 'jami', 'jamia', 'juma', 'jumma'), RC0 = ['#5d7f6b', '#6a6f72', '#8a4a3c'][pk], RC = g.snow ? mix(RC0, SNOW, .85) : RC0, ST = st.stone;
   const w = 11 + 7 * sz, h = 5 + 2.2 * sz, y0 = .9, R = Math.round(56 + 12 * sz), tp = y0 + h + w * .26 + 13.4 + 5.6 * sz, dS = clamp(tp * 1.25, 18, 36), zb = -(w + dS) / 2 - 2, zc = zb + w / 2, fz = zb + w, zS = fz + dS, zgate = zS - 6.5, yw = w / 2 + 15;
   g.lawn(0, (zb - 9 + zgate) / 2, 2 * yw - 1, zgate - zb + 8, mix(set.grass, '#5f9a3c', set.dry || set.high ? 0 : .3)).path([[0, R - 5], [0, fz + 3.6 + y0 * 1.6]], 3, mix(st.pave, '#b3a58c', .4)); Q.yard(0, (zb - 9 + zgate) / 2, 2 * yw, zgate - zb + 9, 1.1, ST, 4.4);
   for (const s of [-1, 1]) { W.box(s * 2.65, 0, zgate, .9, 2.3, .9, ST); hip(S, s * 2.65, 2.3, zgate, .9, .9, .6, RC, .25); k.block(s * 2.65, zgate, .9, .9, 0, 3); }
   const top = timberHall(Q, 0, zc, w, h, y0, sz, RC), tx = sd * (w / 2 + 7.5);
-  Q.basin(tx, fz + 4.5, 4.4, 3.2, 0, ST); house(Q, sd * (w / 2 + 8.5), zc + 1, 5.5, 7, 3, '#a8715a', { roof: 'hip', rc: RC, door: 'S', fr: '#8f6f4c', shut: '#5a4030' });
+  if (shrine) { for (let i = 0; i < 4; i++) slab(Q, tx - 1.3 + (i % 2) * 2.6, fz + 2.6 + Math.floor(i / 2) * 3.4, mix(ST, '#d9d2c2', .4)); for (const s of [-1, 1]) Q.stall(s * 6.8, zgate - 2.7, -s, AWNING[(pk + (s > 0 ? 1 : 0)) % 4], s > 0 ? FLOWERS : CLOTHS, s < 0); }
+  else { Q.basin(tx, fz + 4.5, 4.4, 3.2, 0, ST); house(Q, sd * (w / 2 + 8.5), zc + 1, 5.5, 7, 3, '#a8715a', { roof: 'hip', rc: RC, door: 'S', fr: '#8f6f4c', shut: '#5a4030' }); }
   Q.treeSeat(-sd * (w / 2 + 8.5), fz + 6, ST, 2.6, 1.4).lamp(-3.5, fz + 5.2, 3.6).lamp(3.5, fz + 5.2, 3.6).bench(-sd * 3.4, fz + 11.5, sd * PI / 2); g.bed(-sd * 3.6, fz + 15, 1.4, 4, 8).bed(sd * 3.6, fz + 12, 1.4, 4, 8);
   g.trees(Math.round(16 + 8 * sz), 24, R + 24).scatter('bush', 8, 18, R - 4).birds(5, { y: top + 5, z: zc }); Q.done();
   return {
-    R, ground: set.ground, label: 'mosque in the timber style of Kashmir and the hills',
-    ...g.stops([g.at(sd * 1.9, zgate + 3.2, 0, fz, top * .42), g.at(sd * (w / 2 + 12.5), fz + 10, 0, zc, top * .4), g.at(sd * 1.2, fz + 10.5, 0, zc, y0 + h * .8), g.at(-sd * (w / 2 + 11), zb - 5, 0, zc, top * .5)], g.at(0, zS, 0, fz, top * .4)),
-    see: g.tell(['The gate', ['The tank', 'Before prayer people wash hands, face and feet, so every mosque keeps water close to its door: here a small tank, and in the cold of the hills there is often a room with warm water as well. Shoes come off at the steps, and visitors are expected to dress modestly.' + (jama ? MQ_JAMA : '')],
+    R, ground: set.ground, label: shrine ? 'Sufi shrine in the timber style of Kashmir' : 'mosque in the timber style of Kashmir and the hills',
+    ...g.stops([g.at(sd * 3.6, zgate - 3.2, 0, fz, top * .42), g.at(sd * (w / 2 + 12.5), fz + 10, 0, zc, top * .4), g.at(sd * 1.2, fz + 10.5, 0, zc, y0 + h * .8), g.at(-sd * (w / 2 + 11), zb - 5, 0, zc, top * .5)], g.at(0, zS, 0, fz, top * .4)),
+    see: shrine ? g.tell(['The garden', ['The shrine', DG_WHAT.replace('A dargah is', 'A dargah, in Kashmir often called a ziarat, is') + 'The grave lies inside the hall and is not shown in this model.'], ['The hall', 'In Kashmir the shrines of saints are built like the old mosques of the valley, of timber and brick: a square hall on a stone plinth, with latticed windows and a porch over the door. ' + DG_THREAD + ' ' + DG_URS], ['The roof and the spire', KASHMIR_ROOF]])
+      : g.tell(['The garden', ['The tank', 'Before prayer people wash hands, face and feet, so every mosque keeps water close to its door: here a small tank, and in the cold of the hills there is often a room with warm water as well. Shoes come off at the steps, and visitors are expected to dress modestly.' + (jama ? MQ_JAMA : '')],
       ['The hall', 'In Kashmir and the hills around it, mosques were traditionally built of timber and brick: a square hall on a stone plinth, with latticed windows and a porch over the door. Inside, such a hall is typically one room with tall wooden pillars, carpets in rows and a niche in the wall that faces Mecca. A mosque shows no pictures of people.'], ['The roof and the spire', KASHMIR_ROOF]])
   };
 }
@@ -548,4 +551,264 @@ function mosque(k, p, g) {
   return mosqueCourt(k, p, g, sz, false);
 }
 
-export const ARCH = { church, mosque };
+// ---- gurdwara ----
+// the three-cornered flag of a gurdwara, plain, waving like the flags of the kit (which are rectangles)
+function pennant(k, x, y, z, len, hgt, c) {
+  const G = new T.PlaneGeometry(len, hgt, 8, 1).translate(len / 2, 0, 0), P = G.attributes.position; for (let i = 0; i < P.count; i++) P.setY(i, P.getY(i) * (1 - P.getX(i) / len * .96));
+  const b = P.array.slice(), m = new T.Mesh(G, new T.MeshStandardMaterial({ color: c, side: T.DoubleSide, roughness: 1 })); m.position.set(x + k.ox, y, z + k.oz); k.extra.push(m);
+  k.anim.push(t => { for (let i = 0; i < P.count; i++) P.setZ(i, Math.sin(b[i * 3] / len * 5 - t * 5) * len * .09 * b[i * 3] / len); P.needsUpdate = true; });
+}
+function gurdwara(k, p, g) {
+  const st = g.style, set = g.set, Q = sceneKit(k, g), { S, Au, Gl } = Q, nm = clean(g.row.name);
+  const sd = g.chance(.5) ? 1 : -1, c1 = g.chance(.5), blue = g.chance(.22), pk = g.ri(0, 2);
+  const sz = clamp(g.size + (g.has('takht', 'takhat') ? .15 : 0), 0, 1), big = sz >= .6, mid = sz >= .25, tower = words('tower|burj').test(nm);
+  const water = g.has('sarovar', 'sarowar', 'sar', 'tal', 'tank', 'pool', 'lake') || nm.split(' ').some(e => e.length > 4 && e.endsWith('sar') && e !== 'amritsar');
+  const MB = '#f4f1e8', C = big ? MB : WHITE, TRIM = big ? '#dccb9c' : ['#e39a3c', '#4f7db0', '#d9b24a'][pk], FL = blue ? '#24407c' : '#f08a1e', gilt = sz >= .8, PAVE = mix(st.pave, '#f2ede0', .6), DOOR = '#6a4a2e';
+  const y0 = .45, h1 = 4 + 1.4 * sz, h2 = mid ? 3 + .9 * sz : 0, vd = 2.3, t = .5, w = tower ? 10 + 3 * sz : 11 + 9 * sz, d = tower ? w : w * (c1 ? 1 : 1.18), w2 = w - 3.4, d2 = d - 3.4, rD = (mid ? w2 : w * .62) * .3;
+  const rT = 3 + 1.5 * sz, ns = 5 + Math.round(4 * sz), sh = 3.2, topE = tower ? y0 + ns * sh + rT * 2 : y0 + h1 + .16 + (mid ? h2 + .16 : 0) + .5 + rD * 2.5;
+  const hN = topE + (big ? 1.5 : .8), D = clamp(1.22 * hN, 17.5, 34), zb = -(d + D) / 2 - 1, zc = zb + d / 2, fz = zb + d, zS = fz + D, zgate = zS - (mid ? 7.5 : 6.5);
+  const pw = 13 + 9 * sz, pd = 17 + 11 * sz, px = sd * (w / 2 + 9.5 + pw / 2), pz = zc + 3, lw = 8, ll = 14 + 8 * sz, lx = -sd * (w / 2 + 12.7), lz = zc - 1;
+  const XL = w / 2 + 19.5, XR = water ? w / 2 + 9.5 + pw + 6.5 : w / 2 + 14, xC = sd * (XR - XL) / 2, Z0 = zb - (big ? 16 : 7), R = Math.round(clamp(Math.max(58 + 20 * sz, Math.hypot(Math.max(XL, XR) + 2, Math.max(zgate, -Z0) + 2) + 4), 56, 116));
+  // the ground: lawns inside a low white wall, a paved apron round the hall, a paved walk from the gate
+  g.lawn(xC, (Z0 + zgate) / 2, XL + XR - .6, zgate - Z0 - .6, mix(set.grass, '#5f9a3c', set.dry || set.high ? 0 : .3)).pave(0, zc + .5, w + 12.6, d + 10, PAVE).pave(0, (fz + 5.5 + zgate) / 2, 6, zgate - fz - 5.5, PAVE).pave(lx + sd * (lw / 2 + 1.2), lz, 2.4, ll, PAVE).path([[0, R - 5], [0, zgate]], 3.6, PAVE);
+  Q.yard(xC, (Z0 + zgate) / 2, XL + XR, zgate - Z0, 1.15, WHITE, 5.2, { off: -xC, M: S, cap: TRIM });
+  for (const s of [-1, 1]) { const hp = 2.9 + .5 * sz; S.box(s * 3.1, 0, zgate, 1, hp, 1, C).box(s * 3.1, hp, zgate, 1.25, .16, 1.25, TRIM); dome(S, s * 3.1, hp + .16, zgate, .55, MB, { h: 1, on: .14, pt: .12, fin: GOLD, au: Au, f: .45 }); k.block(s * 3.1, zgate, 1, 1, 0, 6); }
+  // the plinth
+  S.box(0, 0, zc + .5, w + 4.2, y0 / 2, d + 6.2, dk(MB, .08)).box(0, 0, zc + .5, w + 3.2, y0, d + 5.2, MB); k.floor(0, zc + .5, w + 3.2, d + 5.2, y0);
+  let top;
+  if (tower) {
+    // a tower of several floors, each a little narrower than the one below
+    for (let i = 0; i < ns; i++) {
+      const r = rT * (1 - i * .03), yb = y0 + i * sh, ap = r * Math.cos(PI / 8); S.post(0, yb, zc, r, sh, C, r, 8, PI / 8).post(0, yb + sh - .16, zc, r + .28, .16, TRIM, r + .28, 8, PI / 8);
+      for (let q = 0; q < 8; q++) { const a = q * PI / 4, Fs = face(S, Math.sin(a) * ap, zc + Math.cos(a) * ap, a); if (!i && !q) Fs.panel(0, y0, 1.7, 2.75, 'c', TRIM, .03).panel(0, y0, 1.4, 2.55, 'c', DOOR, .06); else if (i || q % 2 === 0) Fs.win(0, yb + .75, Math.min(1.1, r * .4), sh - 1.5, 'c', GLASS, TRIM, { bars: 1 }); }
+    }
+    const yT = y0 + ns * sh, rr = rT * (1 - ns * .03) * .84; S.lathe(0, yT - .02, zc, [[rr * 1.03, 0], [rr * 1.22, rr * .2], [rr * 1.02, rr * .3]], MB, 32, { lobes: 16, dep: .06, cap: false });
+    top = dome(gilt ? Au : S, 0, yT, zc, rr, gilt ? GOLD : MB, { h: 1.08, on: .16, pt: .14, n: 32, m: 10, lobes: 16, dep: .03, fin: GOLD, au: Au, f: .3 }); k.block(0, zc, 2 * rT, 2 * rT, 0, 60);
+  } else {
+    // the hall: an arcade in front, the doors behind it, windows round the other sides
+    const n = big ? 5 : 3, bay = (w - 1) / n, opens = [], zi = fz - vd, zm = (zb + zi) / 2;
+    for (let i = 0; i < n; i++) { const u = (i - (n - 1) / 2) * bay, m = Math.abs(u) < .01; opens.push([u, 0, bay - (m ? .7 : 1), h1 - (m ? .8 : 1.3), 'c']); }
+    pierce(S, 0, y0, fz - t / 2, 0, w, h1, t, C, opens); S.box(0, y0, zm, w, h1, d - vd, C).box(0, y0 + h1 - .12, fz - (vd + t) / 2, w - 2 * t, .12, vd - t, C); k.block(0, zm, w, d - vd, 0, 60);
+    for (const s of [-1, 1]) { S.box(s * (w / 2 - t / 2), y0, fz - (vd + t) / 2, t, h1, vd - t, C); k.block(s * (w / 2 - t / 2), fz - vd / 2, t, vd, 0, 60); }
+    let e0 = -w / 2; const Fi = face(S, 0, zi, 0);
+    for (const [u, , aw, ah] of opens) {
+      k.block((e0 + u - aw / 2) / 2, fz - t / 2, u - aw / 2 - e0, t, 0, 60); e0 = u + aw / 2; pierce(S, u, y0, fz + .05, 0, aw + .5, ah + .5, .08, TRIM, [[0, 0, aw, ah, 'c']]);
+      Fi.panel(u, y0, aw * .74, ah * .92, 'c', TRIM, .03).panel(u, y0, aw * .62, ah * .86, 'c', u ? DOOR : '#2a211b', .06); if (u) Fi.rect(u, y0, .05, ah * .68, dk(DOOR, .3), .08);
+    }
+    k.block((e0 + w / 2) / 2, fz - t / 2, w / 2 - e0, t, 0, 60); S.rod([0, y0 + h1 - .12, fz - vd / 2], [0, y0 + h1 - .7, fz - vd / 2], .015, IRON, 4); Gl.lathe(0, y0 + h1 - 1.2, fz - vd / 2, [[.001, 0], [.16, .1], [.2, .3], [.12, .5], [.001, .56]], '#ffd98a', 8);
+    for (const [ry, ox, oz, len] of [[PI / 2, w / 2, zm, d - vd], [-PI / 2, -w / 2, zm, d - vd], [PI, 0, zb, w]]) { const Fs = face(S, ox, oz, ry), m = Math.max(2, Math.round(len / 3.6)); for (let i = 0; i < m; i++) Fs.win((i + .5 - m / 2) * len / m, y0 + 1.1, 1.3, h1 - 2.5, 'c', GLASS, TRIM, { bars: 1 }); }
+    // the eaves slab, the terrace with its rim and kiosks, the upper floor
+    const rim = (ww, dd, y, hh) => { for (const s of [-1, 1]) S.box(0, y, zc + s * (dd / 2 - .12), ww, hh, .24, C).box(s * (ww / 2 - .12), y, zc, .24, hh, dd - .48, C).box(0, y + hh, zc + s * (dd / 2 - .12), ww + .12, .09, .36, TRIM).box(s * (ww / 2 - .12), y + hh, zc, .36, .09, dd + .12, TRIM); };
+    const y1 = y0 + h1 + .16, ks = 1.5 + .7 * sz, kO = { fin: GOLD, au: Au, on: .12, pt: .1 }; let yr = y1; S.box(0, y0 + h1, zc, w + 1.7, .16, d + 1.7, lt(C, .04)); rim(w, d, y1, .75);
+    for (const a of [-1, 1]) for (const b of [-1, 1]) kiosk(S, a * (w / 2 - ks * .62), y1, zc + b * (d / 2 - ks * .62), ks, C, MB, 4, kO);
+    if (mid) {
+      S.box(0, y1, zc, w2, h2, d2, C).box(0, y1 + h2, zc, w2 + 1.2, .16, d2 + 1.2, lt(C, .04)); yr = y1 + h2 + .16; rim(w2, d2, yr, .6);
+      for (const [ry, ox, oz, len] of [[0, 0, zc + d2 / 2, w2], [PI, 0, zc - d2 / 2, w2], [PI / 2, w2 / 2, zc, d2], [-PI / 2, -w2 / 2, zc, d2]]) { const Fs = face(S, ox, oz, ry), m = 2 * Math.round((len / 3 - 1) / 2) + 1; for (let i = 0; i < m; i++) { const u = (i + .5 - m / 2) * len / m; if (ry || Math.abs(u) > .1) Fs.win(u, y1 + .7, 1.15, h2 - 1.5, 'c', GLASS, TRIM, { bars: 1 }); } }
+      // a window bay over the door
+      const zj = zc + d2 / 2; S.box(0, y1 + .55, zj + .35, 2.1, h2 - 1.05, .7, C).box(0, y1 + .4, zj + .4, 2.4, .15, .8, TRIM).box(0, y1 + h2 - .5, zj + .4, 2.5, .12, .85, TRIM); face(S, 0, zj + .7, 0).win(0, y1 + .85, 1.2, h2 - 1.75, 'c', GLASS, TRIM, { bars: 1, sill: false }); dome(S, 0, y1 + h2 - .38, zj + .3, 1.05, MB, { h: .62, on: .1, pt: .1, fin: GOLD, au: Au, f: .32 });
+      if (big) for (const a of [-1, 1]) for (const b of [-1, 1]) kiosk(S, a * (w2 / 2 - ks * .5), yr, zc + b * (d2 / 2 - ks * .5), ks * .8, C, MB, 4, kO);
+    }
+    // the dome: ribbed, swelling above a ring of leaves, with a gilded finial
+    const yd = yr + .5 + rD * .5; S.box(0, yr, zc, rD * 2.5, .5, rD * 2.5, C).post(0, yr + .5, zc, rD * 1.06, rD * .5, C, rD * 1.03, 16); (gilt ? Au : S).lathe(0, yd - .02, zc, [[rD * 1.03, 0], [rD * 1.22, rD * .2], [rD * 1.02, rD * .3]], gilt ? GOLD : MB, 32, { lobes: 16, dep: .06, cap: false });
+    top = dome(gilt ? Au : S, 0, yd, zc, rD, gilt ? GOLD : MB, { h: 1.08, on: .16, pt: .14, n: 32, m: 10, lobes: 16, dep: .03, fin: GOLD, au: Au, f: .3 });
+  }
+  // the flagstaff: a tall mast wrapped in cloth on a marble base, a steel point, a plain three-cornered flag
+  const nx = sd * (w / 2 + 4.4), nz = fz + 3.6, fl = 2.4 + sz, fh = 1.7 + .5 * sz;
+  S.box(nx, 0, nz, 2.4, .45, 2.4, MB).box(nx, .45, nz, 1.6, .4, 1.6, MB).post(nx, .85, nz, .3, .8, MB, .22, 8).post(nx, 1.65, nz, .13, hN - 1.65, FL, .075, 8); for (let y = 4.2; y < hN - 2.5; y += 3) S.post(nx, y, nz, .15, .1, dk(FL, .14), .15, 8);
+  Au.lathe(nx, hN, nz, [[.08, 0], [.2, .12], [.07, .3], [.13, .55], [.001, 1.5]], '#d5d9dc', 8); pennant(k, nx + .1, hN - .35 - fh / 2, nz, fl, fh, FL); k.block(nx, nz, 2.4, 2.4, 0, 4); g.keep(nx, nz, 2.4);
+  // the kitchen and dining hall, the pool, water to wash, lamps and seats
+  house(Q, lx, lz, lw, ll, 3.9, WHITE, { M: S, roof: 'flat', door: sd > 0 ? 'E' : 'W', ver: sd > 0 ? 'E' : 'W', vd: 2.4, vh: 3.1, rc: '#d6cfbf', vc: '#e6dfcd', fr: TRIM, shut: '#7d8a8f' });
+  for (const i of [0, 1]) Au.lathe(lx + sd * (lw / 2 + .9), 0, lz + ll / 2 - 1.2 - i * 1.5, [[.4, 0], [.6, .26], [.58, .56], [.48, .66], null, [.54, .66], [.54, .72], [.08, .78], [.08, .86], [.001, .88]], '#b9bec2', 10);
+  if (big) house(Q, lx, lz - ll / 2 - 7.5, 9, 10, 6.6, WHITE, { M: S, fl: 2, roof: 'flat', door: sd > 0 ? 'E' : 'W', fr: TRIM, shut: '#7d8a8f' });
+  if (water) { g.pave(px, pz, pw + 6.4, pd + 6.4, PAVE).pond(px, pz, pw, pd, { kerb: MB, kt: .45, kh: .22 }); for (const a of [-1, 1]) for (const b of [-1, 1]) Q.lamp(px + a * (pw / 2 + 2.6), pz + b * (pd / 2 + 2.6), 3.6); Q.bench(px + sd * (pw / 2 + 2.4), pz, -sd * PI / 2); }
+  Q.basin(sd * 7.4, zgate - 3.2, 3.2, 1.5, 0, MB, .45).bench(-sd * (w / 2 + 5.4), zgate - 2.6, 0).lamp(sd * (w / 2 + 2.7), fz + 2.2, 3.8).lamp(-sd * (w / 2 + 5.6), zgate - 1.1, 3.8);
+  for (const s of [-1, 1]) { g.bed(s * 4.5, (fz + 6.6 + zgate - 1.4) / 2, 1.5, zgate - fz - 8, Math.round((zgate - fz - 8) * 1.4)); Q.pot(s * 1.9, fz + 2.6, y0, 1.1); }
+  const TK = set.trees.find(e => e === 'tree' || e === 'dry' || e === 'pine'), tk = set.trees[0];
+  if (TK) Q.treeSeat(-sd * (w / 2 + 11), zgate - 5, MB, 2.4, 1.2); else Q.well(-sd * (w / 2 + 11), zgate - 5, WHITE);
+  if (tk) { for (let x = -XL + 4; x < XR - 3; x += 8) g.plant(tk, sd * x, Z0 + 3.2, 1.1); g.avenue(0, zgate + 5, R - 7, 9, { half: 7 }); }
+  g.trees(8, Math.max(XL, XR) + 6, R - 6).trees(Math.round(12 + 8 * sz), R - 6, R + 24).scatter('bush', 8, Math.max(XL, XR) + 2, R - 4).birds(5, { y: top + 5, z: zc }); Q.done();
+  return {
+    R, ground: set.ground, ...(tower ? { label: 'gurdwara in the form of a tower' } : {}),
+    ...g.stops([water ? g.at(px + sd * (pw / 2 + 1.7), pz + pd / 2 + 1.7, 0, zc, topE * .4) : tower ? g.at(sd * (XR - 2.2), Z0 + 2.2, 0, zc, topE * .42) : g.at(sd * (w / 2 + 10), zb - 4, 0, zc, topE * .5),
+      g.at(-sd * (w / 2 + 1.5), zgate - 2.2, nx * .2, fz + 1, hN * .48), g.at(sd * 1.2, fz + 7.6, 0, fz, y0 + h1 * .78), g.at(-sd * (w / 2 + 3.4), lz + ll / 2 + 3, lx, lz - 2, 2)], g.at(0, zS, 0, fz, topE * .36)),
+    see: g.tell([water ? 'The pool' : tower ? 'The garden' : 'The dome',
+      [tower ? 'The flag and the tower' : 'The flag and the hall', 'A gurdwara is known from afar by its flagstaff, the Nishan Sahib: a tall mast wrapped in cloth, usually saffron and sometimes deep blue, with a three-cornered flag at the top. A real flag carries the emblem of the Sikhs; this one is left plain. ' + (tower ? 'Most gurdwaras are halls under a dome; a few are towers of several floors, usually raised as memorials.' : 'The hall is usually white, with a ribbed dome and small domed kiosks at the corners, forms that Sikh builders took from the palaces and tombs of north India.') + (water ? ' Many of the larger gurdwaras stand beside a pool, the sarovar, with a paved walk round it; pilgrims often bathe there before they go in.' : '')],
+      ['The door', 'A gurdwara is open to everyone, of any faith. Shoes are left outside, hands and feet are washed, and all cover their heads, usually with a scarf. Inside, the scripture, the Guru Granth Sahib, typically rests on a low throne under a canopy; people bow to it and then sit on the floor to listen to hymns sung to music. The door of this model is closed.'],
+      ['The kitchen', 'Every gurdwara keeps a langar, a kitchen where volunteers cook and serve a free meal to all who come. People usually sit in rows on the floor to eat, side by side whatever their faith or standing: that all are equal is the point of it. Visitors are welcome to eat, and are often welcome to help with the cooking or the washing-up.']])
+  };
+}
+
+// ---- dargah ----
+const FLOWERS = ['#c9365a', '#e77f9d', '#e9a021', '#f3efe2'], CLOTHS = ['#2f8a52', '#b93a3a', '#d9a93a', '#3a6f9a'], AWNING = ['#c9483a', '#3f7fae', '#d9a93a', '#4f9c6a'];
+const DG_WHAT = 'A dargah is the shrine built over the grave of a Sufi saint. People of many faiths come to ask for the blessing of the saint; they typically bring rose petals, incense and a cloth sheet, the chadar, to lay over the grave. Heads are covered and shoes are left at the edge of the court. ';
+const DG_URS = 'On Thursday evenings there is often qawwali, devotional singing, before the tomb, and once a year the urs, the anniversary of the death of the saint, draws the largest crowds.';
+const DG_THREAD = 'At many shrines people tie a thread to a screen or a window when they make a wish, and come back to untie it when the wish has come true.';
+// a plain grave: a low slab with a ridge, no stone and no writing
+const slab = (Q, x, z, c) => { Q.W.box(x, 0, z, 1.2, .16, 2.3, dk(c, .1)).box(x, .16, z, .9, .26, 2, c); Q.S.box(x, .42, z, .34, .14, 1.6, lt(c, .12)); Q.k.block(x, z, 1.2, 2.3, 0, .9); Q.g.keep(x, z, 1.6); };
+function dargah(k, p, g) {
+  const st = g.style, key = st.key; if (key === 'himalaya' || key === 'tibetan') return mosqueKashmir(k, p, g, g.size, true);
+  const set = g.set, Q = sceneKit(k, g), { W, S, Au, Gl } = Q, sz = g.size, big = sz >= .6, mid = sz >= .3, sd = g.chance(.5) ? 1 : -1, c1 = g.chance(.5), pk = g.ri(0, 2);
+  const ben = key === 'bengal', dec = key === 'deccan' || key === 'dravida', brick = ben && sz >= .5, PAINT = ['#2f7d5a', '#2a7f86', '#3d8a4f'][pk], MB = '#f4f1e8';
+  const C = brick ? '#a85540' : WHITE, M = brick ? W : S, TR = brick ? '#8a4030' : PAINT, TC = brick ? C : big ? MB : WHITE, DC = brick ? '#8f8072' : c1 || big ? MB : PAINT, NICHE = dk(C, .14), PAVE = mix(st.pave, '#e9e2d2', .35), GRAVE = mix(st.stone, '#d9d2c2', .5);
+  const dO = dec ? { h: 1.05, on: .2, pt: .1 } : ben ? { h: .86, on: 0, pt: 0 } : { h: 1, on: .12, pt: .12 }, kO = { ...dO, fin: GOLD, au: Au };
+  const a = 6 + 3.5 * sz, ht = 4.2 + 1.6 * sz, y0 = .45, rD = a * .36, gw = 5.6 + 2 * sz, gh = 5.4 + 3 * sz, gd = 2.2, ow = 2.8 + .7 * sz, oh = 3.8 + 2 * sz, wh = 2.5, pier = (gw - ow - .9) / 2;
+  const tx = sd * (gw / 2 + a / 2 + 1.6), D = clamp(gh * 1.9 + 2, 13, 21), mw = 11 + 4 * sz, md = 4.6, mh = 4 + sz, depth = a + 15, zg = (depth - D) / 2, zb = zg - depth, zS = zg + D, zt = zg - 4 - a / 2;
+  const XR = gw / 2 + a + 4.6, XL = 14 + 3 * sz, X0 = sd > 0 ? -XL : -XR, X1 = sd > 0 ? XR : XL, R = Math.round(56 + 14 * sz);
+  g.pave((X0 + X1) / 2, (zb + zg) / 2, X1 - X0, depth, PAVE).path([[0, R - 5], [0, zg + gd / 2]], 4.4, mix(st.pave, set.ground, .25));
+  // the gate: a tall arch between two slender turrets
+  pierce(M, 0, 0, zg, 0, gw, gh, gd, C, [[0, 0, ow, oh, 'p']]); crest(S, -gw / 2 + .7, zg, gw / 2 - .7, zg, gh, TR); S.box(0, gh - .5, zg, gw + .16, .14, gd + .16, TR);
+  for (const s of [-1, 1]) {
+    k.block(s * (gw + ow) / 4, zg, (gw - ow) / 2, gd, 0, 60); pierce(S, 0, 0, zg + s * (gd / 2 + .05), 0, ow + .9, oh + .7, .1, TR, [[0, 0, ow, oh, 'p']]); const Fg = face(S, 0, zg + s * gd / 2, s > 0 ? 0 : PI);
+    for (const q of [-1, 1]) for (const v of [.9, .9 + oh * .44]) Fg.panel(q * (gw / 2 - pier / 2), v, pier * .56, oh * .34, 'p', NICHE, .05);
+    M.post(s * gw / 2, 0, zg, .52, gh + 1.3, C, .44, 8, PI / 8); S.post(s * gw / 2, gh + 1.3, zg, .6, .14, TR, .6, 8, PI / 8); dome(S, s * gw / 2, gh + 1.44, zg, .56, DC, { ...kO, f: .5 }); k.block(s * gw / 2, zg, 1.1, 1.1, 0, 60);
+    if (big) kiosk(S, s * gw * .24, gh, zg, 1.25, C, DC, 4, kO);
+  }
+  // the wall of the court, a small dome on each corner
+  Q.wall(X0, zg, -gw / 2, zg, wh, C, .5, M, TR).wall(gw / 2, zg, X1, zg, wh, C, .5, M, TR).wall(X0, zb, X0, zg, wh, C, .5, M, TR).wall(X1, zb, X1, zg, wh, C, .5, M, TR).wall(X0, zb, X1, zb, wh, C, .5, M, TR);
+  for (const [x, z] of [[X0, zg], [X1, zg], [X0, zb], [X1, zb]]) { M.post(x, 0, z, .55, wh + .9, C, .5, 8, PI / 8); dome(S, x, wh + .9, z, .58, DC, { ...kO, f: .45 }); }
+  // the tomb chamber: square, a doorway towards the court, lattice screens on the other sides, a dome on a drum
+  M.box(tx, 0, zt, a + 2.6, y0 / 2, a + 2.6, dk(TC, .1)).box(tx, 0, zt, a + 1.8, y0, a + 1.8, lt(TC, .02)).box(tx, y0, zt, a, ht, a, TC); k.floor(tx, zt, a + 1.8, a + 1.8, y0); k.block(tx, zt, a, a, 0, 60);
+  for (const ry of [0, PI / 2, PI, -PI / 2]) {
+    const F = face(S, tx + Math.sin(ry) * a / 2, zt + Math.cos(ry) * a / 2, ry), sh = ht - 2.4;
+    if (Math.abs(ry + sd * PI / 2) < .01) { const q = F.at(0, 0, .18); pierce(S, q[0], y0, q[2], ry, 2.7, 3.7, .36, brick ? TR : lt(TC, .03), [[0, 0, 1.5, 2.7, 'p']]); F.panel(0, y0, 1.5, 2.7, 'p', '#241c18', .03); const e = F.at(0, y0 + 1.95, .2); Gl.lathe(e[0], e[1], e[2], [[.001, 0], [.13, .08], [.16, .24], [.09, .4], [.001, .45]], '#ffd98a', 8); for (let i = 0; i < 6; i++) { const u0 = -1.2 + i * .4, u1 = u0 + .4, sag = u => y0 + 3.62 - .42 * (1 - u * u / 1.44); S.rod(F.at(u0, sag(u0), .42), F.at(u1, sag(u1), .42), .06, i % 2 ? '#c9365a' : '#e9a021', 5); } }
+    else { F.panel(0, y0 + .8, 2.1, sh + .3, 'p', brick ? TR : PAINT, .03).panel(0, y0 + .95, 1.7, sh, 'p', '#26221f', .05); for (let i = -3; i <= 3; i++) F.rect(i * .23, y0 + .95, .05, sh * (.64 + .3 * (1 - Math.abs(i) / 3)), lt(TC, .04), .07); for (let v = .3; v < sh * .64; v += .3) F.rect(0, y0 + .95 + v, 1.66, .05, lt(TC, .04), .07); }
+    for (const q of [-1, 1]) F.panel(q * (a / 2 - .95), y0 + .9, .95, ht * .52, 'p', TR, .03).panel(q * (a / 2 - .95), y0 + 1, .75, ht * .47, 'p', mix(TC, TR, .14), .05);
+  }
+  const yp = y0 + ht + .14; S.box(tx, y0 + ht, zt, a + 1.3, .14, a + 1.3, lt(TC, .05)).box(tx, y0, zt, a + .1, .5, a + .1, TR); for (const s of [-1, 1]) { M.box(tx, yp, zt + s * (a / 2 - .12), a, .6, .24, TC).box(tx + s * (a / 2 - .12), yp, zt, .24, .6, a - .48, TC); crest(S, tx - a / 2 + .9, zt + s * (a / 2 - .12), tx + a / 2 - .9, zt + s * (a / 2 - .12), yp + .6, TR, .7); crest(S, tx + s * (a / 2 - .12), zt - a / 2 + .9, tx + s * (a / 2 - .12), zt + a / 2 - .9, yp + .6, TR, .7); }
+  for (const u of [-1, 1]) for (const v of [-1, 1]) kiosk(S, tx + u * (a / 2 - .6), yp, zt + v * (a / 2 - .6), 1 + .35 * sz, TC, DC, 4, kO);
+  const top = drumDome(Q, tx, yp, zt, rD, TC, DC, { drum: rD * .5, petals: dec ? lt(TC, .04) : null, ...dO, fin: GOLD, f: .3 });
+  // the small mosque at the back of the court: three arches, three domes
+  const mz = zb + md / 2 + .35, mf = mz + md / 2, bay = (mw - .8) / 3, opens = [-1, 0, 1].map(i => [i * bay, 0, bay - .9, mh - 1.1, 'p']);
+  M.box(0, 0, mz + .7, mw + 1, .3, md + 2, dk(C, .12)); k.floor(0, mz + .7, mw + 1, md + 2, .3); pierce(M, 0, .3, mf - .3, 0, mw, mh, .6, C, opens); M.box(0, .3, mz - md / 2 + .25, mw, mh, .5, C); for (const s of [-1, 1]) M.box(s * (mw / 2 - .25), .3, mz - .05, .5, mh, md - 1.1, C);
+  S.box(0, .3 + mh, mz, mw + .5, .2, md + .5, lt(C, .08)).box(0, .3, mz + .1, mw - 1.2, .03, md - 1.4, '#3f6f5a'); crest(S, -mw / 2 + .4, mf - .2, mw / 2 - .4, mf - .2, .5 + mh, TR, .8); face(S, 0, mz - md / 2 + .5, 0).panel(0, .3, 1.5, mh * .66, 'p', TR, .03).panel(0, .3, 1.2, mh * .6, 'p', NICHE, .05);
+  for (const [u, , aw, ah] of opens) { pierce(S, u, .3, mf + .05, 0, aw + .6, ah + .5, .1, TR, [[0, 0, aw, ah, 'p']]); dome(S, u, .5 + mh, mz, bay * .3, DC, { ...kO, f: .36 }); }
+  k.block(0, mz, mw, md, 0, 60);
+  // the court: water to wash, a tree to sit under, graves of followers, lamps
+  const TK = set.trees.find(e => e === 'tree' || e === 'dry' || e === 'pine'), ex = -sd * (gw / 2 + 6.2);
+  Q.basin(-sd * (mw / 2 + 2.8), zb + 3.2, 3, 2.2, 0, mix(PAVE, '#ffffff', .3), .45); TK ? Q.treeSeat(ex, zg - 6.5, GRAVE, 2.6, 1.3) : Q.well(ex, zg - 6.5, GRAVE); Q.bench(ex + sd * 3.6, zg - 6.5, sd * PI / 2);
+  for (let i = 0; i < 3; i++) slab(Q, -sd * (XL - 2.3), zg - 12.5 - i * 2.9, GRAVE); for (const s of [-1, 1]) Q.pot(tx - sd * (a / 2 + .55), zt + s * 1.9, y0, 1); Q.lamp(-sd * (gw / 2 + 1.6), zg - gd / 2 - 1.2, 3.8).lamp(sd * (mw / 2 + 1.5), mf + .5, 3.8);
+  // the lane outside: stalls of flowers and of cloth, the houses of the quarter behind them
+  const ns = Math.min(mid ? 3 : 2, Math.floor((D - 7.2) / 4.5) + 1);
+  for (const s of [-1, 1]) { for (let i = 0; i < ns; i++) { const fl = (i + (s > 0 ? 1 : 0)) % 2 === 0; Q.stall(s * 3.9, zg + gd / 2 + 2.7 + i * 4.5, -s, AWNING[(i * 2 + (s > 0 ? 1 : 0) + pk) % 4], fl ? FLOWERS : CLOTHS, !fl); }
+    house(Q, s * 10.8, zg + 8.2, 8, 10, 6 + (s * sd > 0 ? .7 : 0), mix(st.plaster, '#d9c9a8', .5), { M: S, fl: 2, roof: 'flat', door: s > 0 ? 'W' : 'E', shut: s > 0 ? '#5b7a6a' : '#6a5a48' }); if (D >= 18) house(Q, s * 11.4, zg + 20, 9, 9, 3.4, mix(st.plaster, '#cdbb98', .5), { M: S, roof: 'flat', door: s > 0 ? 'W' : 'E', shut: '#5a6a7a' }); }
+  g.trees(8, Math.max(XL, XR) + 7, R - 8).trees(Math.round(12 + 6 * sz), R - 8, R + 24).scatter('bush', 8, Math.max(XL, XR) + 4, R - 4).birds(5, { y: top + 5, z: zt }); Q.done();
+  return {
+    R, ground: set.ground,
+    ...g.stops([g.at(-sd * 1.4, zg + gd / 2 + 7.6, sd * .6, zg, gh * .5), g.at(-sd * 1.2, zt + 1.5, tx, zt, y0 + ht * .8), g.at(sd * 1.6, zg - gd / 2 - 1.8, -sd * 3, zb + 3, 2.4), g.at(tx - sd * 1.5, zt - a / 2 - 4.6, tx, zt, y0 + ht * .75)], g.at(0, zS, sd * 1.5, zg, gh * .52)),
+    see: g.tell(['The gate', ['The tomb', DG_WHAT + 'The grave lies inside the domed chamber and is not shown in this model; at many shrines women do not go into the inner chamber.'],
+      ['The court', 'The court of a dargah is seldom empty. Followers and descendants of the saint are often buried around him, a tree gives shade, and a small mosque usually stands to one side for the daily prayers. ' + DG_URS],
+      ['The screens', 'The walls of a tomb chamber are often pierced with lattice screens of stone, called jali, which let in light and air and let people outside see in. ' + DG_THREAD + ' Stalls in the lane outside typically sell what pilgrims offer: rose petals, incense, sweets and embroidered sheets.']])
+  };
+}
+
+// ---- synagogue ----
+// a whitewashed hall under a tiled roof with a small clock tower at its corner, a walled court and a lane before it. The dials carry
+// no numerals and the hall shows no symbol; inside: the reading platform in the middle, benches round the walls, a curtained cabinet
+function synagogue(k, p, g) {
+  const st = g.style, set = g.set, Q = sceneKit(k, g), { W, S, Au, Gl, Pv } = Q, ker = st.key === 'kerala', sz = g.size, sd = g.chance(.5) ? 1 : -1, pk = g.ri(0, 2);
+  const brick = !ker && sz > .5 && (st.key === 'bengal' || set.alt > 400), TILE0 = ker ? '#8a4a35' : brick ? '#5a5f66' : '#9a5a44', TILE = g.snow ? mix(TILE0, SNOW, .82) : TILE0;
+  const C = ker ? WHITE : brick ? '#9a4a3a' : ['#f1e8d4', '#a9c6d6', '#ead9b0'][pk], L = ker ? '#5a3b26' : brick ? '#d9cfb8' : ['#7fa6c4', '#f4f1e8', '#b9a27c'][pk], M = brick ? W : S;
+  const SHUT = ker ? ['#3f6f7a', '#5a3b26', '#4f7a56'][pk] : '', IN = brick ? '#ead9c0' : C, BASE = ker ? '#a8674a' : dk(mix(st.stone, '#8d867b', .5), .05), TW = '#6a4a30', WD = '#7a5636', CLOTH = ['#7a2f3a', '#2f4f7a', '#5a3a6a'][pk], PAVE = mix(st.pave, '#d9d2c2', .3);
+  const w = 9 + 4 * sz, d = 13 + 6 * sz, h = 6.2 + 2 * sz, y0 = .45, t = .45, ts = 2.8 + .6 * sz, th = h + 5.2 + 3 * sz, rise = w * .3, wk = ker ? 'f' : 'r', a = w / 2 - t - (brick ? .06 : 0), dw = 2.2, dh = 3.1;
+  const top = y0 + th + (ker ? ts * .75 : brick ? ts * 1.5 : ts * 1.2), D = clamp(top * 1.1 + 2, 16, 25), zb = -(d + D) / 2, zc = zb + d / 2, fz = zb + d, zS = fz + D, zg = fz + 9, R = 56 + Math.round(8 * sz), yw = w / 2 + 7.5, wo = SHUT ? { shut: SHUT } : { bars: 1 };
+  g.lawn(0, (zb - 4 + fz) / 2, 2 * yw - .5, d + 4, mix(set.grass, '#5f9a3c', .3)).pave(0, (fz + zg) / 2, 2 * yw - .5, zg - fz, PAVE).path([[0, R - 5], [0, zg]], 3.6, mix(st.pave, set.ground, .3));
+  Q.yard(0, (zb - 4 + zg) / 2, 2 * yw, zg - zb + 4, ker ? 1.9 : 1.5, ker ? WHITE : C, 3.6, { M: ker ? S : M, cap: ker ? TILE0 : L });
+  for (const s of [-1, 1]) { M.box(s * 2.2, 0, zg, .8, 2.2, .8, ker ? WHITE : C); if (ker) hip(S, s * 2.2, 2.2, zg, .8, .8, .5, TILE, .22); else S.box(s * 2.2, 2.2, zg, 1, .16, 1, L).post(s * 2.2, 2.36, zg, .3, .34, L, .12, 8); k.block(s * 2.2, zg, .8, .8, 0, 4); }
+  // the hall: two rows of windows, the upper one for the gallery
+  W.box(0, 0, zc + 1.1, w + .8, y0, d + 3, BASE); k.floor(0, zc + 1.1, w + .8, d + 3, y0);
+  const n = Math.max(3, Math.round(d / 3.6)), rows = [[y0 + 1.1, h * .3], [y0 + h * .58, h * .26]], zi = fz - t;
+  for (const s of [-1, 1]) {
+    M.box(s * (w / 2 - t / 2), y0, zc, t, h, d, C); k.block(s * (w / 2 - t / 2), zc, t, d, 0, 60); if (brick) S.box(s * (a + .03), y0, zc, .06, h, d - 2 * t, IN);
+    const Fo = face(S, s * w / 2, zc, s * PI / 2), Fi = face(Gl, s * a, zc, -s * PI / 2);
+    for (let i = 0; i < n; i++) { const u = (i + .5 - n / 2) * d / n; for (const [v, hh] of rows) { Fo.win(u, v, 1.1, hh, wk, GLASS, L, wo); Fi.panel(u, v, 1.1, hh, wk, '#e4eced', .03); } }
+    if (!ker) for (let i = 0; i <= n; i++) S.box(s * (w / 2 + .06), y0, zb + i * d / n, .12, h, .5, L);
+  }
+  M.box(0, y0, zb + t / 2, w - 2 * t, h, t, C); k.block(0, zb + t / 2, w, t, 0, 60); if (brick) S.box(0, y0, zb + t + .03, 2 * a, h, .06, IN);
+  { const Fb = face(S, 0, zb, PI), Fn = face(Gl, 0, zb + t + (brick ? .06 : 0), 0), bu = w / 2 - 1.7; for (const u of [-bu, bu]) for (const [v, hh] of rows) { Fb.win(u, v, 1.1, hh, wk, GLASS, L, wo); Fn.panel(u, v, 1.1, hh, wk, '#e4eced', .03); } if (!ker) Fb.disc(0, y0 + h + rise * .4, .62, L, .04).disc(0, y0 + h + rise * .4, .46, GLASS, .06); }
+  pierce(M, 0, y0, fz - t / 2, 0, w, h, t, C, [[0, 0, dw, dh, wk]]); for (const s of [-1, 1]) k.block(s * (w + dw) / 4, fz - t / 2, (w - dw) / 2, t, 0, 60);
+  const F = face(S, 0, fz, 0), fu = w / 2 - 1.7; pierce(S, 0, y0, fz + .05, 0, dw + .6, dh + .45, .1, L, [[0, 0, dw, dh, wk]]); F.rect(0, y0 + h * .5, w, .15, L, .03);
+  for (const u of [-fu, fu]) for (const [v, hh] of rows) F.win(u, v, 1.1, hh, wk, GLASS, L, wo);
+  if (ker) { skirt(S, 0, y0 + dh + 1.1, fz, 3.6, 0, 2, .65, TILE, 'S'); for (const s of [-1, 1]) { S.box(s * 1.6, y0, fz + 1.8, .16, dh + .42, .16, TW); k.block(s * 1.6, fz + 1.8, .3, .3, 0, 4); } if (h - dh - 2.9 > .9) F.win(0, y0 + dh + 2, 1.1, h - dh - 2.9, 'f', GLASS, L, wo); hip(S, 0, y0 + h, zc, w, d, rise, TILE, 1.1); }
+  else { for (const s of [-1, 1]) { S.post(s * 1.7, y0, fz + 1.9, .21, dh + .55, L, .18, 10); k.block(s * 1.7, fz + 1.9, .45, .45, 0, 5); } S.box(0, y0 + dh + .55, fz + 1.05, 4.4, .24, 2.3, L); F.win(0, y0 + dh + 1.3, 1.5, h - dh - 2, 'r', GLASS, L, { bars: 1 }).disc(0, y0 + h + rise * .4, .62, L, .04).disc(0, y0 + h + rise * .4, .46, GLASS, .06); gable(S, 0, y0 + h, zc, w, d, rise, TILE, true, C, .45); S.box(0, y0 + h, fz + .06, w + .5, .2, .3, L); }
+  // inside
+  Pv.poly([[-a, y0 + .02, zi], [a, y0 + .02, zi], [a, y0 + .02, zb + t], [-a, y0 + .02, zb + t]], ker ? '#c9d6e2' : '#d8cdb8'); S.poly([[-a, y0 + h - .02, zb + t], [a, y0 + h - .02, zb + t], [a, y0 + h - .02, zi], [-a, y0 + h - .02, zi]], '#e9e2d0'); for (let i = 1; i < n; i++) S.box(0, y0 + h - .3, zb + i * d / n, 2 * a, .28, .2, TW);
+  const gy = y0 + h * .5, zm = zc - .2, za = zb + t, Fa = face(S, 0, za + .72, 0);
+  S.box(0, gy, zi - 1.3, 2 * a, .16, 2.6, WD).box(0, gy + .16, zi - 2.56, 2 * a, .85, .08, dk(WD, .12)); for (const s of [-1, 1]) { S.box(s * (a - .3), y0, zi - 2.5, .18, h * .5, .18, WD); k.block(s * (a - .3), zi - 2.5, .3, .3, 0, 4); }
+  S.post(0, y0, zm, 1.5, .4, WD, 1.5, 8, PI / 8).box(0, y0 + .4, zm - .3, 1, .95, .5, dk(WD, .1)).box(0, y0 + 1.35, zm - .3, 1.15, .05, .62, CLOTH); for (let i = 0; i < 8; i++) { const q = PI / 8 + i * PI / 4; Au.post(Math.cos(q) * 1.4, y0 + .4, zm - Math.sin(q) * 1.4, .035, .85, GOLD, .035, 6); }
+  Au.lathe(0, y0 + 1.25, zm, [[1.36, 0], [1.44, 0], [1.44, .06], [1.36, .06]], GOLD, 8, { a0: PI / 8, cap: false }); k.block(0, zm, 3, 3, 0, 2.2);
+  for (const s of [-1, 1]) for (const z of [zc - d * .2, zc + d * .16]) { S.box(s * (a - .45), y0 + .42, z, .5, .07, 3, WD).box(s * (a - .2), y0 + .42, z, .06, .6, 3, WD).box(s * (a - .45), y0, z - 1.4, .5, .42, .07, dk(WD, .2)).box(s * (a - .45), y0, z + 1.4, .5, .42, .07, dk(WD, .2)); k.block(s * (a - .4), z, .7, 3, 0, 1.6); }
+  S.box(0, y0, za + .95, 4.2, .2, 1.9, lt(IN, .04)).box(0, y0 + .2, za + .65, 3.2, .2, 1.3, lt(IN, .04)).box(0, y0 + .4, za + .36, 2.2, 3.1, .7, WD); Fa.rect(0, y0 + .55, 1.7, 2.6, CLOTH, .02).rect(0, y0 + 2.95, 1.8, .26, '#c9a13a', .04).panel(0, y0 + 3.5, 2.4, .9, 'r', WD, -.3);
+  for (const s of [-1, 1]) S.post(s * 1.35, y0 + .4, za + .8, .11, 3.1, '#e9e2d0', .09, 8); k.block(0, za + .95, 4.2, 1.9, 0, 4);
+  for (const s of [-1, 1]) for (const z of [zc - d * .24, zc + d * .2]) { S.rod([s * a * .5, y0 + h - .3, z], [s * a * .5, y0 + h - 1.7, z], .012, IRON, 4); Gl.lathe(s * a * .5, y0 + h - 2.15, z, [[.001, 0], [.14, .1], [.17, .28], [.09, .42], [.001, .46]], '#ffe2a8', 8); }
+  S.rod([0, y0 + h - .3, zm], [0, y0 + h - 1.9, zm], .015, IRON, 4); Au.lathe(0, y0 + h - 2, zm, [[.62, 0], [.7, 0], [.7, .07], [.62, .07]], GOLD, 10, { cap: false }); for (let i = 0; i < 6; i++) Gl.lathe(Math.cos(i * PI / 3) * .66, y0 + h - 1.93, zm - Math.sin(i * PI / 3) * .66, [[.05, 0], [.08, .1], [.001, .2]], '#ffe2a8', 6);
+  k.light(0, y0 + h * .62, zc, '#ffdcae', 28, d * .8 + 6);
+  // the clock tower: a dial with hands and no numerals on each face, louvres under the roof
+  const tx = sd * (w / 2 + ts / 2 - .25), tz = fz - ts / 2 + .8, yt = y0 + th, yc = y0 + (h + .6 + th - 2.3) / 2;
+  M.box(tx, 0, tz, ts, yt, ts, C); k.block(tx, tz, ts, ts, 0, 60); S.box(tx, y0 + h + .5, tz, ts + .16, .16, ts + .16, L).box(tx, yt - 2.3, tz, ts + .16, .14, ts + .16, L).box(tx, yt, tz, ts + .34, .18, ts + .34, L);
+  for (let q = 0; q < 4; q++) {
+    const ry = q * PI / 2, Ft = face(S, tx + Math.sin(ry) * ts / 2, tz + Math.cos(ry) * ts / 2, ry);
+    Ft.disc(0, yc, .95, dk(L, .2), .04).disc(0, yc, .8, '#f2ecdc', .06).rect(0, yc + .6, .06, .14, DARK, .08).rect(0, yc - .74, .06, .14, DARK, .08).rect(.67, yc - .03, .14, .06, DARK, .08).rect(-.67, yc - .03, .14, .06, DARK, .08);
+    S.rod(Ft.at(0, yc, .1), Ft.at(-.3, yc + .3, .1), .04, DARK, 4).rod(Ft.at(0, yc, .1), Ft.at(.26, yc + .56, .1), .03, DARK, 4); Ft.win(0, yt - 2, ts * .36, 1.5, wk, '#2a2622', L, { slats: 5, sill: false }); if (q !== 2 && q !== (sd > 0 ? 3 : 1)) Ft.win(0, y0 + 1.6, .6, 1.2, wk, GLASS, L, wo);
+  }
+  if (ker) hip(S, tx, yt + .18, tz, ts, ts, ts * .7, TILE, .5); else if (brick) S.post(tx, yt + .18, tz, ts * .66, ts * 1.5, TILE, .03, 4, PI / 4);
+  else { S.post(tx, yt + .18, tz, ts * .36, .8, C, ts * .36, 8, PI / 8); dome(S, tx, yt + .98, tz, ts * .42, g.snow ? mix('#6f777c', SNOW, .6) : '#6f777c', { h: 1, on: .08, pt: .1, n: 12, fin: '#8a9196', f: .28 }); }
+  // the court and the lane
+  if (ker) Q.well(-sd * (w / 2 + 4), fz + .6, BASE); else Q.bench(-sd * (w / 2 + 3.6), fz + .6, 0);
+  Q.lamp(-sd * 3.6, zg - 1.6, 3.6).bench(sd * (yw - 1.5), fz + 5.4, -sd * PI / 2); for (const s of [-1, 1]) { Q.pot(s * 2.7, fz + 2, y0, 1); g.bed(s * (w / 2 + 3.6), zc, 1.6, d * .6, 10); }
+  for (const s of [-1, 1]) house(Q, s * 10.4, zg + 4.4, 8.4, 6.4, 5.6, ker ? WHITE : mix(st.plaster, '#d9c9a8', .4), { M: S, fl: 2, roof: ker ? 'hip' : 'flat', rc: TILE, ov: .9, door: s > 0 ? 'W' : 'E', shut: ker ? SHUT : s > 0 ? '#5b7a6a' : '#6a5a48' });
+  if (D > 19) g.avenue(0, zg + 10, zS - 2.5, 6.5, { half: 5.8 });
+  g.trees(8, yw + 8, R - 6).trees(12, R - 6, R + 24).scatter('bush', 8, yw + 4, R - 4).birds(5, { y: top + 5, z: zc }); Q.done();
+  return {
+    R, ground: set.ground,
+    ...g.stops([g.at(-sd * (yw - 1.8), zg - 1.9, sd * 1.2, fz - 2, top * .45), g.at(sd * (w / 2 + 5), fz + 6.4, tx, tz, y0 + th * .6), g.at(0, zi - 1.3, 0, zb, y0 + 2.1), g.at(sd * (w / 2 + 6.3), zb - 2.5, 0, zc + 3, h * .7)], g.at(0, zS, sd, fz, top * .42)),
+    see: g.tell(['The court', ['The clock tower', 'India has only a few dozen synagogues, built by small Jewish communities: on the Kerala coast, around Mumbai and Pune, in Ahmedabad and in Kolkata. Most look like the buildings of their own town, a whitewashed hall under a tiled roof in Kerala, a hall of the colonial age elsewhere, and some have a clock tower. The dials of this model carry no numerals, and its walls no lettering.'],
+      ['Inside', 'A synagogue typically has a raised platform in the middle of the hall, from which the scripture is read aloud, and benches round the walls that face it. The scrolls are kept in a cabinet, the ark, behind a curtain on the wall that faces Jerusalem. Women traditionally sit in a gallery upstairs, and glass lamps often hang from the ceiling. In the synagogues of Kerala shoes are usually left at the door.'],
+      ['The garden', 'Most Jews of India moved to Israel in the decades after 1948, and few are left in the old quarters. Many synagogues are now kept up by a handful of families or by a trust; some open only for festivals, others receive visitors on most days. Visitors are usually asked to dress modestly, and men are often asked to cover the head.']])
+  };
+}
+
+// ---- ashram ----
+// low buildings with verandahs round a court of beaten earth, a great tree with a platform in the middle, a plain hall open to the court.
+// No image, no emblem and no writing: ashrams belong to many traditions and this map does not know which
+function ashram(k, p, g) {
+  const st = g.style, set = g.set, key = st.key, Q = sceneKit(k, g), { W, S, Au, Gl, Pv } = Q, sz = g.size, sd = g.chance(.5) ? 1 : -1, pk = g.ri(0, 2), nm = clean(g.row.name);
+  const satra = words('satra|sattra|xatra').test(nm), math = words('math|mutt|matha|matham|peeth|peetham').test(nm), thatch = key === 'assam' || key === 'bengal', flat = key === 'maru', long = key === 'assam';
+  const river = g.has('river', 'riverside', 'riverbank', 'ganga', 'ganges', 'ghat', 'ghats', 'yamuna', 'godavari', 'narmada', 'kaveri', 'cauvery', 'brahmaputra', 'sangam'), pond = !river && !!set.wet;
+  const RC0 = thatch ? '#b59a5a' : key === 'himalaya' || key === 'tibetan' ? '#5d6468' : st.roof, RC = g.snow ? mix(RC0, SNOW, .82) : RC0, C = thatch ? '#e3d3ad' : mix(st.plaster, '#f1e8d4', .5), WD = '#6a4a30', PIL = thatch ? WD : lt(C, .06), BASE = dk(mix(st.stone, '#8d867b', .5), .04), EARTH = mix(set.ground, '#c9b089', .55), WAY = mix(st.pave, EARTH, .45), SH = ['#5b7a6a', '#6a5a48', '#4f6a7a'][pk];
+  const w = long ? 9 + 4 * sz : 12 + 6 * sz, d = long ? 13 + 5 * sz : 8 + 3 * sz, h = 3.6 + .8 * sz, y0 = .45, t = .35, kx = 11.5 + 3 * sz, kl = 13 + 4 * sz, zt = (d - 7.5) / 2, fzH = zt - 11 - 2 * sz, zh = fzH - d / 2, zbH = fzH - d, zg = zt + 13 + 2 * sz, zS = zg + 5.5, zk = zt - 2, yw = kx + 7.8, R = Math.round(58 + 12 * sz), px = sd * (w / 2 + 2.6);
+  g.patch(0, (zbH - 3 + zg) / 2, 2 * yw - 1, zg - zbH + 2.4, EARTH).path([[0, R - 5], [0, zt + 3.5]], 2.6, WAY).path([[0, zt - 3.5], [0, fzH + 1.5]], 2.6, WAY);
+  // a low wall and two gate posts, a board with nothing on it
+  const WL = mix(C, EARTH, .45); Q.wall(-yw, zg, -2.25, zg, .8, WL, .5, S, BASE).wall(2.25, zg, yw, zg, .8, WL, .5, S, BASE).wall(-yw, zbH - 3, -yw, zg, .8, WL, .5, S, BASE).wall(yw, zbH - 3, yw, zg, .8, WL, .5, S, BASE); if (!river && !pond) Q.wall(-yw, zbH - 3, yw, zbH - 3, .8, WL, .5, S, BASE);
+  for (const s of [-1, 1]) { S.box(s * 2.25, 0, zg, .5, 1.7, .5, WL).box(s * 2.25, 1.7, zg, .66, .12, .66, BASE); k.block(s * 2.25, zg, .55, .55, 0, 3); }
+  // the tree
+  const TK = set.trees.find(e => e === 'tree' || e === 'dry' || e === 'pine'), tk = set.trees[0]; if (TK) Q.treeSeat(0, zt, BASE, 3, 1.75); else Q.well(0, zt, BASE, 1.5);
+  // the hall: three walls, a row of pillars towards the court, mats on the floor, a low empty platform with a lamp
+  W.box(0, 0, zh + .8, w + 1.4, y0, d + 3, BASE); k.floor(0, zh + .8, w + 1.4, d + 3, y0); S.box(0, y0, zbH + t / 2, w, h, t, C); k.block(0, zbH + t / 2, w, t, 0, 60);
+  for (const s of [-1, 1]) { S.box(s * (w / 2 - t / 2), y0, zh, t, h, d, C); k.block(s * (w / 2 - t / 2), zh, t, d, 0, 60); const Fo = face(S, s * w / 2, zh, s * PI / 2), Fi = face(Gl, s * (w / 2 - t), zh, -s * PI / 2), m = Math.max(2, Math.round(d / 3.4)); for (let i = 0; i < m; i++) { const u = (i + .5 - m / 2) * d / m; Fo.win(u, y0 + 1, 1.1, 1.4, 'f', GLASS, lt(WD, .15), { bars: 1 }); Fi.panel(u, y0 + 1, 1.1, 1.4, 'f', '#e4eced', .03); } }
+  const np = Math.max(2, Math.floor((w - .5) / 2.9)); for (let i = 0; i <= np; i++) { const x = -w / 2 + .25 + i * (w - .5) / np; S.box(x, y0, fzH - .2, .34, h, .34, PIL); if (i && i < np) k.block(x, fzH - .2, .4, .4, 0, 60); } S.box(0, y0 + h - .3, fzH - .2, w, .3, .36, PIL);
+  if (flat) { S.box(0, y0 + h, zh, w + .6, .22, d + .6, lt(C, .1)); for (const s of [-1, 1]) S.box(0, y0 + h + .22, zh + s * (d / 2 + .05), w + .3, .45, .22, C).box(s * (w / 2 + .05), y0 + h + .22, zh, .22, .45, d + .3, C); }
+  else if (thatch) gable(S, 0, y0 + h, zh, w, d, w * .34, RC, true, C, 1.1); else { hip(S, 0, y0 + h, zh, w, d, Math.min(w, d) * .32, RC, 1.3); const yc = y0 + h - .87; S.poly([[-w / 2 + t, yc, zbH + t], [w / 2 - t, yc, zbH + t], [w / 2 - t, yc, fzH - .38], [-w / 2 + t, yc, fzH - .38]], '#d6c9a8'); }
+  const zd = zbH + t + .85; Pv.poly([[-w / 2 + t, y0 + .02, fzH], [w / 2 - t, y0 + .02, fzH], [w / 2 - t, y0 + .02, zbH + t], [-w / 2 + t, y0 + .02, zbH + t]], '#cdbf9f'); for (const s of [-1, 1]) S.box(s * w * .22, y0 + .02, zh + .5, w * .3, .03, d - 3.2, '#c2a56a');
+  S.box(0, y0, zd, 2.8, .3, 1.4, '#e9e2d0').box(0, y0 + .3, zd, 1.6, .04, .9, '#f4efe2'); Au.post(0, y0 + .34, zd, .1, .05, GOLD, .1, 8).post(0, y0 + .39, zd, .025, .3, GOLD, .025, 6).post(0, y0 + .69, zd, .09, .04, GOLD, .11, 8); Gl.lathe(0, y0 + .73, zd, [[.03, 0], [.045, .05], [.001, .14]], '#ffd27a', 6); k.block(0, zd, 2.8, 1.4, 0, 2); k.light(0, y0 + h * .7, zh, '#ffe2b8', 14, d + 7);
+  // the rooms of the community, a verandah towards the court; more buildings beside the hall when the place is large
+  const hO = s => ({ M: S, roof: flat ? 'flat' : 'hip', rc: RC, ov: .9, shut: SH, bay: 3.2, door: s > 0 ? 'W' : 'E' });
+  for (const s of [-1, 1]) { house(Q, s * kx, zk, 6.5, kl, 3.1, C, { ...hO(s), ver: s > 0 ? 'W' : 'E', vd: 2.1, vh: 2.6, vc: WD }); Q.bench(s * (kx - 4.3), zk + kl * .2, -s * PI / 2).pot(s * (kx - 5.1), zk - kl * .2, 0, 1); if (sz > .5) house(Q, s * (w / 2 + 7.5), zh, 7, d, 3.3, C, { ...hO(s), door: 'S' }); }
+  // a well, beds of flowers and vegetables, a hedge inside the wall
+  if (TK) Q.well(-sd * 4.6, zg - 8.2, BASE); g.bed(sd * 5.6, zg - 3.9, 4, 2, 12).bed(-sd * (kx - 7.2), zk + 1, 2.4, 3, 8); for (let x = 4.4; x < yw - 1.5; x += 2.6) for (const s of [-1, 1]) g.plant('bush', s * x, zg - 1.5, .9);
+  if (tk) for (const s of [-1, 1]) g.plant(tk, s * (yw - 2.6), zg - 4, 1.1).plant(tk, s * (yw - 2.4), zbH + 1, 1.1);
+  // water where the land or the words of the row give it: a river behind the hall, or a pond
+  let s4, t4; const live = 'The members of an ashram typically live in small rooms with a verandah, eat plain vegetarian meals together and share the work of the kitchen and the garden. Many ashrams take guests for a few days or weeks, who are expected to follow the routine of the house.';
+  if (river) { const wz = zbH - 10; g.river(wz, 46).path([[px, fzH + 1], [px, wz + 3.2]], 2.2, WAY).keep(px, wz + 1.9, 6); Pv.box(px, 0, wz + 1.9, 10, .12, 2.6, st.pave); Q.lamp(px - sd * 4.2, wz + 1.1, 3.4).lamp(px + sd * 4.2, wz + 1.1, 3.4).bench(px - sd * 7, wz + 2.3, PI); s4 = g.at(px + sd * 1.6, wz + 4.8, px - sd * 12, wz - 14, .5); t4 = ['The river', 'Many ashrams stand beside a river: the day there often begins with a bath at the bank before dawn and ends with lamps set afloat at dusk. ' + live]; }
+  else if (pond) { const pr = 6.5 + 2 * sz, pz = zbH - 5 - pr; g.lake(px + sd * .4, pz, pr, { reeds: 8, lilies: 6 }).path([[px, fzH + 1], [px, zbH - 3.5]], 2.2, WAY); Q.bench(px - sd * 3.2, zbH - 2.6, PI); s4 = g.at(px, zbH - 3.2, px + sd * 2, pz - pr, .5); t4 = ['The pond', 'Where the land has water an ashram often keeps a pond: for bathing before the morning prayer, for the garden and often for lotus flowers. ' + live]; }
+  else { s4 = g.at(sd * (kx - 6.4), zk + kl / 2 + 2.6, sd * (kx - 4.3), zk - kl / 2, 1.8); t4 = ['The rooms', live]; }
+  g.trees(10, yw + 6, R - 6).trees(Math.round(12 + 6 * sz), R - 6, R + 24).scatter('bush', 8, yw + 3, R - 4).birds(5, { y: 16, z: zt }); Q.done();
+  const kind = satra ? 'A satra is a monastery of the Vaishnava tradition of Assam: monks live in rows of rooms round a large prayer hall, and many satras are known for their dance, music and masks. ' : math ? 'A math is a monastery, usually the seat of an order of monks and of its teacher. ' : '';
+  return {
+    R, ground: set.ground, ...(satra ? { label: 'satra (monastery of Assam)' } : math ? { label: 'math (monastery)' } : {}),
+    ...g.stops([g.at(-sd * 3.2, zg - 2.6, -sd * kx, zk, 2.2), g.at(sd * 9.5, zt + 10.5, 0, zt, 4.6), g.at(sd * 1.5, fzH + 3.4, 0, zbH, y0 + 1.3), s4], g.at(0, zS, 0, zt, 4.4)),
+    see: g.tell(['The court', ['The tree', kind + 'An ashram is a retreat where a teacher and a small community live simply, usually away from the town. Its heart is often not a building but a tree: a platform is built round the trunk, and in its shade people sit to meditate, to read or to listen, as pupils in India have traditionally sat before a teacher.'],
+      ['The hall', 'The hall is typically plain: a floor with mats, open on one side to the air, where the community gathers before dawn and again at dusk to pray, to chant or to sit in silence. This model shows no image and no emblem, since ashrams belong to many traditions; a real hall usually has a shrine or the picture of its teacher at one end. Shoes are left outside, and visitors are expected to dress modestly and to keep their voices low.'], t4])
+  };
+}
+
+export const ARCH = { church, mosque, dargah, gurdwara, synagogue, ashram };

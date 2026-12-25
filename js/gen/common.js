@@ -52,7 +52,9 @@ const FIRST = ['The approach', 'The middle of the site', 'A closer look', 'The f
 export const ANIMALS = { tiger: 'tiger|tigers', lion: 'lion|lions', elephant: 'elephant|elephants', rhino: 'rhino|rhinos|rhinoceros|rhinoceroses', deer: 'deer|blackbuck|blackbucks|chital|sambar|antelope|antelopes|hangul|barasingha|chinkara|nilgai',
   camel: 'camel|camels', cow: 'cow|cows|cattle|gaushala|goshala|bull|bulls|buffalo|buffaloes|yak|yaks' };
 const SNOW = '#eef3f6', UNDER_SNOW = ['flower', 'grass', 'lily', 'berry', 'tea', 'coffee'];   // what a fall of snow covers
-const NAMED_PLACE = /\b(tiger|lion|elephant|rhino|deer|camel|cow|bull|yak)s? (hill|hills|falls|fall|point|cave|caves|rock|rocks|gate|fort|temple|nose|head|valley|lake|beach|island|top|view|peak|stone|stables?|pillars?|statues?|figures?|trail)\b/g;
+// animal words that are a name, a sculpture or a myth, not an animal to be seen: "Tiger Hill", "lion capital", "lion-tailed macaque" (clean() turns the
+// hyphen into a space), "stone elephants", "Lord Indra's elephant"
+const NAMED_PLACE = /\b(?:(?:indras?|airavatas?|airavats?|stone|carved|sculpted|sculptured|monolithic|wooden|marble|bronze|granite|mythical|celestial|life size) (?:tiger|lion|elephant|rhino|deer|camel|cow|bull|yak)s?|(?:tiger|lion|elephant|rhino|deer|camel|cow|bull|yak)s? (?:hill|hills|falls|fall|point|cave|caves|rock|rocks|gate|fort|temple|nose|head|valley|lake|beach|island|top|view|peak|stone|stables?|pillars?|statues?|figures?|trail|tailed|headed|faced|shaped|capitals?|sculptures?|carvings?|motifs?|throne|seal|emblem|god|goddess))\b/g;
 export const NO_DESC = 'No description of this sight is available in the open data this map uses.';
 // The first stop always speaks the row's own words and says where they come from; nothing else in a scene may claim a fact about this sight.
 // where the words come from: the list records it per row ("v" a Wikivoyage listing, "d" the Wikidata item); older lists only say whether a listing exists

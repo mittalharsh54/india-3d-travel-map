@@ -240,8 +240,8 @@ function clockTower(k, p, g) {
   return {
     R, ground: set.ground, people: Math.round(16 + 16 * sz),
     ...g.stops([g.at(0, tz + sq + 18, 0, tz, H * .5), g.at(sd * 4.5, tz + w1 / 2 + 9.5, 0, tz, H * .66), g.at(sd * 6, tz + 13.5, -sd * 11, tz - 4, 2.6), g.at(sd * 3, tz - sq + 4.5, 0, tz, H * .52)], g.at(0, R - 13, 0, tz, H * .45)),
-    see: g.tell(['The street to the tower', ['The clock', 'A clock tower, often called a ghanta ghar, usually stands where the main streets of a town meet, with a dial on each face so that the time can be read from every side. The dials of this model carry no numerals and its boards are blank: the map does not know what is written at the real place.'],
-      ['The market', 'A market usually grows up round such a tower, and the tower gives the square its name. Shops open on to the street under cloth awnings, and hawkers set up carts and stalls wherever there is room.'],
+    see: g.tell(['The street to the tower', ['The clock', 'A clock tower, in the north often called a ghanta ghar, usually stands where the main streets of a town meet, with a dial on each face so that the time can be read from every side. The dials of this model carry no numerals and its boards are blank: the map does not know what is written at the real place.'],
+      ['The market', 'A market usually grows up round such a tower, and the tower often gives the square its name. Shops open on to the street under cloth awnings, and hawkers set up carts and stalls wherever there is room.'],
       ['The far side', 'The door at the foot of a clock tower usually opens on a narrow stair for the keeper who winds the clock. Most such towers are admired from the street and are not open to climb.']])
   };
 }
@@ -290,21 +290,22 @@ function doors(Q, x, y, z, ry, ow, dh, open = 1.2) {
   }
 }
 // a gatehouse with a real way through it. (x, z): the middle of the foot of its front, which looks along ry (a multiple of PI / 2; 0 looks towards +z).
-// o: w, h, d (width, height, depth), ow, oh (the opening), c, y, kind (of arch), doors, mer, kiosks (their width), plain (no room above)
+// o: w, h, d (width, height, depth), ow, oh (the opening), n and pitch (several openings side by side), c, y, kind (of arch), doors, mer, kiosks (their
+// width), plain (no room above), frame (false: no frame round the arch), M (the collector its walls are drawn in), trim, dark, dome
 function gatehouse(Q, k, g, x, z, ry, o) {
-  const { W, S } = Q, { w, h, d, ow, oh, c } = o, y = o.y || 0, kind = o.kind || 'p', fx = Math.sin(ry), fz = Math.cos(ry), rx = fz, rz = -fx, trim = o.trim || lt(c, .2), dark = dk(c, .55), mx = x - fx * d / 2, mz = z - fz * d / 2, mer = o.mer ?? 'p';
-  arcade(W, mx, y, mz, ry, w, h, d, 1, { ow, oh, kind, c });
+  const { S } = Q, M = o.M || Q.W, { w, h, d, ow, oh, c } = o, y = o.y || 0, kind = o.kind || 'p', fx = Math.sin(ry), fz = Math.cos(ry), rx = fz, rz = -fx, trim = o.trim || lt(c, .2), dark = o.dark || dk(c, .55), mx = x - fx * d / 2, mz = z - fz * d / 2, mer = o.mer ?? 'p';
+  const U = arcade(M, mx, y, mz, ry, w, h, d, o.n || 1, { ow, oh, kind, c, pitch: o.pitch });
   for (const s of [1, -1]) {   // on both faces a tall frame round the arch, a boss in each spandrel and the windows of the room above
     const F = face(S, s > 0 ? x : x - fx * d, s > 0 ? z : z - fz * d, s > 0 ? ry : ry + PI), fw = ow + 1.9, fh = Math.min(h - 1.2, oh + 1.6);
-    F.box(-fw / 2, y, .46, fh, .14, trim).box(fw / 2, y, .46, fh, .14, trim).box(0, y + fh, fw + .46, .36, .14, trim);
-    if (fh > oh + 1.2) for (const q of [-1, 1]) S.poly(Array.from({ length: 10 }, (_, i) => F.at(q * ow * .36 + Math.cos(i / 10 * TAU) * .33, y + oh * .9 + .48 + Math.sin(i / 10 * TAU) * .33, .06)), trim);
+    if (o.frame !== false) for (const u of U) { F.box(u - fw / 2, y, .46, fh, .14, trim).box(u + fw / 2, y, .46, fh, .14, trim).box(u, y + fh, fw + .46, .36, .14, trim);
+      if (fh > oh + 1.2) for (const q of [-1, 1]) S.poly(Array.from({ length: 10 }, (_, i) => F.at(u + q * ow * .36 + Math.cos(i / 10 * TAU) * .33, y + oh * .9 + .48 + Math.sin(i / 10 * TAU) * .33, .06)), trim); }
     if (!o.plain && h - fh > 2.9) for (const u of [-w * .27, 0, w * .27]) F.win(u, y + fh + .95, .85, Math.min(1.5, h - fh - 1.9), kind === 'r' ? 'r' : 'p', dark, trim);
   }
-  W.box(mx, y + h - .34, mz, Math.abs(rx) > .5 ? w + .3 : d + .3, .34, Math.abs(rx) > .5 ? d + .3 : w + .3, trim);
-  if (mer !== '') for (const s of [1, -1]) { const ax = mx + fx * s * (d / 2 - .26), az = mz + fz * s * (d / 2 - .26); merlons(W, ax - rx * w / 2, az - rz * w / 2, ax + rx * w / 2, az + rz * w / 2, y + h, c, { flat: mer === 'f' }); const bx = mx + rx * s * (w / 2 - .26), bz = mz + rz * s * (w / 2 - .26); merlons(W, bx - fx * (d / 2 - .6), bz - fz * (d / 2 - .6), bx + fx * (d / 2 - .6), bz + fz * (d / 2 - .6), y + h, c, { flat: mer === 'f' }); }
+  M.box(mx, y + h - .34, mz, Math.abs(rx) > .5 ? w + .3 : d + .3, .34, Math.abs(rx) > .5 ? d + .3 : w + .3, trim);
+  if (mer !== '') for (const s of [1, -1]) { const ax = mx + fx * s * (d / 2 - .26), az = mz + fz * s * (d / 2 - .26); merlons(M, ax - rx * w / 2, az - rz * w / 2, ax + rx * w / 2, az + rz * w / 2, y + h, c, { flat: mer === 'f' }); const bx = mx + rx * s * (w / 2 - .26), bz = mz + rz * s * (w / 2 - .26); merlons(M, bx - fx * (d / 2 - .6), bz - fz * (d / 2 - .6), bx + fx * (d / 2 - .6), bz + fz * (d / 2 - .6), y + h, c, { flat: mer === 'f' }); }
   if (o.kiosks) for (const s of [-1, 1]) kiosk(S, x + rx * s * (w / 2 - o.kiosks * .7) - fx * o.kiosks * .7, y + h, z + rz * s * (w / 2 - o.kiosks * .7) - fz * o.kiosks * .7, o.kiosks, trim, o.dome || trim, 4, { au: Q.Au });
   if (o.doors) doors(Q, x - fx * .9, y, z - fz * .9, ry, ow, oh * .8);
-  const pw = (w - ow) / 2 + .3; for (const s of [-1, 1]) { const px = mx + rx * s * (w - pw) / 2, pz = mz + rz * s * (w - pw) / 2; Math.abs(rx) > .5 ? k.block(px, pz, pw, d, y, y + h + 1) : k.block(px, pz, d, pw, y, y + h + 1); }
+  let a = -w / 2; for (const u of [...U, null]) { const b = u === null ? w / 2 : u - ow / 2, m = (a + b) / 2, pw = b - a + .3, px = mx + rx * m, pz = mz + rz * m; if (b - a > .1) Math.abs(rx) > .5 ? k.block(px, pz, pw, d, y, y + h + 1) : k.block(px, pz, d, pw, y, y + h + 1); if (u !== null) a = u + ow / 2; }
   g.keep(mx, mz, Math.max(w, d) / 2 + 1);
 }
 // living rock round a raised site: a berm, then a cliff falling from the foot of walls that stand on the rectangle x0..x1, z0..z1 at height D down
@@ -460,10 +461,10 @@ function fortHill(k, p, g) {
   // the ground below: a notice board and a seat under a tree by the way in, rocks in the scrub, and no trees to hide the view from the look-out
   Q.board(X(-7.5), zS - 15, sd * .6); Q.treeSeat(X(11), zS - 13, C, 2.2); Q.bench(X(7.6), zS - 13, -sd * PI / 2);
   for (let i = 0; i < 9; i++) { const a = g.rg(-1.1, 1.1) + (i % 2 ? .0 : PI), d = g.rg(20, R - 8), x = Math.sin(a) * d * 1.2, z = zFoot + 8 + Math.abs(Math.cos(a)) * g.rg(-4, 26), s = g.rg(.6, 1.5); if (Math.abs(x) < 5 || Math.hypot(x, z) > R - 4) continue; boulder(Rk, g.r, x, s * .25, z, s * 1.4, s * .8, s * 1.1, set.rock); k.block(x, z, s * 1.6, s * 1.6, 0, 2); g.keep(x, z, s * 1.6 + .6); }
-  const open = (x, z) => z > zB + 6 || Math.abs(x) > hw + 14 + (zB + 6 - z) * 1.3, wood = set.wet || set.flora === 'lush' || set.flora === 'conifer' ? 2 : 1;
-  g.trees(26 * wood, 30, R + 4, { ok: open }).trees(70 * wood, R + 6, R + 95, { ok: open }).scatter('bush', 18, 24, R - 3, { ok: open }).scatter(['grass', 'bush'], 16, 22, R - 4).birds(7, { y: D + hF + 6, z: zB }); Q.done();
+  const open = (x, z) => z > zB + 2 || Math.abs(x) > 9 + (zB + 2 - z) * .45 || z < zB - 62, wood = set.wet || set.flora === 'lush' || set.flora === 'conifer' ? 2 : 1;
+  g.trees(26 * wood, 30, R + 4, { ok: open }).scatter('bush', 18, 24, R - 3, { ok: open }).scatter(['grass', 'bush'], 16, 22, R - 4).birds(7, { y: D + hF + 6, z: zB }); Q.done();
   return {
-    R, ground: set.ground, noTrees: 1, label: small ? 'small hill fort' : 'hill fort',
+    R, ground: set.ground, label: 'hill fort',
     ...g.stops(stops, g.at(0, zS, X(small ? 0 : 4), zF, D + 2.5)),
     see: g.tell(['The way up', ['The gates', 'The way into a hill fort usually climbs in turns under the walls, so that nobody could rush the gate. The great doors are often studded with iron spikes, set high to stop an elephant from being used to push them in.'],
       ['Inside the walls', 'The level ground inside a hill fort often held store houses for grain and powder and tanks cut into the rock, which kept rain water through the dry months. Many of the halls in such forts stand roofless today.'],
@@ -487,12 +488,14 @@ function facade(F, w, y, h, c, o = {}) {
   }
 }
 // a closed palace block of several storeys with rows of windows all round; its front (+z) may carry balconies, its roof kiosks or a tiled roof.
-// o: kind, jh (see facade), door, back (a doorway in the -z side), kiosks (their width), roof (colour of a hipped roof), blind
+// o: kind, jh (see facade), door, back (a doorway in the -z side), kiosks (their width), roof (colour of a hipped roof) and pitch, blind, storeys,
+// bays (of the front), faces (which sides are drawn: some of 'fblr'), M (the collector its walls are drawn in), trim, dark
 function mahal(Q, k, g, x, z, w, d, h, y, c, o = {}) {
-  const { W, S } = Q, trim = o.trim || lt(c, .2), kind = o.kind || 'c';
-  W.box(x, y, z, w, h, d, c); if (o.roof) roofHip(S, x, y + h, z, w, d, Math.min(w, d) * .3, o.roof, .7); else S.box(x, y + h, z, w + .7, .3, d + .7, trim).box(x, y + h + .3, z, w + .1, .6, d + .1, c);
-  facade(face(S, x, z + d / 2, 0), w, y, h, c, { kind, trim, jh: o.jh ?? 'top', door: o.door, au: Q.Au, blind: o.blind }); facade(face(S, x, z - d / 2, PI), w, y, h, c, { kind, trim, door: o.back });
-  for (const s of [-1, 1]) facade(face(S, x + s * w / 2, z, s * PI / 2), d, y, h, c, { kind, trim });
+  const { S } = Q, M = o.M || Q.W, trim = o.trim || lt(c, .2), kind = o.kind || 'c', fs = o.faces || 'fblr', fo = { kind, trim, dark: o.dark, storeys: o.storeys };
+  M.box(x, y, z, w, h, d, c); if (o.roof) roofHip(S, x, y + h, z, w, d, Math.min(w, d) * (o.pitch || .3), o.roof, .7); else S.box(x, y + h, z, w + .7, .3, d + .7, trim).box(x, y + h + .3, z, w + .1, .6, d + .1, c);
+  if (fs.includes('f')) facade(face(S, x, z + d / 2, 0), w, y, h, c, { ...fo, bays: o.bays, jh: o.jh ?? 'top', door: o.door, au: Q.Au, blind: o.blind });
+  if (fs.includes('b')) facade(face(S, x, z - d / 2, PI), w, y, h, c, { ...fo, door: o.back });
+  for (const s of [-1, 1]) if (fs.includes(s < 0 ? 'l' : 'r')) facade(face(S, x + s * w / 2, z, s * PI / 2), d, y, h, c, fo);
   if (o.kiosks && !o.roof) for (const s of [-1, 1]) kiosk(S, x + s * (w / 2 - o.kiosks * .8), y + h + .9, z, o.kiosks, trim, o.dome || trim, 8, { au: Q.Au });
   k.block(x, z, w, d, y, y + h + 3); g.keep(x, z, Math.hypot(w, d) / 2 + 1);
 }
@@ -563,12 +566,12 @@ function fortPlain(k, p, g) {
   // the gun bastion on the back wall is the place to look out from
   const gb = small ? gunBastion(Q, k, g, X(uL), zB + t, hW, t, -.4, C, rL, Math.min(X(1.2), X(hw - t)), Math.max(X(1.2), X(hw - t)), X(hw - t - 1.7)) : gunBastion(Q, k, g, X(uL), zB + t, hW, t, -3.2, C, rL, X(uL) - 6.2, X(uL) + 6.2, X(uL - 2.3));
   cannon(Q, k, g, gb[0] + sd * rL * .33, gb[1] - rL * .45, hW, PI); stops.push(g.at(gb[0] - sd, gb[1] + 2.2, gb[0] - sd * 3.5, zB - 80, hW - 5));
-  const m = small ? 6 : 16, out = (x, z) => Math.abs(x) > hw + m || z > zF + (small ? 8 : 33) || z < zB - m, open = (x, z) => out(x, z) && (z > zB - 6 || Math.abs(x - X(uL)) > 16 + (zB - 6 - z) * 1.2), wood = set.wet || set.flora === 'lush' || set.flora === 'conifer' ? 2 : 1;
-  g.trees(small ? 24 : 30, 24, R + 4, { ok: open }).trees(60 * wood, R + 6, R + 95, { ok: open }).scatter('bush', 16, 24, R - 3, { ok: open }).scatter(['grass', 'bush'], 14, 22, R - 4, { ok: out }).birds(6, { y: hW + 8, z: zF - 10 }); Q.done();
+  const m = small ? 6 : 16, out = (x, z) => Math.abs(x) > hw + m || z > zF + (small ? 8 : 33) || z < zB - m, open = (x, z) => out(x, z) && (z > zB - 6 || Math.abs(x - X(uL)) > 9 + (zB - 6 - z) * .45 || z < zB - 66), wood = set.wet || set.flora === 'lush' || set.flora === 'conifer' ? 2 : 1;
+  g.trees(small ? 24 : 30, 24, R + 4, { ok: open }).scatter('bush', 16, 24, R - 3, { ok: open }).scatter(['grass', 'bush'], 14, 22, R - 4, { ok: out }).birds(6, { y: hW + 8, z: zF - 10 }); Q.done();
   return {
-    R, ground: set.ground, noTrees: 1, label: small ? 'small fort' : undefined,
+    R, ground: set.ground, label: undefined,
     ...g.stops(stops, g.at(0, zS, 0, zF, hW * .55)),
-    see: g.tell(small ? ['The way in', ['The court', 'A garhi is a small fort, often the walled seat of a local chief or landholder: a house, a well and a store inside walls with a single gate.'],
+    see: g.tell(small ? ['The way in', ['The court', 'Many of the lesser-known forts of the plains are garhis: small forts, often the walled seat of a local chief or landholder, with a house, a well and a store inside walls with a single gate. This model shows a fort of that kind.'],
       ['The house', 'The family that held such a fort usually lived in a house of two storeys inside the walls, with the stores and the animals close by. In times of trouble the people of the village often took shelter in the court.'],
       ['The look-out', 'Even a small fort usually had a place on its walls from which to watch the road and the fields. ' + VIEW]]
       : [wet ? 'The moat and the bridge' : 'The dry moat and the bridge', ['The outer gate', 'A fort on open ground has no cliff to protect it, so its builders usually gave it a moat, thick walls and a gate behind a gate. The walled court between the two gates is a barbican: attackers who broke through the first gate stood in it under fire from the walls above.'],
@@ -615,7 +618,7 @@ function fortSea(k, p, g) {
   Q.board(X(-7), zS - 14, sd * .6); Q.bench(X(6.5), zS - 12, -sd * PI / 2);
   g.trees(20, 22, R + 22).scatter('bush', 12, 20, R - 3).scatter('grass', 12, 18, R - 4).birds(9, { y: hW + 10, z: zB }); Q.done();
   return {
-    R, ground: court, label: 'sea fort',
+    R, ground: court, label: 'coastal fort',
     ...g.stops([g.at(X(hw + 14), wz + 7, X(hw - 3), zB + 4, 2.4), g.at(X(3), zF - 9, X(-hw + 9.5), zB + tS + 8, 7), g.at(X(5), zB + 2.7, X(hw), zB - 3, hP + .4), g.at(X(-1.2), zQ + .5, X(-2), zQ - 80, hP - 5)], g.at(0, zS, 0, zF, hW * .8)),
     see: g.tell(['The walls in the water', ['The court', 'A fort on the coast was usually a small town of its own: barracks, a powder store, a well of fresh water and often a tower from which to signal to ships or to show a light.'],
       ['The sea wall', 'Walls that face the sea are usually low and very thick, so that they could take cannon fire and carry heavy guns of their own. The gaps in the parapet are the gun ports.'],
@@ -623,11 +626,334 @@ function fortSea(k, p, g) {
   };
 }
 
-// ---- fort: the form follows the real land ----
+// ---- fort: the form follows the real land. Only the sight's own name, or the opening words of its description, may call a level site a hill fort ----
 function fort(k, p, g) {
   const s = g.set; if (s.coast && s.alt <= 35 && s.relief < 100) return fortSea(k, p, g);
-  if (s.relief >= 110 || s.slope >= .06 || g.has('hill', 'hills', 'hilltop', 'hillock', 'rock', 'cliff', 'atop', 'perched', 'summit')) return fortHill(k, p, g);
+  if (s.relief >= 110 || s.slope >= .06 || g.named('hill', 'hills', 'hilltop', 'hillock', 'rock', 'giri') || g.opens('hill', 'hilltop', 'hillock', 'mountain')) return fortHill(k, p, g);
   return fortPlain(k, p, g);
 }
 
-export const ARCH = { fort, 'tower:clock': clockTower };
+// ---- pieces of a palace ----
+const SHUT = '#3f6b52', LATERITE = '#9a5a44', PFORM = { maru: 'rajput', nagara: 'mughal', bengal: 'rajbari', assam: 'rajbari', kalinga: 'rajbari', deccan: 'wada', kerala: 'kerala', dravida: 'saracenic', himalaya: 'lodge', tibetan: 'tibetan' };
+// a round column with a square base and capital
+const column = (B, x, y, z, r, h, c, n = 10) => B.post(x, y, z, r * 1.9, .2, c, r * 1.9, 4, PI / 4).post(x, y + .2, z, r, h - .46, c, r * .86, n).post(x, y + h - .26, z, r * 1.5, .26, c, r * 1.9, 4, PI / 4);
+// two storeys of verandas in front of the wall face F, w wide and h high: floors, a rail, columns, an entablature and a parapet, and a shuttered
+// door or window in every bay. o: e (depth), col, shut
+function verandas(F, w, h, o = {}) {
+  const n = Math.max(2, Math.round(w / 3.2)), bw = w / n, e = o.e || 2, hc = h / 2, col = o.col || '#f4efe2', sh = o.shut || SHUT;
+  F.box(0, 0, w, .35, e + .25, dk(col, .14)).box(0, hc - .14, w, .28, e + .1, col).box(0, h - .62, w, .62, e + .15, col).box(0, h, w, .66, .2, col, e - .1).box(0, hc + .14, w - .5, .5, .07, col, e - .3).box(0, hc + .86, w - .5, .09, .1, dk(col, .12), e - .32);
+  for (let i = 0; i <= n; i++) { const u = -w / 2 + i * bw + (i === 0 ? .32 : i === n ? -.32 : 0), q = F.at(u, 0, e - .3); column(F.B, q[0], .35, q[2], .26, hc - .49, col); column(F.B, q[0], hc + .14, q[2], .22, h - .76 - hc, col); }
+  for (let i = 0; i < n; i++) { const u = -w / 2 + (i + .5) * bw, ww = Math.min(1.5, bw * .5); for (const v of [.35, hc + .14]) F.rect(u, v, ww, hc * .62, col, .03).rect(u, v, ww - .3, hc * .62 - .15, sh, .05); }
+}
+// the side of a range that looks on a court: a row of arches below and windows above. fh: the height of the ground storey
+function courtFace(F, w, h, fh, c, o = {}) {
+  const n = Math.max(1, Math.round(w / 3.4)), bw = w / n, trim = o.trim || lt(c, .2), dark = o.dark || mix(c, DARK, .7), kind = o.kind || 'p', ah = Math.min(fh, h) - .7;
+  for (let i = 0; i < n; i++) { const u = (i + .5 - n / 2) * bw; F.rect(u, .1, bw - .8, ah, trim, .04).panel(u, .1, bw - 1.3, ah - .25, kind, dark, .08); }
+  if (h > fh + 2) facade(F, w, fh, h - fh, c, { kind, trim, dark, bays: n, storeys: o.storeys });
+}
+// a dial without numerals on a wall face: a pale disc in a dark ring, twelve ticks and two hands
+function dial(F, cu, cv, r, hr, mn) {
+  const disc = (rr, e, c) => F.B.poly(Array.from({ length: 20 }, (_, i) => F.at(cu + Math.cos(i / 20 * TAU) * rr, cv + Math.sin(i / 20 * TAU) * rr, e)), c); disc(r * 1.14, .05, '#5a5148'); disc(r, .09, '#f1ead8');
+  for (let i = 0; i < 12; i++) bar(F, cu, cv, i / 12 * TAU, r * (i % 3 ? .84 : .76), r * .94, i % 3 ? .04 : .07, .12, DARK); bar(F, cu, cv, hr, -r * .1, r * .52, .075, .14, DARK); bar(F, cu, cv, mn, -r * .12, r * .8, .05, .16, DARK); disc(r * .07, .18, IRON);
+}
+// a square basin of water with a stone bowl standing in it
+function fountain(Q, k, g, x, z, s, c) {
+  g.pond(x, z, s, s, { kerb: c, kt: .45, kh: .35 }); Q.S.lathe(x, -.1, z, [[.5, 0], [.32, .5], [.22, 1.2], [.95, 1.42], [1, 1.55], [.2, 1.5], [.16, 2], [.5, 2.15], [.52, 2.24], [.001, 2.3]], lt(c, .15), 12, true); g.keep(x, z, s / 2 + 1.5);
+}
+// what the guide says in a palace of each form: the name of the kind, then the titles and texts of the stops
+const PTEXT = {
+  rajput: ['courtyard palace', 'The court', 'The palaces of western India usually grew round courts: an outer one for audiences and business, inner ones for the family. Balconies that jut out under small domes, latticed windows and domed kiosks at the corners of the roof are the usual marks of the Rajput style, which this model follows.',
+    'Across the court', 'The rooms that look down on a court were often screened with stone lattices, so that the women of the house could watch the life below without being seen.',
+    'The garden pavilion', 'Open pavilions like this one usually stood in a palace garden as places to sit in the breeze. Many palaces of this kind are museums, hotels or family homes today, and what is shown inside differs from place to place.'],
+  haveli: ['haveli', 'The court', 'A haveli is a town mansion built round courts, usually by a merchant or a noble family.',
+    'Across the court', 'The outer court of a haveli was usually the place for guests and business, and the family lived round an inner court behind it. Balconies and lattices let the household look out without being seen.',
+    'The garden pavilion', 'Open pavilions like this one usually stood in a garden beside the house as places to sit in the breeze.'],
+  mughal: ['courtyard palace', 'The court', 'Across the northern plains the palaces of the later centuries usually followed the fashion of the Mughal court: ranges and pavilions round courts and gardens, in red sandstone or white marble, with cusped arches, deep stone eaves and domed kiosks on the roof.',
+    'Across the court', 'The private rooms usually lay furthest from the gate. Water was often led through such courts in channels and basins to cool the air in the hot months.',
+    'The garden pavilion', 'Open pavilions like this one usually stood in a palace garden as places to sit in the breeze. Many old palaces stand empty today or serve as museums.'],
+  rajbari: ['colonnaded mansion', 'The court', 'Mansions of this kind were usually built in colonial times by rulers, landholders and rich merchants who took up European fashions: a long front of columns, verandas on both floors and louvred shutters against the sun and the rain.',
+    'Across the court', 'Life in such a house turned inwards, to the court. The verandas round it joined the rooms and gave shade, and the household gathered here for its festivals.',
+    'The pond', 'A large pond or a garden usually lay beside a house of this kind. Many such mansions are still family homes, and others have become museums, schools or offices.'],
+  bengal: ['rajbari', 'The court', 'A rajbari is the mansion of a landed family of Bengal. It usually has a long front of columns with verandas on both floors and louvred shutters, and behind it a court where the life of the house went on.',
+    'The pillared hall', 'In Bengal the court of such a house often ends in a pillared hall, the thakur dalan, where the festivals of the family are held. The model leaves the hall empty.',
+    'The pond', 'A large pond usually lies beside a rajbari: the household bathed and washed in it, and it was often stocked with fish. Many of these houses are still family homes, and some are crumbling.'],
+  wada: ['courtyard mansion', 'The court', 'In the Maratha country the traditional great house is the wada: rooms of timber and brick round one or more open courts, often behind a strong gate of stone, with upper floors that usually rest on wooden pillars. This model follows that tradition.',
+    'Across the court', 'The court was the heart of such a house, used for meetings, ceremonies and daily work. Larger wadas often had fountains fed from wells or from a distant reservoir.',
+    'The well', 'The stone base and the spiked doors made such a house hard to break into. The well, the stables and the stores usually lay close by.'],
+  kerala: ['palace of Kerala', 'The inner court', 'The palaces of Kerala are usually low halls of timber and laterite under steep tiled roofs, built round an inner court that is open to the sky. The wide eaves and the slatted gables keep out the monsoon rain and let the air through.',
+    'Across the court', 'Timber does most of the work in such a building: pillars, beams and ceilings are of wood, and the walls are coated with lime plaster. Many palaces of this kind are museums today.',
+    'The pond', 'A bathing pond, often with a small tiled bathing house, usually lies in the grounds of a traditional house or palace in Kerala.'],
+  saracenic: ['domed palace', 'The court', 'Many princely states built new palaces in late colonial times in a mixed style often called Indo-Saracenic: European plans dressed with domes, pointed arches, kiosks and towers taken from Indian buildings. A clock tower was a favourite feature; the dials of this model carry no numerals.',
+    'Across the court', 'The largest room of such a palace was usually the durbar hall, where the ruler held court on state occasions, often under the main dome.',
+    'The bandstand', 'Formal gardens with lawns, fountains and a bandstand were usually laid out before a palace of this kind. Many such palaces are museums, hotels, colleges or public offices today.'],
+  lodge: ['hill palace', 'The court', 'In the hills, palaces were usually built like the houses around them, only larger: thick walls of stone below, timber galleries above, and steep roofs of slate or shingle to shed rain and snow.',
+    'Across the court', 'The wooden galleries usually face the sun and the court. In the western Himalaya walls were often built of alternate courses of timber and stone, a way of building that stands up well to earthquakes.',
+    'The terrace', 'Hill palaces were usually set where they could overlook the valley below. ' + VIEW],
+  tibetan: ['palace of the high country', 'The court', 'The palaces of the high country usually look like fortresses: tall whitewashed walls, small windows in dark frames, flat roofs and a dark band below the parapet.',
+    'The high block', 'The rooms of the ruler were usually on the top floors, where a timber balcony catches the sun; stores and stables lay below.',
+    'The terrace', 'Such palaces were usually built on a spur above the town or the river. ' + VIEW]
+};
+
+// ---- palace: a house of rule round a court the visitor can walk into. Its form follows the region, or the word for it in the sight's own name ----
+function palace(k, p, g) {
+  const st = g.style, set = g.set, Q = sceneKit(k, g), { W, S, Au } = Q, sz = g.size, small = sz < .3, key = st.key, sd = g.chance(.5) ? 1 : -1, X = u => sd * u, sn = c => g.snow ? mix(c, SNOW, .8) : c;
+  const hav = g.named('haveli', 'havelis'); let form = PFORM[key] || 'mughal';
+  if (g.named('wada', 'rajwada')) form = 'wada'; else if (!['kerala', 'himalaya', 'tibetan'].includes(key) && g.named('rajbari', 'rajbati', 'kothi', 'mansion', 'castle')) form = 'rajbari'; else if (hav && key === 'nagara') form = 'rajput';
+  const painted = hav && key === 'maru', bengal = form === 'rajbari' && g.named('rajbari', 'rajbati'), is = (...f) => f.includes(form), roofC = sn(st.roof), up = mix(st.plaster, '#b5694a', form === 'wada' ? .5 : 0), high = is('lodge', 'tibetan');
+  let C, trim, kind, M = W, dark, domeC = '#e7e0cf';
+  if (form === 'rajput') { C = g.chance(.4) ? mix('#d8a08a', st.stone, .3) : st.stone; trim = lt(C, .32); kind = 'c'; }
+  else if (form === 'mughal') { const marble = g.named('marble', 'moti', 'sheesh', 'shish', 'khas') || g.chance(.25); C = marble ? '#ebe6da' : mix('#a8563f', st.stone, .25); trim = marble ? '#cbbfa8' : '#eadfc8'; kind = 'c'; if (marble) M = S; }
+  else if (form === 'rajbari') { C = mix(st.plaster, g.pick(['#e8cf8a', '#e3b9a0', '#e9e2d0', '#d9c7a0']), .6); trim = '#f4efe2'; kind = 'r'; M = S; dark = SHUT; }
+  else if (form === 'wada') { C = key === 'deccan' ? st.stone : dk(st.stone, .25); trim = lt(C, .3); kind = 'c'; }
+  else if (form === 'kerala') { C = '#efe9dc'; trim = WOOD; kind = 'f'; M = S; dark = '#3d2c20'; }
+  else if (form === 'saracenic') { C = g.chance(.5) ? mix('#d9b08c', st.stone, .4) : mix(st.plaster, '#e6d2a8', .5); trim = lt(C, .3); kind = 'p'; M = S; domeC = g.chance(.5) ? '#7fa79a' : '#e7e0cf'; }
+  else if (form === 'lodge') { C = st.stone; trim = '#e8e1d2'; kind = 'f'; }
+  else { C = '#ece6d6'; trim = '#3a2a22'; kind = 'f'; M = S; dark = '#2a2220'; }
+  dark ||= mix(C, DARK, .72);
+  const flatTop = is('rajput', 'mughal', 'rajbari', 'saracenic', 'tibetan'), two = is('wada', 'lodge'), tw = { kind: 'f', trim: WOOD, dark: '#3d2c20' };
+  const fh = form === 'kerala' ? 3.4 : 3.9, nW = form === 'kerala' ? 1 : small || is('rajbari', 'lodge', 'tibetan') ? 2 : sz > .62 ? 3 : 2, hW = nW * fh, hR = (form === 'tibetan' ? nW + 3 : nW + 1) * fh, hb = form === 'wada' ? fh + .5 : fh;
+  const Wd = small ? 27 : 38 + 14 * sz, dF = form === 'kerala' ? 8 : 7, ds = 6, cd = small ? 13 : 17 + 6 * sz, dR = 8.5, gw = small ? 9 : 11, R = small ? 64 : 84, zF = 8, zc0 = zF - dF, zc1 = zc0 - cd, cw = Wd - 2 * ds, zm = (zc0 + zc1) / 2, zRc = zc1 - dR / 2, zS = zF + (small ? 28 : 37 + 4 * sz), pc = mix(st.pave, set.ground, .2);
+  const gateH = form === 'kerala' ? hW : hW + (form === 'rajbari' ? .7 : 2.2), ow = small ? 3.2 : 3.8, oh = form === 'kerala' ? 2.8 : Math.min(gateH - 2.6, small ? 4.4 : 5.2), zG = zF + .8, zgm = zG - (dF + .8) / 2, F0 = face(S, 0, zG, 0);
+  const top = (cx, cz, w, d, h) => { S.box(cx, h, cz, w + .5, .26, d + .5, lt(C, .15)).box(cx, h + .26, cz, w + .1, .6, d + .1, C); if (form === 'tibetan') S.box(cx, h - .75, cz, w + .14, .75, d + .14, '#6a2a24'); };
+
+  // the middle of the front: the gate, with the way through to the court
+  gatehouse(Q, k, g, 0, zG, 0, { w: gw, h: gateH, d: dF + .8, ow, oh, c: C, M, dark, kind: is('rajbari', 'lodge') ? 'r' : kind, doors: is('wada', 'rajput'), mer: form === 'wada' ? 'p' : '', kiosks: is('rajput', 'mughal') ? (small ? 1.8 : 2.2) : form === 'saracenic' ? 1.4 : 0, dome: domeC,
+    trim: form === 'rajput' ? mix(st.accent, trim, .4) : trim, plain: is('kerala', 'rajput', 'rajbari', 'tibetan'), frame: !is('kerala', 'rajbari', 'tibetan') });
+  if (form === 'rajput') { jharokha(F0, 0, oh + 2, Math.min(1.9, (gateH - oh - 2.4) / 2.1), trim, 'c', { au: Au, dark }); for (const s of [-1, 1]) F0.win(s * gw * .33, oh + 2.3, .8, 1.4, 'c', dark, trim); }
+  else if (form === 'mughal') for (const s of [-1, 1]) { S.post(s * (gw / 2 - .12), 0, zG + .06, .38, gateH + 1.6, trim, .3, 8); dome(S, s * (gw / 2 - .12), gateH + 1.6, zG + .06, .5, trim, { h: 1.2, n: 8, m: 4, fin: null }); }
+  else if (form === 'rajbari') {   // a portico of four tall columns under a pediment
+    const e = 2.6, wh = gateH - 2 - oh; for (const u of [-gw / 2 + .5, -ow / 2 - .9, ow / 2 + .9, gw / 2 - .5]) { const q = F0.at(u, 0, e - .45); column(S, q[0], 0, q[2], .42, gateH - .9, trim, 12); k.block(q[0], q[2], .9, .9, 0, gateH); }
+    F0.box(0, gateH - .9, gw + .4, .9, e, trim); roofGable(S, 0, gateH, zG + e / 2, gw + .4, e, 2.3, '#8f8a80', true, C, .15); if (wh > 1) F0.rect(0, oh + .7, 1.5, wh, trim, .03).rect(0, oh + .8, 1.2, wh - .2, SHUT, .05);
+  } else if (form === 'wada') {   // a gate of stone between two bastions, and over it the gallery where the drums were beaten
+    for (const s of [-1, 1]) bastion(Q, k, g, s * (gw / 2 + 1.3), zG - .9, 2.5, 0, gateH - .6, C, { mer: 'p' });
+    for (const a of [-1, 1]) for (const b of [-1, 1]) S.box(a * 2.6, gateH, zgm + b * 1.7, .2, 2.5, .2, WOOD); S.box(0, gateH + .8, zgm + 1.7, 5.4, .08, .1, WOOD); roofHip(S, 0, gateH + 2.5, zgm, 5.8, 4, 1.5, roofC, .7);
+  } else if (form === 'kerala') {   // a gabled porch on timber posts
+    for (const a of [-1, 1]) for (const z of [zG + .5, zG + 3.6]) S.box(a * 2.5, 0, z, .22, hW - .3, .22, WOOD); roofGable(S, 0, hW - .35, zG + 1.7, 6.6, 5, 2.3, roofC, true, WOOD, .6); for (const a of [-1, 1]) k.block(a * 2.5, zG + 3.6, .4, .4, 0, 3);
+    roofHip(S, 0, hW, zF - dF / 2, Wd, dF, dF * .5, roofC, 1.1); for (const s of [-1, 1]) { roofGable(S, s * (Wd - dF) / 2, hW + dF * .5 - 1.5, zF - dF / 2, 1.8, 2.8, 1.5, roofC, false, WOOD, .25); roofGable(S, s * Wd / 4, hW + .9, zF - 2.1, 3.4, 2.6, 1.9, roofC, true, WOOD, .3); }
+  } else if (form === 'saracenic') {   // a clock tower over the gate, under an onion dome
+    const tw2 = small ? 5 : 6, th = tw2 + 1.2, hr = g.rg(0, TAU), mn = g.rg(0, TAU); M.box(0, gateH, zgm, tw2, th, tw2, C); S.box(0, gateH + th, zgm, tw2 + .6, .3, tw2 + .6, trim);
+    for (const q of [0, 1, -1]) dial(face(S, q * tw2 / 2, zgm + (q ? 0 : tw2 / 2), q * PI / 2), 0, gateH + th * .52, tw2 * .33, hr, mn);
+    S.lathe(0, gateH + th + .3, zgm, [[tw2 * .4, 0], [tw2 * .4, .7]], trim, 14); dome(S, 0, gateH + th + 1, zgm, tw2 * .42, domeC, { on: .2, au: Au });
+  } else if (form === 'lodge') roofGable(S, 0, gateH, zgm, gw, dF + .8, 2.6, roofC, true, trim, .7);
+  else {   // a dark band under the parapet and a painted timber porch
+    S.box(0, gateH - .75, zgm, gw + .14, .75, dF + .94, '#6a2a24'); for (const a of [-1, 1]) { S.box(a * (ow / 2 + .5), 0, zG + 1.6, .3, oh + .4, .3, '#7a2f27'); k.block(a * (ow / 2 + .5), zG + 1.6, .5, .5, 0, 3); }
+    S.box(0, oh + .4, zG + .9, ow + 2, .3, 1.9, '#7a2f27').box(0, oh + .7, zG + .9, ow + 2.6, .16, 2.3, '#e0b13a');
+  }
+
+  // the two wings of the front
+  for (const s of [-1, 1]) {
+    const w = Wd / 2 - gw / 2, cx = s * (gw / 2 + w / 2), zc = zF - dF / 2, Ff = face(S, cx, zF, 0), Fb = face(S, cx, zc0, PI);
+    if (form === 'rajbari') { S.box(cx, 0, zc - 1, w, hW, dF - 2, C).box(cx, hW, zc - 1, w + .2, .22, dF - 1.8, trim); verandas(face(S, cx, zF - 2, 0), w, hW, { col: trim }); facade(Fb, w, 0, hW, C, { kind: 'r', trim, dark }); }
+    else if (form === 'kerala') {   // a white wall behind a veranda of timber posts on a plinth of laterite
+      const Fk = face(S, cx, zF - 2, 0), n = Math.max(2, Math.round(w / 2.6)); S.box(cx, 0, zc - 1, w, hW, dF - 2, C); Fk.box(0, 0, w, .5, 2, LATERITE);
+      for (let i = 0; i <= n; i++) Fk.post(-w / 2 + i * w / n + (i === 0 ? .2 : i === n ? -.2 : 0), .5, 1.8, .13, hW - .5, WOOD, .13, 4, PI / 4);
+      for (let i = 0; i < n; i++) { const u = -w / 2 + (i + .5) * w / n; i % 2 ? Fk.rect(u, .5, 1.2, 2.2, WOOD, .03).rect(u, .5, .9, 2.05, dark, .05) : Fk.rect(u, 1.3, 1.3, 1.3, WOOD, .03).rect(u, 1.4, 1.05, 1.1, dark, .05); }
+      facade(Fb, w, 0, hW, C, { ...tw, dark, storeys: 1 });
+    } else if (two) {   // a ground storey of stone, timber and plaster above it, and a pitched roof
+      W.box(cx, 0, zc, w, hb, dF, C); S.box(cx, hb, zc, w - .2, hW - hb, dF - .2, up).box(cx, hb - .2, zc, w + .2, .2, dF + .2, trim);
+      if (form === 'lodge') { facade(Ff, w, 0, fh, C, { kind: 'r', trim: lt(C, .25), dark, storeys: 1 }); Ff.box(0, fh - .12, w, .12, 1.25, WOOD).box(0, fh + .85, w, .08, .08, WOOD, 1.15); const n = Math.max(2, Math.round(w / 2.4)); for (let i = 0; i <= n; i++) Ff.post(-w / 2 + i * w / n + (i === 0 ? .1 : i === n ? -.1 : 0), fh, 1.15, .07, hW - fh, WOOD, .07, 4, PI / 4); }
+      else for (let i = 0, n = Math.max(1, Math.round(w / 4)); i < n; i++) Ff.rect((i + .5 - n / 2) * w / n, hb - 2.2, .18, 1.1, DARK, .03);
+      facade(face(S, cx, zF - .1, 0), w - .2, hb, hW - hb, up, { ...tw, storeys: nW - 1 }); courtFace(Fb, w, hW, hb, C, { ...tw, kind });
+      roofGable(S, cx, hW, zc + (form === 'lodge' ? .6 : 0), w, dF + (form === 'lodge' ? 1.3 : 0), dF * .34, roofC, false, up, .7);
+    } else {
+      M.box(cx, 0, zc, w, hW, dF, C); top(cx, zc, w, dF, hW);
+      if (form === 'saracenic') courtFace(Ff, w, hW, fh, C, { kind, trim, dark }); else facade(Ff, w, 0, hW, C, { kind, trim, dark, au: Au, jh: form === 'rajput' ? (painted ? 'all' : 'alt') : 'none', blind: form === 'tibetan' });
+      courtFace(Fb, w, hW, fh, C, { kind, trim, dark });
+      if (form === 'mughal') Ff.box(0, hW - .55, w, .1, 1, trim);
+      if (painted) Ff.rect(0, hW - .5, w - .3, .36, '#3f5f8a', .03).rect(0, fh - .42, w - .3, .3, '#b5482f', .03);
+      if (is('rajput', 'mughal')) kiosk(S, s * (Wd / 2 - 1.7), hW + .86, zF - 1.7, small ? 2 : 2.5, trim, trim, 8, { au: Au });
+      if (form === 'saracenic') { const tx = s * (Wd / 2 - .1); M.post(tx, 0, zF - .1, 2.2, hW + 2, C, 2.2, 8); S.post(tx, hW + 2, zF - .1, 2.45, .28, trim, 2.45, 8); dome(S, tx, hW + 2.28, zF - .1, 2, domeC, { on: .16, au: Au }); k.block(tx, zF - .1, 3.6, 3.6, 0, hW + 4); }
+    }
+    k.block(cx, zc, w, dF, 0, hW + 3);
+  }
+  // the ranges at the sides of the court
+  for (const s of [-1, 1]) {
+    const cx = s * (Wd / 2 - ds / 2), Fo = face(S, s * Wd / 2, zm, s * PI / 2), Fi = face(S, s * (Wd / 2 - ds), zm, -s * PI / 2);
+    if (form === 'rajbari') { S.box(cx + s * .8, 0, zm, ds - 1.6, hW, cd, C).box(cx + s * .8, hW, zm, ds - 1.4, .22, cd, trim); verandas(face(S, s * (Wd / 2 - ds + 1.6), zm, -s * PI / 2), cd, hW, { e: 1.6, col: trim }); facade(Fo, cd, 0, hW, C, { kind: 'r', trim, dark }); }
+    else if (form === 'kerala') { const Fk = face(S, s * (Wd / 2 - ds + 1.6), zm, -s * PI / 2), n = Math.max(2, Math.round(cd / 2.6)); S.box(cx + s * .8, 0, zm, ds - 1.6, hW, cd, C); Fk.box(0, 0, cd, .5, 1.6, LATERITE);
+      for (let i = 0; i <= n; i++) Fk.post(-cd / 2 + i * cd / n + (i === 0 ? .2 : i === n ? -.2 : 0), .5, 1.42, .13, hW - .5, WOOD, .13, 4, PI / 4); for (let i = 0; i < n; i++) Fk.rect(-cd / 2 + (i + .5) * cd / n, .5, 1.1, 2.1, WOOD, .03).rect(-cd / 2 + (i + .5) * cd / n, .5, .8, 1.95, dark, .05);
+      facade(Fo, cd, 0, hW, C, { ...tw, dark, storeys: 1 }); roofHip(S, cx, hW, zm, ds, cd, ds * .5, roofC, .9); }
+    else if (two) { W.box(cx, 0, zm, ds, hb, cd, C); S.box(cx, hb, zm, ds - .2, hW - hb, cd - .2, up); courtFace(Fi, cd, hW, hb, C, { ...tw, kind }); facade(face(S, s * (Wd / 2 - .1), zm, s * PI / 2), cd - .2, hb, hW - hb, up, { ...tw, storeys: nW - 1 }); roofGable(S, cx, hW, zm, ds, cd, ds * .3, roofC, true, null, .7); }
+    else { M.box(cx, 0, zm, ds, hW, cd, C); top(cx, zm, ds, cd, hW); courtFace(Fi, cd, hW, fh, C, { kind, trim, dark }); facade(Fo, cd, 0, hW, C, { kind, trim, dark, blind: form === 'tibetan' }); }
+    k.block(cx, zm, ds, cd, 0, hW + 3);
+  }
+  // the high block at the back of the court
+  mahal(Q, k, g, 0, zRc, Wd, dR, hR, 0, form === 'wada' ? up : C, { M: form === 'wada' ? S : M, kind: form === 'lodge' ? 'f' : kind, trim: is('wada', 'kerala') ? WOOD : trim, dark: is('wada') ? '#3d2c20' : dark, jh: form === 'rajput' ? 'top' : form === 'mughal' ? 'mid' : 'none', door: 'mid',
+    kiosks: is('rajput', 'mughal') ? (small ? 2 : 2.5) : 0, roof: flatTop ? 0 : roofC, pitch: form === 'kerala' ? .5 : .3, faces: 'flr', blind: form === 'tibetan', bays: 2 * Math.round(Wd / 6.6) + 1 });
+  if (form === 'saracenic') { S.lathe(0, hR + .9, zRc, [[3.3, 0], [3.3, 1]], trim, 16); dome(S, 0, hR + 1.9, zRc, 3.5, domeC, { on: .18, au: Au }); }
+  if (form === 'tibetan') { const Fr = face(S, 0, zc1, 0), v = hR - fh * .95, rd = '#7a2f27'; S.box(0, hR - .8, zRc, Wd + .14, .8, dR + .14, '#6a2a24'); Fr.rect(0, v, 5.2, 2.1, dark, .04).box(0, v - .15, 6, .15, 1.2, rd).box(0, v + 2.3, 6.4, .14, 1.4, trim).box(0, v + .8, 6, .08, .08, rd, 1.1); for (const u of [-2.9, -1, 1, 2.9]) Fr.post(u, v, 1.08, .08, 2.3, rd, .08, 4, PI / 4); }
+
+  // the court and what stands in it
+  const green = set.flora !== 'none' && key !== 'tibetan'; g.pave(0, zm, cw, cd, pc);
+  if (bengal) baradari(Q, k, g, 0, zc1 + (small ? 2.1 : 3.5), Math.min(cw - 3, 16), small ? 3.6 : 5.6, 0, trim, { kind: 'c', nx: small ? 3 : 5, nz: 1, h: 4.4 });
+  else if (form === 'kerala') g.pond(0, zm - 1, small ? 3.4 : 5, small ? 3 : 4, { kerb: LATERITE, lilies: 3 });
+  else if (high) Q.well(0, zm - 1, C, 1.1);
+  else fountain(Q, k, g, 0, zm - 1, small ? 2.6 : 3.8, lt(C, .1));
+  if (!high && green) { const L = []; for (const a of [-1, 1]) for (const b of [-1, 1]) if (!bengal || b > 0) { const x = a * (cw / 2 - 1.3), z = zm + b * (cd / 2 - 1.3); S.box(x, 0, z, 1, .5, 1, lt(C, .08)); k.block(x, z, 1, 1, 0, 1.3); L.push([x, .45, z, .6, a + b]); } k.scatter('bush', L); }
+  // the forecourt: lawns either side of the way in, a basin before the larger houses, lamps, seats and a blank board
+  const basin = !small && is('rajput', 'mughal', 'saracenic', 'rajbari'), fz = zF + 16;
+  if (basin) { g.path([[0, Math.min(R - 5, zS + 16)], [0, fz + 5.5]], 4.2, pc).path([[0, fz - 5.5], [0, zc0 - .5]], 4.2, pc).pave(0, fz, 12, 11, pc); fountain(Q, k, g, 0, fz, 4.6, lt(C, .1)); } else g.path([[0, Math.min(R - 5, zS + 16)], [0, zc0 - .5]], 4.2, pc);
+  for (const s of [-1, 1]) { if (green) g.lawn(s * (Wd / 4 + 1.7), zF + 14.5, Wd / 2 - 3.6, 19, set.grass).bed(s * (Wd / 4 + 1.7), zF + 4, Wd / 2 - 7, 1.5, small ? 6 : 10); Q.lamp(s * 3.3, zF + 6.5, 3.8); }
+  Q.treeSeat(X(small ? 16 : 11), zF + (small ? 10 : 25), C, 2.2); Q.bench(X(small ? 12.4 : 7.6), zF + (small ? 11 : 25.5), -sd * PI / 2); Q.board(X(-6), zS - 11, sd * .5); if (!small && green) g.avenue(0, zF + 7, zF + 31, 8, { half: Wd / 2 - 1.5 });
+  if (form === 'kerala') {   // behind the start: a gatehouse with a tiled gable in the wall of the grounds
+    const zw = zS + 8; gatehouse(Q, k, g, 0, zw, 0, { w: 5.6, h: 3.1, d: 3, ow: 2.6, oh: 2.5, c: C, M: S, kind: 'f', mer: '', plain: 1, frame: false, trim: WOOD }); roofGable(S, 0, 3.1, zw - 1.5, 7, 4.4, 1.9, roofC, true, WOOD, .7);
+    for (const s of [-1, 1]) { const L = Wd / 2 + 1.2; W.box(s * (2.8 + L / 2), 0, zw - 1.5, L, 1.5, .5, LATERITE); S.box(s * (2.8 + L / 2), 1.5, zw - 1.5, L, .12, .7, dk(LATERITE, .2)); k.block(s * (2.8 + L / 2), zw - 1.5, L, .6, 0, 2.2); }
+  } else if (form === 'rajbari') for (const s of [-1, 1]) { const zw = zS + 3.5; S.box(s * 3.2, 0, zw, 1, 3.2, 1, trim).box(s * 3.2, 3.2, zw, 1.3, .25, 1.3, trim); k.block(s * 3.2, zw, 1, 1, 0, 3.4); g.fence(s * 3.7, zw, s * (Wd / 2 + 3), zw, 1.5, '#3a4043'); k.block(s * (3.7 + Wd / 2 + 3) / 2, zw, Wd / 2 - .7, .3, 0, 1.7); }
+  // something more to find at the side of the grounds
+  const xf = X(-(Wd / 2 + 9)), zf = zF + 8; let s4 = g.at(X(-(Wd / 2 - 4.5)), zF + 19, xf, zf, 2.4);
+  if (is('rajput', 'mughal')) baradari(Q, k, g, xf, zf, 7, 7, 0, C, { kind, nx: 2, nz: 2, h: 3.6, kiosks: !small });
+  else if (form === 'saracenic') { W.lathe(xf, 0, zf, [[4.4, 0], [4.2, .5]], lt(C, .1), 8, true); kiosk(S, xf, .5, zf, 5.2, trim, domeC, 8, { au: Au }); k.block(xf, zf, 6.6, 6.6, 0, 6); g.keep(xf, zf, 6); }
+  else if (is('rajbari', 'kerala')) {
+    g.pond(xf, zf, 12, 9, { kerb: form === 'kerala' ? LATERITE : lt(C, .1), lilies: 5 }); if (set.trees[0]) for (const q of [-1, 0, 1]) g.plant(set.trees[(q + 1) % set.trees.length], xf + q * 5.2, zf - 7.6);
+    if (form === 'kerala') { const bx = xf + sd * 7.9; S.box(bx, 0, zf, 3, 2.4, 3.4, C).box(bx, 0, zf, 3.16, .4, 3.56, LATERITE); face(S, bx, zf + 1.7, 0).rect(0, .4, 1.1, 1.8, WOOD, .03).rect(0, .4, .84, 1.66, dark, .05); face(S, bx - sd * 1.5, zf, -sd * PI / 2).rect(0, .4, 1.1, 1.8, WOOD, .03).rect(0, .4, .84, 1.66, dark, .05); roofHip(S, bx, 2.4, zf, 3, 3.4, 1.4, roofC, .6); k.block(bx, zf, 3, 3.4, 0, 4); g.keep(bx, zf, 3); }
+  }
+  else if (form === 'wada') { Q.well(xf, zf, C); cart(Q, k, g, xf - sd * 4.5, zf + 3.5, .6); Q.treeSeat(xf - sd * 7.5, zf - 3, C, 2.2); s4 = g.at(X(-(Wd / 2 + 2)), zF + 15.5, xf, zf, 1.6); }
+  else { const tx = X(-(Wd / 2 + 9)), tz = zc1 - 3; W.box(tx, 0, tz - 2.6, 13, .8, .5, C); k.block(tx, tz - 2.6, 13, .6, 0, 1.4); Q.bench(tx - 3, tz, PI); Q.bench(tx + 3, tz, PI); s4 = g.at(tx + sd * .6, tz + 3.4, tx - sd * 4, -R * 3, 0); }
+  const out = (x, z) => (Math.abs(x) > Wd / 2 + 4 || z > zF + 31 || z < zc1 - dR - 4) && !(sd * x < -(Wd / 2 - 6) && sd * x > -(Wd / 2 + 21) && z > zF - 5 && z < zF + 24), view = (x, z) => !(z < zc1 + 8 && sd * x < -(Wd / 2 + 1) && sd * x > -(Wd / 2 + 18) - (zc1 - z) * .45), ok = high ? (x, z) => out(x, z) && view(x, z) : out;
+  g.trees(small ? 22 : 28, Wd / 2 + 8, R + 4, { ok }).scatter('bush', 12, Wd / 2 + 6, R - 3, { ok }).scatter(['flower', 'grass'], 12, 14, R - 4, { ok: out }).birds(6, { y: hR + 8, z: zm });
+  Q.done();
+  const T = PTEXT[hav && form === 'rajput' ? 'haveli' : bengal ? 'bengal' : form];
+  const more = T !== PTEXT.haveli ? '' : painted ? ' In parts of Rajasthan the walls of such houses were often covered with paintings; this model shows only bands of colour, because the map does not know what is painted on the real house.' : ' Its carved balconies and its doorway usually face the street, and the rooms open on the courts within.';
+  return {
+    R, ground: set.ground, label: hav ? 'haveli' : bengal ? 'rajbari' : form === 'wada' && g.named('wada', 'rajwada') ? 'wada' : undefined, people: Math.round(12 + 14 * sz),
+    ...g.stops([g.at(X(8.5), zF + 15, X(-1.5), zF, hW * .62), g.at(X(cw * .22), zc0 - 2.5, X(-cw * .1), zc1, bengal && small ? 3.2 : hR * .45), g.at(X(-(cw / 2 - 2.2)), zm + 2.5, X(cw * .18), zc1 + 2, 3.2), s4], g.at(0, zS, 0, zF, hW * (form === 'saracenic' ? .85 : .6))),
+    see: g.tell(['The front', [T[1], T[2] + more], [T[3], T[4]], [T[5], T[6]]])
+  };
+}
+
+// ---- gate: a city gate standing by itself. The road runs through a tall archway between two bastions, with stubs of the old wall to each side
+// and the market street of the town behind it ----
+function gate(k, p, g) {
+  const st = g.style, set = g.set, Q = sceneKit(k, g), { W, Rk } = Q, sz = g.size, small = sz < .3, lk = fortLook(g), C = lk.C, sd = g.chance(.5) ? 1 : -1, X = u => sd * u, R = 62;
+  const three = g.named('teen', 'tripolia', 'tripoliya') || g.named('tin') && g.named('darwaza', 'darwaja', 'darwaaza'), ow = three ? 3.3 : small ? 4 : 4.6 + sz * .8, oh = small ? 5.6 : 6.6 + 2 * sz, pitch = ow + 2.3, w = three ? pitch * 2 + ow + 4.4 : small ? 10.5 : 12.5 + 3 * sz, h = oh + (small ? 3.9 : 4.8 + sz), d = small ? 6 : 8;
+  const zG = 2, zb = zG - d, rb = small ? 2.7 : 3.2 + sz * .8, xb = w / 2 + rb * .45, hs = h * .62, Ls = small ? 9 : 13, road = mix(st.pave, '#77736c', .35), ns = small ? 3 : 4, zs = zb - 17, zE = zs - ns * 3.2 - 7;
+  gatehouse(Q, k, g, 0, zG, 0, { w, h, d, ow, oh, c: C, kind: lk.ak, n: three ? 3 : 1, pitch, doors: 1, mer: lk.mer, kiosks: lk.rich ? (small ? 1.8 : 2.3) : 0 });
+  for (const s of [-1, 1]) {
+    bastion(Q, k, g, s * xb, zG - 1.2, rb, 0, h - 1, C, { n: 8, mer: lk.mer, kiosk: lk.rich && !small ? rb * .8 : 0 });
+    // what is left of the town wall: a length of it that breaks off in steps, with fallen stone at its end
+    const x0 = s * (xb + rb - .4), x1 = s * (xb + rb + Ls), zw = zG - d / 2; curtain(Q, k, x0, zw, x1, zw, 0, hs, 2.4, C, { inside: [0, zG - 30], mer: lk.mer, slits: 1 });
+    for (let i = 0; i < 3; i++) W.box(x1 + s * (.8 + i * 1.5), 0, zw, 1.6, hs * (.7 - i * .22), 2.4 - i * .2, dk(C, .05)); k.block(x1 + s * 2.4, zw, 4.8, 2.6, 0, 3); g.keep(x1 + s * 3, zw, 5);
+    for (let i = 0; i < 3; i++) boulder(Rk, g.r, x1 + s * (5.4 + i * 1.3), .2, zw + (i - 1) * 1.6, .7, .45, .6, dk(C, .1));
+    shops(Q, k, g, s * 7.7, zs, -s * PI / 2, ns, 6.4, 7); Q.lamp(s * 4.4, zG + 9, 4); Q.lamp(s * (w / 2 + .8), zb - 2.6, 4);
+  }
+  // the road, the market street inside the gate and the open ground outside it
+  g.path([[0, R - 6], [0, zE + 6.6]], 6.4, road).path([[-27, zE + 3.4], [27, zE + 3.4]], 6.4, road).pave(0, zs, 15.4, ns * 6.4 + 4, road); shops(Q, k, g, 0, zE, 0, 3, 6.4, 7);
+  Q.stall(X(5.9), zb - 12, -sd, CLOTH[1], GOODS); Q.stall(X(-5.9), zb - 21, sd, CLOTH[3], GOODS); cart(Q, k, g, X(-5), zb - 8.5, .4);
+  Q.treeSeat(X(-12), zG + 14, C, 2.3); Q.bench(X(-8.4), zG + 14.5, sd * PI / 2); Q.board(X(8), zG + 25, -sd * .5); Q.stall(X(10.5), zG + 7.5, 0, CLOTH[0], GOODS); cart(Q, k, g, X(-9.5), zG + 6.5, 1.1);
+  const ok = (x, z) => Math.abs(x) > (z > zG + 4 ? 7 : 19);
+  g.trees(24, 15, R + 20, { ok }).scatter('bush', 10, 16, R - 3, { ok }).scatter('grass', 10, 12, R - 4, { ok }).birds(6, { y: h + 7, z: zG }); Q.done();
+  return {
+    R, ground: set.ground, label: three ? 'gateway of three arches' : undefined, people: Math.round(14 + 12 * sz),
+    ...g.stops([g.at(X(10), zG + 16, X(-1), zG, h * .5), g.at(X(.9), zG + 6.5, 0, zb, oh * .55), g.at(X(-1.2), zb - 13, X(1), zb - 45, 2.4), g.at(X(1.6), zb - 24, 0, zb, h * .55)], g.at(0, zG + 31, 0, zG, h * .5)),
+    see: g.tell(['The gate from outside', ['The archway', 'A city gate was usually built tall enough for an elephant with a howdah to pass, and its doors were often studded with iron spikes. The rooms over the arch usually housed the guard, and sometimes the drummers who marked the hours.'],
+      ['Inside the gate', 'A walled town usually had several gates, each often named for the place its road led to or for the trade carried on beside it. Markets tend to gather just inside a gate, where travellers and goods came into the town.'],
+      ['The town side', 'Most town walls were pulled down as towns grew, so a gate often stands alone today with only stubs of the wall to either side. Traffic often still passes through the old arch or round it.']])
+  };
+}
+
+// ---- a kos minar: a milestone of the old highway, a solid pillar beside the road ----
+function kosMinar(k, p, g) {
+  const st = g.style, set = g.set, Q = sceneKit(k, g), { W, S } = Q, sz = g.size, sd = g.chance(.5) ? 1 : -1, X = u => sd * u, R = 56, tz = -6, C = mix('#cfc1a2', st.plaster, .25), trim = dk(C, .1);
+  const H = 8.6 + 2 * sz, r0 = 1.9, rt = 6.5, zr = tz + rt + 2.6, zS = tz + 21 + 4 * sz, pc = mix(st.pave, set.ground, .2), rc = mix(set.ground, '#b09770', .7), tree = set.trees[0], y1 = .8 + H * .22, y2 = y1 + .3 + H * .6;
+  // a low platform, an eight-sided foot, a round shaft that tapers, a moulding and a rounded head: there is no room and no stair inside
+  W.box(0, 0, tz, 7, .4, 7, dk(C, .2)).box(0, .4, tz, 5.6, .4, 5.6, dk(C, .12)); k.floor(0, tz, 7, 7, .4).floor(0, tz, 5.6, 5.6, .8);
+  S.lathe(0, .8, tz, [[r0, 0], [r0, H * .22]], C, 8).lathe(0, y1, tz, [[r0 + .12, 0], [r0 + .12, .22], [r0 * .93, .3]], trim, 8, true).lathe(0, y1 + .3, tz, [[r0 * .93, 0], [r0 * .6, H * .6]], C, 16).lathe(0, y2, tz, [[r0 * .6 + .12, 0], [r0 * .6 + .12, .2]], trim, 16, true);
+  dome(S, 0, y2 + .2, tz, r0 * .6, C, { h: 1.1, fin: null }); k.block(0, tz, r0 * 1.8, r0 * 1.8, 0, H + 3);
+  // the old road passes the pillar, with shade trees along it; a well and a seat for travellers
+  g.disc(0, tz, rt, pc).path([[0, Math.min(R - 5, zS + 8)], [0, zr + 2.5]], 3, pc).path([[-R + 3, zr + 4], [-16, zr], [16, zr], [R - 3, zr - 4]], 5.2, rc);
+  if (tree) for (let x = -49.5; x <= 50; x += 11) for (const s of [-1, 1]) if (Math.abs(x) > (s > 0 ? 6 : 20)) g.plant(tree, x, zr + s * 5.8);
+  Q.well(X(-12.5), tz - 1, C, 1.1); Q.treeSeat(X(12.5), tz - 2, C, 2.2); Q.bench(X(9), tz + 3.5, -sd * PI / 2); Q.board(X(-4.2), zr + 6.5, sd * .5);
+  const ok = (x, z) => Math.abs(z - zr) > 4.5 && (Math.abs(x) > 5 || z < tz);
+  g.trees(20, rt + 12, R + 20, { ok }).scatter('bush', 10, rt + 6, R - 3, { ok }).scatter(['grass', 'flower'], 14, rt + 2, R - 4, { ok }).birds(6, { y: H + 6, z: tz }); Q.done();
+  return {
+    R, ground: set.ground, label: 'kos minar', people: 6,
+    ...g.stops([g.at(X(7), zr + 6, 0, tz, H * .45), g.at(X(4.4), tz + rt - .8, 0, tz, H * .5), g.at(X(-21), zr + .5, X(30), zr - 4, 2.4), g.at(X(2.5), tz - 16, 0, tz, H * .45)], g.at(0, zS, 0, tz, H * .45)),
+    see: g.tell(['The kos minar', ['The pillar', 'A kos minar is a milestone of the old imperial highways: a solid pillar of brick and lime plaster, with no room and no stair inside. It usually stands on a low platform and tapers to a rounded head.'],
+      ['The old road', 'Such pillars were usually set up one kos apart, an old measure usually reckoned at roughly three kilometres, so that travellers and messengers could tell how far they had come. Wells, shade trees and rest houses were often provided along the same roads.'],
+      ['From the fields', 'Many kos minars now stand alone in fields or between houses, because the modern road often runs on another line. Dozens of them survive across the northern plains.']])
+  };
+}
+
+// ---- tower:minar — a tall tapering tower that stands by itself in a garden ----
+function minar(k, p, g) {
+  if (g.named('kos')) return kosMinar(k, p, g);
+  const st = g.style, set = g.set, Q = sceneKit(k, g), { W, S, Au } = Q, sz = g.size, key = st.key, sd = g.chance(.5) ? 1 : -1, X = u => sd * u, R = 60, tz = -6;
+  const white = key === 'deccan' || (key === 'maru' && g.chance(.5)), C = white ? '#e8e0d0' : key === 'nagara' ? mix('#a8563f', st.stone, .3) : key === 'bengal' ? mix(st.stone, '#8a4d3a', .15) : st.stone, band = white ? '#b0563f' : lt(C, .4), trim = lt(C, .22), M = white ? S : W;
+  const H = 15 + 22 * sz, r0 = 2.1 + 1.7 * sz, n = sz > .62 ? 4 : sz > .4 ? 3 : 2, wts = [[.6, .4], [.44, .32, .24], [.36, .27, .21, .16]][n - 2], rt = r0 + 9, pc = mix(st.pave, set.ground, .2), zS = tz + 32 + 16 * sz, zp = tz - rt - 12;
+  // a square platform of two steps, and the shaft: each stage a little narrower, with bands of paler stone and a balcony on brackets round its top
+  W.box(0, 0, tz, (r0 + 3) * 2, .45, (r0 + 3) * 2, dk(C, .12)).box(0, .45, tz, (r0 + 2) * 2, .45, (r0 + 2) * 2, C); k.floor(0, tz, (r0 + 3) * 2, (r0 + 3) * 2, .45).floor(0, tz, (r0 + 2) * 2, (r0 + 2) * 2, .9);
+  let y = .9, r = r0;
+  for (let i = 0; i < n; i++) {
+    const hs = (H - 2) * wts[i], rb = r - r0 * .43 * wts[i], F = face(S, 0, tz + lerp(r, rb, .5) + .02, 0); M.lathe(0, y, tz, [[r, 0], [rb, hs]], C, 18);
+    for (const q of [.3, .62]) S.lathe(0, y + hs * q, tz, [[lerp(r, rb, q) + .03, 0], [lerp(r, rb, q + .035) + .03, hs * .035]], band, 18, true, false);
+    S.lathe(0, y + hs - .95, tz, [[rb, 0], [rb + .85, .7], [rb + .85, .92], [rb - .1, .92]], trim, 18, true); ringWall(S, 0, y + hs - .03, tz, rb + .72, .78, .1, trim, null, 18);
+    F.rect(0, y + hs * .45, .34, 1.1, DARK, .01); if (i) face(S, 0, tz + r + .05, 0).rect(0, y + .05, .7, 1.7, DARK, .01);
+    y += hs; r = rb - .28;
+  }
+  if (key === 'nagara' || key === 'maru') y = kiosk(S, 0, y, tz, r * 1.9, trim, trim, 8, { au: Au }); else { S.lathe(0, y, tz, [[r, 0], [r, .9]], C, 14); y = dome(S, 0, y + .9, tz, r * 1.02, white ? band : C, { h: 1.05, on: .08, au: Au }); }
+  face(S, 0, tz + r0 + .03, 0).rect(0, .9, 1.9, 3, trim, .03).panel(0, .9, 1.4, 2.7, 'p', DARK, .06).rect(0, .9, 1.1, 1.9, WOOD, .09).rect(0, .9, .05, 1.9, DARK, .1); k.block(0, tz, r0 * 1.75, r0 * 1.75, 0, y + 2);
+  // the garden: a paved round with four ways in, lawns between them, seats and lamps, and a pavilion at the far end
+  g.disc(0, tz, rt, pc).path([[0, Math.min(R - 5, zS + 9)], [0, tz + rt - .5]], 4, pc).path([[-(rt + 16), tz], [-rt + .5, tz]], 3, pc).path([[rt - .5, tz], [rt + 16, tz]], 3, pc).path([[0, tz - rt + .5], [0, zp + 4.2]], 3, pc);
+  if (set.flora !== 'none') for (const a of [-1, 1]) for (const b of [-1, 1]) g.lawn(a * (rt + 19) / 2, tz + b * (rt + 19) / 2, rt + 13, rt + 13, set.grass);
+  for (const a of [-1, 1]) { for (const b of [-1, 1]) Q.lamp(a * rt * .7, tz + b * rt * .7, 3.8); Q.bench(a * (rt - 1.2), tz + 4.5, -a * PI / 2); }
+  baradari(Q, k, g, 0, zp, 7.5, 7, 0, C, { kind: key === 'nagara' || key === 'maru' ? 'c' : 'p', nx: 3, nz: 2, h: 3.6, kiosks: key === 'nagara' || key === 'maru' });
+  Q.treeSeat(X(rt + 7), tz + rt + 5, C, 2.2); Q.board(X(-4.6), tz + rt + 7, sd * .5);
+  g.trees(30, rt + 10, R + 20, { ok: (x, z) => Math.abs(x) > 5 || z < tz }).scatter('bush', 10, rt + 8, R - 3).scatter(['flower', 'grass'], 14, rt + 3, R - 4).birds(7, { y: H * .8, z: tz }); Q.done();
+  return {
+    R, ground: set.ground, label: 'minar',
+    ...g.stops([g.at(X(11), tz + rt + 9, 0, tz, H * .42), g.at(X(1.3), tz + r0 + 6.8, 0, tz, 3.4), g.at(X(-(rt + 6)), tz + 3, 0, tz, Math.min(H * .5, 11)), g.at(X(1.2), zp + 6, 0, tz, Math.min(H * .36, 11))], g.at(0, zS, 0, tz, H * .42)),
+    see: g.tell(['The minar', ['The door and the stair', 'Inside such a tower a narrow winding stair usually climbs to the balconies. The stair is often closed to visitors today, to protect both the tower and the people.'],
+      ['The shaft', 'A minar that stands by itself was usually raised as a mark to be seen from far: of a victory, of a road or a boundary, or of the power of a ruler. Most taper towards the top, and the storeys are usually marked by balconies carried on brackets.'],
+      ['From the pavilion', 'Bands of stone or brick of another colour, fluting and carved rings are the usual ways of adorning a minar. The model shows them plain, because the map does not know the patterns or the inscriptions of the real tower.']])
+  };
+}
+
+// ---- a tower of silence, seen only from outside its enclosure ----
+function dakhma(k, p, g) {
+  const st = g.style, set = g.set, Q = sceneKit(k, g), { W, S } = Q, sd = g.chance(.5) ? 1 : -1, X = u => sd * u, R = 60, tz = -8, r = 10.5, h = 5.6, C = g.chance(.5) ? '#e4ddcd' : st.stone, a = r + 5.5, wc = dk(C, .1), pc = mix(st.pave, set.ground, .25), roofC = g.snow ? mix(st.roof, SNOW, .8) : st.roof;
+  W.lathe(0, 0, tz, [[r + .35, 0], [r, h]], C, 28, false, false).lathe(0, 0, tz, [[r + .7, 0], [r + .7, .5], [r + .3, .6]], dk(C, .12), 28, true, false).disc(0, h - .3, tz, r - .5, dk(C, .18), 28); ringWall(W, 0, h - .3, tz, r - .3, 1, .6, C, null, 28);
+  face(S, 0, tz + r + .2, 0).rect(0, 1.5, 1.5, 2.1, '#8d8676', .03).rect(0, 1.5, 1.1, 1.9, IRON, .06); for (let i = 0; i < 5; i++) W.box(0, 0, tz + r + .5 + (4 - i) * .42 + .21, 2, .3 * (i + 1), .42, C);
+  // a low wall round the square grounds keeps everyone at a distance: its gate is shut, and nobody stands inside
+  W.box(0, 0, tz - a, 2 * a + .45, 1.15, .45, wc); for (const q of [-1, 1]) { W.box(q * a, 0, tz, .45, 1.15, 2 * a, wc).box(q * (a + 2) / 2, 0, tz + a, a - 2, 1.15, .45, wc).box(q * 1.7, 0, tz + a, .6, 2.1, .6, C); for (const v of [.25, 1.6]) S.box(q * .72, v, tz + a, 1.36, .07, .06, IRON); for (let i = 0; i < 6; i++) S.box(q * (.12 + i * .24), .1, tz + a, .045, 1.75, .045, IRON); }
+  k.block(0, tz, 2 * a + .6, 2 * a + .6, 0, h + 3);
+  if (set.flora !== 'none') g.lawn(0, tz, 2 * a, 2 * a, set.grass); g.pave(0, tz + a + 2.2, 2 * a + 8.8, 4, pc).pave(0, tz - a - 2.2, 2 * a + 8.8, 4, pc).path([[0, R - 6], [0, tz + a + 4]], 3.6, pc); for (const q of [-1, 1]) g.pave(q * (a + 2.2), tz, 4, 2 * a + .4, pc);
+  const xs = X(a + 12), zs = tz + 11; baradari(Q, k, g, xs, zs, 7, 5.5, 0, C, { kind: 'r', nx: 2, nz: 1, h: 3.4, roof: 'hip', rc: roofC }); g.path([[X(a + 4), zs], [xs - sd * 4.2, zs]], 2.6, pc);
+  Q.bench(X(-(a + 5.4)), tz + 9, sd * PI / 2); Q.bench(X(4.6), tz + a + 9, -sd * PI / 2); Q.board(X(-4.4), tz + a + 10, sd * .5);
+  // trees stand round the grounds
+  const P4 = [[0, tz + a + 24], [X(7), tz + a + 11], [X(1.5), tz + a + 5], [X(a + 5.4), zs + 4.5], [X(-(a + 9)), tz - a + 2], [xs, zs]];
+  if (set.trees[0]) for (let i = 0; i < 20; i++) { const u = (i % 5 - 2) * (a + 9) / 2.4, d = a + 8.5 + (i % 3) * 2.5, q = Math.floor(i / 5), x = q === 0 ? u : q === 1 ? d : q === 2 ? -u : -d, z = tz + (q === 0 ? -d : q === 1 ? u : q === 2 ? d : -u); if (!(Math.abs(x) < 5 && z > tz) && P4.every(e => Math.hypot(x - e[0], z - e[1]) > 7.5)) g.plant(set.trees[i % set.trees.length], x, z); }
+  g.trees(60, a + 9, R + 22).scatter('bush', 14, a + 8, R - 3).scatter(['grass', 'flower'], 10, a + 7, R - 4); Q.done();
+  return {
+    R, ground: set.ground, label: 'tower of silence', people: 4,
+    ...g.stops([g.at(...P4[1], 0, tz, h * .6), g.at(...P4[2], 0, tz, 2.6), g.at(...P4[3], xs, zs, 2), g.at(...P4[4], 0, tz, h * .6)], g.at(...P4[0], 0, tz, h * .6)),
+    see: g.tell(['The grounds', ['The tower', 'A tower of silence, or dakhma, is a round, roofless tower of the Parsi community, who follow the Zoroastrian faith. By tradition the dead are laid on its top in the open air, instead of being buried or burned.'],
+      ['The shelter', 'Such towers usually stand in quiet, wooded grounds away from houses. Only the bearers go into a dakhma: everyone else stays outside, and the model too shows the tower only from outside its wall.'],
+      ['The far side', 'Many towers of silence are still in use and their grounds are usually closed to visitors. An old tower that is no longer used is often left standing as it is.']])
+  };
+}
+
+// ---- tower: a look-out tower with a door at its foot and a gallery round its top, and the house of its keeper ----
+function tower(k, p, g) {
+  if (g.named('silence')) return dakhma(k, p, g);
+  const st = g.style, set = g.set, Q = sceneKit(k, g), { W, S } = Q, sz = g.size, lk = fortLook(g), C = lk.C, sd = g.chance(.5) ? 1 : -1, X = u => sd * u, R = 58, sea = !!set.coast, wz = -17, tz = sea ? wz + 14 : -5, roofC = g.snow ? mix(st.roof, SNOW, .8) : st.roof;
+  const H = 11 + 9 * sz, s = 4.4 + 1.4 * sz, pc = mix(st.pave, set.ground, .25), xh = X(-(s / 2 + 9.5)), zh = tz + 3, wood = set.wet || set.flora === 'lush' || set.flora === 'conifer' ? 2 : 1;
+  if (sea) g.sea(wz);
+  W.box(0, 0, tz, s + 5, .4, s + 5, dk(C, .12)).box(0, .4, tz, s + 3, .4, s + 3, C); k.floor(0, tz, s + 5, s + 5, .4).floor(0, tz, s + 3, s + 3, .8);
+  watchtower(Q, k, g, 0, tz, .8, H, s, C, { roof: lk.pit || g.chance(.5) ? roofC : 0, mer: lk.mer, door: 0 });
+  mahal(Q, k, g, xh, zh, 6.5, 5, 3.3, 0, mix(st.plaster, C, .3), { M: S, kind: 'f', jh: 'none', door: 'mid', roof: lk.pit ? roofC : 0, storeys: 1, bays: 3, trim: WOOD });
+  g.disc(0, tz, s / 2 + 7.5, pc).path([[0, R - 7], [0, tz + s / 2 + 7]], 3.6, pc).path([[X(-(s / 2 + 7)), tz + 6.4], [xh, zh + 4.6]], 2.4, pc);
+  Q.treeSeat(X(s / 2 + 12), tz + 11, C, 2.2); Q.bench(X(s / 2 + 5.5), tz + 3, -sd * PI / 2); Q.bench(X(-(s / 2 + 5.2)), tz - 3.5, sd * PI / 2); Q.board(X(-4.4), tz + s / 2 + 12, sd * .5); Q.lamp(X(3.2), tz + s / 2 + 8.5, 3.8); Q.well(xh - sd * 1.5, zh - 7.5, C, 1.1);
+  if (set.relief > 60) g.rocks(7, 16, 44); if (sea) for (let i = 0; i < 5; i++) boulder(Q.Rk, g.r, X(-9 + i * 5.5 + g.rg(-1, 1)), .1, wz + 1.2 + g.rg(0, 2.4), g.rg(.7, 1.5), g.rg(.4, .8), g.rg(.6, 1.2), set.rock);
+  const ok = (x, z) => (!sea || z > wz + 5) && !(z < tz - 4 && Math.abs(x - X(4)) < 9 + (tz - 4 - z) * (sea ? .45 : 0) && z > tz - s / 2 - 22);
+  g.trees(22 * wood, 15, R + 4, { ok }).scatter('bush', 12, 14, R - 3, { ok }).scatter('grass', 10, 12, R - 4, { ok }).birds(7, { y: H + 6, z: tz });
+  Q.done();
+  return {
+    R, ground: set.ground, label: g.named('watch', 'watchtower', 'view', 'observation', 'signal', 'semaphore', 'flagstaff', 'lookout') ? 'look-out tower' : undefined,
+    ...g.stops([g.at(X(9), tz + 17, 0, tz, H * .5), g.at(X(1), tz + s / 2 + 6.4, 0, tz, 3), g.at(X(-(s / 2 + 4)), tz + 11, xh, zh, 2), sea ? g.at(X(3.5), tz - s / 2 - 6.5, X(6), -R * 3, 0) : g.at(X(7), tz - s / 2 - 15, 0, tz, H * .45)], g.at(0, tz + 29 + 6 * sz, 0, tz, H * .5)),
+    see: g.tell(['The tower', ['The door and the stair', 'A tower that stands by itself is usually little more than a stair inside a shell of masonry: a door at the foot, slits for light and a gallery at the top. Such towers were built to watch a coast, a border or a forest, to pass signals, as fixed points for surveyors, or simply as landmarks and memorials.'],
+      ["The keeper's house", 'A watchman or caretaker often lives beside such a tower. Most old towers are closed today and are admired from the ground. The boards of this model are blank, because the map does not know what is written at the real place.'],
+      sea ? ['Towards the sea', 'From the gallery of a tower on the coast a watcher could usually see ships long before they reached the shore. ' + VIEW] : ['From the far side', 'A tall tower is usually meant to be seen as much as to see from: the higher it stands, the farther it shows. Most such towers can be picked out from far around.']])
+  };
+}
+
+export const ARCH = { fort, palace, gate, tower, 'tower:clock': clockTower, 'tower:minar': minar };

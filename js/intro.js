@@ -24,7 +24,7 @@ export const sheet = (() => {
   function set(s) { if (s === 'low') s = card() ? 'half' : 'peek'; if (s === 'up') s = st === 'peek' ? 'half' : st; if (!ORDER.includes(s)) return; dir = s === 'tall' ? -1 : s === 'peek' ? 1 : dir; const was = st; st = s; apply(); if (was !== s) emit(); }
   const step = d => set(ORDER[clamp(ORDER.indexOf(st) + d, 0, 2)]);
   // the handle and the header follow the finger; so does the whole sheet while it is at peek, where nothing scrolls
-  P.addEventListener('pointerdown', e => { if (!phone() || e.button || !(st === 'peek' || e.target.closest('#grip, header'))) return; drag = { id: e.pointerId, y: e.clientY, h: P.getBoundingClientRect().height, ly: e.clientY, lt: performance.now(), v: 0, moved: false }; });
+  P.addEventListener('pointerdown', e => { if (drag?.moved || !phone() || e.button || !(st === 'peek' || e.target.closest('#grip, header'))) return; drag = { id: e.pointerId, y: e.clientY, h: P.getBoundingClientRect().height, ly: e.clientY, lt: performance.now(), v: 0, moved: false }; });
   addEventListener('pointermove', e => { const d = drag; if (!d || e.pointerId !== d.id) return; const dy = e.clientY - d.y, now = performance.now(); if (!d.moved) { if (Math.abs(dy) < 7) return; d.moved = true; P.classList.add('drag'); try { P.setPointerCapture(d.id); } catch { } }
     if (now > d.lt) { d.v = (e.clientY - d.ly) / (now - d.lt); d.ly = e.clientY; d.lt = now; } live = clamp(d.h - dy, H('peek') - 24, H('tall')); P.style.height = live + 'px'; root.style.setProperty('--sheet', live + 'px'); emit(); });
   const end = e => { const d = drag; if (!d || e.pointerId !== d.id) return; drag = null; if (!d.moved) return; P.classList.remove('drag'); swallow = true; setTimeout(() => { swallow = false; }, 120);
@@ -58,6 +58,7 @@ export const sheet = (() => {
     addEventListener('pointerdown', e => { if (L.classList.contains('open') && !e.target.closest?.('#legend, #legbtn')) { shut(); if (e.target.closest?.('#stage')) e.stopPropagation(); } }, true);
     addEventListener('keydown', e => { if (e.key === 'Escape' && L.classList.contains('open')) { e.stopPropagation(); shut(); B.focus(); } }, true);
     $('how')?.addEventListener('click', shut);
+    addEventListener('resize', () => { if (L.classList.contains('open') && !B.getClientRects().length) shut(); });   // the button is gone (the layout turned wide): nothing is open any more
   }
 }
 
@@ -85,7 +86,7 @@ export function opening(map, o = {}) {
     const show = p => { if (map.hov !== p || !map.on || document.hidden) return; nm.textContent = p.p.n; stt.textContent = p.p.st; lv.textContent = p.txt || ''; dot.style.background = '#' + p.tcol.getHexString(); PV.hidden = false;
       const w = PV.offsetWidth, hh = PV.offsetHeight, m = 8, top = p.sy - (p.r || 16) * 1.35 - hh - 8, x = clamp(p.sx - w / 2, (map.pad[0] || 0) + m, innerWidth - w - m), y = top < (map.pad[2] || 0) + m ? Math.min(innerHeight - hh - m, p.gy + (p.lh || 20) + 16) : top; PV.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; PV.classList.add('on'); };
     map.fx.hover = p => { const was = !PV.hidden; hide(); if (!p) return; im.style.display = ''; im.src = `assets/thumbs/s/${p.p.id}.jpg`; pt = setTimeout(() => show(p), was ? 90 : 320); };
-    addEventListener('blur', hide); document.addEventListener('visibilitychange', hide);
+    addEventListener('blur', hide); document.addEventListener('visibilitychange', hide); addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
   }
   // -- the state under the pointer, or under a tap on empty land --
   const SN = $('stname');

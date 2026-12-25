@@ -2,8 +2,8 @@
 // js/app.js owns the place, the engine (js/walk.js) and the sound. It calls init() once, entered() and left() around a visit,
 // stop() and touched() from the engine's callbacks, and tick() once a frame, just before the engine draws.
 // Everything timed here follows the clock, never the number of frames drawn, so a slow device gets the same tour.
-// For tests: window.TOUR = { wait, dwell, leg, hint } in seconds (countdown, time at a stop, time on the way, time a hint stays),
-// read once when this file loads.
+// For tests: window.TOUR = { wait, dwell, leg, hint } in seconds (countdown, time at a stop, time on the way, time a hint stays).
+// The object is picked up when this file loads; each value is read at the moment it is needed.
 import { $, h, put, store, reduced } from './dom.js';
 
 // ---- finding a way on foot ----
@@ -59,7 +59,7 @@ export class Way {
 }
 
 // ---- the screen ----
-const O = (typeof window !== 'undefined' && window.TOUR) || {}, WAIT = O.wait ?? 3, AUTO = 3;   // AUTO: how many times a visitor is shown the automatic start
+const O = (typeof window !== 'undefined' && window.TOUR) || {}, AUTO = 3;   // AUTO: how many times a visitor is shown the automatic start
 const PAUSE = 'M8.5 5.5v13M15.5 5.5v13', PLAY = 'M8 5.5v13l10.5-6.5z';
 const now = () => performance.now(), coarse = () => matchMedia('(pointer:coarse)').matches;
 const wrap = a => { a = (a + Math.PI) % (2 * Math.PI); return (a < 0 ? a + 2 * Math.PI : a) - Math.PI; }, sstep = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
@@ -146,11 +146,13 @@ function caption(b, t) { api.say(b, t); fit(); }
 // A long caption (the description of a local sight) folds to a few lines, with "More" to read it all.
 function fit() { const E = $('wtext'), s = E.lastElementChild; E.classList.remove('open', 'long'); if (s && (s.scrollHeight > s.clientHeight + 2 || E.scrollHeight > E.clientHeight + 2)) E.classList.add('long'); $('wmoreb').firstChild.textContent = 'More'; $('wmoreb').setAttribute('aria-expanded', 'false'); }
 function paint() {
-  const W = walk(), on = touring(), held = mode === 'paused'; $('wbot').dataset.mode = mode; $('wtour').textContent = on ? 'Stop the tour' : 'Guided tour';
+  const W = walk(), on = touring(), held = mode === 'paused', A = document.activeElement, had = !!A && $('wbot').contains(A); $('wbot').dataset.mode = mode; $('wtour').textContent = on ? 'Stop the tour' : 'Guided tour';
   [...$('wstops').children].forEach((b, j) => b.setAttribute('aria-pressed', String(W?.stop === j)));
   const n = nextOf(W); $('wnextt').textContent = P?.see?.[n] ? `Next: ${P.see[n][0]}` : 'Next stop';
-  if (!on) return; $('wprog').textContent = `${held ? 'Guided tour paused' : 'Guided tour'}, stop ${ti + 1} of ${P.see.length}`;
-  $('wpauset').textContent = held ? (innerWidth >= 520 ? 'Resume guided tour' : 'Resume') : 'Pause'; $('wpause').setAttribute('aria-label', held ? 'Resume the guided tour' : 'Pause the guided tour'); $('wpausei').setAttribute('d', held ? PLAY : PAUSE); $('wpause').classList.toggle('go', held); $('wprev').disabled = ti === 0; bars();
+  if (on) { $('wprog').textContent = `${held ? 'Guided tour paused' : 'Guided tour'}, stop ${ti + 1} of ${P.see.length}`;
+    $('wpauset').textContent = held ? (innerWidth >= 520 ? 'Resume guided tour' : 'Resume') : 'Pause'; $('wpause').setAttribute('aria-label', held ? 'Resume the guided tour' : 'Pause the guided tour'); $('wpausei').setAttribute('d', held ? PLAY : PAUSE); $('wpause').classList.toggle('go', held); $('wprev').disabled = ti === 0; bars(); }
+  // a control that held the keyboard focus and is no longer there to use hands it to the main control of the bar as it is now
+  if (had && (A.disabled || !A.getClientRects().length)) (mode === 'end' ? $('wfree') : on ? $('wpause') : $('wnext')).focus({ preventScroll: true });
 }
 function bars() { const S = $('wseg').children; for (let j = 0; j < S.length; j++) S[j].firstChild.style.transform = `scaleX(${j < ti ? 1 : j > ti ? 0 : frac.toFixed(3)})`; }
 const hush = () => { $('whint').classList.remove('on'); hintEnd = 0; };
@@ -232,7 +234,7 @@ export function touched() { uncount(); if (leg && !leg.nudge) { leg = null; gen+
 export function tick(t = now()) {
   const W = walk(); if (!W?.on || !P) { last = t; return; } const dt = Math.min(1, Math.max(0, (t - last) / 1000)); last = t;
   if (cd) { if (!cd.t0) { if (!$('fade').classList.contains('on') && ++cd.n > 1) cd.t0 = t + 280; }   // the clock starts when the scene is really on screen
-    else { const s = Math.min(Math.ceil(WAIT), Math.ceil(WAIT - (t - cd.t0) / 1000)); if (s <= 0) start(true); else if (s !== cd.s) counting(cd.s = s); } }
+    else { const w = O.wait ?? 3, s = Math.min(Math.ceil(w), Math.ceil(w - (t - cd.t0) / 1000)); if (s <= 0) start(true); else if (s !== cd.s) counting(cd.s = s); } }   // three seconds, counted down in the chip
   if (leg?.path) follow(W, t, dt);
   else if (mode === 'tour' && dwell) { frac = Math.min(1, (t - dwell.t0) / dwell.ms); if (frac >= 1 && !(api.busy() && t - dwell.t0 < 45000)) advance(1); }   // sound on: it also waits for the words to be spoken
   if (mode === 'tour') { W.tour = true; W.tt = 0; W.ti = ti; bars(); }   // while its tour flag is up the engine turns the view slowly; its own nine-second timer is held at zero, because the clock here decides when to move on

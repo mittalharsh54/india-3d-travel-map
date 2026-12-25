@@ -40,7 +40,7 @@ function shrine(k, p, g) {
   g.trees(26, 30, R + 30).scatter('bush', 10, 27, R - 4).birds(4);
   return {
     R, ground: set.ground, ...g.stops([g.at(0, 31, 0, 18, 3), g.at(0, 11, 0, hz, 3.4), [0, hz - 1.6, 0, y + 1.5, 18], g.at(sd * 12, 4.4, 0, hz, 4)], g.at(0, R - 18, 0, 18, 3)),
-    see: g.tell(['The gateway', ['The courtyard', 'A walled court and a plain hall stand in for this place of worship. ' + (g.why === 'mixed' ? 'Its name and description do not point to one faith alone, so this model shows none.' : g.arch !== 'shrine' || g.why === 'name' ? 'This map has no model of its own for this kind of place of worship, so nothing here carries the signs of any one faith.' : 'The data does not say which faith it belongs to, so nothing here carries the signs of any one.')],
+    see: g.tell(['The gateway', ['The courtyard', 'A walled court and a plain hall stand in for this place of worship. ' + (g.why === 'mixed' ? 'Its name and description do not point to one faith alone, so this model shows none.' : g.arch !== 'shrine' || g.why === 'name' || g.why === 'text' ? 'This map has no model of its own for this kind of place of worship, so nothing here carries the signs of any one faith.' : 'This map cannot tell from the data which faith it belongs to, so nothing here carries the signs of any one.')],
       ['The hall', 'The hall is left bare on purpose. At the real place you would find what its own community has put there.'],
       ['The tank', 'At a real place of worship, dress modestly, follow what the people there do and ask before you take photographs.']])
   };

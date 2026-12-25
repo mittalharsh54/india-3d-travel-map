@@ -58,6 +58,7 @@ body.night #stage::after{background:radial-gradient(ellipse 100% 62% at 50% 44%,
 #panel:not(.up),#panel:not(.up) *{touch-action:none}
 #panel:not(.up) #explore,#panel:not(.up) #plan{overflow:hidden}
 #grip{height:44px;align-content:center;gap:6px;cursor:grab;touch-action:none}
+#grip:focus-visible{outline-offset:-5px}   /* the handle spans the sheet, which clips: the ring is drawn inside it */
 #grip i{width:40px;height:5px;background:var(--mut);opacity:.5}
 #grip span{font:400 17px/1.1 var(--disp);color:var(--ink)}
 #panel header,#panel header *{touch-action:none}
@@ -66,6 +67,7 @@ body.night #stage::after{background:radial-gradient(ellipse 100% 62% at 50% 44%,
 #finder{display:flex;flex-direction:column}#finder>.srow{order:-1}
 /* the time bar stays at the top, a little slimmer; the legend folds into a button under it */
 #timebar{padding:4px 6px}
+#hour{height:44px;margin:-16px 0 -4px}#timelabel{position:relative;pointer-events:none}   /* a full-size touch target inside the same bar */
 #legbtn{display:grid;place-items:center;position:fixed;left:10px;top:70px;width:44px;height:44px;border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:var(--sh)}
 #legbtn[aria-expanded=true]{background:var(--ink);color:var(--panel)}
 #legend{display:none}
@@ -80,3 +82,11 @@ body[data-sheet=tall] #maphint{visibility:hidden}
 }
 /* at 360 px the words in the search field were cut off at the end */
 @media(max-width:380px){#lucky{padding:0 10px;gap:6px}#q{padding:0 9px}}
+@media(max-width:380px){#timelabel{font-size:13px}}
+/* a phone held sideways, or a low window: the legend box is hidden, so its button is shown here too (it is the only way to the colour key and to "What is real and what is estimated") */
+@media(max-height:520px) and (min-width:761px){
+#legbtn{display:grid;place-items:center;position:fixed;right:14px;top:14px;width:44px;height:44px;border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:var(--sh)}
+#legbtn[aria-expanded=true]{background:var(--ink);color:var(--panel)}
+#legend.open{display:block;right:68px;top:14px;z-index:4;max-width:calc(100vw - 440px)}
+#legend.open #how{min-height:44px}
+}

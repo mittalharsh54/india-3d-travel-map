@@ -93,7 +93,7 @@ def main():
         for i in range(x0, x1 + 1):
             for j in range(y0, y1 + 1):
                 m[(j - y0) * 256:(j - y0 + 1) * 256, (i - x0) * 256:(i - x0 + 1) * 256] = tile(i, j)
-        h = map_coordinates(gaussian_filter(m, 1.5), [(y - y0) * 256 - .5, (x - x0) * 256 - .5], order=1)
+        h = map_coordinates(gaussian_filter(m, 1.5), [(y - y0) * 256 - .5, (x - x0) * 256 - .5], order=1, mode='nearest')   # 'nearest': a sample half a pixel outside the mosaic takes the edge value, not 0 m
         h = np.maximum(h, -5)
         lo = int(math.floor(float(h.min())))
         span = max(1, int(math.ceil(float(h.max()) - lo)))
@@ -103,11 +103,12 @@ def main():
     for old in os.listdir(out):
         if old.endswith('.bin') or old.endswith('.png'):
             os.remove(f'{out}/{old}')
+    key = hashlib.sha256(json.dumps(P, separators=(',', ':')).encode()).hexdigest()[:16]
     for k in range(0, len(P), CHUNK):
         part = packed[k:k + CHUNK]          # not "rows": that is the function above, and a local of that name hides it in all of main()
-        Image.frombytes('L', (size, len(part)), b''.join(part)).save(f'{out}/{k // CHUNK}.png', optimize=True)
-    key = hashlib.sha256(json.dumps(P, separators=(',', ':')).encode()).hexdigest()[:16]
-    json.dump({'count': len(P), 'chunk': CHUNK, 'grid': G, 'half': R, 'bytes': size, 'ext': 'png', 'coords': key,
+        # the file name carries the checksum of the list, so a browser can never pair the files of an older bake with a newer list
+        Image.frombytes('L', (size, len(part)), b''.join(part)).save(f'{out}/{k // CHUNK}.{key}.png', optimize=True)
+    json.dump({'count': len(P), 'chunk': CHUNK, 'grid': G, 'half': R, 'bytes': size, 'ext': 'png', 'coords': key, 'keyed': 1,
                'source': 'Terrain Tiles on AWS (terrarium, zoom 10), 600 m between samples'}, open(f'{out}/index.json', 'w'), separators=(',', ':'))
     spans = sorted(int.from_bytes(p[2:4], 'little') for p in packed)
     print('chunks', math.ceil(len(P) / CHUNK), 'bytes', sum(map(len, packed)), 'span of heights: median', spans[len(spans) // 2], 'm, largest', spans[-1], 'm', flush=True)

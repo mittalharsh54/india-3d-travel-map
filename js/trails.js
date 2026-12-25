@@ -39,7 +39,7 @@ const LIST = [
   ['south', 'The south: temples, hills and backwaters', 'mysore hampi meenakshi thanjavur munnar alleppey fortkochi rameswaram'],
   ['northeast', 'The north-east', 'kaziranga majuli kamakhya tawang rootbridge nohkalikai kohima loktak'],
   ['water', 'Waterfalls and lakes', 'dudhsagar jog chitrakote nohkalikai pangong chilika loktak nainital'],
-  ['children', 'Good with children', children, n => `${n === 8 ? 'Eight' : n} of the places this map rates best for children. Its own judgement, not official advice.`],
+  ['children', 'Good with children', children, () => 'This map’s own judgement of what suits children, not official advice.'],
 ];
 // a stop that js/places.js does not have is left out, and so is a tour with fewer than two stops
 export const TOURS = LIST.map(([id, n, s, note]) => { let ids = []; try { ids = [...new Set(typeof s === 'function' ? s() : s.split(' '))].filter(d => BY[d]); } catch (e) { console.warn('A themed tour could not be worked out', e); } return { id, n, ids, note: (note && note(ids.length)) || '' }; }).filter(t => t.ids.length > 1);
@@ -94,7 +94,7 @@ function tick() {
 function addAll() {
   if (!T) return; const S = api.trip.stops, add = T.ids.filter(d => !S.includes(d)), n = T.ids.length, k = add.length, rest = n - k;
   if (k) { S.push(...add); api.save(); }
-  api.toast(!k ? `All ${n} places are already in your trip` : !rest ? `${k} places added to your trip` : `${k} place${k > 1 ? 's' : ''} added to your trip. The other ${rest > 1 ? `${rest} were` : 'one was'} already in it.`);
+  api.toast(!k ? `All ${n} places are already in your trip` : !rest ? `${k} places added to your trip` : `${k} place${k > 1 ? 's' : ''} added to your trip. ${rest} ${rest > 1 ? 'were' : 'was'} already in it.`);
   if (k && !away && add.includes(T.ids[i]) && $('addtrip')) draw(T.ids[i], { still: true, quiet: true, keep: true });   // the card of this stop is drawn again, so that its own button says "In your trip"
   paint();
 }
@@ -106,7 +106,7 @@ function start(t) {
 // how: 'bar' (its Close button or Escape: the place card stays open) or 'card' (the card was closed, so the list is back)
 function end(how) {
   if (!T) return; const t = T, a = document.activeElement; play(false); T = null; away = false; paint(); say(`${t.n}: tour closed`);
-  if (how !== 'card') $('card')?.focus({ preventScroll: true }); else if (!a || a === document.body || a.closest('[hidden]')) document.querySelector(`.trcard[data-tour="${t.id}"]`)?.focus({ preventScroll: true });
+  if (how !== 'card') $('card')?.focus({ preventScroll: true }); else if (!a || a === document.body || a.closest('[hidden]')) document.querySelector(`.trcard[data-tour="${t.id}"]`)?.focus();   // back in the list, at the tour that was running: the row scrolls to it
 }
 // a place card was drawn (X.card in js/app.js)
 function card(p) {
@@ -121,8 +121,12 @@ export function mount(a) {
   const F = $('finder'), C = $('card'); if (bar || !a?.open || !a.trip || !F || !C || !TOURS.length) return; api = a;
   const row = h('ul', { id: 'trailrow' }, TOURS.map(t => h('li', null, h('button', { type: 'button', class: 'trcard', 'data-tour': t.id, title: t.note || null, on: { click: () => start(t) } },
     h('img', { alt: '', width: 64, height: 48, loading: 'lazy', decoding: 'async', src: `assets/thumbs/s/${t.ids[0]}.jpg`, on: { error: e => { e.target.style.visibility = 'hidden'; } } }), h('b', null, t.n), h('span', null, `${t.ids.length} places`)))));
-  const sec = h('section', { id: 'trails', 'aria-labelledby': 'trailsh' }, h('h2', { id: 'trailsh' }, 'Themed tours'), row, h('p', { id: 'trailnote' }, 'Our pick of places to start with, not a ranking.'));
+  // A finger swipes the row and the keyboard walks through its cards. A mouse gets two small round buttons beside the heading (css/trails.css shows them to a mouse only).
+  const nav = (d, t) => h('button', { type: 'button', class: 'trnav', 'data-to': d, tabindex: -1, 'aria-label': t, title: t, on: { click: () => row.scrollBy({ left: d * 250, behavior: reduced() ? 'auto' : 'smooth' }) } }, icon(d < 0 ? ICON.left : ICON.right));
+  const back = nav(-1, 'Earlier tours'), on = nav(1, 'More tours'), ends = () => { back.disabled = row.scrollLeft < 4; on.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 4; };
+  const sec = h('section', { id: 'trails', 'aria-labelledby': 'trailsh' }, h('div', { id: 'trailtop' }, h('h2', { id: 'trailsh' }, 'Themed tours'), h('span', { id: 'trailnav' }, back, on)), row, h('p', { id: 'trailnote' }, 'Our pick of places to start with, not a ranking.'));
   const at = F.querySelector('.srow'); at ? at.after(sec) : F.prepend(sec);   // right under the search field and "Surprise me"
+  row.addEventListener('scroll', ends, { passive: true }); ends(); if (typeof ResizeObserver === 'function') new ResizeObserver(ends).observe(row); else addEventListener('resize', ends);   // also when the list comes back after a card
   bar = h('div', { id: 'trailbar', role: 'group', 'aria-label': 'Themed tour', tabindex: -1, hidden: true },
     h('i', { id: 'trprog', 'aria-hidden': 'true' }, h('u')),
     h('p', { id: 'trhead' }, h('span', { id: 'trtitle' }), ' ', h('b', { id: 'trcount' }), ' ', h('span', { id: 'trname' })),
