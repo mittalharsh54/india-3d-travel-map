@@ -93,8 +93,12 @@ select{padding-right:4px;text-overflow:ellipsis}input::placeholder{color:var(--m
 /* local sights */
 #cardname:focus{outline:0}
 #lmarks{position:fixed;inset:0;overflow:hidden;pointer-events:none}
-.lm{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;pointer-events:auto;display:grid;place-items:center;border-radius:50%}.lm i{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--acc);box-shadow:0 1px 3px #0007;transition:transform .15s}.lm:hover i,.lm:focus-visible i{transform:scale(1.35)}.lm.cur i{background:var(--acc);border-color:#fff;width:17px;height:17px}.lm.many i{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--acc),0 1px 4px 4px #0005}
-.lm span{position:absolute;left:50%;top:25px;translate:-50%;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:600;color:#0b2a33;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff,0 0 9px #ffffffb0;display:none;pointer-events:none}.lm.named span,.lm:hover span,.lm:focus-visible span{display:block}.lm:hover,.lm:focus-visible{z-index:2}body.night .lm span{color:#fff;text-shadow:0 0 3px #0b2a33,0 0 4px #0b2a33,0 0 8px #0b2a33}
+.lm{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;pointer-events:auto;display:grid;place-items:center;border-radius:50%}.lm i{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--acc);box-shadow:0 1px 3px #0007;transition:transform .15s}.lm.hot i,.lm:focus-visible i{transform:scale(1.35)}.lm.cur i{background:var(--acc);border-color:#fff;width:17px;height:17px}.lm.many i{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--acc),0 1px 4px 4px #0005}
+.lm span{position:absolute;left:50%;top:25px;translate:-50%;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:600;color:#0b2a33;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff,0 0 9px #ffffffb0;display:none;pointer-events:none}.lm.named span,.lm.hot span,.lm:focus-visible span{display:block}
+.lm.pr span{left:27px;top:50%;translate:0 -50%}.lm.pl span{left:auto;right:27px;top:50%;translate:0 -50%}.lm.pa span{top:auto;bottom:25px}
+.lmodel{display:flex;gap:12px;align-items:flex-start}.lmodel .note{flex:1;min-width:0;margin:0}.lpic{flex:none;display:grid;gap:2px;justify-items:center;padding:0;border-radius:10px;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--mut)}.lpic[hidden]{display:none}
+.lpic .tile{display:block;width:120px;height:90px;border-radius:10px;background:var(--soft) no-repeat;box-shadow:0 0 0 1px #0b2a3320}.lpic:hover .tile,.lpic:focus-visible .tile{box-shadow:0 0 0 2px var(--acc)}.lm.hot,.lm:focus-visible{z-index:2}
+.lm.hot span,.lm:focus-visible span{background:#fff;padding:1px 8px;border-radius:9px;box-shadow:0 1px 5px #0b2a3355;text-shadow:none}body.night .lm span{color:#fff;text-shadow:0 0 3px #0b2a33,0 0 4px #0b2a33,0 0 8px #0b2a33}body.night .lm.hot span,body.night .lm:focus-visible span{background:#0b2a33;text-shadow:none}
 #areabtn{position:fixed;left:calc(50% + 197px);translate:-50%;bottom:92px;display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 16px 0 12px;border-radius:22px;background:var(--panel);color:var(--ink);font-weight:600;font-size:15px;box-shadow:var(--sh)}#areabtn svg{width:19px;height:19px;color:var(--acc)}#areabtn:hover{color:var(--acc)}#areabtn[hidden]{display:none}
 body.in #lmarks,body.in #areabtn{visibility:hidden}
 .near.local{margin:0}.near.local button{display:grid;grid-template-columns:34px 1fr;gap:0 10px;align-items:start;width:calc(100% + 16px);margin:0 -8px;padding:8px;border-radius:12px;text-align:left}.near.local button:hover{background:var(--soft)}.near.local b{grid-column:2;font-weight:600;line-height:1.25}.near.local small{grid-column:2;color:var(--mut);font-size:14px}.near.local span{grid-column:2;font-size:14.5px;line-height:1.35;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -143,9 +147,9 @@ body.in #panel,body.in #timebar,body.in #legend,body.in #ctl,body.in #labels,bod
 #toast{position:fixed;left:50%;bottom:104px;translate:-50% 20px;background:var(--ink);color:var(--panel);border-radius:11px;padding:11px 18px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:5;max-width:calc(100vw - 32px)}#toast.on{opacity:1;translate:-50% 0}
 dialog{border:0;border-radius:16px;background:var(--panel);color:var(--ink);padding:24px 26px 28px;width:min(620px,100vw - 28px);max-height:min(84vh,820px);overflow:auto;box-shadow:var(--sh)}dialog::backdrop{background:#06191f99}dialog h2{font:400 27px/1.1 var(--disp);margin:0 46px 10px 0}dialog h3{font-size:17px;margin:16px 0 3px}dialog ul{list-style:disc;padding-left:20px}dialog li{margin:3px 0}dialog form{float:right;margin:-6px -8px 0 0}dialog form button{width:44px;height:44px;display:grid;place-items:center;border-radius:10px}dialog form button:hover{background:var(--soft)}
 #sv{padding:0;width:min(1100px,96vw);height:min(720px,88vh)}#sv iframe{width:100%;height:100%;border:0}#sv form{position:absolute;right:14px;top:14px;margin:0;background:var(--panel);border-radius:10px}
-@media(max-width:1080px){#timebar{max-width:none}#panel{width:340px}#timebar{left:368px}#date{display:none}#load,#stopfollow{left:calc(50% + 177px)}}
-/* phone and small tablet: the panel becomes a bottom sheet */
-@media(max-width:760px){
+@media(max-width:1080px){#timebar{max-width:none}}@media(max-width:999px){#panel{width:340px}}   /* what stands beside the panel follows its width through --pw (css/intro.css) */
+/* phone, slim pane and upright tablet: the panel becomes a bottom sheet. One test for every file and script (SHEETQ in js/dom.js): narrow, or up to 760 px wide and not low, or upright up to 900 px. A phone on its side keeps the panel beside the map. */
+@media(max-width:560px),(max-width:760px) and (min-height:521px),(max-width:900px) and (orientation:portrait){
 #panel{left:0;right:0;bottom:0;top:auto;width:auto;height:46dvh;border-radius:18px 18px 0 0;transition:height .28s;z-index:3}#panel:has(#card:not([hidden])) header h1{display:none}#panel:has(#card:not([hidden])) #tabs{margin-top:0}#panel:has(#card:not([hidden])):not(.tall){height:50dvh}.shot{aspect-ratio:16/6.4;max-height:20dvh}#panel.tall{height:calc(100dvh - 76px)}
 #grip{display:grid;place-items:center;width:100%;height:30px;flex:none}#grip i{width:44px;height:5px;border-radius:3px;background:var(--line)}
 header{padding:0 16px}h1{font-size:23px}#sub{display:none}#tabs{margin-top:8px}#explore,#plan{padding:12px 16px calc(24px + env(safe-area-inset-bottom))}#explore{--px:16px;--pt:12px}#hello:not([hidden]){display:flex;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;counter-reset:s;background:var(--tint);border-radius:11px;padding:8px 12px;margin-bottom:10px}#hello li{counter-increment:s;display:flex;align-items:center;gap:5px;font-size:14px;font-weight:600;white-space:nowrap}#hello li::before{content:counter(s);width:19px;height:19px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font-size:13px;font-weight:700}
@@ -160,3 +164,109 @@ header{padding:0 16px}h1{font-size:23px}#sub{display:none}#tabs{margin-top:8px}#
 #lmarks.thru .lm{pointer-events:none}
 #cardname.long{font-size:21px;line-height:1.18}
 .near.local b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* ==== Cards, the photo viewer and dialogs (design review). These rules come after the ones above and are more specific where they change one. ==== */
+:root{--ok:#dff3e6;--okink:#0d4f2c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ok:#143d2a;--okink:#b9efd0}}
+:root[data-theme=dark]{--ok:#143d2a;--okink:#b9efd0}
+.nw{white-space:nowrap}
+/* -- the card's bar: back, the name, save. It lies on the photo while the card is at its top and becomes a solid strip that stays in place once the heading has scrolled away (.stuck, set in js/app.js). On the phone sheet it is always solid and always shows the name. -- */
+#card .ctop,#card:not(:has(.hero)) .ctop{position:sticky;inset:0 auto auto;z-index:3;display:flex;align-items:center;justify-content:flex-start;gap:6px;min-height:56px;margin:calc(-1*var(--pt)) calc(-1*var(--px)) -56px;padding:6px 8px;border-bottom:1px solid transparent;background:none;pointer-events:none;transition:background-color .18s,border-color .18s}
+#explore.touring #card .ctop{top:calc(var(--trbar,8px) - 8px)}
+#card .ctop>*{pointer-events:auto;box-shadow:none}
+#card .ctop .back,#card .ctop #saveit{flex:none;box-shadow:0 1px 4px #0b2a3340}
+#card .ctop .cbn{flex:1;min-width:0;font:400 19px/1.15 var(--disp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s}
+#card .ctop.stuck,#card:not(:has(.hero)) .ctop{background:var(--panel);border-bottom-color:var(--line);pointer-events:auto}
+#card:not(:has(.hero)) .ctop{margin-bottom:8px}
+#card .ctop.stuck .cbn{opacity:1}
+#card .ctop.stuck .back,#card .ctop.stuck #saveit,#card:not(:has(.hero)) .ctop .back,#card:not(:has(.hero)) .ctop #saveit{box-shadow:none;background:var(--soft)}
+#card .ctop .back:hover,#card .ctop #saveit:hover{background:var(--line)}
+#card :is(a,button,summary,input,select,textarea,[tabindex]):not(.cta *):not(.ctop *){scroll-margin-top:64px}
+#explore.touring #card :is(a,button,summary,input,select,textarea,[tabindex]):not(.cta *):not(.ctop *){scroll-margin-top:calc(64px + var(--trbar,0px))}
+#card .sec{scroll-margin-top:58px}#explore.touring #card .sec{scroll-margin-top:calc(58px + var(--trbar,0px))}
+/* -- photo, name, where it is, how busy it is now, children -- */
+#card .hero{display:grid;margin-top:0}#card .hero .shot{grid-area:1/1}
+#card .heropano{position:relative;inset:auto;grid-area:1/1;align-self:end;justify-self:start;z-index:1;margin:0 0 10px 10px}
+#card .hi{font-size:16px}
+.cnow{display:flex;align-items:center;gap:7px;margin-top:5px;font-size:15px;font-weight:500;line-height:1.3}.cnow:empty{display:none}
+.ktags{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0 2px}
+.ktags .tag,.krate .tag{margin:0;min-height:30px;padding:2px 11px 2px 7px;border-radius:15px;font-size:13.5px}
+.ktags .tag{position:relative}.ktags .tag::after{content:"";position:absolute;inset:-7px -3px}.ktags .tag:hover{box-shadow:inset 0 0 0 1.5px currentColor}
+.tag.k3,.tag.k2{background:var(--ok);color:var(--okink)}.tag.k0{background:var(--cau);color:var(--cauink)}
+.krate{flex-wrap:wrap}.kof{font-size:14px;color:var(--mut)}
+.pcred{font-size:13px;line-height:1.35;color:var(--mut);margin:-6px 0 14px}.pcred a{display:inline-block;padding:13px 0;margin:-13px 0;color:inherit}.pcred a:hover{color:var(--acc)}
+/* -- inside the sections: quiet source links, link pills in even columns, the month strip as a chart, the stops as buttons, the table of numbers as a small toggle -- */
+.note a,.fine a,.rule .src a{color:inherit}.note a:hover,.fine a:hover,.rule .src a:hover{color:var(--acc)}
+#card .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+#card .links>a,#card .links>button,#card .links>span>a,#card .links>span>button{justify-content:space-between;padding:5px 13px;border-radius:14px;line-height:1.2;text-align:left}
+#card .morebox h3{margin-bottom:8px}
+#card .months{gap:0;border-radius:4px;overflow:hidden}#card .months span{height:22px;border-radius:0}
+#card .see button{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:10px 8px;border-radius:0}
+#card .see button+button{border-top:1px solid var(--line)}#card .see button:active{background:var(--tint)}
+#card .see .num{width:26px;height:26px;font-size:13.5px;font-style:normal}
+#card .see .seet{min-width:0;color:inherit;font-size:inherit}
+#card .see em{display:grid;justify-items:center;gap:1px;font-style:normal;font-size:13px;font-weight:600;line-height:1.15;color:var(--acc);text-align:center}#card .see em svg{width:20px;height:20px}
+#card .nums{border-top:0;margin-top:2px}#card .nums>summary{display:inline-flex;gap:10px;min-height:44px;font-size:13.5px;color:var(--mut)}#card .nums>summary:hover{color:var(--acc)}
+#card .nums>summary::after{margin-left:0;width:7px;height:7px;translate:0 -2px}#card .nums[open]>summary::after{translate:0 2px}
+.wxs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,264px),1fr));gap:0 22px}.wxc{min-width:0}
+#card .wx,#card .chart{width:auto;max-width:100%;height:auto}
+.seg2{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:var(--soft);margin:2px 0 6px}.seg2 button{min-height:38px;padding:0 14px;border-radius:8px;font-size:14.5px;font-weight:600;position:relative}.seg2 button::after{content:"";position:absolute;inset:-4px 0}.seg2 button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px #0b2a3330}
+/* -- the two actions at the foot: a short fade above them shows that the card goes on underneath -- */
+#card .cta{box-shadow:none}#card .cta::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:18px;margin-bottom:1px;background:linear-gradient(to top,var(--panel),transparent);pointer-events:none}
+/* a local sight: one row. Step inside is wide, Show on map is an icon, Add to trip keeps its words where they fit */
+#card .lcta{flex-wrap:nowrap}#card .lcta #lstep{flex:1 1 0}#card .lcta #lshow{flex:none;width:52px;padding:0}#card .lcta #ladd{flex:none;padding:0 14px}
+@media(max-width:380px){#card .lcta #ladd{width:52px;padding:0}#card .lcta #ladd span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+#card .kindline{margin:0 0 4px}#card .desc{margin-top:9px}
+#card .lmodel{align-items:center;margin:10px 0 2px;padding:10px;border-radius:12px;background:var(--tint)}#card .lmodel .note{color:var(--ink);font-size:14.5px}#card .lpic{font-size:13px}
+/* -- the photo viewer: as large as its picture, no dark bars beside it; the caption on up to three lines -- */
+#gal{width:fit-content;max-width:min(1100px,100vw - 40px);overflow:hidden}
+#gal img{width:auto;max-width:100%;touch-action:none;cursor:zoom-in}#gal img.zoomed{cursor:grab}#gal figure{overflow:hidden}
+#gal figcaption{width:0;min-width:100%;position:relative;background:var(--panel)}#gal .galnav{position:relative;background:var(--panel)}
+#gal figcaption p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;line-height:1.35}#gal figcaption b{font-weight:600}
+#gal figcaption a{display:inline-block;padding:13px 0;margin:-13px 0}
+/* -- "What is real and what is estimated": the title and Close stay, the text scrolls under them and fades out at the lower edge -- */
+#about{padding:0;overflow:hidden}#about[open]{display:flex;flex-direction:column}
+#about .dhead{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:20px 14px 10px 26px}#about .dhead h2{margin:0;text-wrap:balance}#about .dhead form{float:none;margin:-6px 0 0;flex:none}
+#about .dbody{flex:1;min-height:0;overflow:auto;padding:0 26px 34px;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),transparent);mask-image:linear-gradient(#000 calc(100% - 30px),transparent)}
+#about .dbody>:first-child{margin-top:0}#about p+p,#about ul+p,#about ol+p{margin-top:10px}#about ol{list-style:decimal;padding-left:22px;margin:6px 0}#about ol li{margin:4px 0}
+/* low windows and phones held sideways: a shorter photo and a slimmer row of actions */
+@media(max-height:520px){#card .shot{aspect-ratio:auto;height:24vh;height:24dvh;max-height:none}#card .cta{padding:6px var(--px) calc(8px + env(safe-area-inset-bottom))}#card .cta .btn{min-height:44px}}
+/* wide screens: while a card is open the panel's own title and introduction give their room to it */
+@media(min-width:761px){
+#panel:has(#explore:not([hidden]) #card:not([hidden])) header{padding-top:12px}
+#panel:has(#explore:not([hidden]) #card:not([hidden])) header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#panel:has(#explore:not([hidden]) #card:not([hidden])) #sub{display:none}
+#panel:has(#explore:not([hidden]) #card:not([hidden])) #tabs{margin-top:0}
+}
+@media(pointer:coarse){#cardback,#saveit{min-height:44px}}
+/* the phone sheet and the narrow pane, while a card is open: the handle slims down, the tabs fold into one small "Plan trip" button at the end of the card's bar, and the bar carries the name */
+@media(max-width:760px){
+#panel:has(#explore:not([hidden]) #card:not([hidden])) #grip{position:relative;z-index:5;height:24px}
+#panel:has(#explore:not([hidden]) #card:not([hidden])) #grip span{display:none}
+#panel:has(#explore:not([hidden]) #card:not([hidden])) #grip::after{content:"";position:absolute;left:60px;right:calc(var(--tabw,96px) + 66px);top:0;height:48px}   /* the handle stays a finger high: it reaches down over the name in the bar, which can be dragged or pressed like the handle */
+#panel:has(#explore:not([hidden]) #card:not([hidden])) header{position:absolute;right:8px;top:28px;z-index:6;padding:0}
+#panel:has(#explore:not([hidden]) #card:not([hidden])) #tabs{margin:0;padding:0;gap:0;background:none}
+#panel:has(#explore:not([hidden]) #card:not([hidden])) #tab-explore{display:none}
+#panel:has(#explore:not([hidden]) #card:not([hidden])) #tab-plan{flex:none;height:44px;padding:0 12px;border-radius:22px;background:var(--soft);box-shadow:none;font-size:14.5px;white-space:nowrap}
+#card .ctop,#card:not(:has(.hero)) .ctop,#card .ctop.stuck{min-height:52px;margin-bottom:0;padding:4px calc(var(--tabw,96px) + 14px) 4px 8px;background:var(--panel);border-bottom-color:var(--line);pointer-events:auto}
+#card:not(:has(.hero)) .ctop{margin-bottom:8px}
+#card .ctop .back,#card .ctop #saveit{box-shadow:none;background:var(--soft)}
+#card .ctop .back{width:44px;padding:0;gap:0;justify-content:center}
+#card .ctop .back span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#card .ctop .cbn{opacity:1;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:18px;line-height:1.14;padding-left:2px}
+#card:has(.cbn):not(.cut)>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#card .hero{margin-bottom:8px}#card .shot img{object-position:50% 30%}
+body[data-sheet=half] #card .shot,body[data-sheet=peek] #card .shot{max-height:14vh;max-height:14dvh}
+#card .hi{margin-top:0}
+#gal{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;border-radius:0;background:#06191f;color:#fff}
+#gal[open]{display:flex;flex-direction:column}
+#gal figure{flex:1;min-height:0;display:flex;flex-direction:column}
+#gal img{flex:1;min-height:0;width:100%;height:auto;max-height:none}
+#gal figcaption,#gal .galnav{background:#06191f}#gal figcaption{width:auto;min-width:0;padding:10px 16px 6px}#gal figcaption span,.galnav span{color:#c9d9dc}#gal figcaption a{color:#fff}
+#gal form{right:8px;top:calc(8px + env(safe-area-inset-top));background:#06191fcc;color:#fff}#gal form button:hover{background:#ffffff26}
+#gal .galnav{padding:6px 16px calc(12px + env(safe-area-inset-bottom))}#gal .galnav .btn{background:#ffffff24;color:#fff}
+dialog:not(#gal):not(#sv){width:100vw;max-width:none;max-height:88vh;max-height:88dvh;margin:auto 0 0;border-radius:18px 18px 0 0}dialog::backdrop{background:#06191fd9}
+#about .dhead{padding:18px 8px 8px 18px}#about .dbody{padding:0 18px calc(34px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){dialog h2{font-size:22px}}
+/* a phone held sideways with the sheet low: the photo waits until the sheet is lifted, and the button for the local sights of the area would lie under the sheet */
+@media(max-height:520px) and (max-width:760px){body:not([data-sheet=tall]) #card .hero{display:none}body:not([data-sheet=peek]):has(#explore:not([hidden]) #card:not([hidden])) #areabtn{display:none}}
