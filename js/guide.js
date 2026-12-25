@@ -12,7 +12,8 @@ export const ready = import('./climate_obs.js').then(m => { OBS = m.CLIMATE_OBS 
 const num = n => n.toLocaleString('en-IN'), r0 = Math.round;
 
 // ---- climate ----
-export function clim(id) { const e = CLIMATE[id]; if (!e) return null; const o = OBS[id]; return o ? { ...e, id, hi: o.hi, lo: o.lo, rain: o.rain || e.rain, days: o.days || null, sun: o.sun || null, obs: o, rainObs: !!o.rain } : e; }   // humidity stays the daily-mean estimate: the measured tables give an afternoon reading
+const own = (o, k) => Object.hasOwn(o, k) ? o[k] : undefined;   // an id is never looked up on Object.prototype ("constructor", "toString")
+export function clim(id) { const e = own(CLIMATE, id); if (!e) return null; const o = own(OBS, id); return o ? { ...e, id, hi: o.hi, lo: o.lo, rain: o.rain || e.rain, days: o.days || null, sun: o.sun || null, obs: o, rainObs: !!o.rain } : e; }   // humidity stays the daily-mean estimate: the measured tables give an afternoon reading
 // Words for a month, from its average daily high and low (C) and its rain (mm).
 export const feel = (hi, lo) => hi < 5 ? 'freezing' : hi < 14 ? 'cold' : hi < 21 ? 'cool' : hi < 31 ? (lo < 8 ? 'mild days, cold nights' : 'pleasant') : hi < 36 ? 'hot' : hi < 40 ? 'very hot' : 'extremely hot';
 export const wet = r => r >= 300 ? 'very wet' : r >= 120 ? 'wet' : r >= 40 ? 'some rain' : 'dry';
@@ -35,7 +36,7 @@ export function sunTimes(lat, lon, y, m, d) { const doy = r0((Date.UTC(y, m - 1,
 // ---- children ----
 // no: what makes a visit demanding with a toddler or small child. It is a caution, never a ban: the wording must not read as "not allowed". care: things to watch. by: 'view' is this map's judgement,
 // 'calc' is worked out from height or climate, 'rule' is a published rule with a source.
-export function family(id, m) { const k = KIDS[id], c = clim(id), no = [], care = [];
+export function family(id, m) { const k = own(KIDS, id), c = clim(id), no = [], care = [];
   if (k?.[2]) no.push({ t: k[2], by: 'view' });
   if (c?.alt >= 3000) no.push({ t: `At ${num(c.alt)} m the air is thin. Small children cannot tell you they feel unwell, and a hospital is far away.`, by: 'calc' });
   else if (c?.alt >= 2500) care.push({ t: `High ground (${num(c.alt)} m): take the first day slowly.`, by: 'calc' });
@@ -108,7 +109,7 @@ export async function liveWeather(p, on) { if (!on || window.claude?.use || !doc
     if (!j.current || !j.daily?.time) return; const v = { at: Date.now(), c: j.current, d: j.daily }; if (p.id) LIVE.set(p.id, v); show(v); } catch { } }
 
 // ---- tickets and costs ----
-export function feeDigest(id) { const f = FEES[id], a = adultFee(id); if (!f) return 'No prices collected'; if (f.free) return f.rows.length ? 'Free entry, extras charged' : 'Free entry';
+export function feeDigest(id) { const f = own(FEES, id), a = adultFee(id); if (!f) return 'No prices collected'; if (f.free) return f.rows.length ? 'Free entry, extras charged' : 'Free entry';
   if (a != null) { const x = f.rows.find(r => /foreign/i.test(r[0]) && !/saarc|student|online/i.test(r[0])); return `${inr(a)} for an Indian adult${x ? `, ${inr(x[1])} foreign` : ''}`; } return f.rows.length ? `${f.rows[0][0]}: ${inr(f.rows[0][1])}` : 'No current price found'; }
 export function costBox(p) { const f = FEES[p.id], B = sec('costbox', 'Tickets and costs', feeDigest(p.id)), add = (...x) => B.lastChild.append(...x);
   if (!f) { add(h('p', { class: 'note' }, 'No ticket prices were collected for this place. Many temples, ghats, beaches and town squares are free to enter, but check locally.')); return B; }
@@ -120,7 +121,7 @@ export function costBox(p) { const f = FEES[p.id], B = sec('costbox', 'Tickets a
   add(h('p', { class: 'note' }, f.url ? ['Source: ', link(f.url, f.src || 'source'), ` (${f.kind})`, f.asOf ? `, ${f.asOf}` : '', '. '] : null, 'Read from search results in December 2026 and not checked at the counter. Prices change: confirm before you go.'));
   return B; }
 // The basic adult ticket for an Indian visitor, in rupees: 0 when entry is free, null when no price is known.
-export const adultFee = id => { const f = FEES[id]; if (!f) return null; if (f.free) return 0; const r = f.rows?.find(x => /indian|adult/i.test(x[0]) && !/foreign|show|gallery|student|helicopter|safari|permit|seat|express/i.test(x[0])); return r ? r[1] : null; };
+export const adultFee = id => { const f = own(FEES, id); if (!f) return null; if (f.free) return 0; const r = f.rows?.find(x => /indian|adult/i.test(x[0]) && !/foreign|show|gallery|student|helicopter|safari|permit|seat|express/i.test(x[0])); return r ? r[1] : null; };
 export const rulesFor = id => Object.values(RULES).filter(r => !r.kids && r.places?.includes(id));
 
 // ---- getting there ----
@@ -137,7 +138,7 @@ export function typical(p, m) {
 }
 export const snowsHere = p => MONTH.some((_, i) => typical(p, i + 1).kind === 'snow');
 // one line for a planner leg: where the flight or train actually arrives
-export const hub = (id, m) => { const a = ACCESS[id]; if (!a) return null; if (m === 'flight') return `Lands at ${a.air[0]} (${a.air[1]}), ${a.air[5]} km from the place in a straight line`; if (m === 'train') return a.rail ? `Arrives at ${a.rail[0]}${a.rail[1] && !a.rail[6] ? ` (${a.rail[1]})` : ''}, ${a.rail[4]} km from the place in a straight line` : 'No railway within 200 km of this place: choose road or air'; return null; };
+export const hub = (id, m) => { const a = own(ACCESS, id); if (!a) return null; if (m === 'flight') return `Lands at ${a.air[0]} (${a.air[1]}), ${a.air[5]} km from the place in a straight line`; if (m === 'train') return a.rail ? `Arrives at ${a.rail[0]}${a.rail[1] && !a.rail[6] ? ` (${a.rail[1]})` : ''}, ${a.rail[4]} km from the place in a straight line` : 'No railway within 200 km of this place: choose road or air'; return null; };
 export function accessBox(p) { const a = ACCESS[p.id]; if (!a) return null; const air = (x, t) => h('li', null, icon(ICON.plane), h('div', null, h('b', null, `${x[0]} (${x[1]})`), h('span', null, `${t}${x[2] ? ', ' + x[2] : ''}. ${x[5]} km in a straight line, ${byRoad(p, x[5])}.`))), rail = (x, t) => h('li', null, icon(ICON.train), h('div', null, h('b', null, `${x[0]}${x[1] && !x[6] ? ` (${x[1]})` : ''}`), h('span', null, `${t}. ${x[4]} km in a straight line, ${byRoad(p, x[4])}.`)));
   return sec('accessbox', 'Getting there', `${a.air[0]} ${a.air[5]} km${a.rail ? `, ${a.rail[0]} station ${a.rail[4]} km` : ', no railway nearby'}`, h('ul', { class: 'ways' }, air(a.air, 'Nearest airport with scheduled flights'), a.air2 && air(a.air2, 'Nearest large airport'), a.rail ? rail(a.rail, a.rail[6] ? 'Nearest station, added by hand because it opened after the station list was made' : 'Best-served station nearby') : h('li', null, icon(ICON.train), h('div', null, h('b', null, 'No railway within 200 km'), h('span', null, 'Reach it by air or sea.'))), a.rail2 && rail(a.rail2, 'Nearest major station')),
     h('div', { class: 'links' }, link(`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`, 'Directions on Google Maps')),

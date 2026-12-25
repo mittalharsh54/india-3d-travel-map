@@ -18,7 +18,7 @@ export const store = {
 };
 // A section that opens on demand: a title, a one-line digest that stays visible while it is closed, and the body.
 // Which sections are open is remembered, so the next place opens the same way.
-const OPEN = store.get('open', { cbox: true, nearbox: true });
+const OPEN = (o => o && typeof o === 'object' && !Array.isArray(o) ? o : { cbox: true, nearbox: true })(store.get('open'));
 export const sec = (id, title, digest, ...body) => {
   const d = h('details', { class: 'sec', id, open: !!OPEN[id] }, h('summary', null, h('span', { class: 'st' }, title), h('span', { class: 'dg' }, digest)), h('div', { class: 'sb' }, body));
   d.addEventListener('toggle', () => { OPEN[id] = d.open; store.set('open', OPEN); });
