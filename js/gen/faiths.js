@@ -767,16 +767,17 @@ function langarHall(Q, x, z, l, w, e, C, TRIM) {
   k.block(x, z, l, w, 0, 5); g.keep(x, z, Math.hypot(w, l) / 2 + 1);
 }
 // A gurdwara: the white hall under its ribbed dome, the tall flagstaff beside it, the dining hall to one side, a pool where the name speaks of
-// one. Rows differ by seed and size: an arcade in front only or round three sides, or a turret at each corner; the dome low or on a drum; a
-// window bay or a kiosk over the door; the colour of the trim and of the flag; lawns, or sand and paving where the land is dry.
+// one. Rows differ by seed and size: an arcade in front only or round three sides, or a turret at each corner; two floors or, in some rows of
+// middle size, one floor under a broader dome; the dome low or on a drum; a window bay or a kiosk over the door; the colour of the trim and of
+// the flag; lawns, or sand and paving where the land is dry.
 function gurdwara(k, p, g) {
   const st = g.style, set = g.set, Q = sceneKit(k, g), { S, Au, Gl } = Q, nm = clean(g.row.name);
   const sd = g.chance(.5) ? 1 : -1, c1 = g.chance(.5), blue = g.chance(.22), pk = g.ri(0, 2), hv0 = g.ri(0, 2), c2 = g.chance(.5), c3 = g.chance(.5), dry = !!set.dry;
-  const sz = clamp(g.size + (g.has('takht', 'takhat') ? .15 : 0), 0, 1), big = sz >= .6, mid = sz >= .25, tower = words('tower|burj').test(nm), hv = tower ? 0 : hv0;
+  const sz = clamp(g.size + (g.has('takht', 'takhat') ? .15 : 0), 0, 1), big = sz >= .6, mid = sz >= .25, up = mid && (big || !c1 || c2), tower = words('tower|burj').test(nm), hv = tower ? 0 : hv0;
   const water = g.has('sarovar', 'sarowar', 'sar', 'tal', 'tank', 'pool', 'lake') || nm.split(' ').some(e => e.length > 4 && e.endsWith('sar') && e !== 'amritsar');
   const MB = '#f4f1e8', C = big ? MB : WHITE, TRIM = big ? ['#dccb9c', '#e3b85c', '#b9c9d6'][pk] : ['#e39a3c', '#4f7db0', '#d9b24a'][pk], FL = blue ? '#24407c' : '#f08a1e', gilt = sz >= .8, PAVE = mix(st.pave, '#f2ede0', .6), DOOR = '#6a4a2e';
-  const y0 = .45, h1 = 4 + 1.4 * sz, h2 = mid ? 3 + .9 * sz : 0, vd = 2.3, t = .5, w = tower ? 10 + 3 * sz : 11 + 9 * sz, d = tower ? w : w * (c1 ? 1 : 1.18), w2 = w - 3.4, d2 = d - 3.4, rD = (mid ? w2 : w * .62) * .3, dr = c3 && !tower ? rD * .45 : 0;
-  const rT = 3 + 1.5 * sz, ns = 5 + Math.round(4 * sz), sh = 3.2, topE = tower ? y0 + ns * sh + rT * 2 : y0 + h1 + .16 + (mid ? h2 + .16 : 0) + .5 + dr + rD * 2.5;
+  const y0 = .45, h1 = 4 + 1.4 * sz, h2 = up ? 3 + .9 * sz : 0, vd = 2.3, t = .5, w = tower ? 10 + 3 * sz : 11 + 9 * sz, d = tower ? w : w * (c1 ? 1 : 1.18), w2 = w - 3.4, d2 = d - 3.4, rD = (up ? w2 : w * .62) * .3, dr = c3 && !tower ? rD * .45 : 0;
+  const rT = 3 + 1.5 * sz, ns = 5 + Math.round(4 * sz), sh = 3.2, topE = tower ? y0 + ns * sh + rT * 2 : y0 + h1 + .16 + (up ? h2 + .16 : 0) + .5 + dr + rD * 2.5;
   const hN = topE + (big ? 1.5 : .8), D = clamp(1.22 * hN, 17.5, 34), zb = -(d + D) / 2 - 1, zc = zb + d / 2, fz = zb + d, zS = fz + D, zgate = zS - (mid ? 7.5 : 6.5);
   const pw = 13 + 9 * sz, pd = 17 + 11 * sz, px = sd * (w / 2 + 9.5 + pw / 2), pz = zc + 3, lw = 7, ll = 14 + 8 * sz, lx = -sd * (w / 2 + 7.5 + ll / 2), lz = zc - 2;
   const XL = w / 2 + 7.5 + ll + 4.5, XR = water ? w / 2 + 9.5 + pw + 6.5 : w / 2 + 19.5, xC = sd * (XR - XL) / 2, Z0 = zb - (big ? 16 : 7), R = Math.round(clamp(Math.max(58 + 20 * sz, Math.hypot(Math.max(XL, XR) + 2, Math.max(zgate, -Z0) + 2) + 4), 56, 116));
@@ -819,8 +820,8 @@ function gurdwara(k, p, g) {
       // or a turret stands at each corner and carries its kiosk above the roof
       const x = a * w / 2, z = b > 0 ? fz - .1 : zb + .1, rt = .85 + .35 * sz, ht = h1 + 2.1; S.post(x, y0, z, rt, ht, C, rt * .95, 8, PI / 8); for (const v of [0, h1 - .05, ht - .14]) S.post(x, y0 + v, z, rt + .1, v ? .14 : .3, TRIM, rt + .1, 8, PI / 8); kiosk(S, x, y0 + ht, z, rt * 1.75, C, MB, 8, kO); k.block(x, z, 2 * rt, 2 * rt, 0, 60);
     } else for (const a of [-1, 1]) for (const b of [-1, 1]) kiosk(S, a * (w / 2 - ks * .62), y1, zc + b * (d / 2 - ks * .62), ks, C, MB, 4, kO);
-    if (!mid && !c2) kiosk(S, 0, y1, fz - ks * .72, ks * 1.15, C, MB, 4, kO);
-    if (mid) {
+    if (!up && !c2) kiosk(S, 0, y1, fz - ks * .72, ks * 1.15, C, MB, 4, kO);
+    if (up) {
       S.box(0, y1, zc, w2, h2, d2, C).box(0, y1 + h2, zc, w2 + 1.2, .16, d2 + 1.2, lt(C, .04)); yr = y1 + h2 + .16; rim(w2, d2, yr, .6);
       for (const [ry, ox, oz, ln] of [[0, 0, zc + d2 / 2, w2], [PI, 0, zc - d2 / 2, w2], [PI / 2, w2 / 2, zc, d2], [-PI / 2, -w2 / 2, zc, d2]]) { const Fs = face(S, ox, oz, ry), m = 2 * Math.round((ln / 3 - 1) / 2) + 1; for (let i = 0; i < m; i++) { const u = (i + .5 - m / 2) * ln / m; if (ry || !c2 || Math.abs(u) > .1) Fs.win(u, y1 + .7, 1.15, h2 - 1.5, 'c', GLASS, TRIM, { bars: 1 }); } }
       // a window bay over the door, or small kiosks on the corners of the upper roof

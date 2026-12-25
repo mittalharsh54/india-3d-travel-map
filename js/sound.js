@@ -39,7 +39,7 @@ export class Sound {
   speak(text) {
     if (!text) return false; const n = this.turn = (this.turn || 0) + 1;
     if (this.tts) { try { globalThis.speechSynthesis?.cancel(); } catch { /* nothing to stop */ } this.talking = true; this.tk = performance.now(); Promise.resolve().then(() => this.tts.speak(String(text).slice(0, 2000))).catch(e => { if (e?.code === 'not_granted') this.tts = null; }).finally(() => { if (this.turn === n) this.talking = false; }); return true; }
-    if (!this.canSpeak) return false; try { const S = speechSynthesis; S.cancel(); const u = new SpeechSynthesisUtterance(text), V = S.getVoices(), v = V.find(x => /^en[-_]IN/i.test(x.lang)) || V.find(x => /^en[-_]GB/i.test(x.lang)) || V.find(x => /^en/i.test(x.lang)); if (v) u.voice = v; u.lang = v?.lang || 'en-IN'; u.rate = .96; u.onend = u.onerror = () => { this.talking = false; }; this.talking = true; this.tk = performance.now(); S.speak(u); return true; } catch { this.talking = false; return false; }
+    if (!this.canSpeak) return false; try { const S = speechSynthesis; S.cancel(); const u = new SpeechSynthesisUtterance(text), V = S.getVoices(), v = V.find(x => /^en[-_]IN/i.test(x.lang)) || V.find(x => /^en[-_]GB/i.test(x.lang)) || V.find(x => /^en/i.test(x.lang)); if (v) u.voice = v; u.lang = v?.lang || 'en-IN'; u.rate = .96; u.onend = u.onerror = () => { if (this.turn === n) this.talking = false; }; this.talking = true; this.tk = performance.now(); S.speak(u); return true; } catch { this.talking = false; return false; }
   }
   hush() { this.talking = false; this.turn = (this.turn || 0) + 1; try { this.tts?.stop?.(); } catch { /* nothing to stop */ } try { if ('speechSynthesis' in globalThis) speechSynthesis.cancel(); } catch { /* nothing to stop */ } }
 }

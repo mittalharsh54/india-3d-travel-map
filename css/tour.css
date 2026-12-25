@@ -11,11 +11,11 @@
 .stops .mv{grid-column:3;grid-row:1}.stops li>.rin{grid-column:2/-1;grid-row:2;justify-self:start;display:inline-flex;gap:6px;width:auto;min-height:44px;padding:0 14px 0 10px;border-radius:22px;margin:-2px 0 4px}.stops li>.rin span{font-size:14px}
 
 /* ---- The entering screen: the name of the place and what is coming, while its scene is prepared (js/app.js, veil()). ---- */
-#fade{transition:opacity .28s,background-color .3s}#fade.big{z-index:6}
+#fade{transition:opacity .28s,background-color .3s}#fade.big,#fade.on.can{z-index:6}
 #fadebox{display:grid;justify-items:center;gap:6px;max-width:min(560px,100%)}
 #fade:not(.on) #fadebox{visibility:hidden;transition:visibility 0s .28s}   /* nothing of a veil that is not shown can be read out or focused */
 #fadeoff{display:none;margin-top:14px;min-height:46px;min-width:120px;background:#fff;border:1.5px solid #0b2a3338;color:#0b2a33;font:600 16px/1 var(--body)}
-#fade.on.big #fadeoff{display:inline-flex}   /* only the entering screen can be called off */
+#fade.on.can #fadeoff{display:inline-flex}   /* a place or a 360° photo on its way in can be called off; the short fades cannot */
 #fadepic{display:block;width:min(300px,62vw);height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:var(--sh);margin-bottom:10px;background:#dfeaeb}
 #fadename{font:400 28px/1.15 var(--disp);overflow-wrap:anywhere}#fadename:empty,#fadetext:empty{display:none}
 #fade.big #fadetext{font:500 16.5px/1.35 var(--body);color:#35525b}

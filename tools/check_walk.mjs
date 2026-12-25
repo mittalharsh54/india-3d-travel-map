@@ -1,4 +1,4 @@
-// node tools/check_walk.mjs [url] [cancel cancelLocal options reduced double keys sound]
+// node tools/check_walk.mjs [url] [cancel cancelLocal options reduced double keys sound trap pano]
 // Stepping inside and the guided walk, replayed in a headless browser: calling the entering off (Escape, Cancel), the tap that closes Options,
 // two presses of Next stop during a fade, Shift and browser shortcuts, no turning by itself with reduced motion, sound that arrives late.
 // Needs the page served (python3 -m http.server 8123 in the project folder) and Playwright (NODE_PATH=$(npm root -g)).
@@ -107,7 +107,35 @@ CHECKS.sound = async () => {
   try {
     ok(await p.enter('redfort'), 'inside Red Fort'); await p.T(() => document.getElementById('wsound').click()); await p.sleep(300); await p.T(() => document.getElementById('wmap').click()); await p.sleep(4500);
     const s = await p.st(), n = await p.T(() => window.__ac); ok(!s.inside && n === 0, 'Sound pressed and then left at once: no sound starts on the map', { inside: s.inside, audioContexts: n });
-    ok(await p.enter('redfort'), 'inside again'); await p.T(() => document.getElementById('wsound').click()); await p.sleep(1500); const n2 = await p.T(() => ({ n: window.__ac, on: document.getElementById('wsound').getAttribute('aria-pressed') })); ok(n2.n >= 1 && n2.on === 'true', 'Sound still starts when the visitor stays', n2);
+    ok(await p.enter('redfort'), 'inside again'); await p.until(() => document.getElementById('wsound').getAttribute('aria-pressed') === 'true', null, 8000); const n2 = await p.T(() => ({ n: window.__ac, on: document.getElementById('wsound').getAttribute('aria-pressed') })); ok(n2.n >= 1 && n2.on === 'true', 'the wish is kept: in the next place the sound is on by itself', n2);
+    await p.T(() => document.getElementById('wsound').click()); await p.sleep(500); ok(await p.T(() => document.getElementById('wsound').getAttribute('aria-pressed')) === 'false', 'and the Sound button turns it off again');
+    ok(!p.errs.length, 'no errors', p.errs);
+  } finally { await p.close(); }
+};
+// the loading screen keeps the keyboard: Tab goes to Cancel, not to the page behind
+CHECKS.trap = async () => {
+  const p = await page({ hold: [['**/assets/terrain/*.png', 7000]] });
+  try {
+    await p.T(() => APP.open('redfort')); await p.sleep(600); await p.T(() => { window.__done = 0; APP.enter('redfort').then(() => { window.__done = 1; }); }); await p.sleep(3000);
+    const seen = []; for (const k of ['Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Tab']) { await p.pg.keyboard.press(k); await p.sleep(120); seen.push(await p.T(() => document.activeElement === document.body ? 'body' : document.activeElement?.id || document.activeElement?.tagName)); }
+    ok(seen[0] === 'fadeoff' && seen.every(x => x === 'fadeoff' || x === 'body'), 'Tab and Shift+Tab reach Cancel (and the browser itself) but nothing of the page behind while a place loads', seen); await p.T(() => document.getElementById('fadeoff').focus());
+    await p.pg.keyboard.press('Enter'); await p.sleep(800); const s = await p.st(); ok(!s.fade && !s.inside && s.toast === '', 'Enter on Cancel calls the entering off', s);
+    await p.pg.keyboard.press('Tab'); await p.sleep(150); const d = await p.T(() => document.activeElement?.id); ok(d !== 'fadeoff', 'afterwards Tab moves through the page again', d);
+    ok(!p.errs.length, 'no errors', p.errs);
+  } finally { await p.close(); }
+};
+// a 360° photo that is slow to arrive can be called off
+CHECKS.pano = async () => {
+  const p = await page({ hold: [['**/assets/pano/*', 7000]] });
+  try {
+    await p.T(() => APP.open('gateway')); await p.sleep(700); const has = await p.T(() => !!document.getElementById('pano360')); ok(has, 'the Gateway of India card has a 360° photo button'); if (!has) return;
+    await p.T(() => document.getElementById('pano360').click()); await p.sleep(1500); const v = await p.T(() => { const b = document.getElementById('fadeoff'), r = b.getBoundingClientRect(); return { fade: document.getElementById('fade').classList.contains('on'), cancel: getComputedStyle(b).display !== 'none' && r.width >= 44 && r.height >= 44, text: document.getElementById('fadetext').textContent }; });
+    ok(v.fade && v.cancel, 'while the photo loads the screen shows a Cancel button', v); await p.pg.screenshot({ path: process.env.OUT ? process.env.OUT + '/pano-veil.png' : '/dev/null' }).catch(() => { });
+    await p.pg.keyboard.press('Escape'); await p.sleep(700); const a = await p.T(() => ({ fade: document.getElementById('fade').classList.contains('on'), pano: !document.getElementById('pano').hidden, in: document.body.classList.contains('in'), toast: document.getElementById('toast').classList.contains('on') ? document.getElementById('toast').textContent : '', card: !document.getElementById('card').hidden }));
+    ok(!a.fade && !a.pano && !a.in && a.toast === '' && a.card, 'Escape calls it off: back at the card, no error message', a);
+    await p.sleep(7500); const b = await p.T(() => ({ pano: !document.getElementById('pano').hidden, in: document.body.classList.contains('in') })); ok(!b.pano && !b.in, 'the photo does not open later by itself', b);
+    await p.pg.unroute('**/assets/pano/*'); await p.T(() => document.getElementById('pano360').click()); const o = await p.until(() => !document.getElementById('pano').hidden && !document.getElementById('fade').classList.contains('on'), null, 30000); ok(o, 'and it opens when asked again');
+    await p.pg.keyboard.press('Escape'); await p.sleep(600); ok(await p.T(() => document.getElementById('pano').hidden), 'Escape closes the open photo as before');
     ok(!p.errs.length, 'no errors', p.errs);
   } finally { await p.close(); }
 };

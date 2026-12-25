@@ -187,9 +187,9 @@ function MEASURE(o) {
   // The brief walks 24 px each way. A tick box at the left end of its label would then measure 10 + 24 px although the whole
   // row can be pressed, so the cap is on the pair: where one side ends early, the other may go on until the two make 48 px.
   const span = (ok, x, y, dx, dy, d0, d1) => { let a = reach(ok, x, y, -dx, -dy, 24, d0), b = reach(ok, x, y, dx, dy, 24, d1); if (a < 24 && b >= 24) b = reach(ok, x, y, dx, dy, 48 - a, d1); else if (b < 24 && a >= 24) a = reach(ok, x, y, -dx, -dy, 48 - b, d0); return a + b; };
-  // L: the map layer the control is pinned to, if any. Its neighbours on the map come and go as the map is zoomed, so within
-  // the control's own box they do not make it smaller.
-  const extent = (e, A, L) => { if (!vis(e)) return null; const v = main(e), x = (v.x0 + v.x1) / 2, y = (v.y0 + v.y1) / 2, r = e.getBoundingClientRect(); const ok = (px, py) => { const t = hit(A, px, py); return t === true || !!L && !!t && L.contains(t) && px >= r.left && px <= r.right && py >= r.top && py <= r.bottom; }; if (!ok(x, y)) return null;
+  // L: the map layer the control is pinned to, if any. Its neighbours on the map come and go as the map is zoomed, and a button
+  // of the page that lies on it stays behind when the map is dragged, so within the control's own box nothing makes it smaller.
+  const extent = (e, A, L) => { if (!vis(e)) return null; const v = main(e), x = (v.x0 + v.x1) / 2, y = (v.y0 + v.y1) / 2, r = e.getBoundingClientRect(); const ok = (px, py) => hit(A, px, py) === true || !!L && px >= r.left && px <= r.right && py >= r.top && py <= r.bottom; if (!ok(x, y)) return null;
     const R = A.flatMap(a => [...a.getClientRects()]).filter(q => x >= q.left && x <= q.right && y >= q.top && y <= q.bottom);
     return [span(ok, x, y, 1, 0, R.map(q => x - q.left), R.map(q => q.right - x)), span(ok, x, y, 0, 1, R.map(q => y - q.top), R.map(q => q.bottom - y))]; };
 

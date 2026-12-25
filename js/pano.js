@@ -21,13 +21,15 @@ export class Pano {
   resize() { const w = this.el.clientWidth, hh = this.el.clientHeight; if (!w || !hh) return; this.cam.aspect = w / hh; this.cam.updateProjectionMatrix(); }
   // it: { f, w, h }. A 2:1 picture wraps the whole sphere; a wider strip is taken as a full turn with less sky and ground.
   open(url, it = {}) {
+    const my = this.run = (this.run | 0) + 1;   // a picture that arrives after close(), or after a newer open(), is dropped: the promise then gives null
     return new Promise((res, rej) => new T.TextureLoader().load(url, t => {
+      if (my !== this.run) { t.dispose(); return res(null); }
       t.colorSpace = T.SRGBColorSpace; t.anisotropy = Math.min(8, this.r.capabilities.getMaxAnisotropy()); const w = t.image.width, hh = t.image.height, v = Math.min(Math.PI, 2 * Math.PI * hh / w);
       this.ball.geometry.dispose(); this.ball.geometry = new T.SphereGeometry(60, 96, 48, 0, Math.PI * 2, Math.PI / 2 - v / 2, v).scale(-1, 1, 1); this.mat.map?.dispose(); this.mat.map = t; this.mat.needsUpdate = true;
       this.full = v > 3.1; this.max = this.full ? 1.45 : Math.max(.05, v / 2 - .3); this.yaw = (it.yaw || 0) * R; this.pitch = 0; this.cam.fov = this.full ? 72 : Math.min(72, v / R * .9); this.auto = !matchMedia('(prefers-reduced-motion:reduce)').matches; this.on = true; this.resize(); res(this);
     }, undefined, () => rej(new Error('The picture could not be loaded'))));
   }
-  close() { this.on = false; this.motion(false); this.mat.map?.dispose(); this.mat.map = null; }
+  close() { this.run = (this.run | 0) + 1; this.on = false; this.motion(false); this.mat.map?.dispose(); this.mat.map = null; }
   // Look around by moving the phone. Needs the device's motion sensors, which a browser may refuse; returns whether it worked.
   async motion(on) {
     if (this.dev) { removeEventListener('deviceorientation', this.dev); this.dev = null; } this.gyro = false; this.ori = null; if (!on) return false;
