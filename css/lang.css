@@ -23,3 +23,14 @@ html.tr *{letter-spacing:0!important;text-transform:none!important}
 /* Urdu runs right to left: each text takes its own direction and starts at its own edge, while the page keeps its layout */
 html[lang=ur] :is(p,li,h1,h2,h3,h4,b,span,small,label,button,summary,td,th,dt,dd,figcaption,a,legend,option,output,div){unicode-bidi:plaintext}
 html[lang=ur] :is(p,li,h2,h3,h4,summary,td,th,dt,dd,figcaption){text-align:start}
+/* Words that the style sheets write themselves: js/i18n.js hands their translations over in two variables */
+html.tr .lab.bare b::after{content:var(--t-closed," · closed")}
+html.tr #walk #wstops::before{content:var(--t-stops,"Stops")}
+/* Longer words: the note beside "Themed tours" goes under the heading instead of into a narrow column, and the tabs may take two lines */
+html.tr #trailtop{flex-wrap:wrap}
+html.tr #trailsh{flex:1}
+html.tr #trailnote{order:3;flex:0 0 100%}
+html.tr #tabs button{line-height:1.15;white-space:normal}
+/* A phone's card: its top bar holds Back, the place's name and the Plan tab, and has no room for the language button too (it is on the list and in a walk-through's Options) */
+@media(max-width:560px),(max-width:760px) and (min-height:521px),(max-width:900px) and (orientation:portrait){#panel:has(#explore:not([hidden]) #card:not([hidden])) #langbox{display:none}
+html.tr #panel:has(#explore:not([hidden]) #card:not([hidden])) #tab-plan{max-width:112px;font-size:12.5px;line-height:1.1;white-space:normal!important;text-align:center;padding-left:8px;padding-right:8px}}

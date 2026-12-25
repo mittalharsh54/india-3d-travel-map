@@ -115,6 +115,8 @@ export async function set(code) {
   if (!LANGS.some(l => l[0] === code)) code = 'en'; if (code === lang) return lang;
   if (code !== 'en') fill(await load(code));
   lang = code; cache = new Map(); missing.clear(); const d = document.documentElement; d.lang = code; d.classList.toggle('tr', code !== 'en'); fonts(code);
+  // the two words that the style sheets write themselves (css/lang.css reads them)
+  for (const [k, en, pre] of [['--t-closed', 'closed', ' · '], ['--t-stops', 'Stops', '']]) code === 'en' ? d.style.removeProperty(k) : d.style.setProperty(k, JSON.stringify(pre + tr(en)));
   if (code !== 'en') watch(); if (watching) walk(document.body); for (const f of listeners) { try { f(code); } catch { /* a listener's own trouble */ } } return lang;
 }
 // Brings in the sentences of the typical models for the language in force. Resolves to whether they are there: a language may not have them yet, and the walk-through of a local sight then stays in English.
