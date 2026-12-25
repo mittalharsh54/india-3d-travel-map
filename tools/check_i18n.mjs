@@ -84,7 +84,7 @@ if (!flag('quick')) {
   await step('local sight, inside', async () => { await click('#lstep'); await pg.waitForFunction(() => window.APP.inside && !document.getElementById('walk').hidden, null, { timeout: 120000 }); await idle(); await T(() => window.I18N.models()); await wait(900); });
   for (let i = 0; i < 4; i++) await step('local sight, stop ' + (i + 1), async () => { await T(i => document.querySelectorAll('#wstops button')[i]?.click(), i); await wait(700); await idle(); });
   await step('local sight, back', async () => { await click('#wback'); await pg.waitForFunction(() => !window.APP.inside, null, { timeout: 60000 }); await idle(); await wait(500); });
-  await step('local sights of an area', async () => { await T(() => { const m = window.APP.map; m.flyTo?.(73.83, 15.49, 9); }); await wait(2500); if (await has('#areabtn:not([hidden])')) { await click('#areabtn'); await wait(900); } });
+  await step('local sights of an area', async () => { await T(() => { const m = window.APP.map; m.go(m.view(m.X(73.83), m.Z(15.49), 3.8, .86), .6); }); await wait(3500);   /* over Goa, close enough for the button that lists an area's sights */ if (await has('#areabtn:not([hidden])')) { await click('#areabtn'); await wait(900); } });
 }
 await b.close();
 const L = [...found.values()].sort((a, b) => a.state.localeCompare(b.state) || b.n - a.n);

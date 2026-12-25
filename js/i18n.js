@@ -14,6 +14,7 @@
 // sits under an element marked data-notr and is never touched.
 export const LANGS = [['en', 'English'], ['hi', 'हिन्दी'], ['bn', 'বাংলা'], ['mr', 'मराठी'], ['te', 'తెలుగు'], ['ta', 'தமிழ்'], ['gu', 'ગુજરાતી'], ['ur', 'اردو'], ['kn', 'ಕನ್ನಡ'], ['or', 'ଓଡ଼ିଆ'], ['ml', 'മലയാളം']];
 export const NAMES = { en: 'English', hi: 'Hindi', bn: 'Bengali', mr: 'Marathi', te: 'Telugu', ta: 'Tamil', gu: 'Gujarati', ur: 'Urdu', kn: 'Kannada', or: 'Odia', ml: 'Malayalam' };
+import { HAVE } from './lang/index.js';
 let lang = 'en', T = new Map(), P = [], G = new Map(), cache = new Map(), watching = false, KEYS = null, MISS = [];
 const missing = new Map();   // English text → how often it was met without a translation
 const TABLES = new Map(), listeners = new Set();
@@ -89,10 +90,11 @@ export function say(s) {
 }
 
 // ---- the page ----
-const TXT = new WeakMap(), ATT = new WeakMap(), ATTRS = ['aria-label', 'title', 'placeholder', 'alt', 'aria-valuetext', 'aria-description'];
+const TXT = new WeakMap(), ATT = new WeakMap(), ATTRS = ['aria-label', 'title', 'placeholder', 'alt', 'aria-valuetext', 'aria-description', 'label'];
+let ver = 0;   // counts the tables put in force: a text translated under an earlier table is looked up again (the models' sentences arrive later than the rest)
 const off = n => { for (let e = n.nodeType === 1 ? n : n.parentElement; e; e = e.parentElement) if (e.hasAttribute?.('data-notr') || /^(SCRIPT|STYLE|TEXTAREA|CODE|NOSCRIPT)$/.test(e.tagName)) return true; return false; };
-function text(n) { const now = n.nodeValue, r = TXT.get(n), en = r && r.out === now ? r.en : now; if (r && r.out === now && r.lang === lang) return; const out = tr(en); TXT.set(n, { en, out, lang }); if (out !== now) n.nodeValue = out; }
-function attr(e, a) { if (!e.hasAttribute(a)) return; const now = e.getAttribute(a); let R = ATT.get(e); if (!R) ATT.set(e, R = {}); const r = R[a], en = r && r.out === now ? r.en : now; if (r && r.out === now && r.lang === lang) return; const out = tr(en); R[a] = { en, out, lang }; if (out !== now) e.setAttribute(a, out); }
+function text(n) { const now = n.nodeValue, r = TXT.get(n), en = r && r.out === now ? r.en : now; if (r && r.out === now && r.lang === lang && r.ver === ver) return; const out = tr(en); TXT.set(n, { en, out, lang, ver }); if (out !== now) n.nodeValue = out; }
+function attr(e, a) { if (!e.hasAttribute(a)) return; const now = e.getAttribute(a); let R = ATT.get(e); if (!R) ATT.set(e, R = {}); const r = R[a], en = r && r.out === now ? r.en : now; if (r && r.out === now && r.lang === lang && r.ver === ver) return; const out = tr(en); R[a] = { en, out, lang, ver }; if (out !== now) e.setAttribute(a, out); }
 function walk(root) {
   if (root.nodeType === 3) { if (!off(root)) text(root); return; } if (root.nodeType !== 1 || off(root)) return;
   const it = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeType === 1 && (n.hasAttribute('data-notr') || /^(SCRIPT|STYLE|TEXTAREA|CODE|NOSCRIPT)$/.test(n.tagName)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
@@ -107,18 +109,32 @@ function watch() { if (watching) return; watching = true;
 const load = async code => { let t = TABLES.get(code); if (!t) { KEYS ||= import('./lang/keys.js'); const [k, m] = await Promise.all([KEYS, import(`./lang/${code}.js`)]); t = { parts: [[k, m.default]], gen: !!m.default.gen }; TABLES.set(code, t); } return t; };
 function fill(t) { T = new Map(); G = new Map(); P = [];
   for (const [k, m] of t.parts) { k.K.forEach((s, i) => { if (m.t[i]) T.set(s, m.t[i]); }); (k.KG || []).forEach((s, i) => { if (m.g?.[i]) { G.set(s, m.g[i]); if (!T.has(s)) T.set(s, m.g[i]); } }); for (const [i, s] of (k.KP || []).entries()) { const c = m.p?.[i] && compile(s, m.p[i]); if (c) P.push(c); } }
-  P.sort((a, b) => b.w - a.w); cache = new Map(); }
+  P.sort((a, b) => b.w - a.w); cache = new Map(); ver++; }
 // Resolves to the language now in force. A language whose table cannot be loaded leaves the page as it was and rejects.
 export async function set(code) {
   if (!LANGS.some(l => l[0] === code)) code = 'en'; if (code === lang) return lang;
   if (code !== 'en') fill(await load(code));
-  lang = code; cache = new Map(); missing.clear(); const d = document.documentElement; d.lang = code; d.classList.toggle('tr', code !== 'en');
+  lang = code; cache = new Map(); missing.clear(); const d = document.documentElement; d.lang = code; d.classList.toggle('tr', code !== 'en'); fonts(code);
   if (code !== 'en') watch(); if (watching) walk(document.body); for (const f of listeners) { try { f(code); } catch { /* a listener's own trouble */ } } return lang;
 }
 // Brings in the sentences of the typical models for the language in force. Resolves to whether they are there: a language may not have them yet, and the walk-through of a local sight then stays in English.
 export async function models() { if (lang === 'en') return true; const code = lang, t = TABLES.get(code); if (!t?.gen) return false; if (t.parts.length > 1) return true;
   t.more ||= Promise.all([import('./lang/keys_gen.js'), import(`./lang/gen_${code}.js`)]).then(([k, m]) => { t.parts.push([k, m.default]); }); try { await t.more; } catch { t.more = null; return false; }
   if (lang === code) { fill(t); walk(document.body); } return true; }
+// The letters of each script: Mukta and Rozha One, which the page loads anyway, carry Devanagari (Hindi, Marathi); the other scripts get a
+// Noto family from Google Fonts the first time their language is chosen (css/lang.css names them), and the device's own font until it arrives
+const FONTS = { bn: ['Noto Sans Bengali', 'Noto Serif Bengali'], te: ['Noto Sans Telugu', 'Noto Serif Telugu'], ta: ['Noto Sans Tamil', 'Noto Serif Tamil'], gu: ['Noto Sans Gujarati', 'Noto Serif Gujarati'], kn: ['Noto Sans Kannada', 'Noto Serif Kannada'], or: ['Noto Sans Oriya', 'Noto Serif Oriya'], ml: ['Noto Sans Malayalam', 'Noto Serif Malayalam'], ur: ['Noto Naskh Arabic'] };
+function fonts(code) { const f = FONTS[code]; if (!f || document.getElementById('lf-' + code)) return; const l = document.createElement('link'); l.id = 'lf-' + code; l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=' + f[0].replace(/ /g, '+') + ':wght@400;500;600;700' + (f[1] ? '&family=' + f[1].replace(/ /g, '+') + ':wght@700' : '') + '&display=swap'; document.head.append(l); }
+// The languages the page offers: English, and each language whose own controls are translated nearly in full (js/lang/index.js says how far each has got)
+export const offered = () => LANGS.filter(([c]) => c === 'en' || (HAVE[c]?.ui ?? 0) >= 90);
+// The language to start in: the one chosen on an earlier visit, else the first language of the visitor's device if the page offers it. Resolves to the language in force.
+export function boot(store) { const ok = c => offered().some(l => l[0] === c); let c = store?.get('lang'); if (!ok(c)) c = ok(wanted()) ? wanted() : 'en'; return c === 'en' ? Promise.resolve('en') : set(c).catch(() => 'en'); }
+// The menus that choose the language (in the panel, in a walk-through's Options): each lists the offered languages by their own names and is never translated itself
+export function mount(sels, store) { const L = offered(); sels = sels.filter(Boolean);
+  for (const s of sels) { s.setAttribute('data-notr', ''); s.replaceChildren(...L.map(([c, n]) => { const o = document.createElement('option'); o.value = c; o.textContent = n; o.lang = c; return o; })); s.value = lang; const box = s.closest('[data-lang]') || s; box.hidden = L.length < 2;
+    s.addEventListener('change', async () => { const c = s.value; try { await set(c); store?.set('lang', lang); } catch { /* its table did not load: the page stays as it was */ } for (const x of sels) x.value = lang; }); }
+  onChange(c => { for (const x of sels) x.value = c; }); }
 // What the visitor's device asks for first, if it is one of the eleven
 export const wanted = () => { const b = String(navigator.language || '').toLowerCase().split('-')[0]; return LANGS.some(l => l[0] === b) ? b : 'en'; };
-if (typeof window !== 'undefined') window.I18N = { get lang() { return lang; }, set, tr, say, models, get missing() { return [...missing].sort((a, b) => b[1] - a[1]); }, LANGS };
+if (typeof window !== 'undefined') window.I18N = { get lang() { return lang; }, get name() { return NAMES[lang]; }, set, tr, say, models, offered, fix: el => { if (lang !== 'en' && el) walk(el); } /* translate this element now, before it is measured */, get missing() { return [...missing].sort((a, b) => b[1] - a[1]); }, LANGS };

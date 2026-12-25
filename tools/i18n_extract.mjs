@@ -20,7 +20,7 @@ import { createRequire } from 'module'; import fs from 'fs'; import path from 'p
 const require = createRequire(import.meta.url), ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let acorn, walk; try { acorn = require('acorn'); walk = require('acorn-walk'); } catch { console.error('acorn and acorn-walk are needed: see the top of this file'); process.exit(2); }
 const PARTS = {
-  ui: ['index.html', 'js/app.js', 'js/nearby.js', 'js/tour.js', 'js/walk.js', 'js/intro.js', 'js/trails.js', 'js/trip.js', 'js/crowd.js', 'js/pano.js', 'js/dom.js', 'js/map.js', 'js/sound.js', 'js/ask.js', 'js/i18n.js', 'js/scenes.js', 'js/gen/index.js', 'js/gen/common.js'],
+  ui: ['index.html', 'js/app.js', 'js/nearby.js', 'js/tour.js', 'js/walk.js', 'js/intro.js', 'js/trails.js', 'js/trip.js', 'js/crowd.js', 'js/pano.js', 'js/dom.js', 'js/map.js', 'js/sound.js', 'js/ask.js', 'js/scenes.js', 'js/gen/index.js', 'js/gen/common.js'],
   places: ['js/places.js'],
   guide: ['js/guide.js', 'js/fees.js', 'js/kids.js', 'js/access.js', 'js/footfall.js', 'js/climate.js'],
   gen: fs.readdirSync(path.join(ROOT, 'js/gen')).filter(f => f.endsWith('.js') && !/^(index|common)\.js$/.test(f)).sort().map(f => 'js/gen/' + f),
@@ -30,7 +30,7 @@ const letters = s => (s.match(/[A-Za-z]/g) || []).length;
 // Never text: addresses, colours, styles, selectors, ids, code, key names, file names, calendar lines, patterns, what is written for Claude
 const noise = s => /^(https?:|assets\/|\.\/|\.\.\/|#[0-9a-f]{3,8}$)/.test(s) || /^[A-Z][a-zA-Z0-9]*$/.test(s) && /[a-z][A-Z]|\d/.test(s) || /^M ?-?\d/.test(s)
   || /^(rgba?|hsla?|translate|scale|rotate|calc|url|var)\(/.test(s) || /^\s*<\/?[a-z]/.test(s) || /^[a-z]{2,3}-[A-Z]{2}(-u-[a-z-]+)?$/.test(s) || /^[\w-]+(\.[\w-]+)+$/.test(s) && !/ /.test(s) || /^\d+(px|%|em|rem|ms|s)?( \d+(px|%)?)*$/.test(s) || /^(\d+ )?\d+px /.test(s) || /^[a-z]+(:[a-z-]+)+$/.test(s)
-  || /\b(vec[234]|gl_[A-Z]|uniform |varying |attribute |#include|#ifdef|float |void main)/.test(s) || /^data:/.test(s) || PROMPT.test(s)
+  || /\b(vec[234]|gl_[A-Z]|uniform |varying |attribute |#include|#ifdef|\bfloat [a-z]\w*\s*[=;(]|void main)/.test(s) || /^data:/.test(s) || PROMPT.test(s)
   || /[a-z]\|[a-z(]/.test(s) || /\(\?[:!=]/.test(s) || /\\[wbsd]/.test(s)                      // the source of a pattern
   || /^[a-z-]+:[^ ]*;?$/.test(s) || /^[a-z-]+:[^ ;]+;/.test(s) || /^\d{3} \{0\}px/.test(s) || /\.(jpe?g|png|webp|ics|json|txt|js)$/.test(s)   // styles, a canvas font, a file name
   || /^[A-Z-]{3,}[:;]/.test(s) || /^[A-Z]{2,}$/.test(s) || /^(Shift|Control|Alt|Meta|Enter|Escape|Tab|Backspace|Delete|Home|End|Space|PageUp|PageDown)$/.test(s)   // calendar file lines, tag names, key names
@@ -48,7 +48,7 @@ function textish(s, sibling) { const b = s.replace(/\{\d+\}/g, ' x ').trim(); if
 const ALSO = new Set(['about', 'via', 'overnight', 'closed', 'free', 'estimate', 'today', 'tomorrow', 'now']);
 const WORDS = new Set('a an the of to in on at by for from with and or not is are it its this that these those my your you we our as if so than then there here be been can may will was were has have had no any all more most few each one two some such per into out up down over under about after before between near around inside along within without through during until while when where what which who how why very much many both either only also still just now today'.split(' '));
 // What js/ask.js sends to Claude is written for Claude, and stays in English
-const PROMPT = /^(You are a careful local guide|Place: \{0\}|Kind of place:|Background shown on the map|Opening hours as listed|Entry fee as listed|Today is \{0\}|The visitor's question|Search the web for anything|You cannot search the web here|How to answer:|Plan a trip in India for the visitor|The visitor wrote|Places, one per line|Possible starting cities|Rules: |Reply with JSON only)/;
+const PROMPT = /^(You are a careful local guide|Place: \{0\}|Kind of place:|Background shown on the map|Opening hours as listed|Entry fee as listed|Today is \{0\}|The visitor's question|Search the web for anything|You cannot search the web here|How to answer:|Plan a trip in India for the visitor|The visitor wrote|Places, one per line|Possible starting cities|Rules: |Reply with JSON only|Write the answer in)/;
 const GLOSS = new Set(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'am', 'pm', 'to', 'and', 'or', 'km', 'h', 'min', 'days', 'day', 'hours', 'hour', 'noon', 'midnight', 'January', 'February', 'March', 'April', 'June', 'July', 'August', 'September', 'October', 'November', 'December', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']);
 const out = { ui: new Map(), places: new Map(), guide: new Map(), gen: new Map() }, seen = new Map();
 function add(part, en, kind, from, force, sibling) { if (force) { en = en.trim(); if (!/[A-Za-z]{2}/.test(en) || /[|?\\]/.test(en)) return; } else if (!en.trim() || noise(en.trim()) || !textish(en, sibling)) return; en = en.trim();
