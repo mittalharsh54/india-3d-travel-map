@@ -483,8 +483,8 @@ export async function placeFor(i, row, extra = {}) {
   if (!D.ok) r.see = r.see.map(([t, s], i) => [t, i && (/\bland data\b/i.test(s) || /\breal\b/i.test(s) && /\b(land|terrain|hills?|slopes?|heights?|ground)\b/i.test(s)) ? 'The land around this sight could not be loaded, so this model stands on flat ground.' : s]);
   p.build = (k, q) => run(k, q, o); p.see = r.see;
   // 'The buildings are a typical lake' would read oddly: for places that are not buildings the sentence speaks of the site instead
-  const what = OPEN_AIR.includes(c.arch) && !res.fallback ? 'The site itself is' : 'The buildings are', wx = D.ok ? weatherFrom(lat, lon, set.alt) : null;
-  const note = [`${D.ok ? 'The land is real at coarse detail (one height every 600 m).' : 'The terrain for this sight could not be loaded, so the land is shown flat.'} ${what} a typical ${r.label} for this region, not copied from this place.`];
+  const wx = D.ok ? weatherFrom(lat, lon, set.alt) : null;   // each sentence is whole by itself, so that it can be translated (js/i18n.js)
+  const note = [D.ok ? 'The land is real at coarse detail (one height every 600 m).' : 'The terrain for this sight could not be loaded, so the land is shown flat.', OPEN_AIR.includes(c.arch) && !res.fallback ? `The site itself is a typical ${r.label} for this region, not copied from this place.` : `The buildings are a typical ${r.label} for this region, not copied from this place.`];
   if (r.note && (D.ok || !/\bland data\b/i.test(r.note))) note.push(r.note); if (WHOLE.has(res.key.split(':')[0]) && !r.ruin && !/\bruin/i.test(r.label) && saysRuin(row)) note.push('Its description speaks of ruin or abandonment. The model does not show that: it shows a whole building of the kind.');
   if (p.at) note.push(`The land shown is the land around ${p.at}, not this exact spot.`);
   p.gen = { arch: c.arch, variant: c.variant, why: c.why, key: res.key, fallback: res.fallback, failed, style: style.key, setting: set, label: r.label, note: note.join(' '), seed, wxFrom: wx, people: Number.isFinite(r.people) ? Math.max(0, Math.min(40, Math.round(r.people))) : Math.round(6 + 24 * size), terrain: D.ok, warn: r.warn || [] };

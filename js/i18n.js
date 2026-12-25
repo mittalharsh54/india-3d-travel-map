@@ -14,7 +14,7 @@
 // sits under an element marked data-notr and is never touched.
 export const LANGS = [['en', 'English'], ['hi', 'हिन्दी'], ['bn', 'বাংলা'], ['mr', 'मराठी'], ['te', 'తెలుగు'], ['ta', 'தமிழ்'], ['gu', 'ગુજરાતી'], ['ur', 'اردو'], ['kn', 'ಕನ್ನಡ'], ['or', 'ଓଡ଼ିଆ'], ['ml', 'മലയാളം']];
 export const NAMES = { en: 'English', hi: 'Hindi', bn: 'Bengali', mr: 'Marathi', te: 'Telugu', ta: 'Tamil', gu: 'Gujarati', ur: 'Urdu', kn: 'Kannada', or: 'Odia', ml: 'Malayalam' };
-let lang = 'en', T = new Map(), P = [], G = new Map(), cache = new Map(), watching = false, KEYS = null;
+let lang = 'en', T = new Map(), P = [], G = new Map(), cache = new Map(), watching = false, KEYS = null, MISS = [];
 const missing = new Map();   // English text → how often it was met without a translation
 const TABLES = new Map(), listeners = new Set();
 export const current = () => lang, onChange = f => { listeners.add(f); return () => listeners.delete(f); };
@@ -24,32 +24,65 @@ const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // "About {0} people here" becomes a pattern: the fixed parts must be there, in order, and each hole takes what lies between
 function compile(src, out) {
   const parts = src.split(/\{(\d+)\}/), lits = parts.filter((_, i) => i % 2 === 0), order = parts.filter((_, i) => i % 2 === 1).map(Number), letters = lits.join('').replace(/[^A-Za-z]/g, '').length;
-  if (letters < 3) return null;   // "{0}, {1}" would fit anything
-  return { re: new RegExp('^' + lits.map(esc).join('([\\s\\S]+?)') + '$'), order, out, probe: lits.reduce((a, b) => b.length > a.length ? b : a, ''), w: letters };
+  if (!letters) return null;   // "{0}, {1}" would fit anything
+  const num = letters < 3;        // "{0} of {1}" would fit nearly anything too: it is used for numbers only ("2 of 3")
+  // a hole at either end, or right beside another hole, may be empty ("{0} places{1}" with nothing after it)
+  let re = '^'; lits.forEach((l, i) => { re += esc(l); if (i < lits.length - 1) re += num ? '([\\d.,:]+)' : l === '' || lits[i + 1] === '' ? '([\\s\\S]*?)' : '([\\s\\S]+?)'; });
+  return { re: new RegExp(re + '$'), order, out, probe: lits.reduce((a, b) => b.length > a.length ? b : a, ''), w: letters };
 }
 // Returns [text, whole]: whole says that every part of it was found (a name or a number in a hole counts as found)
-function look(s, depth) {
-  const hit = cache.get(s); if (hit) return hit; let r = find(s, depth); if (depth === 0) { if (cache.size > 8000) cache.clear(); cache.set(s, r); } return r;
+function look(s) {
+  const hit = cache.get(s); if (hit) return hit; MISS = []; const r = find(s, 0); if (!r[1]) { if (r[0] === s || !MISS.length) note(s); else for (const m of new Set(MISS)) note(m); }
+  if (cache.size > 8000) cache.clear(); cache.set(s, r); return r;
 }
-function find(s, depth) {
+// An exact text or a text with holes; null where neither fits
+function direct(s, depth) {
   const x = T.get(s); if (x) return [x, true];
+  for (const p of P) { if (!s.includes(p.probe)) continue; const m = p.re.exec(s); if (!m) continue; let whole = true;
+    const o = p.out.replace(/\{(\d+)\}/g, (_, i) => { const k = p.order.indexOf(+i); if (k < 0) return ''; const v = m[k + 1]; if (depth >= 3) return v; const r = look2(v, depth + 1); if (!r[1] && !nameLike(v)) { whole = false; MISS.push(v.trim()); } return r[0]; });
+    return [o, whole]; }
+  return null;
+}
+// The code puts many texts together from smaller ones ("Karnataka" + ", 250 km away" + ". 29° by day, dry"). What has no key as a whole is
+// therefore taken apart the way it was put together, and each part looked up: a full stop or a comma at the end, a part in brackets,
+// a tail that begins with its separator, sentences, the items of a list, and last the words of a date or a range.
+const SEPS = [', ', '. ', ' · ', ': ', '; '], ENDS = /[.।۔!?…]+$/;
+// The marks a language writes where English has a full stop, a comma, a question mark or a semicolon: used for what the code adds around a translated text
+const MARKS = { hi: { '.': '।' }, bn: { '.': '।' }, or: { '.': '।' }, ur: { '.': '۔', ',': '،', '?': '؟', ';': '؛' } }, mark = s => { const m = MARKS[lang]; return m ? s.replace(/[.,?;]/g, c => m[c] || c) : s; };
+// Each way of taking a text apart, in the order tried. The first that accounts for all of the text wins; failing that, the first that translated any of it.
+const WAYS = [
+  (s, d) => { const end = /^([\s\S]*[^\s.!?:;…,])([.!?:;…,]+)$/.exec(s); if (end) { const r = direct(end[1], d); if (r) return [r[0] + (/[A-Za-z0-9]$/.test(r[0]) ? end[2] : mark(end[2])), r[1]]; }   // the same text with a full stop or a comma after it,
+    if (!/[.!?:;…,]$/.test(s)) for (const e of ['.', ':']) { const r = direct(s + e, d); if (r) return [r[0].replace(e === '.' ? ENDS : /[:：]+$/, ''), r[1]]; } },   // or without the one it has in the table
+  (s, d) => { for (let i = s.length - 2; i > 0; i--) { if (!SEPS.some(x => s.startsWith(x, i))) continue; const t = direct(s.slice(i), d); if (!t) continue; const h = part(s.slice(0, i), d); return [h[0] + t[0], h[1] && t[1]]; } },   // a tail that carries its separator: ", 250 km away"
+  (s, d) => { const parts = s.split(/(?<=[.!?…])\s+/), N = parts.length; if (N < 2 || N > 14) return; let n = 0, all = true; const o = [];   // several sentences: the longest run that the table holds as one text first
+    for (let i = 0; i < N;) { let hit = null, j = N; for (; j > i + 1; j--) { if (i === 0 && j === N) continue; hit = direct(parts.slice(i, j).join(' '), d); if (hit) break; } if (hit) { o.push(hit[0]); n++; if (!hit[1]) all = false; i = j; } else { const r = part(parts[i], d); o.push(r[0]); if (r[2]) n++; if (!r[1]) all = false; i++; } }
+    if (n) return [o.join(' '), all]; },
+  (s, d) => { const par = /^([\s\S]*[^\s(])(\s*)\(([^()]+)\)([.!?:;…,]*)$/.exec(s); if (!par) return; const a = part(par[1], d), b = part(par[3], d); if (a[2] || b[2]) return [a[0] + par[2] + '(' + b[0] + ')' + par[4], a[1] && b[1]]; },   // "Agra Airport (AGR)", "A warm jacket (Taj Mahal; Agra Fort)."
+  ...[' · ', '; ', ', ', ': '].map(sep => (s, d) => { const parts = s.split(sep); if (parts.length < 2) return; let n = 0, all = true; const o = parts.map(q => { const r = part(q, d); if (r[2]) n++; if (!r[1]) all = false; return r[0]; }); if (n) return [o.join(all ? mark(sep) : sep), all]; }),   // the items of a list
+  s => { const words = s.split(/([A-Za-z]+)/); if (words.length <= 13 && words.every((w, i) => i % 2 === 0 || G.has(w))) return [words.map((w, i) => i % 2 ? G.get(w) : w).join(''), true]; },   // a date, a range of months, "9 am to 5 pm"
+];
+function find(s, depth) {
+  const d = direct(s, depth); if (d) return d;
   if (!/[A-Za-z]/.test(s)) return [s, true];   // a number, a symbol, or text that is not English
-  for (const p of P) { if (!s.includes(p.probe)) continue; const m = p.re.exec(s); if (!m) continue; return [p.out.replace(/\{(\d+)\}/g, (_, i) => { const k = p.order.indexOf(+i); return k < 0 ? '' : depth < 3 ? inner(m[k + 1], depth + 1) : m[k + 1]; }), true]; }
-  const end = /^([\s\S]*[^\s.!?:;…,])([.!?:;…,]+)$/.exec(s); if (end && depth < 3) { const r = find(end[1], depth + 1); if (r[1]) return [r[0] + end[2], true]; }   // the same text with a full stop or a comma after it
-  if (depth < 2) {   // several sentences: each on its own
-    const parts = s.split(/(?<=[.!?:;…])\s+/); if (parts.length > 1) { let n = 0; const o = parts.map(q => { const r = look2(q, depth + 1); if (r[1]) n++; return r[0]; }); if (n) return [o.join(' '), n === parts.length]; }
-  }
-  const words = s.split(/([A-Za-z]+)/); if (words.length <= 13 && words.every((w, i) => i % 2 === 0 || G.has(w))) return [words.map((w, i) => i % 2 ? G.get(w) : w).join(''), true];   // a date, a range of months, "9 am to 5 pm"
+  if (depth >= 4) return [s, false];
+  let best = null, bestMiss = null;
+  for (const way of WAYS) { const mark = MISS.length, r = way(s, depth + 1); if (r && r[1]) return r; const miss = MISS.splice(mark); if (r && !best) { best = r; bestMiss = miss; } }
+  if (best) { MISS.push(...bestMiss); return best; }
   return [s, false];
 }
+// One part of a text that was taken apart: [text, whole, changed]. A part that stays as it is counts as whole when it reads as a name or holds no letters; otherwise it is remembered as missing.
+function part(s, depth) { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), c = m[2]; if (!c || !/[A-Za-z]/.test(c)) return [s, true, false]; const r = find(c, depth), same = r[0] === c;
+  if (!r[1] && same) { if (nameLike(c)) return [s, true, false]; MISS.push(c); } return [m[1] + r[0] + m[3], r[1], !same]; }
+// What fills a hole and has no translation is a name ("Fort of Moti Daman", "Daman") or English that nobody translated ("31° by day, rain"): names mostly begin with capitals
+const nameLike = s => { const w = s.match(/[A-Za-z][A-Za-z'’-]*/g) || []; return !w.length || w.filter(x => /^[A-Z]/.test(x)).length * 2 >= w.length; };
+const note = s => { if (/[A-Za-z]{2}/.test(s)) missing.set(s, (missing.get(s) || 0) + 1); };
 const look2 = (s, depth) => { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s); if (!m[2]) return [s, true]; const r = find(m[2], depth); return [m[1] + r[0] + m[3], r[1]]; };
-const inner = (s, depth) => look2(s, depth)[0];
 // The translation of a text the page wrote, or the text itself where there is none. English in, English out while the page is in English.
 export function tr(s) { return say(s).text; }
 // The same with the verdict: { text, whole }. whole is false when some of it stayed English (the spoken guide then reads the English instead).
 export function say(s) {
   if (lang === 'en' || s == null) return { text: s, whole: true }; const str = String(s), m = /^(\s*)([\s\S]*?)(\s*)$/.exec(str), core = m[2]; if (!core) return { text: str, whole: true };
-  const r = look(core, 0); if (!r[1] && /[A-Za-z]{2}/.test(core)) missing.set(core, (missing.get(core) || 0) + 1); return { text: m[1] + r[0] + m[3], whole: r[1] };
+  const r = look(core); return { text: m[1] + r[0] + m[3], whole: r[1] };
 }
 
 // ---- the page ----
