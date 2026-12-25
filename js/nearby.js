@@ -38,7 +38,12 @@ export const bestNear = (lat, lon, rad, skip) => L ? best(lat, lon, rad).find(([
 export function search(q, max = 24) { q = q.trim().toLowerCase(); if (!L || q.length < 3) return []; const out = []; for (let i = 0; i < L.length; i++) { if (twin.has(i)) continue; const n = L[i][NAME].toLowerCase(), at = n.indexOf(q); if (at >= 0) out.push([i, (at === 0 ? 2 : n[at - 1] === ' ' ? 1 : 0) * 1e6 + RK[i]]); } return out.sort((a, b) => b[1] - a[1]).slice(0, max).map(x => x[0]); }
 function stateOf(r) { const S = A.map?.geo?.states; if (!S) return ''; const x = r[LON], y = r[LAT]; for (const s of S) for (const ring of s.p) { let inside = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside; } if (inside) return s.n; }
   // a few hundred sights on beaches, jetties and islets lie just outside every outline: they belong to the state whose boundary is nearest
-  let best = 1e9, name = ''; const c = Math.cos(y * Math.PI / 180); for (const s of S) for (const ring of s.p) for (const [a, b] of ring) { const d = ((a - x) * c) ** 2 + (b - y) ** 2; if (d < best) { best = d; name = s.n; } } return name; }
+  let best = 1e9, name = ''; const c = Math.cos(y * Math.PI / 180), E = {};
+  for (const s of S) for (const ring of s.p) for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const ax = (ring[j][0] - x) * c, ay = ring[j][1] - y, bx = (ring[i][0] - x) * c, by = ring[i][1] - y, ex = bx - ax, ey = by - ay, q = ex * ex + ey * ey, t = q ? Math.max(0, Math.min(1, -(ax * ex + ay * ey) / q)) : 0, d = Math.hypot(ax + t * ex, ay + t * ey);
+    if (bx * bx + by * by < best) { best = bx * bx + by * by; name = s.n; } if (!(d >= E[s.n])) E[s.n] = d;
+  }
+  let near = name; for (const n in E) if (E[n] < E[near]) near = n; return E[name] - E[near] > .009 ? near : name; }   /* the nearest corner's state, unless another state's boundary is more than about 1 km nearer: the same rule as stateAt in js/gen/index.js */
 export const rowOf = i => L[i], stateAt = i => stateOf(L[i]);
 // a local sight as a trip stop: enough of a place for the planner, flagged local so nothing pretends to know its hours or crowds
 export function asPlace(i) { const r = L[i], k = kindOf(r); return { id: idOf(i), n: r[NAME], st: stateOf(r), lat: r[LAT], lon: r[LON], cat: k[2], stay: k[3], d: r[DESC] || '', kind: r[KIND] }; }
@@ -61,18 +66,19 @@ export function show(i, from = {}) {
   const r = L[i], k = kindOf(r), id = idOf(i), g = `${r[LAT]},${r[LON]}`, back = from.place ? () => A.open(from.place, { still: true, quiet: true }) : from.area ? () => area() : () => A.close(), inTrip = () => A.hasStop(id);
   const add = h('button', { type: 'button', class: 'btn w', id: 'ladd', 'aria-pressed': String(inTrip()), on: { click: () => { A.toggleLocal(asPlace(i)); put(add, icon(inTrip() ? ICON.check : ICON.plus), inTrip() ? 'In your trip' : 'Add to trip'); add.setAttribute('aria-pressed', inTrip()); } } }, icon(inTrip() ? ICON.check : ICON.plus), inTrip() ? 'In your trip' : 'Add to trip');
   // Step inside: a typical model of this kind of place, generated on the real land here (js/gen). The note names the model once it is known.
-  const step = h('button', { type: 'button', class: 'btn pri w', id: 'lstep', on: { click: () => A.stepLocal(i, from) } }, icon(ICON.walk), 'Step inside'), stepNote = t => `Step inside shows a typical ${t}, built by this map on the real lie of the land here. It is not a likeness of this place: no 3D survey of it exists. Whether it is open to visitors, and whether you need a ticket or a permit, has not been checked: confirm before you set out.`, note = h('p', { class: 'note', id: 'lnote' }, stepNote('model of this kind of place'));
-  A.prepare?.(i).then(p => { if (p?.gen?.label && note.isConnected) note.textContent = stepNote(p.gen.label); }, () => { });
+  const step = h('button', { type: 'button', class: 'btn pri w', id: 'lstep', on: { click: () => A.stepLocal(i, from) } }, icon(ICON.walk), 'Step inside'), stepNote = (t, flat) => `Step inside shows a typical ${t}, built by this map${flat ? '' : ' on the real lie of the land here'}. It is not a likeness of this place: no 3D survey of it exists. Whether it is open to visitors, and whether you need a ticket or a permit, has not been checked: confirm before you set out.`, note = h('p', { class: 'note', id: 'lnote' }, stepNote('model of this kind of place'));
+  A.prepare?.(i).then(p => { if (p?.gen?.label && note.isConnected) note.textContent = stepNote(p.gen.label, p.gen.terrain === false); }, () => { });
   const near = from.place ? A.BY[from.place] : null, facts = [r[HOURS] && ['Hours', r[HOURS]], r[PRICE] && ['Price', r[PRICE]]].filter(Boolean);
   A.card([h('div', { class: 'ctop flat' }, h('button', { type: 'button', class: 'back', id: 'cardback', on: { click: back } }, icon(ICON.left), near ? near.n.replace(/,.*/, '') : from.area ? 'Sights in this area' : 'All places')),
     h('p', { class: 'kindline' }, h('i', { class: 'lk' }, icon(k[1])), k[0], r[UN] ? h('span', { class: 'tag' }, 'World Heritage') : null),
-    h('h2', { id: 'cardname', tabindex: -1 }, r[NAME]), h('p', { class: 'hi' }, [stateOf(r), near && `${dist(km(near, ll(r)))} from ${near.n.replace(/,.*/, '')}`].filter(Boolean).join('. ')),
+    h('h2', { id: 'cardname', tabindex: -1, class: r[NAME].length > 60 && 'long' }, r[NAME]), h('p', { class: 'hi' }, [stateOf(r), near && `${dist(km(near, ll(r)))} from ${near.n.replace(/,.*/, '')}`].filter(Boolean).join('. ')),
     r[DESC] ? h('p', { class: 'desc' }, r[DESC]) : h('p', { class: 'note' }, 'No description is available for this sight.'),
     facts.length ? h('dl', { class: 'facts' }, facts.flatMap(([a, b]) => [h('dt', null, a), h('dd', null, b)])) : null, facts.length ? h('p', { class: 'note' }, 'Hours and prices are as written on Wikivoyage and may be out of date. Check before you go.') : null, r[AT] ? h('p', { class: 'note', id: 'lat' }, `Exact spot not recorded: shown at ${r[AT]}.`) : APX.has(i) ? h('p', { class: 'note' }, 'Other sights share this exact map position in the source data, so the pin may mark only the town or neighbourhood. Check the map link before you set out.') : null,
     h('div', { class: 'links' }, link(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r[NAME])}%20${g}`, 'Google Maps'), link(`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${g}`, 'Street View'), r[WP] ? link(`https://en.wikipedia.org/wiki/${encodeURIComponent(r[WP].replace(/ /g, '_'))}`, 'Wikipedia') : null, r[WV] ? link(`https://en.wikivoyage.org/wiki/${encodeURIComponent(r[WV].replace(/ /g, '_'))}`, `Wikivoyage: ${r[WV]}`) : null, r[IMG] ? link(`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(r[IMG].replace(/ /g, '_'))}`, 'Photo on Wikimedia Commons') : null),
     note, askBox({ n: r[NAME], st: stateOf(r), lat: r[LAT], lon: r[LON], kind: k[0], d: r[DESC], hours: r[HOURS], fee: r[PRICE] }), credit(),
     h('div', { class: 'cta lcta' }, step, h('button', { type: 'button', class: 'btn w', id: 'lshow', on: { click: () => { A.sheet?.(false); A.map?.go(A.map.view(A.map.X(r[LON]), A.map.Z(r[LAT]), 3.8, .86), 1.1); } } }, icon(ICON.pin), 'Show on map'), add)]);
-  cur = i; key = ''; try { history.replaceState(null, '', '#local=' + encodeURIComponent(id)); } catch { }   // a link to this card: read again in app.js once the layer has loaded
+  cur = i; key = ''; try { history.replaceState(null, '', '#local=' + encodeURIComponent(id)); } catch { }
+  if (from.area && A.map && innerWidth <= 760) { const m = A.map, t = m.ctl.target, d = new A.T.Vector3(m.X(r[LON]) - t.x, 0, m.Z(r[LAT]) - t.z); if (d.lengthSq() > 1e-4) m.go({ t: t.clone().add(d), p: m.cam.position.clone().add(d) }, .6); }   /* on a phone the sheet now covers the lower half of the map: bring the sight into the part that is still free */   // a link to this card: read again in app.js once the layer has loaded
 }
 let cur = -1;
 export const clear = () => { cur = -1; key = ''; };
@@ -85,15 +91,22 @@ const centre = () => { const m = A.map, t = m.ctl.target, lon = m.b ? m.b[0] + (
 const radius = () => Math.max(8, Math.min(220, A.map.D * 14));
 // ---- markers on the map, once it is zoomed in ----
 export function frame(now) {
-  if (!L || !A.map || !layer) return; const m = A.map, show = A.mapOn() && m.D < 17;
-  if (areaBtn) areaBtn.hidden = !show;
-  if (!show) { if (marks.length) { marks.forEach(e => e.remove()); marks = []; view = []; key = ''; } return; }
+  if (!L || !A.map || !layer) return; const m = A.map, vis = A.mapOn() && m.D < 17;   // not "show": that is the function that opens a sight's card, and every dot calls it
+  if (!m.fx.local) m.fx.local = hit;
+  if (areaBtn) areaBtn.hidden = !vis;
+  if (!vis) { if (marks.length) { marks.forEach(e => e.remove()); marks = []; view = []; key = ''; } return; }
   const t = m.ctl.target, k = `${t.x.toFixed(2)},${t.z.toFixed(2)},${m.D.toFixed(1)},${cur}`;
   if (k !== key && now - lastT > 220) { key = k; lastT = now; const c = centre(), R = best(c.lat, c.lon, radius()).slice(0, 34); if (cur >= 0 && !R.some(x => x[0] === cur)) R.push([cur, 0]);
     view = R.map(([i]) => i); marks.forEach(e => e.remove()); marks = view.map(i => { const r = L[i], e = h('button', { type: 'button', class: 'lm' + (i === cur ? ' cur' : ''), 'aria-label': `${r[NAME]}, ${kindOf(r)[0].toLowerCase()}`, on: { click: () => show(i, { area: 1 }) } }, h('i', null), h('span', null, r[NAME])); e._p = [m.X(r[LON]), 0, m.Z(r[LAT])]; e._p[1] = m.h(e._p[0], e._p[2]); layer.append(e); return e; });
     if (areaBtn) areaBtn.lastChild.textContent = R.length ? `Local sights here` : 'No local sights here'; }
   const v = frame.v ||= new A.T.Vector3(), w = layer.clientWidth, hh = layer.clientHeight, pad = m.pad || [0, 0], near = m.D < 7; let named = 0; const boxes = [];
-  for (const e of marks) { v.set(e._p[0], e._p[1] + .02, e._p[2]).project(m.cam); const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * hh, ok = v.z < 1 && x > pad[0] + 8 && x < w - 8 && y > 70 && y < hh - pad[1] - 8; e.hidden = !ok; if (!ok) continue; e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+  for (const e of marks) { v.set(e._p[0], e._p[1] + .02, e._p[2]).project(m.cam); const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * hh, ok = v.z < 1 && x > pad[0] + 8 && x < w - 8 && y > 70 && y < hh - pad[1] - 8; e.hidden = !ok; if (!ok) continue; e._x = x; e._y = y; e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
     const lab = (near || e.classList.contains('cur')) && named < 12 && !boxes.some(b => Math.abs(b[0] - x) < 96 && Math.abs(b[1] - y) < 26); e.classList.toggle('named', lab); if (lab) { named++; boxes.push([x, y]); } }
 }
-export function mount(el, btn) { layer = el; areaBtn = btn; if (btn) btn.onclick = () => area(); }
+export function mount(el, btn) { layer = el; areaBtn = btn; if (btn) btn.onclick = () => area(); el.classList.toggle('thru', thru);
+  el.addEventListener('wheel', e => { e.preventDefault(); A?.map?.el.dispatchEvent(new WheelEvent('wheel', e)); }, { passive: false }); }   // a wheel turn over a dot zooms the map all the same
+// On a touch screen the dots let every touch through to the map (css/app.css), so that a drag or a pinch can start on one, and the map hands
+// its taps over here: the nearest dot within reach of the finger opens, unless a headline landmark is nearer still (lim, in px).
+const thru = typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches;
+export function hit(x, y, lim = 1e9) { if (!thru || !L || !layer || !marks.length) return false; const b = layer.getBoundingClientRect(); let k = -1, d0 = Math.min(26, lim);
+  marks.forEach((e, j) => { if (e.hidden) return; const d = Math.hypot(e._x - (x - b.left), e._y - (y - b.top)); if (d < d0) { d0 = d; k = j; } }); if (k < 0) return false; show(view[k], { area: 1 }); return true; }

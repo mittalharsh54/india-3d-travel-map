@@ -432,6 +432,11 @@ function run(k, p, o) {
   r.label = r.label || o.label; return r;
 }
 // archetypes that are a piece of country more than a set of buildings: the note of the walk-through words itself to suit
+// A sight whose own words speak of ruin still gets a whole building of its kind, unless its builder draws the ruin (its label then says "ruined", or it returns ruin: 1).
+// The note inside owns up to that. Only words about the present state count: "remains of" alone also means a burial, so it counts in a name only.
+const RUINED = /\b(?:in ruins|ruins of|ruined|ruinous|now (?:a |in |lies in |lying in )?ruin\w*|abandoned|abondoned|roofless|derelict|dilapidated|crumbling|nothing (?:much )?(?:is |was )?left|little (?:is |was )?left)\b/i,
+  WHOLE = new Set([...FAITH, 'shrine', 'fort', 'palace', 'tomb', 'gate', 'tower', 'stepwell', 'house', 'museum', 'hall', 'market', 'station', 'campus', 'lighthouse']);
+export const saysRuin = row => RUINED.test(`${row[NAME]}. ${row[DESC] || ''}`) || /^(?:the )?(?:remains|remnants) of\b/i.test(row[NAME]);
 const OPEN_AIR = ['lake', 'waterfall', 'dam', 'ghat', 'spring', 'garden', 'island', 'cave', 'peak', 'pass', 'forest', 'wild', 'zoo', 'golf', 'beach', 'viewpoint', 'bridge', 'cemetery'];
 // Async: the place object the walk-through takes. i: row number; row: the row itself; extra: { id, st, cat, stay, hrs } from the caller
 // (js/nearby.js knows the id and the state). Never throws for a bad builder: the sight then gets the plain fallback and says so in gen.fallback.
@@ -450,7 +455,8 @@ export async function placeFor(i, row, extra = {}) {
   // 'The buildings are a typical lake' would read oddly: for places that are not buildings the sentence speaks of the site instead
   const what = OPEN_AIR.includes(c.arch) && !res.fallback ? 'The site itself is' : 'The buildings are', wx = D.ok ? weatherFrom(lat, lon, set.alt) : null;
   const note = [`${D.ok ? 'The land is real at coarse detail (one height every 600 m).' : 'The terrain for this sight could not be loaded, so the land is shown flat.'} ${what} a typical ${r.label} for this region, not copied from this place.`];
-  if (r.note && (D.ok || !/\bland data\b/i.test(r.note))) note.push(r.note); if (p.at) note.push(`The land shown is the land around ${p.at}, not this exact spot.`);
+  if (r.note && (D.ok || !/\bland data\b/i.test(r.note))) note.push(r.note); if (WHOLE.has(res.key.split(':')[0]) && !r.ruin && !/\bruin/i.test(r.label) && saysRuin(row)) note.push('Its description speaks of ruin or abandonment. The model does not show that: it shows a whole building of the kind.');
+  if (p.at) note.push(`The land shown is the land around ${p.at}, not this exact spot.`);
   p.gen = { arch: c.arch, variant: c.variant, why: c.why, key: res.key, fallback: res.fallback, failed, style: style.key, setting: set, label: r.label, note: note.join(' '), seed, wxFrom: wx, people: Number.isFinite(r.people) ? Math.max(0, Math.min(40, Math.round(r.people))) : Math.round(6 + 24 * size), terrain: D.ok, warn: r.warn || [] };
   if (extra.strict) p.gen.sig = signature(k0, r);
   return p;

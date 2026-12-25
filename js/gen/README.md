@@ -340,6 +340,7 @@ level disc, visitors and plants stand on it, and the stops may be anywhere a per
 | `see` | four `[title, text]` (use `g.tell`) |
 | `label` | optional: what the scene is called after "a typical ..." |
 | `note` | optional: one more sentence for the note shown inside, to own up to a limit of the model ("This map has no model yet of the temple style of this region, so the North Indian form is shown.") |
+| `ruin` | optional: `1` when the scene shows the place as a ruin. Without it (and without "ruined" in `label`) the engine adds a sentence to the note of any building whose own words speak of ruin or abandonment: the model shows a whole building |
 | `noTrees` | optional: `1` stops the engine planting distant trees round the site |
 | `people` | optional: how many visitors the engine should add (0 to 40) when the usual number, 6 to 30 by fame, would be wrong: few or none on a summit above the snow line, in a closed forest core or on an empty islet; more in a market |
 | `heightGround` | optional: colour of the ground drawn from `k.height` (default `ground`) |

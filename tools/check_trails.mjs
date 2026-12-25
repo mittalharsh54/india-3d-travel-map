@@ -17,7 +17,7 @@ const ok = (c, msg, extra) => { console.log((c ? '  ok    ' : '  FAIL  ') + msg 
 const WANT = [
   ['World Heritage wonders', 'taj qutub khajuraho ajanta ellora hampi mahabalipuram konark'], ['Forts and palaces of Rajasthan', 'amber hawamahal mehrangarh jaisalmer udaipur chittor kumbhalgarh'],
   ['Himalayan heights', 'srinagar gulmarg leh pangong manali shimla darjeeling gangtok'], ['Coast and islands', 'goabeach gokarna varkala kanyakumari pondicherry radhanagar lakshadweep'],
-  ['Wild India', 'corbett ranthambore kaziranga sundarbans kanha bandhavgarh gir periyar'], ['Sacred places of six faiths', 'amritsar varanasi bodhgaya meenakshi mountabu oldgoa lotus hemis'],
+  ['Wild India', 'corbett ranthambore kaziranga sundarbans kanha bandhavgarh gir periyar'], ['Sacred places of many faiths', 'amritsar lotus fatehpur varanasi bodhgaya meenakshi oldgoa mountabu'],
   ['The south: temples, hills and backwaters', 'mysore hampi meenakshi thanjavur munnar alleppey fortkochi rameswaram'], ['The north-east', 'kaziranga majuli kamakhya tawang rootbridge nohkalikai kohima loktak'],
   ['Waterfalls and lakes', 'dudhsagar jog chitrakote nohkalikai pangong chilika loktak nainital'], ['Good with children', null]];
 
