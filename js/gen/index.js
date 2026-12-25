@@ -55,8 +55,8 @@ const wildKind = t => W('marine|coral|turtle|turtles|gulf').test(t) ? 'marine' :
 // Faith is never guessed. A place of worship gets the building of a faith only when its own name or description says whose it is;
 // every other one is a 'shrine': a plain hall with nothing of any one faith in it. The tests run from the strongest sign to the weakest.
 const JAINX = 'jain|jaina|jains|jainism|derasar|basadi|basadis|jinalaya|jinalay|digambar\\w*|shwetambar\\w*|shvetambar\\w*|svetambar\\w*|tirthankar\\w*', JAINW = JAINX + '|bahubali|gomm?ateshwara?|mahavira|mahavirji|mahaveerji|(mahavir|mahaveer) swami|adishwar|adeshwar|shankheshwar'
-  + '|(rishabh|ajit|ajita|sambhav|sambhava|sumati|suparshva|suparshwa|suvidhi|sheetal|shital|shitala|shreyans|shreyansh|vimal|vimala|kunthu|ara|nami|nemi|parshwa|parshva|parsva|paras|paresh|parasha|parsha)nath\\w*|chandraprabh\\w*|padmaprabh\\w*|vasupujya|munisuvrat\\w*',
-  JAIN2 = '(adi|anant|ananta|dharma|shanti|malli)nath\\w*';   // teachers whose names Hindu temples carry as well: on their own they do not say Jain
+  + '|(rishabh|ajit|ajita|sambhav|sambhava|sumati|suparshva|suparshwa|suvidhi|sheetal|shital|shitala|shreyans|shreyansh|vimal|vimala|kunthu|ara|nami|nemi|parshwa|parshva|parsva|paraswa|parasva|paras|paresh|parasha|parsha)nath\\w*|chandraprabh\\w*|padmaprabh\\w*|vasupujya|munisuvrat\\w*',
+  JAIN2 = '(adi|anant|ananta|dharma|shanti|malli)nath\\w*|mahavir|mahaveer';   // teachers whose names Hindu temples carry as well: on their own they do not say Jain
 const BUILDING = [   // 1. a word for the building itself settles archetype and faith together
   ['synagogue', '', W('synagogue|synagogues')], ['gurdwara', '', W('gurdwara|gurudwara|gurduara|gurudvara|gurdwaras|gurudwaras')],
   ['mosque', '', W('masjid|masjids|masjeed|masajid|mosque|mosques|musjid|masid|msjid|idgah|eidgah|imambara|imambada')], ['dargah', '', W('dargah|dargha|durgah|dargahs|khanqah|khanaqah|ziarat|ziyarat|ziarati')],
@@ -73,7 +73,7 @@ const GROUP = {   // 2. words that name a faith outright
 };
 const groups = t => Object.keys(GROUP).filter(q => GROUP[q].test(t));
 // Shantinath, Adinath and Anantnath are Jain teachers and also names of Shiva and Vishnu: beside a Hindu god's name, or under a description that says Hindu, they are not a sign of a Jain temple
-const alsoHindu = (n, d) => !W(JAINX).test(n) && (W('shiva|shiv|mahadev|mahadeva|mahadeo|shankar|vishnu|perumal|eswaran|swamy').test(n) || GROUP.hindu.test(d));
+const alsoHindu = (n, d) => !W(JAINX).test(n) && (W('shiva|shiv|mahadev|mahadeva|mahadeo|shankar|vishnu|perumal|eswaran|swamy|hanuman|bajrang\\w*|balaji').test(n) || GROUP.hindu.test(d));
 const JAIN_SURE = W(JAINW), JAIN_SAYS = W(JAINX);
 // "Church Street", "Temple Road": a street or quarter named after a building is not that building
 const NAMED_AFTER = new RegExp('\\b(?:church|temple|mandir|mosque|masjid|gurdwara|gurudwara|dargah|cathedral|chapel|synagogue|stupa|pagoda|deul|deula|kovil|koil|math|mutt|gompa|monastery) (?:street|road|lane|gate|square|circle|chowk|bazaar|bazar|market|junction|bunder|nagar|colony|marg|station|mound|mounds|tank|hill|hills|rock|rocks|bay|beach|point|island|view|falls|college|school|hospital|university|hostel|library|museum|cemetery|park|garden|gardens|ground|grounds|stadium|bridge|dam|lake|pond)\\b', 'g');
@@ -106,21 +106,29 @@ const HINDU = W('shiva|shiv|siva|sivan|mahadev|mahadeva|mahadeo|shankar|shankara
 const OWN = Object.entries({ jain: 'jain|jaina|digambar\\w*|shwetambar\\w*|shvetambar\\w*|svetambar\\w*', buddhist: 'buddhist|buddha', sikh: 'sikh', parsi: 'parsi|zoroastrian', bahai: 'bahai' })
   .map(([q, w]) => [q, W(`(${w})( \\w+)? (temple|temples|shrine|shrines|mandir|tirthankara?|community|pilgrim\\w*|prilgrimage|centre|center|sect|tirth\\w*)`)]);
 const FOREIGN = W('thai|japanese|chinese|burmese|taiwanese|bhutanese|cambodian|vietnamese|korean|mongolian|sinhalese|kuan|kwan');   // temples of visiting communities: of which faith, the name does not say
+const OTHER = W('sanamahism|sanamahi|meitei|meetei|radha ?soami|radhasoami');   // faiths these tables do not know: a temple of theirs is not a Hindu temple, and which building it has the words do not say
 function templeNamed(n, d) {
+  if (OTHER.test(d) && !GROUP.hindu.test(d)) return ['shrine', '', 'text'];
   const L = lead(d), hq = groups(L), q = OWN.filter(o => o[1].test(d)).map(o => o[0]);
   if (q.length > 1 || hq.length > 1) return ['shrine', '', 'mixed'];   // "Hindu-Jain temple", "Hindu and Buddhist pilgrimage site"
-  if (q.length) return [...byGroup(q[0], n), 'text'];
+  if (q.length) return q[0] !== 'jain' && HINDU.test(n) ? ['shrine', '', 'mixed'] : [...byGroup(q[0], n), 'text'];   // "Buddhist temple in Kerala" under a name with Bhagavathi: name and text disagree (a Jain temple's name often ends in -nath, so that pair is no disagreement)
   if (hq.length && hq[0] !== 'hindu' && !TEMPLE.test(L)) return [...byGroup(hq[0], L, d), 'text'];   // "Large church that ...": the description opens by saying whose it is
-  if (L && (CIVIC.test(first3(L)) || HOUSE_IN.test(d)) && !WORSHIP.test(d.split(' ').slice(0, 6).join(' '))) return W('prayer hall').test(first3(L)) ? ['shrine', '', 'kind'] : null;   // "Theatre and exhibition hall ...", "Palace in Lake Pichola": not a place of worship at all (a prayer hall is one, of a faith the words do not give)
+  const C = L || (/^(?:once|formerly) /.test(d) ? d.split(' ').slice(1, 7).join(' ') : '');   // "Once a residence of ..." has no lead: what it was is said right after
+  if (C && (CIVIC.test(first3(C)) || /\bstep ?well\b/.test(first3(C)) || HOUSE_IN.test(d)) && !WORSHIP.test(d.split(' ').slice(0, 6).join(' '))) return W('prayer hall').test(first3(C)) ? ['shrine', '', 'kind'] : null;   // "Theatre and exhibition hall ...", "Palace in Lake Pichola": not a place of worship at all (a prayer hall is one, of a faith the words do not give)
   if (L && CIVIC2.test(d) && !WORSHIP2.test(d)) return null;
   if (/\b(?:sandstone|marble|stone|memorial) monument\b/.test(d) && !WORSHIP2.test(d)) return null;   // "... the beautiful red sandstone monument"
+  if (W('our lady|sacred heart|jesus|christ|virgin mary|mother mary|lourdes|velankanni|tirthankar\\w*|bahubali').test(d) && !GROUP.hindu.test(d) && !DEITY.test(d)) return ['shrine', '', 'mixed'];   // "Lourd Mata Mandir": "Grotto of Our Lady of Lourdes"
   return FOREIGN.test(n) && !HINDU.test(n) ? ['shrine', '', 'kind'] : ['temple', '', 'name'];
 }
 // 4. what the first words of a description call the place ("Church in Kerala, India")
 function opening(n, d) {
-  const h = lead(d), q = groups(h); if (q.length > 1) return ['shrine', '', 'mixed']; if (q.length) return [...byGroup(q[0], n + ' ' + h, d), 'text'];
+  const h = lead(d), q = groups(h); if (q.length > 1 || (q.length === 1 && ['muslim', 'christian', 'jewish'].includes(q[0]) && TEMPLE.test(h))) return ['shrine', '', 'mixed'];   // "11th century temple converted into mosque"
+  if (q[0] === 'hindu' && !TEMPLE.test(h) && W('ashram|ashrama|hermitage|math|matha|mutt|monastery|monasrery|organisation|organization').test(h)) return ['ashram', '', 'text'];   // "Hindu ashram in Puri", "Hindu monastery": not a temple
+  if (q.length) return [...byGroup(q[0], n + ' ' + h, d), 'text'];
   if (W('ashram|ashrama|hermitage').test(h)) return ['ashram', '', 'text'];
-  return TEMPLE.test(h) && !groups(d).some(x => x !== 'hindu') ? ['temple', '', 'text'] : null;   // "Temple in India", unless the rest of the text names another faith
+  if (!TEMPLE.test(h) || groups(d).some(x => x !== 'hindu')) return null;   // "Temple in India", unless the rest of the text names another faith
+  if (OTHER.test(d) && !GROUP.hindu.test(d)) return ['shrine', '', 'text'];
+  return (FOREIGN.test(n + ' ' + h) || W('wat').test(n)) && !HINDU.test(n) && !GROUP.hindu.test(d) ? ['shrine', '', 'kind'] : ['temple', '', 'text'];   // "Thai temple in Kushinagar": of which faith, the words do not say
 }
 const HINT = [   // 5. weaker signs in a name. They count only while the description names no other faith.
   ['church', 'christian', W('st|saint|our lady|holy (cross|family|trinity|spirit|ghost|redeemer|rosary|name|angels|saviour|savior|mary|child|magi|heart|land)|sacred heart|christ|jesus|infant jesus|bom jesus|mount carmel|immaculate|rosary|velankanni|lourdes|fatima|fathima|convent|seminary|forane|orthodox|jacobite|syrian|baptist|methodist|presbyterian|lutheran|csi|cni|mar thoma|marthoma|pentecostal|dayara')],
@@ -128,7 +136,11 @@ const HINT = [   // 5. weaker signs in a name. They count only while the descrip
   ['ashram', '', W('ashram|ashrama|asram|math|mutt|matha|matham|peetham|satra|sattra')], ['temple', 'hindu', HINDU]
 ];
 const DEITY = W('shiva|siva|vishnu|krishna|rama|hanuman|ganesha|ganesh|durga|kali|lakshmi|parvati|murugan|kartikeya|subramanya|ayyappa|venkateshwara|venkateswara|narasimha|jagannath|vinayaka|mahadev|mahadeva|radha');
+// "Tomb near Panch Mahuda Ki Masjid", "Ladies Bazaar attached to the Nagina Masjid", "Cenotaph of Nagina Masjid": the sight is the first thing named, the place of worship only says where it stands
+const THING = W('tomb|tombs|maqbara|makbara|cenotaph|cenotaphs|cemetery|graveyard|bazaar|bazar|building|gateway|tank|rocks|paintings|slab|mound|mounds|street|inscriptions?'), BY = / (?:near|opposite|opposite to|in front of|attached to|impinging on|situated outside|outside|within|inside|below|at|to the (?:north|south|east|west) of|on which) /, GRAVE = /^(?:\w+ ){0,2}(?:cenotaph|cenotaphs|tomb|tombs|maqbara|cemetery|graveyard)$/;
+const firstThing = n => { let h = n.split(BY)[0]; if (h === n && GRAVE.test(n.split(' of ')[0])) h = n.split(' of ')[0]; return h !== n && THING.test(h) && !TEMPLE.test(h) && !BUILDING.some(b => b[2].test(h)) ? h : n; };
 function worship(n, d, row) {
+  if (firstThing(apart(n)) !== apart(n)) return null;
   if (CAVE.test(n)) return ['cave', ROCKCUT.test(n + ' ' + d) ? 'rockcut' : '', 'name']; if (W('ghat|ghats').test(n) && !TEMPLE.test(n) && !BUILDING.some(b => b[2].test(n))) return ['ghat', '', 'name'];   // a river ghat, unless the name also has the word for the building ("Gurdwara Gai Ghat", "Deval Ghat Shiva Temple")
   const m = apart(n); {
     for (const [a, v, re] of BUILDING) if (re.test(m)) return [a, v, 'name'];
@@ -148,12 +160,14 @@ function worship(n, d, row) {
     return all.some(x => x !== faith) ? ['shrine', '', 'mixed'] : [a, '', 'hint'];
   }
   if (all.length === 1 && ['muslim', 'christian', 'jewish'].includes(all[0]) && TEMPLE.test(d)) return ['shrine', '', 'mixed'];   // "... with many temples and mosques"
+  if (all.length && W('exhibition').test(n) && !W('mosque|shrine|temple|church').test(n)) return null;
   if (all.length) return all.length > 1 ? ['shrine', '', 'mixed'] : [...byGroup(all[0], d), 'text'];   // 6. a silent name: the one faith the description names
+  if (!W('temple|temples|mandir|shrine|shrines|worship|holy|sacred|pilgrim\\w*|prayer|prayers').test(d) && !DEITY.test(d) && (W('fort|wada|inscription|inscriptions|dharmas?hala|exhibition|birthplace').test(n) || W('picnic|ride|mansion').test(d))) return null;   // a fort, a mansion, a boat ride that the list files under worship: sorted like any other sight
   return W('temple|temples|mandir').test(d) || DEITY.test(d) ? ['temple', '', 'hint'] : ['shrine', '', 'kind'];
 }
 // A monument or another sight whose name is the word for a building of a faith ("Jama Masjid", "Sun Temple"), or whose description opens with one.
 function faithNamed(n, d) {
-  n = apart(n);
+  n = firstThing(apart(n));
   for (const [a, v, re] of BUILDING) if (re.test(n)) return [a, v];
   if (!TEMPLE.test(n)) return null; let q = groups(n);
   if (q[0] === 'jain' && q.length === 1) { if (alsoHindu(n, d)) q = []; else if (!JAIN_SURE.test(n) && !JAIN_SAYS.test(d)) return ['shrine', '']; }
@@ -221,6 +235,7 @@ const RULES = [   // [archetype, variant, words in the name, kinds the rule is f
   ['station', '', 'railway(?! (headquarters|workshop|overbridge|tunnel))|toy train', ['fun', 'other', 'monument']],   // before the hill rules: "Nilgiri Mountain Railway"; offices, bridges and tunnels of the railway are not stations
   ['market', '', /^(?:the )?mall$/, ['other', 'fun', 'monument']],   // "The Mall" of a hill station is its promenade of shops
   ['hall', '', 'cinema|cinemas|theatre|theater|auditorium|club|mall|multiplex|opera|town hall|convention|kala kendra|rangmanch', ['fun', 'other', 'monument']],
+  ['hall', '', 'inox|cinepolis|cinemax|cinemall|imax|bioscope|mancha|sadan|bhawan|bhavan|mandapam|studio|performing arts|cultural (centre|center)|city gold|fame|nagar gruh|auditorum', ['fun']],   // only for sights filed as things to do: elsewhere bhavan, sadan and mandapam are government houses and pavilions
   ['peak', '', 'hill station|hill|hills|peak|peaks|rock|rocks|mount|mountain|mountains|parvat|parbat|giri|betta|malai|mala|mudi|dhar|tibba|top|trek|trail|glacier|konda|gutta|pahar|pahad|tekdi|hillock|ridge|plateau|cliff|dongar', ['nature', 'view', 'fun']],
   ['peak', '', 'hill station|hill|hills|peak|peaks|mountain|mountains|hillock', ['other']],
   ['forest', '', 'forest|forests|jungle|woods|grove|groves|shola|mangrove|mangroves|bamboo', ['nature', 'other', 'fun', 'view']],
@@ -259,7 +274,7 @@ const TEXT = {
     ['campus', '', 'building|library|institute|station|office|campus|university|college|school|hospital', 1]]
 };
 for (const kind in TEXT) TEXT[kind] = TEXT[kind].map(([a, v, w, head]) => [a, v, W(w), head]);
-const DEFAULT = { worship: ['shrine', ''], monument: ['ruins', ''], museum: ['museum', ''], water: ['lake', ''], nature: ['garden', ''], wild: ['wild', 'forest'], fun: ['hall', ''], other: ['site', ''], beach: ['beach', ''], view: ['viewpoint', ''] };
+const DEFAULT = { worship: ['shrine', ''], monument: ['ruins', ''], museum: ['museum', ''], water: ['lake', ''], nature: ['garden', ''], wild: ['wild', 'forest'], fun: ['site', ''], other: ['site', ''], beach: ['beach', ''], view: ['viewpoint', ''] };
 // Pure: a row in, { arch, variant, why } out. why says what decided: 'name', 'text' (the description), 'hint' (a weak sign in the name),
 // 'mixed' (several faiths named, so none is shown) or 'kind' (nothing matched: the default of its kind).
 export function classify(row) {
@@ -267,12 +282,18 @@ export function classify(row) {
   if (kind === 'worship') { const w = worship(n, d, row); if (w) return out(...w); kind = 'other'; }   // a "Ranga Mandir" that its own text calls a theatre
   if (kind === 'museum') return out('museum', SCIENCE.test(n) || W('planetarium|science').test(d) ? 'science' : '', MUSEUM.test(n) || SCIENCE.test(n) ? 'name' : 'kind');
   if (kind === 'wild') return ZOO.test(n) ? out('zoo', '', 'name') : WILD.test(n) || !W('zoo|zoological|aquarium').test(d) ? out('wild', wildKind(n + ' ' + d), WILD.test(n) ? 'name' : 'kind') : out('zoo', '', 'text');
+  if (['water', 'nature', 'view'].includes(kind)) {   // "Catholic Church on Aradhurah Hill", "Gurdwara Gobind Ghat", "Lake Kalibari": "Temple in Kolkata". Names that only carry the word (Koil Sagar, Kund next to Ghateshwar Temple) stay water
+    const m = apart(n), first = m.split(/ (?:on|and|at|near) /)[0];
+    if (first !== m ? (TEMPLE.test(first) || BUILDING.some(b => b[2].test(first))) : BUILDING.some(b => b[2].test(m.split(' ')[0]))) { const f = faithNamed(first, d); if (f && f[0] !== 'shrine') return out(f[0], f[1], 'name'); }
+    { const L = apart(lead(d)); if (L && !L.includes(' ') && TEMPLE.test(L)) { const f = faithOpening(n, d); if (f && f[0] !== 'shrine') return out(f[0], f[1], 'text'); } }   // "Temple in Kolkata", not "Temple tank in ..." and not a ghat that one line calls a "Hindu temple"
+  }
   for (const [a, v, re, kinds, not] of RULES) {
     if ((kinds && !kinds.includes(kind)) || (not && not.test(d))) continue;
     if (a === 'faith') { const f = faithNamed(n, d); if (f) return out(f[0], f[1], 'name'); continue; }
     if (!re.test(n)) continue;
     if (a === 'cave') return out('cave', kind === 'monument' || ROCKCUT.test(n + ' ' + d) ? 'rockcut' : '', 'name');
     if (a === 'wild') return out('wild', wildKind(n + ' ' + d), 'name');
+    if (a === 'tomb' && v === 'chhatri' && GROUP.muslim.test(n)) return out('tomb', '', 'name');
     return out(a, v, 'name');
   }
   if (kind === 'monument' || kind === 'other') { const f = faithOpening(n, d); if (f) return out(f[0], f[1], 'text'); }   // "Hindu temple in Tamil Nadu, India": the opening of a description says what the thing is

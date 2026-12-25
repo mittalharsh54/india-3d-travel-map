@@ -52,9 +52,21 @@ const FIRST = ['The approach', 'The middle of the site', 'A closer look', 'The f
 export const ANIMALS = { tiger: 'tiger|tigers', lion: 'lion|lions', elephant: 'elephant|elephants', rhino: 'rhino|rhinos|rhinoceros|rhinoceroses', deer: 'deer|blackbuck|blackbucks|chital|sambar|antelope|antelopes|hangul|barasingha|chinkara|nilgai',
   camel: 'camel|camels', cow: 'cow|cows|cattle|gaushala|goshala|bull|bulls|buffalo|buffaloes|yak|yaks' };
 const SNOW = '#eef3f6', UNDER_SNOW = ['flower', 'grass', 'lily', 'berry', 'tea', 'coffee'];   // what a fall of snow covers
-// animal words that are a name, a sculpture or a myth, not an animal to be seen: "Tiger Hill", "lion capital", "lion-tailed macaque" (clean() turns the
-// hyphen into a space), "stone elephants", "Lord Indra's elephant"
-const NAMED_PLACE = /\b(?:(?:indras?|airavatas?|airavats?|stone|carved|sculpted|sculptured|monolithic|wooden|marble|bronze|granite|mythical|celestial|life size) (?:tiger|lion|elephant|rhino|deer|camel|cow|bull|yak)s?|(?:tiger|lion|elephant|rhino|deer|camel|cow|bull|yak)s? (?:hill|hills|falls|fall|point|cave|caves|rock|rocks|gate|fort|temple|nose|head|valley|lake|beach|island|top|view|peak|stone|stables?|pillars?|statues?|figures?|trail|tailed|headed|faced|shaped|capitals?|sculptures?|carvings?|motifs?|throne|seal|emblem|god|goddess))\b/g;
+// animal words that are a name, a sculpture, a picture, a myth or a memory, not an animal to be seen: "Tiger Hill", "lion capital", "lion-tailed macaque"
+// (clean() turns the hyphen into a space), "stone elephants", "Lord Indra's elephant", "seven and a half golden elephants", "carvings, including a family
+// of elephants", "pictures of tigers and elephants", "a stuffed white tiger", "Lion Beer", "Liberation Tigers", the "man-lion" avatar, "the Lion of Kerala",
+// "Tiger's Leap", a spring from a "cow mouth", a gate "high enough to let elephant pass", "in remembrance of his beloved elephant", "buffalo fights".
+// Leaving an animal out is never wrong, so the list errs that way. A deer park is a real one and stays.
+const BEAST = '(?:tigers?|lions?|elephants?|rhinos?|rhinoceros(?:es)?|deer|antelopes?|camels?|cows?|cattle|bulls?|buffalo(?:es)?|yaks?)', BEASTS = BEAST + '(?: (?:(?:and|or) )?' + BEAST + ')*';
+const NAMED_PLACE = new RegExp('\\b(?:' + [
+  '(?:indras?|airavatas?|airavats?|stone|carved|sculpted|sculptured|monolithic|wooden|marble|bronze|granite|mythical|celestial|life size|golden|gilded|painted|concrete|rock cut|legendary|marauding|warring|attacking|war|dragon|nandi|nandhi|celebrated|beloved) ' + BEAST,
+  'stuffed (?:\\w+ )?' + BEAST,
+  '(?:carvings?|carved|reliefs?|pictures?|paintings?|murals?|frescoes|statues?|sculptures?|images?|idols?|figures?|shape|shaped like|form|disguised|guise|stone animals?|built for|remembrance|memory) (?:\\w+ ){0,5}?' + BEASTS,
+  '(?:topped|crowned|surmounted) (?:with|by) (?:(?:a|an|the|single|four|two|three) ){0,2}' + BEAST,
+  '(?:let|allow|allowed|enough for|for) (?:(?:a|an|the) )?' + BEAST + '(?: to)? pass',
+  'caves (?:(?:named|called) )?' + BEASTS, 'liberation tigers', 'man lion', 'lion of (?!gir\\b)\\w+',
+  BEAST + ' (?:and \\w+ )?(?:hill|hills|falls|fall|point|cave|caves|rock|rocks|gate|fort|temple|nose|head|valley|lake|beach|island|top|view|peak|stone|stables?|pillars?|statues?|figures?|trail|tailed|headed|faced|shaped|capitals?|sculptures?|carvings?|motifs?|throne|seal|emblem|god|goddess|beer|window|tusks?|trunk|tooth|legs?|mouth|leap|fights?|to pass|avatar|made (?:out )?of|(?:are|is|were|was) (?:erected|carved|sculpted|depicted|painted|engraved|installed))'
+].join('|') + ')\\b', 'g');
 export const NO_DESC = 'No description of this sight is available in the open data this map uses.';
 // The first stop always speaks the row's own words and says where they come from; nothing else in a scene may claim a fact about this sight.
 // where the words come from: the list records it per row ("v" a Wikivoyage listing, "d" the Wikidata item); older lists only say whether a listing exists
