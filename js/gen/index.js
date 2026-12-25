@@ -141,6 +141,7 @@ const THING = W('tomb|tombs|maqbara|makbara|cenotaph|cenotaphs|cemetery|graveyar
 const firstThing = n => { let h = n.split(BY)[0]; if (h === n && GRAVE.test(n.split(' of ')[0])) h = n.split(' of ')[0]; return h !== n && THING.test(h) && !TEMPLE.test(h) && !BUILDING.some(b => b[2].test(h)) ? h : n; };
 function worship(n, d, row) {
   if (firstThing(apart(n)) !== apart(n)) return null;
+  if (MUSEUM.test(n) && !TEMPLE.test(apart(n)) && !BUILDING.some(b => b[2].test(apart(n)))) return null;   // "Bhairam Dev temple museum": a museum that the list files under worship
   if (CAVE.test(n)) return ['cave', ROCKCUT.test(n + ' ' + d) ? 'rockcut' : '', 'name']; if (W('ghat|ghats').test(n) && !TEMPLE.test(n) && !BUILDING.some(b => b[2].test(n))) return ['ghat', '', 'name'];   // a river ghat, unless the name also has the word for the building ("Gurdwara Gai Ghat", "Deval Ghat Shiva Temple")
   const m = apart(n); {
     for (const [a, v, re] of BUILDING) if (re.test(m)) return [a, v, 'name'];
@@ -162,7 +163,7 @@ function worship(n, d, row) {
   if (all.length === 1 && ['muslim', 'christian', 'jewish'].includes(all[0]) && TEMPLE.test(d)) return ['shrine', '', 'mixed'];   // "... with many temples and mosques"
   if (all.length && W('exhibition').test(n) && !W('mosque|shrine|temple|church').test(n)) return null;
   if (all.length) return all.length > 1 ? ['shrine', '', 'mixed'] : [...byGroup(all[0], d), 'text'];   // 6. a silent name: the one faith the description names
-  if (!W('temple|temples|mandir|shrine|shrines|worship|holy|sacred|pilgrim\\w*|prayer|prayers').test(d) && !DEITY.test(d) && (W('fort|wada|inscription|inscriptions|dharmas?hala|exhibition|birthplace').test(n) || W('picnic|ride|mansion').test(d))) return null;   // a fort, a mansion, a boat ride that the list files under worship: sorted like any other sight
+  if (!W('temple|temples|mandir|shrine|shrines|worship|holy|sacred|pilgrim\\w*|prayer|prayers').test(d) && !DEITY.test(d) && (W('fort|wada|inscription|inscriptions|exhibition|birthplace').test(n) || W('picnic|ride|mansion').test(d))) return null;   // a fort, a mansion, a boat ride that the list files under worship: sorted like any other sight
   return W('temple|temples|mandir').test(d) || DEITY.test(d) ? ['temple', '', 'hint'] : ['shrine', '', 'kind'];
 }
 // A monument or another sight whose name is the word for a building of a faith ("Jama Masjid", "Sun Temple"), or whose description opens with one.

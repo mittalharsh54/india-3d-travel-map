@@ -149,8 +149,9 @@ from `r.label` if you return one, or from `fn.label` on the builder function. A 
    faith. Inside a temple, show only what the row's words allow: `base.js` puts a lingam only where the row names Shiva
    and leaves a Jain sanctum without an image. Test the row with `g.has('shiva', 'mahadev')`.
 4. **Kind defaults stay neutral.** `shrine`, `ruins` (labelled "old monument"), `museum`, `lake`, `garden`,
-   `wild:forest`, `hall`, `beach`, `viewpoint` and `site` also receive every row of their kind that matched no word at
-   all. Build them so that they are not wrong for an unknown monument, hall or patch of country.
+   `wild:forest`, `beach`, `viewpoint` and `site` also receive every row of their kind that matched no word at
+   all (a thing to do with no telling word, a walk or a boat ride, is a `site`; `hall` is reached by name only). Build
+   them so that they are not wrong for an unknown monument or patch of country.
 5. **Animals.** Birds may fly anywhere (`g.birds`). Any other animal model (`tiger`, `lion`, `elephant`, `rhino`,
    `deer`, `camel`, `cow`) only when the row itself names it: `if (g.animal('elephant')) ...`. `finish` removes the
    others and `check_local.mjs` fails the row.
