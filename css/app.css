@@ -46,6 +46,7 @@ select{padding-right:4px;text-overflow:ellipsis}input::placeholder{color:var(--m
 .sec .dg{grid-column:1;grid-row:2;color:var(--mut);font-size:14.5px;font-weight:400;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px}.sec .dg .tag{margin-top:0}
 .sec>summary::after{grid-column:2;grid-row:1/3;margin:0}.sec[open]>summary{min-height:50px}.sec[open] .dg{display:none}.sec>summary:hover .st{color:var(--acc)}
 .sb{padding:0 0 16px}.sb>*+*{margin-top:6px}.sb .see,.sb .near{margin-top:-4px}
+#card :is(a,button,summary,input,select,textarea,[tabindex]):not(.cta *){scroll-margin-bottom:calc(81px + env(safe-area-inset-bottom))}/* what takes the keyboard focus stops clear of the card's own bottom row of buttons */
 .cta{position:sticky;bottom:0;z-index:2;display:flex;gap:8px;background:var(--panel);margin:12px calc(-1*var(--px)) 0;padding:10px var(--px) calc(12px + env(safe-area-inset-bottom));box-shadow:0 -12px 16px -14px #0b2a3340;border-top:1px solid var(--line)}.cta .btn{min-height:50px;font-size:16.5px}.cta svg{width:20px;height:20px}#addtrip[aria-pressed=true]{background:var(--tint)}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}#card.fresh>:not(.cta):not(.ctop){animation:rise .42s cubic-bezier(.2,.7,.2,1) both}#card.fresh>:nth-child(n+4){animation-delay:.05s}#card.fresh>:nth-child(n+7){animation-delay:.1s}#card.fresh>:nth-child(n+10){animation-delay:.15s}
 /* first screen */

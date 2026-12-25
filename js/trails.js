@@ -55,8 +55,9 @@ const say = t => { if (live) live.textContent = t; }, name = (e, t) => { e.setAt
 const prog = f => { const u = bar?.querySelector('#trprog u'); if (u) u.style.transform = `scaleX(${f})`; };
 
 // ---- the bar ----
+function room() { const E = $('explore'); if (E && bar?.offsetHeight) E.style.setProperty('--trbar', bar.offsetHeight + 8 + 'px'); }
 function paint() {
-  if (!bar) return; const E = $('explore'), at = document.activeElement; bar.hidden = !T; bar.classList.toggle('playing', !!T && playing); E?.classList.toggle('touring', !!T); if (!T) { if (E) E.style.scrollPaddingTop = ''; return; }
+  if (!bar) return; const E = $('explore'), at = document.activeElement; bar.hidden = !T; bar.classList.toggle('playing', !!T && playing); E?.classList.toggle('touring', !!T); if (!T) return;
   const n = T.ids.length, p = BY[T.ids[i]], last = i === n - 1, S = api.trip?.stops || [], all = T.ids.every(d => S.includes(d));
   bar.classList.toggle('away', away); bar.setAttribute('aria-label', `Themed tour: ${T.n}`);
   $('trtitle').textContent = T.n; $('trtitle').title = T.n; $('trcount').textContent = `${i + 1} of ${n}`; $('trname').textContent = p.n;
@@ -67,7 +68,7 @@ function paint() {
   N.classList.toggle('again', last); path(N, last ? AGAIN : NEXT); N.lastChild.textContent = last ? 'Start again' : ''; name(N, last ? 'Start again from the first stop' : `Next stop: ${BY[T.ids[i + 1]].n}`);
   path(A, all ? ICON.check : ICON.plus); A.lastChild.textContent = all ? 'All in my trip' : 'Add all to my trip'; name(A, A.lastChild.textContent); A.classList.toggle('done', all);
   if ((at === P && P.disabled) || (at === Y && Y.hidden)) N.focus({ preventScroll: true });   // the button that held the focus is gone: Next, which is always there, takes it
-  if (E) E.style.scrollPaddingTop = bar.offsetHeight + 8 + 'px';   // the bar stays at the top of the panel: what takes the focus under it is scrolled clear of it
+  room();   // the bar stays at the top of the panel: what takes the focus in the card is scrolled clear of it (css/trails.css, --trbar)
 }
 // The card is drawn by the app's own open(). On a phone a new card lifts a sheet that is at peek (js/intro.js); during a tour a
 // sheet that the visitor lowered to watch the map stays low, and the bar names the stop.
@@ -102,7 +103,7 @@ function addAll() {
 }
 // A tour starts with the sheet at half on a phone: the card under the map that it flies over.
 function start(t, e) {
-  if (!api || !t) return; guard = e?.detail ? { t: e.timeStamp + 600, x: e.clientX, y: e.clientY } : null; if (phone() && sheet.state !== 'half') sheet.set('half'); T = t; i = 0; away = false; go(0); if (!T) return; bar.focus({ preventScroll: true });
+  if (!api || !t) return; guard = e?.detail ? { t: e.timeStamp + 600, x: e.clientX, y: e.clientY, n: e.detail } : null; if (phone() && sheet.state !== 'half') sheet.set('half'); T = t; i = 0; away = false; go(0); if (!T) return; bar.focus({ preventScroll: true });
   if (t.note && getComputedStyle($('trnote')).display === 'none') api.toast(t.note);   // no room for the note in the bar (a short phone, see css/trails.css): it is said once
 }
 // how: 'bar' (its Close button or Escape: the place card stays open) or 'card' (the card was closed, so the list is back)
@@ -139,7 +140,7 @@ export function mount(a) {
     h('button', { type: 'button', id: 'trclose', class: 'trb', 'aria-label': 'Close the tour', title: 'Close the tour', on: { click: () => end('bar') } }, icon(ICON.x)),
     h('p', { id: 'trnote', hidden: true }));
   live = h('p', { id: 'trsay', class: 'sr', role: 'status', 'aria-live': 'polite' });   // says "2 of 8: <place>" to a screen reader at each stop
-  C.before(bar, live);
+  C.before(bar, live); if (typeof ResizeObserver === 'function') new ResizeObserver(room).observe(bar);   // the bar grows and shrinks with the sheet and the window
   if (a.X) { const was = a.X.card; a.X.card = p => { was?.(p); card(p); }; }
   // The card was closed (All places, Escape, a tap on empty map): the tour is over. Or the card of a local sight took the place
   // of the stop's card (js/nearby.js draws it, with its name in h2#cardname): the tour stays at its stop and Previous leads back to it.
@@ -149,7 +150,7 @@ export function mount(a) {
   // Play ends with any tap, scroll or key. Its own button is left out: that press is the button's to answer.
   const mine = e => e.target instanceof Element && !!e.target.closest('#trplay'), opt = { capture: true, passive: true };
   for (const k of ['pointerdown', 'touchstart', 'wheel', 'click']) addEventListener(k, e => { if (playing && !mine(e)) play(false); }, opt);   // click too: assistive technology presses a control without a pointer or a key
-  addEventListener('click', e => { const g = guard; if (!g) return; if (e.timeStamp > g.t) { guard = null; return; } if (e.detail > 1 || Math.hypot(e.clientX - g.x, e.clientY - g.y) < 24) { e.stopPropagation(); e.preventDefault(); } }, true);   // the second click of a double click on a tour card. The times are those of the presses themselves, so a page that was busy drawing the card in between still knows them as one double click.
+  addEventListener('click', e => { const g = guard; if (!g) return; const late = e.timeStamp > g.t; if (e.detail > g.n || (!late && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 24)) { e.stopPropagation(); e.preventDefault(); } else if (late) guard = null; }, true);   // the second click of a double click on a tour card: one the system itself counts as a double click (however slow: that time is a setting), or one at the same spot within 0.6 s. The times are those of the presses themselves, so a page that was busy drawing the card in between still knows them as one double click.
   addEventListener('keydown', e => { if (playing && !(mine(e) && (e.key === 'Enter' || e.key === ' '))) play(false); }, opt);
   document.addEventListener('scroll', e => { if (!playing) return; if (skip && e.target === $('explore')) { const own = now() < skip; skip = 0; if (own) return; } play(false); }, opt);
   document.addEventListener('visibilitychange', () => { if (document.hidden) play(false); });

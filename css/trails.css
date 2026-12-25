@@ -30,6 +30,8 @@
 /* runs, so that the bar starts at the very top (its own white top edge keeps it off the tabs, also while the card scrolls); */
 /* the bar's bottom margin gives the card the same distance back. */
 #explore.touring{padding-top:0}
+/* what takes the keyboard focus in the card stops clear of the bar (js/trails.js keeps --trbar at the bar's height); the bar's own buttons are not touched, so Tab along them scrolls nothing */
+#explore.touring #card :is(a,button,summary,input,select,textarea,[tabindex]){scroll-margin-top:var(--trbar,0px)}
 #trailbar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 calc(-1*var(--px,20px)) var(--pt,14px);padding:7px 10px 8px;background:var(--tint);border-top:6px solid var(--panel);border-bottom:1px solid var(--line);outline-offset:-3px}
 #trhead{order:1;flex:1 1 calc(100% - 50px);min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"t t" "c n";column-gap:7px;align-items:baseline;white-space:nowrap;line-height:1.25}
 #trtitle{grid-area:t;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:600;color:var(--mut)}
@@ -61,11 +63,12 @@ body:has(#trailbar:not([hidden])) #toast{width:max-content;text-align:center;tex
 body[data-sheet=peek] #trailbar{flex-wrap:nowrap;padding:6px 8px 9px}
 body[data-sheet=peek] #trprev,body[data-sheet=peek] #tradd,body[data-sheet=peek] #trnote,body[data-sheet=peek] #trnext span{display:none}
 body[data-sheet=peek] #trplay{order:1}body[data-sheet=peek] #trnext{order:2}body[data-sheet=peek] #trclose{order:4;margin:0}
-/* the place on the first line, "2 of 8" and the tour on the second. A tour title that does not fit beside "2 of 8" drops to a third line, which is not shown: a title is never cut short. */
-body[data-sheet=peek] #trhead{order:3;flex:1 1 0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px;max-height:35px;overflow:hidden;padding-left:4px}
-body[data-sheet=peek] #trname{order:1;flex:0 0 100%}
-body[data-sheet=peek] #trcount{order:2;font-size:13px}
-body[data-sheet=peek] #trtitle{order:3;flex:none;overflow:visible}
+/* "2 of 8" and the place on the first line; a long place name takes a second line. Under a one-line name, the tour's title: only when it fits whole (it is a wrapping row of its own behind an empty first item, so a title that is too wide drops to a line that is not shown). Two lines in all, measured in the text's own size, so larger text is not cut through. */
+body[data-sheet=peek] #trhead{order:3;flex:1 1 0;grid-template-areas:"c n" "t t";font-size:14.5px;max-height:2.5em;overflow:hidden;padding-left:4px}
+body[data-sheet=peek] #trcount{font-size:13px}
+body[data-sheet=peek] #trname{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+body[data-sheet=peek] #trtitle{display:flex;flex-wrap:wrap;height:1.25em;min-width:0}
+body[data-sheet=peek] #trtitle::before{content:"";flex:none;width:0;height:1.25em}
 body[data-sheet=peek] #trnext.again{padding:0}
 }
 /* a short phone with the sheet at half: the note would leave nothing of the card to see. js/trails.js then says it once in the toast, and it is in the bar when the sheet is tall. */

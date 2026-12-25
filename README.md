@@ -4,14 +4,25 @@ An interactive 3D map of India for choosing places, stepping inside them and pla
 
 - **121 headline places** in every state and union territory, each with a walk-through 3D scene on real terrain,
   an estimate of how busy it is hour by hour, a visitor guide (climate by month, what to pack, tickets, how to get
-  there, permits, tips), a rating for visits with children and a clear "Extra care with toddlers" sign where a visit is demanding with a small child (a caution with its reason, never a ban).
-- **About 10,400 local sights** around them (temples, forts, museums, lakes, waterfalls, parks, viewpoints), shown
-  as "Worth visiting nearby", as dots when you zoom in, in search, and addable to a trip. They carry facts and
-  links, and each can be stepped inside as well: not a model of the sight itself, which nobody has surveyed, but a
-  **typical place of its kind** (a typical fort, lake, church) built by the page on the real lie of the land there,
-  and labelled as such everywhere.
+  there, permits, tips), real photographs where freely licensed ones were found, a rating for visits with children
+  and a clear "Extra care with toddlers" sign where a visit is demanding with a small child (a caution with its
+  reason, never a ban).
+- **21,505 local sights** around them (temples, forts, museums, lakes, waterfalls, parks, viewpoints), shown as
+  "Worth visiting nearby", as dots when you zoom in, in search, and addable to a trip. They carry facts and links,
+  and every one of them can be stepped inside as well: not a model of the sight itself, which nobody has surveyed,
+  but a **typical place of its kind** (a typical hill fort, lake, Kerala church) built by the page on the real lie
+  of the land there, and labelled as such everywhere.
+- **Stepping inside is one tap.** A guided tour of the four stops starts by itself (the first three times, and
+  never where the device asks for reduced motion), walks from stop to stop and reads the words; any touch hands the
+  walk to the visitor. Month, time of day, weather, sound and "Save a picture" are under Options.
+- **Themed tours**: ten ready-made tours of India (World Heritage, Rajasthan's forts, the Himalaya, the coast,
+  wildlife, sacred places of many faiths, the south, the north-east, waterfalls and lakes, good with children) that
+  fly from place to place and can be added to a trip in one go.
 - **A trip planner**: pick places, get them put in order, a day-by-day plan with travel legs, a budget, a packing
   list, permits to arrange, and exports (text, calendar file, Google Maps route).
+- **Opened as a Claude artifact** the page can also answer a question about a place from a web search, turn a trip
+  described in one sentence into a route, read the guide in a Claude voice, and show how many people have the map
+  open. Opened anywhere else those parts stay hidden.
 
 ## Run it
 
@@ -30,26 +41,55 @@ Then open `http://localhost:8123`. Any static web server or host works the same 
 |---|---|
 | "≈ N there now", busy levels | **Estimated.** India has no public live counter for its tourist places. The last published yearly count for a place is spread over months, weekdays and opening hours with assumed patterns (`js/crowd.js`). Each place links the source of its count (`js/footfall.js`). Where only a town, district, state or monument-circle total exists, it is shown as context and never turned into a number for the place. |
 | "People exploring this map now" | **Live**, but only when the page runs as a shared Claude artifact: it counts people who have the page open. |
-| Walk-through scenes | **Models, not scans.** Simplified 3D reconstructions from each place's known layout and style (`js/scenes.js`), standing on real elevation data. |
-| Step inside a local sight | **A typical model, not a likeness.** The row is sorted into a kind of place from its own name and description (`js/gen/index.js`); a faith is shown only where those words name it, otherwise a plain place of worship or visitor site stands in. The buildings follow the region's usual style and are generated in the browser (`js/gen/`). The land is real but coarse: one height every 600 m (`assets/lt`). The first stop reads out the row's own description with its source; nothing else said inside is a fact about that sight. Weather is borrowed from the nearest headline place within 120 km and 400 m of height, and says so; where there is none, a clear day is shown. The people are there for scale: no visitor estimate exists for these sights. |
-| Weather in the walk-through | **Typical, not forecast.** The month's climate averages are turned into clear sky, cloud, rain, snow or mist with a rule of thumb (`typical()` in `js/guide.js`). Sound is synthesised in the browser; the guide is read by the device's own voice. |
+| Walk-through scenes of the 121 places | **Models, not scans.** Simplified 3D reconstructions from each place's known layout and style (`js/scenes.js`), standing on real elevation data. |
+| Step inside a local sight | **A typical model, not a likeness.** The row is sorted into a kind of place from its own name and description (`js/gen/index.js`); a faith is shown only where those words name it, otherwise a plain place of worship or visitor site stands in. The buildings follow the region's usual style and are generated in the browser (`js/gen/`). The land is real but coarse: one height every 600 m (`assets/lt`). The first stop reads out the row's own description with its source; nothing else said inside is a fact about that sight. Where the description speaks of ruin or abandonment and the model shows a whole building, the note inside says so. Weather is borrowed from the nearest headline place within 120 km and 400 m of height, and says so; where there is none, a clear day is shown. The people are there for scale: no visitor estimate exists for these sights. Animals other than birds appear only where the row's own text names them. |
+| Photographs and 360° photographs | **Real**, from Wikimedia Commons, each with its author and licence on screen. See below for how they were chosen. |
+| Weather in the walk-through | **Typical, not forecast.** The month's climate averages are turned into clear sky, cloud, rain, snow or mist with a rule of thumb (`typical()` in `js/guide.js`). Sound is synthesised in the browser; the guide is read in a Claude voice where the page is a Claude artifact that offers one, otherwise by the device's own voice. |
 | Climate by month | Long-run averages, mostly 1991 to 2020. For 69 places: India Meteorological Department station normals as given in Wikipedia climate tables (`js/climate_obs.js`), not checked against the Department's own publications; six tables cover older years and three carry a caveat on the card. For the rest: NASA POWER, corrected for altitude and nudged towards nearby NOAA GHCN stations (`js/climate.js`); hill and mountain places without a station nearby are marked as rough estimates. |
 | Tickets, permits, age rules | Collected by web search in December 2026 and read from search-result text, because the official sites could not be opened from the build machine. Each carries its source (`data/*.json`, `js/fees.js`). **Not checked at the counter: confirm before you go.** |
 | "Good with children", "Extra care with toddlers" | **This map's own judgement** (`js/kids.js`), plus warnings worked out from height and climate. Published rules are quoted with their source where one was found. Not medical advice. |
+| Themed tours | **This map's own pick** of places to start with, not a ranking. The children's tour is drawn from the same judgement as the rating. |
+| Answers to a question about a place, a trip from one sentence | Written by Claude when the visitor asks, from a web search where the page may search, with its sources listed. Shown as plain text. Not checked by anyone: treat it as a starting point. |
 | Road distances | Real routes on OpenStreetMap roads between the headline places (OSRM). Driving **times are assumptions**: 25 km/h for the first 15 km of a drive, then 54 km/h on the plains or 34 km/h in the hills. Train and flight legs are rough estimates. |
 | Airports and stations | OurAirports and a 2016 list of Indian Railways stations. Newer ones may be missing, and a listed airport may have few flights. |
-| Local sights | Wikivoyage "See" and "Do" listings and Wikidata items with an English Wikipedia article, written by volunteers. Before publishing, every entry's text was read once and 280 were left out: businesses and adverts, places outside India, pins standing in the sea or in the wrong state, military zones, and reefs and islands closed to visitors (the last by this map's own judgement). Contact details and rude or loaded wording were cut from about 150 more (`data/local_review.json`, applied by `tools/clean_local.mjs`). **Not checked place by place:** opening times, tickets, permits, and whether a sight is open to visitors at all. Hours and prices are shown "as written on Wikivoyage". Coverage is thinner in the North-East, Ladakh and small towns. |
+| Local sights | Wikivoyage "See" and "Do" listings and Wikidata items in India of the kinds a visitor looks for (with or without an English Wikipedia article), written by volunteers. A listing without coordinates stands at its town's point and says so on its card. See below for what was left out. **Not checked place by place:** opening times, tickets, permits, and whether a sight is open to visitors at all. Hours and prices are shown "as written on Wikivoyage". Coverage is thinner in the North-East, Ladakh and small towns, and village-level sights that only OpenStreetMap records are not in the list. |
 
-## Real photographs and 360° photos
+## Local sights: what is in, what was left out
 
-`js/photos.js` lists 340 freely licensed photographs and six 360° photographs on Wikimedia Commons chosen for the
-places, with author and licence for each. They were chosen from metadata. Their titles, captions and credits were
-read once, and seven that plainly do not show their place were left out (`data/photo_review.json`), but nobody has
-looked at the pictures themselves yet. **None is bundled**:
-Wikimedia asks automated downloads to carry a contact address, and none was given at build time. Until then each
-place links out to its Commons photos, Street View and Google Maps.
+`tools/bake_local.py --wide` gathered 22,438 rows. Its rules had already left out 716: reefs and shoals, single
+graves and catalogue items (an inscription, a sculpture) without a heritage designation, things that are not places
+(locomotives, festivals), places abroad, doubles of the same sight within 150 m, and Wikivoyage listings without
+coordinates that are events, activities with no fixed place, or by their own words 10 km or more from the town they
+were filed under.
 
-To bundle them (the page then shows a photo gallery and a look-around 360° viewer, both already built in `js/pano.js`):
+Every remaining entry's text was then read once, and 933 more were left out (`data/local_review.json`, applied by
+`tools/clean_local.mjs`): businesses and adverts; places that are not sights (power stations, housing blocks,
+clinics, offices); places closed to visitors, inside military areas or in tribal reserves; places outside India or on
+a disputed border; pins standing in the sea or in the wrong state; places that no longer exist; and a few entries
+whose name is a slur today. The last three groups, and islands and reefs closed to visitors, are this map's own
+judgement. Contact details and rude or loaded wording were cut from 229 more entries, 37 descriptions were blanked,
+and the kind of 243 rows was corrected. That leaves 21,505.
+
+Each row records where its description comes from (a Wikivoyage listing or the Wikidata item), and the walk-through
+says it. A sight added by a new bake has not been read by anyone: read it before publishing again.
+
+## Real photographs and 360° photographs
+
+`js/photos.js` lists the freely licensed photographs on Wikimedia Commons chosen for the places, with author and
+licence for each. **181 photographs and two 360° photographs are bundled**, for 104 of the 121 places
+(`assets/photos`, long side 1280 px; `assets/pano`, 4096 x 2048). The other 17 places have none that passed, and
+link out to Commons, Street View and Google Maps instead.
+
+How they were chosen: candidates were picked from metadata; titles, captions and credits were read; then **every
+downloaded picture was looked at** twice by independent checkers (does it show the place and is it a good picture;
+people, privacy and sensitive scenes), every flagged picture a third time, and the contact sheets once more.
+Anything doubtful was left out: 212 files in all (`data/photo_review.json`). 68 captions were rewritten after
+looking at the picture, where the uploader's text was wrong, unclear or a file number. In the two 360° photographs
+the lowest part of the view is covered, because it showed the photographer or a signature; the viewer says so with
+the credit (`tools/pano_cover.py`). Most files are CC BY-SA: keep the credits.
+
+To download them again (Wikimedia asks automated downloads to carry a contact address; it is read from the
+environment and written nowhere):
 
 ```bash
 WIKIMEDIA_CONTACT="you@example.org or https://your.site" python3 tools/bake_photos.py
@@ -60,14 +100,34 @@ node tools/clean_photos.mjs
 ```
 
 ```bash
+python3 tools/pano_cover.py
+```
+
+```bash
 python3 tools/bake_small.py
 ```
 
-Look at the downloaded pictures before publishing, and keep the credits: most files are CC BY-SA.
+Look at any newly downloaded picture before publishing.
 
-As a Claude artifact the page declares two capabilities: `room` (the count of people exploring the map) and
-`downloads` (the calendar file). Looking around a 360° photo by moving the phone will also need `motion` once
-panoramas are bundled.
+## As a Claude artifact
+
+The page declares four capabilities, and works without any of them:
+
+- `room`: the count of people who have the map open.
+- `downloads`: the calendar file of a trip, and "Save a picture" in the walk-through.
+- `sample` (with web search): "Ask about this place" and "Describe your trip" (`js/ask.js`). Nothing is sent until
+  the visitor presses the button.
+- `tts`: the guide read in a Claude voice (`js/sound.js`).
+
+Looking around a 360° photograph by moving the phone would need `motion`. It is left undeclared on purpose, because a
+page that declares it may not be shareable by public link; the viewer is dragged with a finger instead.
+
+**Limits of a hosted page.** One version may hold at most 512 files, and one upload may name at most 256 paths
+(files and removals together) and 64 MiB. That is why small things are packed: the list pictures of the 121 places
+are cut from five sheets (`assets/thumbs/s/<k>.jpg`, mapped by `js/thumbs.js`), the terrain of the 121 places sits
+eight to a file (`assets/terrain/<k>.png`, mapped by `assets/terrain.json`), and the terrain of the local sights
+256 to a file (`assets/lt`). The page as built holds 466 files. Count before adding any (`find . -type f` over the
+page's folders), and put a new per-place asset into a pack rather than into files of its own.
 
 ## Settings
 
@@ -82,19 +142,29 @@ panoramas are bundled.
 ## Layout
 
 ```
-index.html, css/app.css, config.js
+index.html, config.js
+css/app.css intro.css tour.css trails.css ask.css
 js/app.js        the page: finder, place card, planner, walk controls
-js/map.js        the 3D map of India        js/walk.js   walk-through engine (light, weather, people)
+js/map.js        the 3D map of India        js/intro.js  the opening, hints, the phone sheet
+js/walk.js       walk-through engine (light, weather, people)
+js/tour.js       the walk-through screen: guided tour, way-finding on foot, Options, Save a picture
+js/trails.js     the ten themed tours
 js/scenes.js     42 scene builders          js/kit.js    building blocks for them
 js/places.js     the 121 places             js/crowd.js  the visitor estimate
 js/guide.js      visitor guide sections     js/trip.js   routing, schedule, budget, exports
 js/nearby.js     local-sights layer         js/pano.js   360° viewer and photo gallery
 js/gen/          typical walk-throughs of local sights: index.js (sorting, style, terrain), common.js (helpers),
                  base.js and ten pack files of builders, README.md (the guide for writing one)
+js/ask.js        the two helpers that ask Claude
 js/sound.js      synthetic ambience and spoken guide
+js/post.js people.js   contact shading, visitors
 js/footfall.js climate.js climate_obs.js access.js fees.js kids.js local.js photos.js   data
-assets/          relief and height maps, state outlines, terrain per place, road matrix, thumbnails
-data/            research notes behind js/fees.js, with sources
+js/thumbs.js     where each place's small picture sits in the sheets (written by tools/bake_small.py)
+assets/          relief and height maps, state outlines, terrain of the places (terrain/, eight to a file) and of
+                 the local sights (lt/), road matrix, thumbnails (thumbs/, sheets of small ones in thumbs/s/),
+                 photographs (photos/, pano/)
+data/            research notes behind js/fees.js, the read-through decisions with sources, and the terrain tile
+                 of each place before packing (terrain/); not part of the page
 tools/           scripts that rebuild the data (below)
 vendor/three.min.js
 ```
@@ -105,33 +175,56 @@ Each script says in its header what it reads and needs. All use open data and no
 
 | Script | Writes | From |
 |---|---|---|
-| `tools/bake_map.py`, `tools/bake_terrain.py` | `assets/relief.jpg`, `height.png`, `india.json`, `terrain/*.png` | Terrain Tiles on AWS, Natural Earth, DataMeet state boundaries |
+| `tools/bake_map.py` | `assets/relief.jpg`, `height.png`, `india.json` | Terrain Tiles on AWS, Natural Earth, DataMeet state boundaries |
+| `tools/bake_terrain.py`, then `tools/pack_terrain.py` | `data/terrain/<id>.png`, then `assets/terrain/<k>.png` and the file and row of each place in `assets/terrain.json` | Terrain Tiles on AWS: 97 x 97 heights round each place; the second step packs eight places to a file and reads every row back |
 | `tools/bake_climate.py` | `js/climate.js` | NASA POWER, NOAA GHCN-Daily |
 | `tools/bake_climate_obs.py` | `js/climate_obs.js` | Wikipedia climate tables (IMD normals) |
 | `tools/bake_access.py` | `js/access.js` | OurAirports, DataMeet railways |
 | `tools/bake_roads.py` | `assets/roads.json` | public OSRM server (OpenStreetMap) |
 | `tools/build_info.py` | `js/fees.js` | `data/*.json` |
-| `tools/bake_local.py`, then `node tools/clean_local.mjs` | `js/local.js` | Wikivoyage, Wikidata; the second step applies the read-through decisions in `data/local_review.json` |
-| `tools/bake_photos.py`, then `node tools/clean_photos.mjs` | `js/photos.js`, `assets/photos`, `assets/pano` | Wikimedia Commons; the second step tidies credits and captions and applies `data/photo_review.json` |
-| `tools/bake_thumbs.mjs`, `tools/bake_small.py` | `assets/thumbs` | the walk-through scenes (needs Playwright and the local server) |
+| `tools/bake_local.py --wide`, then `node tools/clean_local.mjs` | `js/local.js` | Wikivoyage, Wikidata; the second step applies the read-through decisions in `data/local_review.json` |
+| `tools/bake_local_terrain.py` | `assets/lt/*.png`, `index.json` | Terrain Tiles on AWS: a 17 x 17 grid of heights over 9.6 km for every row of `js/local.js` |
+| `tools/bake_photos.py`, `node tools/clean_photos.mjs`, `tools/pano_cover.py` | `js/photos.js`, `assets/photos`, `assets/pano` | Wikimedia Commons; the later steps tidy credits and captions, apply `data/photo_review.json` and cover the foot of the 360° photographs |
+| `tools/bake_thumbs.mjs`, then `tools/bake_small.py` | `assets/thumbs/<id>.jpg`, then the sheets `assets/thumbs/s/<k>.jpg` and `js/thumbs.js` | the walk-through scenes (needs Playwright and the local server); the small pictures come from a place's first photograph where it has one |
 
-Checks: `node tools/check_scenes.mjs` builds every scene and reports broken geometry; `node tools/check_trip.mjs`
-checks the visitor model against the published counts and plans the ready-made routes.
+The terrain of the local sights must be baked again whenever `js/local.js` changes: a chunk's file name carries a key
+of the list's coordinates, and the page shows flat land rather than the wrong land when the two do not match.
+
+**Sea and land.** In the terrain tiles, sea, lagoon and creek pixels carry fractional values (depths), while surveyed
+land carries whole metres even where it lies below sea level (the fields of Kuttanad, the Rann). The bake marks a
+sample as open water only where most pixels round it are low and fractional, so low-lying fields are land and
+backwaters are water. Lakes and rivers inland are not in the tiles as water at all: a lake scene gets its water from
+its builder.
+
+Checks (all but the first two need Playwright and the local server):
+
+- `node tools/check_scenes.mjs` builds every scene of the 121 places and reports broken geometry.
+- `node tools/check_trip.mjs` checks the visitor model against the published counts and plans the ready-made routes.
+- `node tools/check_local.mjs` builds every local sight (below).
+- `node tools/check_intro.mjs` checks the opening of the map, the hints and the phone sheet.
+- `node tools/check_trails.mjs` checks the themed tours at five window sizes.
+- `node tools/check_trails_more.mjs` replays the themed tours' edge cases: the keyboard focus is never under the tour bar,
+  any click ends Play, a double click on a tour card starts the tour and nothing else, the bar on three phone sizes.
+- `node tools/check_walk.mjs` replays stepping inside and the guided walk: calling a slow place or 360° photo off
+  (Escape, Cancel), the tap that closes Options, two presses of Next stop, Shift and browser shortcuts, reduced
+  motion, sound that arrives late.
 
 ## Typical walk-throughs of local sights
 
-`js/gen/index.js` sorts every row of `js/local.js` into one of 47 kinds of place, picks one of ten regional building
-styles from its state, reads its terrain from `assets/lt` and hands it to a builder from the registry (`js/gen/base.js`
-and the pack files beside it). A kind without a builder of its own falls back to a plain visitor site, a place of
-worship of unstated faith to a plain hall and court, so every row can be entered. `js/gen/README.md` is the guide for
-writing builders. Two tools go with it:
+`js/gen/index.js` sorts every row of `js/local.js` into one of 47 kinds of place (some with variants: a Jain temple,
+a clock tower, a mangrove forest), picks one of ten regional building styles from its state, reads its terrain from
+`assets/lt` and hands it to a builder from the registry (`js/gen/base.js` and the ten pack files beside it). A kind
+without a builder of its own falls back to a plain visitor site, a place of worship of unstated faith to a plain hall
+and court, so every row can be entered. `js/gen/README.md` is the guide for writing builders. Two tools go with it:
 
 ```bash
 node tools/check_local.mjs
 ```
 
 builds every row without a browser and checks it: nothing throws, two builds are identical, every stop can be walked
-to, the words are there, the budgets hold. `--arch fort`, `--rows 12,340` and `--sample 500` narrow it down.
+to, the words are there, and the budgets hold (60,000 triangles of built geometry, 150,000 triangles of scattered
+models such as trees, 150 kit calls, 4 lights). `--arch fort`, `--rows 12,340`, `--sample 500` and `--jobs 2` narrow
+it down or spread it over processors.
 
 ```bash
 NODE_PATH=$(npm root -g) node tools/shot_local.mjs http://localhost:8123 shots arch:lake:3 name:"Lonar Lake" --stops --above
@@ -151,15 +244,19 @@ turn when two renders are already running on the machine.
 - Roads: [OSRM](https://project-osrm.org/) on data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
 - Local sights: [Wikivoyage](https://en.wikivoyage.org/), CC BY-SA 4.0, and [Wikidata](https://www.wikidata.org/), CC0.
 - Photographs: [Wikimedia Commons](https://commons.wikimedia.org/), each under its own licence, credited where shown.
-- 3D: [three.js](https://threejs.org/), MIT.
+- 3D: [three.js](https://threejs.org/), MIT. Type: Mukta and Rozha One (Google Fonts, SIL Open Font License).
 
 ## Known limits
 
 - No place has a live visitor feed; every on-site figure is modelled.
-- The scenes are stylised. For the real look of a place use the photo and Street View links.
+- The scenes are stylised. For the real look of a place use its photographs and the Street View link.
 - A local sight's walk-through shows a typical place of its kind, not the sight. The kind is read from the row's own
-  words by rules, so now and then it is wrong or too plain; the land is real only at 600 m detail.
+  words by rules, so now and then it is wrong or too plain; the land is real only at 600 m detail; sights of one kind
+  in one region look alike.
+- Seventeen headline places have no bundled photograph, and no local sight has one.
 - Sound has been checked for levels and errors only, not by ear.
 - Fees and rules come from search-result text and can be out of date.
-- Local sights added by a new bake have not been read by anyone: read them before publishing again.
-- Tested in headless Chromium at phone, tablet and desktop sizes. Not tested on real phones, Safari or Firefox.
+- The parts that need Claude (asking about a place, a trip from one sentence, the Claude voice, the count of people,
+  saving files) have not been tried inside the hosted page by anyone but the visitor.
+- Tested in headless Chromium at phone, tablet and desktop sizes, with touch simulated. Not tested on real phones,
+  Safari or Firefox.

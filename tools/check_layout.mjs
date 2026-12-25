@@ -5,15 +5,17 @@
 // of the screen. It changes nothing on the page and fixes nothing.
 //
 // usage:  export NODE_PATH=$(npm root -g)
-//         node tools/check_layout.mjs [base url] [--sizes a,b] [--states x,y] [--area map|cards|walk|trip] [--out <folder>] [--shots]
+//         node tools/check_layout.mjs [base url] [--sizes a,b] [--states x,y] [--area map|cards|walk|trip] [--out <folder>] [--shots] [--add]
 //   base url  defaults to http://localhost:8123
 //   --sizes   desk wide pane tabp tabl phone small tiny land (see SIZES)
 //   --states  names from STATES, and "resize" for the turn-of-the-screen check (rule 11); without --states every state of the
 //             chosen area runs, and the resize check runs once at the end
 //   --out     the folder for report.json and the pictures; defaults to /tmp/claude-0/s/607647707839/scratchpad/dr/layout
 //   --shots   also saves <out>/<state>-<size>.png of every state at every size
+//   --add     keeps what the report in <out> already holds; what this run measures takes its place state by state, so one size
+//             or one state can be checked again (after a fix, or after a run that was stopped) without running the rest
 // It prints one line for each size and state, writes <out>/report.json after every size (a stopped run still leaves a report)
-// and exits with 1 when a violation of severity "must" is left, with 2 when it could not run at all.
+// and exits with 1 when a violation of severity "must" is left, with 2 when it could not run at all or was stopped.
 // A state that cannot be reached is reported as unreached, with the reason, and does not stop the run.
 //
 // One browser, one page at a time. Every area of every size starts on a fresh page in a fresh browser context, so each is
@@ -35,7 +37,7 @@
 //  11 resize     must    after a turn of the screen the canvas fills its container again, is not stretched, and rules 1 to 6 hold
 //     sidescroll should  (an addition to the brief) a panel that scrolls up and down also scrolls sideways
 // How each rule is worked out, and where its logic goes beyond the plain wording to avoid false alarms, is said in MEASURE.
-import { createRequire } from 'module'; import fs from 'fs'; import path from 'path';
+import { createRequire } from 'module'; import fs from 'fs'; import path from 'path'; import os from 'os';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 // ---- sizes: name, viewport, pointer ----
@@ -58,14 +60,17 @@ const INIT = `window.INTRO = 'off'; window.TOUR = { wait: 3, dwell: 3600, leg: 1
 const TRIP = ['taj', 'amber', 'udaipur', 'varanasi'];   // the four places of the trip states
 const RAJ = [26.92, 75.79];                            // Jaipur: where the "zoomed" state looks
 
+// The machine is shared. Where it is busy the page answers several times more slowly, so every wait is given in the time it
+// takes on a quiet machine and stretched by the load: load average over the number of CPUs, between 1 and 6.
+const busy = () => Math.min(6, Math.max(1, os.loadavg()[0] / os.cpus().length));
 // ---- arguments ----
-const argv = process.argv.slice(2); let base = 'http://localhost:8123', out = '/tmp/claude-0/s/607647707839/scratchpad/dr/layout', shots = false, onlySizes = null, onlyStates = null, onlyArea = null;
+const argv = process.argv.slice(2); let base = 'http://localhost:8123', out = '/tmp/claude-0/s/607647707839/scratchpad/dr/layout', shots = false, add = false, onlySizes = null, onlyStates = null, onlyArea = null;
 const list = v => String(v || '').split(',').map(s => s.trim()).filter(Boolean), stop = m => { console.error(m); process.exit(2); };
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
-  if (a === '--shots') shots = true; else if (a === '--sizes') onlySizes = list(argv[++i]); else if (a === '--states') onlyStates = list(argv[++i]);
+  if (a === '--shots') shots = true; else if (a === '--add') add = true; else if (a === '--sizes') onlySizes = list(argv[++i]); else if (a === '--states') onlyStates = list(argv[++i]);
   else if (a === '--area') onlyArea = argv[++i]; else if (a === '--out') out = argv[++i]; else if (/^https?:/.test(a)) base = a;
-  else stop(`unknown argument "${a}"\nusage: node tools/check_layout.mjs [base url] [--sizes a,b] [--states x,y] [--area map|cards|walk|trip] [--out <folder>] [--shots]`);
+  else stop(`unknown argument "${a}"\nusage: node tools/check_layout.mjs [base url] [--sizes a,b] [--states x,y] [--area map|cards|walk|trip] [--out <folder>] [--shots] [--add]`);
 }
 base = base.replace(/\/(index\.html)?$/, ''); const URL = base + '/index.html';
 
@@ -136,8 +141,10 @@ function MEASURE(o) {
   };
   const ownText = e => { for (const n of e.childNodes) if (n.nodeType === 3 && n.nodeValue.trim()) return true; return false; };
   const FIELD = /^(text|search|email|url|tel|password|number|date|time|datetime-local|month|week)$/, isField = e => e.localName === 'select' || e.localName === 'textarea' || e.localName === 'input' && FIELD.test(e.type);
-  // the rectangle of an element's own words, which is what matters for text: a paragraph is as wide as its column, its last line is not
-  const textBox = e => { const g = D.createRange(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const n of e.childNodes) if (n.nodeType === 3 && n.nodeValue.trim()) { g.selectNodeContents(n); for (const r of g.getClientRects()) if (r.width && r.height) { x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom); } } if (x1 < x0) { const r = e.getBoundingClientRect(); return { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom }; } return { x0, y0, x1, y1 }; };
+  // the rectangle of an element's own words, which is what matters for text: a paragraph is as wide as its column, its last line is not.
+  // A line of text is drawn in a box taller than its letters (ascent and descent of the font, about 1.7 times the font size here),
+  // so a container that is exactly one line high would seem to cut a fifth of it away: each line counts for its font size, centred.
+  const textBox = e => { const g = D.createRange(), fs = parseFloat(cs(e).fontSize) || 0; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const n of e.childNodes) if (n.nodeType === 3 && n.nodeValue.trim()) { g.selectNodeContents(n); for (const r of g.getClientRects()) if (r.width && r.height) { const d = fs && r.height > fs ? (r.height - fs) / 2 : 0; x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top + d); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom - d); } } if (x1 < x0) { const r = e.getBoundingClientRect(); return { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom }; } return { x0, y0, x1, y1 }; };
   const all = [root, ...root.querySelectorAll('*')], els = all.filter(shown), ctl = els.filter(isControl), isCtl = new Set(ctl), txt = els.filter(e => ownText(e) && !isCtl.has(e));
   const area = r => Math.max(0, r.x1 - r.x0) * Math.max(0, r.y1 - r.y0);
 
@@ -174,8 +181,12 @@ function MEASURE(o) {
   const ctlOf = t => { for (; t && t !== D.body; t = t.parentElement) if (isCtl.has(t)) return t; return null; };
   const share = (a, b) => { const x = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), y = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0); return x > 0 && y > 0 ? x * y : 0; };
   // A small control laid on a larger one on purpose (Back and Save on the picture of a card): at least 90 % of it lies inside
-  // the larger one. Such a pair is layering, not a collision; what counts is how much of the larger one is left to press.
-  const laidOn = (c, e) => { const a = vis(c), b = vis(e); return !!a && !!b && !c.contains(e) && !e.contains(c) && area(a) < area(b) && share(a, b) >= .9 * area(a); };
+  // the larger one, and the two move together: they scroll in the same panel and neither is stuck in place while the other
+  // scrolls (a button of a bar that stays at the head of the panel is not laid on the picture that scrolls under it).
+  // Such a pair is layering, not a collision; what counts is how much of the larger one is left to press.
+  const stuck = (e, top) => { for (let a = e; a && a !== top && a !== D.body; a = a.parentElement) { const p = cs(a).position; if (p === 'sticky' || p === 'fixed') return true; } return false; };
+  const together = (c, e) => { const sc = holders(c)[0], se = holders(e)[0], top = sc ? sc.el : null; return (sc ? sc.el : null) === (se ? se.el : null) && stuck(c, top) === stuck(e, top); };
+  const laidOn = (c, e) => { const a = vis(c), b = vis(e); return !!a && !!b && !c.contains(e) && !e.contains(c) && area(a) < area(b) && share(a, b) >= .9 * area(a) && together(c, e); };
   // the five probe points of a control: cover, what lies on top where a press does not reach it; over, the controls laid on it
   const probe = (e, A) => { if (!vis(e)) return null; const cover = [], over = []; for (const [x, y] of five(main(e))) { const t = hit(A, x, y); if (t === true) continue; const c = t && ctlOf(t); if (c && laidOn(c, e)) over.push(c); else cover.push(t); } return { cover, over, n: cover.length + over.length }; };
   // How far a press still lands, walking out from (x, y): steps of 2 px, then the last 2 px to a quarter of a pixel.
@@ -238,11 +249,11 @@ function MEASURE(o) {
 
   // ---- 4 covered, 5 target ----
   // Panels that a control on the screen has opened (aria-expanded="true"): what its aria-controls names, or else the element
-  // the control sits in (the handle of a sheet is part of the sheet). A control that lies wholly under such a panel is hidden
-  // on purpose and comes back when the panel is closed: it is listed as info, not as covered. A control that only partly
-  // disappears under it, or lies under anything else, is covered as the rule says.
+  // the control sits in (the handle of a sheet is part of the sheet). A control of which all five probe points lie under such
+  // a panel is hidden on purpose and comes back when the panel is closed: it is listed as info, not as covered. A control
+  // that only partly disappears under it, or lies under anything else, is covered as the rule says.
   const OPEN = []; for (const b of ctl) if (b.getAttribute('aria-expanded') === 'true') { const P = (b.getAttribute('aria-controls') || '').split(/\s+/).map(i => i && D.getElementById(i)).filter(Boolean); if (!P.length && b.parentElement && b.parentElement !== D.body) P.push(b.parentElement); for (const p of P) OPEN.push([p, b]); }
-  const under = e => { const v = main(e), pts = [...five(v), [v.x0 + 1, v.y0 + 1], [v.x1 - 1, v.y0 + 1], [v.x0 + 1, v.y1 - 1], [v.x1 - 1, v.y1 - 1]]; for (const [p, b] of OPEN) if (!p.contains(e) && pts.every(([x, y]) => { const t = D.elementFromPoint(x, y); return !!t && p.contains(t); })) return [p, b]; return null; };
+  const under = e => { const pts = five(main(e)); for (const [p, b] of OPEN) if (!p.contains(e) && pts.every(([x, y]) => { const t = D.elementFromPoint(x, y); return !!t && p.contains(t); })) return [p, b]; return null; };
   const need = o.touch ? 44 : 24, running = e => e.localName === 'a' && cs(e).display === 'inline' && [...e.parentElement.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim());
   const names = L => [...new Set(L.map(t => t ? pathOf(t) : 'nothing at all'))], GONE = new Set();   // GONE: controls of which no probe point can be pressed
   for (const e of ctl) {
@@ -254,7 +265,7 @@ function MEASURE(o) {
     if (rest.n === 5) GONE.add(e);
     if (rest.n) {
       const u = rest.n === 5 ? under(e) : null;
-      if (u) { skip = true; if (want('covered')) add('covered', 'info', e, `lies wholly under ${pathOf(u[0])}, the panel that ${pathOf(u[1])} has opened: hidden on purpose, closing the panel brings it back`); }
+      if (u) { skip = true; if (want('covered')) add('covered', 'info', e, `all 5 probe points lie under ${pathOf(u[0])}, the panel that ${pathOf(u[1])} has opened: hidden on purpose, closing the panel brings it back`); }
       else if (L) {   // the map can be dragged and zoomed: nothing of the page stays on top of a dot, and other dots part from it unless they share its spot
         const me = pinned(e, L), twin = rest.cover.filter(t => { if (!t || !L.contains(t)) return false; const q = pinned(t, L); return q && q !== me && sameSpot(q, me); });
         if (twin.length && want('covered')) add('covered', 'info', e, `${twin.length} of 5 probe points are covered by ${names(twin).join(' and ')}, pinned to the same spot of the map at this zoom`);
@@ -315,7 +326,7 @@ function MEASURE(o) {
 
   // ---- 10 view ----
   let on = 0, cnv = null; for (let j = 0; j < 24; j++) for (let i = 0; i < 24; i++) { const t = D.elementFromPoint((i + .5) / 24 * W, (j + .5) / 24 * H); if (t && t.localName === 'canvas') { on++; cnv = t; } } const view = Math.round(on / 576 * 1000) / 1000;
-  if (o.view && want('smallview') && view < .4) add('smallview', view < .3 ? 'must' : 'should', cnv || D.querySelector('canvas') || D.body, `the 3D view can be seen and touched on ${Math.round(view * 100)} % of the screen (${on} of 576 grid points); it should be 40 %, at least 30 %`, { text: '' });
+  if (o.view && want('smallview') && view < .4) add('smallview', view < .3 ? 'must' : 'should', cnv || D.querySelector('canvas') || D.body, `the 3D view can be seen and touched on ${(on / 5.76).toFixed(1)} % of the screen (${on} of 576 grid points); it should be 40 %, at least 30 %`, { text: '' });
 
   // one entry for each rule and path: the worst instance, and how many there are
   const rank = { info: 0, should: 1, must: 2 }, M = new Map(); for (const v of found) { const k = v.rule + '|' + v.path + '|' + (v.with || ''), w = M.get(k); if (!w) M.set(k, { ...v, n: 1 }); else { w.n++; if (rank[v.severity] > rank[w.severity]) Object.assign(w, v, { n: w.n }); } }
@@ -345,12 +356,12 @@ class Session {
   note(t) { if (!this.notes.includes(t)) this.notes.push(t); }
   wait(ms) { return this.pg.waitForTimeout(ms); }
   // waits for a condition of the page; what: the words for the report when it does not come
-  async until(f, a, ms, what) { this.step('waiting for ' + what); try { await this.pg.waitForFunction(f, a, { timeout: ms, polling: 200 }); } catch (e) { throw new Error(`${what}: not within ${Math.round(ms / 1000)} s`); } }
-  soft(f, a, ms) { return this.pg.waitForFunction(f, a, { timeout: ms, polling: 200 }).then(() => true, () => false); }
+  async until(f, a, ms, what) { this.step('waiting for ' + what); ms *= busy(); try { await this.pg.waitForFunction(f, a, { timeout: ms, polling: 200 }); } catch (e) { throw new Error(`${what}: not within ${Math.round(ms / 1000)} s`); } }
+  soft(f, a, ms) { return this.pg.waitForFunction(f, a, { timeout: ms * busy(), polling: 200 }).then(() => true, () => false); }
   // A real tap or click, as the visitor makes it. When it does not land within the time, the script presses the control
   // itself and says so in the notes of the state: a control that Playwright cannot press is worth a look.
   async press(sel, ms = 20000) {
-    this.step('pressing ' + sel); const loc = this.pg.locator(sel).first();
+    this.step('pressing ' + sel); ms *= busy(); const loc = this.pg.locator(sel).first();
     try { if (this.size.touch) await loc.tap({ timeout: ms }); else { await loc.click({ timeout: ms }); await this.pg.mouse.move(2, 2); } }
     catch (e) { const ok = await this.T(s => { const e = document.querySelector(s); if (!e) return false; e.click(); return true; }, sel); if (!ok) throw new Error(`${sel} is not on the page`); this.note(`a real ${this.size.touch ? 'tap' : 'click'} on ${sel} did not land (${String(e.message).split('\n')[0].slice(0, 80)}); the script pressed it instead`); }
   }
@@ -387,8 +398,8 @@ async function open(size) {
   try {
     pg.on('pageerror', e => S.errs.push(String(e.message).slice(0, 200)));
     await pg.addInitScript(INIT + LIB);
-    await pg.goto(URL, { waitUntil: 'commit', timeout: 60000 });
-    await pg.waitForFunction(() => window.APP && (!document.getElementById('load') || document.getElementById('load').hidden), null, { timeout: 180000, polling: 250 });
+    await pg.goto(URL, { waitUntil: 'commit', timeout: 60000 * busy() });
+    await pg.waitForFunction(() => window.APP && (!document.getElementById('load') || document.getElementById('load').hidden), null, { timeout: 180000 * busy(), polling: 250 });
     await S.soft(() => !!(window.APP.local && window.APP.enterLocal), null, 60000);   // the local sights, 2 MB to read: the states that need them ask again
     await S.T(() => Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 6000))]));
     return S;
@@ -470,7 +481,7 @@ const STATES = [
   // ---- walk ----
   { name: 'walk', area: 'walk', view: true, ms: 420000, what: 'inside taj with the guided tour running (at its first stop)', go: tajTour },
   { name: 'walk-paused', area: 'walk', view: true, ms: 420000, what: 'the guided tour paused', go: async S => { await tajTour(S); await S.press('#wpause'); await S.until(() => window.APP.hud.state().mode === 'paused', null, 15000, 'the tour to pause'); } },
-  { name: 'walk-options', area: 'walk', ms: 420000, what: 'the Options panel open', go: async S => { const h = await S.hud(); if (!h || h.id !== 'taj') await tajTour(S); if (!await S.T(() => document.getElementById('wopt').classList.contains('open'))) await S.press('#woptb'); await S.until(() => document.getElementById('wopt').classList.contains('open') && parseFloat(getComputedStyle(document.getElementById('wopt')).opacity) > .99, null, 15000, 'the Options panel'); } },
+  { name: 'walk-options', area: 'walk', ms: 420000, what: 'the Options panel open, over the running guided tour', go: async S => { await tajTour(S); if (!await S.T(() => document.getElementById('wopt').classList.contains('open'))) await S.press('#woptb'); await S.until(() => document.getElementById('wopt').classList.contains('open') && parseFloat(getComputedStyle(document.getElementById('wopt')).opacity) > .99, null, 15000, 'the Options panel'); } },
   { name: 'walk-end', area: 'walk', ms: 480000, what: 'the end of the guided tour with its choices', go: async S => {
     let h = await S.hud(); if (!h || h.id !== 'taj' || h.mode === 'free' || h.mode === 'count') await tajTour(S); else if (await S.T(() => document.getElementById('wopt').classList.contains('open'))) await S.press('#woptx');
     for (let k = 0; k < 8; k++) { h = await S.hud(); if (h.mode === 'end') break; const was = h.stop; await S.press('#wfwd'); await S.until(w => { const s = window.APP.hud.state(); return s.mode === 'end' || s.stop !== w; }, was, 30000, 'the tour to move on'); }
@@ -508,23 +519,36 @@ const sizes = SIZES.filter(s => !onlySizes || onlySizes.includes(s.name)), state
 const doResize = onlyStates ? onlyStates.includes('resize') : true;
 fs.mkdirSync(out, { recursive: true });
 
-const RAW = [], RESIZE = [], rank = { info: 0, should: 1, must: 2 }, started = new Date().toISOString(); let env = null;
-const limit = (p, ms, why) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error(why())), ms); })]).finally(() => clearTimeout(t)); };
+const RAW = [], RESIZE = [], rank = { info: 0, should: 1, must: 2 }, started = new Date().toISOString(); let env = null, runs = [];
+// --add: the report that is already in the folder, taken apart again into what each state showed. Each state and each
+// resize step this run measures takes the place of the old one when it is done, so a run that is stopped loses nothing.
+if (add && fs.existsSync(path.join(out, 'report.json'))) {
+  const old = JSON.parse(fs.readFileSync(path.join(out, 'report.json'), 'utf8'));
+  for (const x of old.results) { const found = []; for (const y of old.results) if (y.size === x.size) for (const v of y.violations) if (v.states.includes(x.state)) { const { states: _s, sev, ...w } = v; found.push({ ...w, severity: sev && sev[x.state] || v.severity }); }
+    RAW.push({ size: x.size, state: x.state, area: x.area, reached: x.reached, why: x.why, view: x.view, found, notes: x.notes || [], seen: x.seen, seconds: x.seconds }); }
+  for (const z of old.resize || []) RESIZE.push(z);
+  env = old.env || null; runs = old.runs || [{ started: old.started, finished: old.finished, complete: old.complete }];
+}
+const keep = r => { const i = RAW.findIndex(x => x.size === r.size && x.state === r.state); if (i >= 0) RAW.splice(i, 1); RAW.push(r); };
+const keepStep = z => { const i = RESIZE.findIndex(x => x.name === z.name); if (i >= 0) RESIZE.splice(i, 1); RESIZE.push(z); };
+const limit = (p, ms, why) => { let t; ms = Math.round(ms * busy()); return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error(why(ms))), ms); })]).finally(() => clearTimeout(t)); };
 
 // The same element breaking the same rule in several states of one size is listed once, under the first of those states, with
 // the names of all of them. counts says what is on the screen in each state, whether it is listed there or under an earlier one.
 function build(complete) {
-  const seen = new Map(), results = [];
+  const seen = new Map(), results = [], si = n => SIZES.findIndex(s => s.name === n), ti = n => STATES.findIndex(s => s.name === n), ri = n => ['home 390x780 to 780x390', 'walk 390x780 to 780x390', 'home 768x1024 to 1024x768'].indexOf(n);
+  RAW.sort((a, b) => si(a.size) - si(b.size) || ti(a.state) - ti(b.state)); RESIZE.sort((a, b) => ri(a.name) - ri(b.name));
   for (const r of RAW) {
     const counts = { must: 0, should: 0, info: 0 }, mine = [];
-    for (const v of r.found) { counts[v.severity]++; const k = [r.size, v.rule, v.path, v.with || ''].join('|'), w = seen.get(k); if (!w) { const x = { ...v, states: [r.state] }; seen.set(k, x); mine.push(x); } else { w.states.push(r.state); w.n = Math.max(w.n, v.n); if (rank[v.severity] > rank[w.severity]) Object.assign(w, { severity: v.severity, detail: v.detail, box: v.box, text: v.text }); } }
+    for (const v of r.found) { counts[v.severity]++; const k = [r.size, v.rule, v.path, v.with || ''].join('|'), w = seen.get(k); if (!w) { const x = { ...v, states: [r.state] }; seen.set(k, x); mine.push(x); } else { if (v.severity !== w.severity) { w.sev = w.sev || Object.fromEntries(w.states.map(s => [s, w.severity])); } if (w.sev) w.sev[r.state] = v.severity; w.states.push(r.state); w.n = Math.max(w.n, v.n); if (rank[v.severity] > rank[w.severity]) Object.assign(w, { severity: v.severity, detail: v.detail, box: v.box, text: v.text }); } }
     results.push({ size: r.size, state: r.state, area: r.area, reached: r.reached, ...(r.reached ? {} : { why: r.why }), view: r.view, counts, violations: mine, ...(r.notes.length ? { notes: r.notes } : {}), ...(r.seen ? { seen: r.seen } : {}), seconds: r.seconds });
   }
   const sum = { must: 0, should: 0, info: 0, bySize: {}, byRule: {}, byArea: {}, unreached: RAW.filter(r => !r.reached).map(r => ({ size: r.size, state: r.state, why: r.why })) }, areaOf = Object.fromEntries(STATES.map(s => [s.name, s.area]));
   const tally = (o, k, sev) => { o[k] = o[k] || { must: 0, should: 0, info: 0 }; o[k][sev]++; };
   for (const [k, v] of seen) { sum[v.severity]++; tally(sum.bySize, k.split('|')[0], v.severity); tally(sum.byRule, v.rule, v.severity); for (const a of new Set(v.states.map(s => areaOf[s]))) tally(sum.byArea, a, v.severity); }   // a flaw that shows in two areas counts in both
   for (const z of RESIZE) for (const v of z.violations) { sum[v.severity]++; tally(sum.bySize, 'resize', v.severity); tally(sum.byRule, 'resize', v.severity); tally(sum.byArea, z.area, v.severity); }
-  return { tool: 'tools/check_layout.mjs', base, started, finished: new Date().toISOString(), complete, env, sizes: sizes.map(s => ({ name: s.name, width: s.w, height: s.h, pointer: s.touch ? 'touch' : 'mouse', what: s.what })), states: states.map(s => ({ name: s.name, area: s.area, view: !!s.view, what: s.what })), results, resize: RESIZE, summary: sum };
+  const S = SIZES.filter(s => sizes.includes(s) || RAW.some(r => r.size === s.name)), T = STATES.filter(s => states.includes(s) || RAW.some(r => r.state === s.name)), finished = new Date().toISOString();
+  return { tool: 'tools/check_layout.mjs', base, started, finished, complete, ...(runs.length ? { runs: [...runs, { started, finished, complete, sizes: sizes.map(s => s.name), states: states.map(s => s.name) }] } : {}), env, sizes: S.map(s => ({ name: s.name, width: s.w, height: s.h, pointer: s.touch ? 'touch' : 'mouse', what: s.what })), states: T.map(s => ({ name: s.name, area: s.area, view: !!s.view, what: s.what })), results, resize: RESIZE, summary: sum };
 }
 const save = complete => { const rep = build(complete); fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(rep, null, 1)); return rep; };
 const shoot = async (S, file) => { if (!shots) return; try { await S.pg.screenshot({ path: path.join(out, file), timeout: 60000 }); } catch (e) { S.note('no picture: ' + String(e.message).split('\n')[0].slice(0, 80)); } };
@@ -532,9 +556,9 @@ const shoot = async (S, file) => { if (!shots) return; try { await S.pg.screensh
 async function runState(S, size, st) {
   const t0 = now(), r = { size: size.name, state: st.name, area: st.area, reached: false, view: null, found: [], notes: [], seconds: 0 }; S.notes = r.notes;
   try {
-    await limit((async () => { await st.go(S); await S.settle(); })(), st.ms || 180000, () => `no end within ${Math.round((st.ms || 180000) / 1000)} s, while ${S.at}`);
+    await limit((async () => { await st.go(S); await S.settle(); })(), st.ms || 180000, ms => `no end within ${Math.round(ms / 1000)} s, while ${S.at}`);
     await shoot(S, `${st.name}-${size.name}.png`);
-    const m = await limit(S.T(MEASURE, { touch: size.touch, w: size.w, pan: PAN, view: !!st.view, rules: null }), 120000, () => 'the measurements did not end within 120 s');
+    const m = await limit(S.T(MEASURE, { touch: size.touch, w: size.w, pan: PAN, view: !!st.view, rules: null }), 120000, ms => `the measurements did not end within ${Math.round(ms / 1000)} s`);
     Object.assign(r, { reached: true, view: m.view, found: m.violations, seen: m.seen });
     if (m.seen.brokenPictures) r.notes.push(`${m.seen.brokenPictures} of the ${m.seen.pictures} pictures on the screen had not loaded: ${m.seen.broken.join(', ')}`);
     if (S.errs.length) { r.notes.push('page errors: ' + [...new Set(S.errs)].slice(0, 3).join(' | ')); S.errs.length = 0; }
@@ -554,7 +578,7 @@ async function resizeStep(name, area, from, to, touch, prepare) {
   const z = { name, area, from: `${from[0]}x${from[1]}`, to: `${to[0]}x${to[1]}`, reached: false, canvas: null, violations: [] }, t0 = now(); let S = null, F = null;
   const size = (w, h) => ({ name: 'resize', w, h, touch }), key = v => v.rule + '|' + v.path + '|' + (v.with || '');
   try {
-    S = await open(size(...from)); await limit((async () => { await prepare(S); await S.settle(); })(), 480000, () => `no end within 480 s, while ${S.at}`);
+    S = await open(size(...from)); await limit((async () => { await prepare(S); await S.settle(); })(), 480000, ms => `no end within ${Math.round(ms / 1000)} s, while ${S.at}`);
     await S.pg.setViewportSize({ width: to[0], height: to[1] }); await S.wait(1000);
     z.canvas = await S.T(CANVAS); const m = await S.T(MEASURE, { touch, w: to[0], pan: PAN, view: false, rules: R16 }); await shoot(S, `resize-${name.replace(/[^a-z0-9]+/gi, '-')}.png`); z.reached = true;
     if (!z.canvas) z.violations.push({ rule: 'resize', severity: 'must', path: 'canvas', text: '', box: null, detail: 'no canvas on the page after the turn' });
@@ -564,28 +588,36 @@ async function resizeStep(name, area, from, to, touch, prepare) {
     for (const v of m.violations) if (v.severity !== 'info') z.violations.push({ rule: 'resize', after: v.rule, severity: v.severity, path: v.path, text: v.text, box: v.box, detail: `after ${z.from} → ${z.to}, rule ${v.rule}: ${v.detail}`, n: v.n, ...(fresh ? { fresh: fresh.has(key(v)) } : {}) });
   } catch (e) { z.why = String(e.message).split('\n')[0]; }
   finally { if (S) await S.close(); if (F) await F.close(); }
-  z.seconds = Math.round((now() - t0) / 100) / 10; RESIZE.push(z);
+  z.seconds = Math.round((now() - t0) / 100) / 10; if (stopped) return; keepStep(z);
   const c = { must: 0, should: 0 }; for (const v of z.violations) c[v.severity]++; console.log(`${clock()}  resize ${name.padEnd(28)} ` + (z.reached ? `must ${String(c.must).padStart(2)}  should ${String(c.should).padStart(2)}  canvas ${z.canvas ? z.canvas.css.join('x') + (z.canvas.fills ? ' fills' : ' DOES NOT FILL') + ', shape ' + z.canvas.shape : 'missing'}` : `unreached: ${z.why}`));
 }
 
-let code = 0;
+// A stop from outside (Ctrl-C, kill) or a browser that has gone ends the run where it is: the state that was cut short is
+// not counted, the report keeps what was finished, and nothing is marked unreached that was never tried.
+let code = 0, stopped = '';
+const halt = why => { if (stopped) return; stopped = why; if (browser) browser.close().catch(() => { }); };
+for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => halt('stopped by ' + sig));
 try {
-  browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], handleSIGINT: false, handleSIGTERM: false, handleSIGHUP: false });
+  browser.on('disconnected', () => halt('the browser has gone'));
   console.log(`check_layout: ${URL}   sizes: ${sizes.map(s => s.name).join(' ')}   states: ${states.length}${doResize ? ' + resize' : ''}   out: ${out}`);
   for (const size of sizes) {
     for (const ar of AREAS) {
-      const L = states.filter(s => s.area === ar); if (!L.length) continue; let S = null;
+      const L = states.filter(s => s.area === ar); if (!L.length || stopped) continue; let S = null;
       for (const st of L) {
-        let r;
+        let r; if (stopped) break;
         if (!S) try { S = await open(size); if (!env) env = await S.T(() => ({ userAgent: navigator.userAgent, fonts: { Mukta: document.fonts.check('16px Mukta'), 'Rozha One': document.fonts.check('16px "Rozha One"') }, places: document.querySelectorAll('#list li').length })); } catch (e) { S = null; r = { size: size.name, state: st.name, area: st.area, reached: false, view: null, found: [], notes: [], seconds: 0, why: String(e.message).split('\n')[0] }; }
         if (S) r = await runState(S, size, st);
-        RAW.push(r); console.log(line(r));
+        if (stopped) break;
+        keep(r); console.log(line(r));
         if (!r.reached && S) { await S.close(); S = null; }   // whatever went wrong, the next state starts on a fresh page
       }
       if (S) await S.close();
     }
-    save(false);
+    save(false); if (stopped) break;
   }
+  if (stopped) { console.log(`\n${stopped}: the run ends here. The report holds what was finished: ${path.join(out, 'report.json')}`); code = 2; }
+  else {
   if (doResize) {
     const home = async S => { await STATES[0].go(S); };
     if (!onlyArea || onlyArea === 'map') await resizeStep('home 390x780 to 780x390', 'map', [390, 780], [780, 390], true, home);
@@ -593,10 +625,11 @@ try {
     if (!onlyArea || onlyArea === 'map') await resizeStep('home 768x1024 to 1024x768', 'map', [768, 1024], [1024, 768], true, home);
   }
   const rep = save(true), s = rep.summary;
-  console.log(`\n${s.must} must, ${s.should} should, ${s.info} info` + (s.unreached.length ? `; ${s.unreached.length} state${s.unreached.length > 1 ? 's' : ''} not reached` : '') + `   report: ${path.join(out, 'report.json')}`);
+  console.log(`\n${runs.length ? 'with what the report already held: ' : ''}${s.must} must, ${s.should} should, ${s.info} info` + (s.unreached.length ? `; ${s.unreached.length} state${s.unreached.length > 1 ? 's' : ''} not reached` : '') + `   report: ${path.join(out, 'report.json')}`);
   for (const [k, v] of Object.entries(s.byRule).sort((a, b) => b[1].must - a[1].must || b[1].should - a[1].should)) console.log(`  ${k.padEnd(11)} must ${String(v.must).padStart(3)}  should ${String(v.should).padStart(3)}  info ${String(v.info).padStart(3)}`);
   if (env && !(env.fonts.Mukta && env.fonts['Rozha One'])) console.log('  note: the web fonts of the page did not load here, so every width was measured with the fallback fonts');
-  code = s.must ? 1 : 0;
+  code = stopped ? 2 : s.must ? 1 : 0;
+  }
 } catch (e) { console.error('check_layout could not run: ' + (e && e.stack || e)); try { save(false); } catch { } code = 2; }
 finally { if (browser) await browser.close().catch(() => { }); }
 process.exit(code);
