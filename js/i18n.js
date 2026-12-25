@@ -23,13 +23,14 @@ export const current = () => lang, onChange = f => { listeners.add(f); return ()
 // ---- looking a text up ----
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // "About {0} people here" becomes a pattern: the fixed parts must be there, in order, and each hole takes what lies between
+const SHORT = '(?:[^.!?;\\n]|(?<=\\d)\\.(?=\\d))';   // what a short pattern's hole may hold: no end of a sentence, but "9.30" and "9:00 am"
 function compile(src, out) {
   const parts = src.split(/\{(\d+)\}/), lits = parts.filter((_, i) => i % 2 === 0), order = parts.filter((_, i) => i % 2 === 1).map(Number), letters = lits.join('').replace(/[^A-Za-z]/g, '').length;
   if (!letters) return null;   // "{0}, {1}" would fit anything
   const num = letters < 3;        // "{0} of {1}" would fit nearly anything too: it is used for numbers only ("2 of 3")
   const few = letters < 8;        // "{0} and {1}" joins two short things: it must not take a whole paragraph that has an "and" in it
   // a hole at either end, right beside another hole, or stuck between a word and its full stop ("of rain{3}.") may be empty
-  let re = '^'; lits.forEach((l, i) => { re += esc(l); if (i < lits.length - 1) re += num ? '([\\d.,:]+)' : l === '' || lits[i + 1] === '' || /[A-Za-z0-9)]$/.test(l) && /^[.,;:!?)]/.test(lits[i + 1]) ? (few ? '([^.!?;:\\n]{0,60}?)' : '([\\s\\S]*?)') : few ? '([^.!?;:\\n]{1,60}?)' : '([\\s\\S]+?)'; });
+  let re = '^'; lits.forEach((l, i) => { re += esc(l); if (i < lits.length - 1) re += num ? '([\\d.,:]+)' : l === '' || lits[i + 1] === '' || /[A-Za-z0-9)]$/.test(l) && /^[.,;:!?)]/.test(lits[i + 1]) ? (few ? '(' + SHORT + '{0,60}?)' : '([\\s\\S]*?)') : few ? '(' + SHORT + '{1,60}?)' : '([\\s\\S]+?)'; });
   return { re: new RegExp(re + '$'), order, out, probe: lits.reduce((a, b) => b.length > a.length ? b : a, ''), w: letters };
 }
 // Returns [text, whole]: whole says that every part of it was found (a name or a number in a hole counts as found)
@@ -55,16 +56,17 @@ const SEPS = [', ', '. ', ' · ', ': ', '; '], ENDS = /[.।۔!?…]+$/;
 const MARKS = { hi: { '.': '।' }, bn: { '.': '।' }, or: { '.': '।' }, ur: { '.': '۔', ',': '،', '?': '؟', ';': '؛' } }, mark = s => { const m = MARKS[lang]; return m ? s.replace(/[.,?;]/g, c => m[c] || c) : s; };
 // Each way of taking a text apart, in the order tried. The first that accounts for all of the text wins; failing that, the first that translated any of it.
 const WAYS = [
-  (s, d) => { const end = /^([\s\S]*[^\s.!?:;…,])([.!?:;…,]+)$/.exec(s); if (end) { const r = direct(end[1], d); if (r) return [r[0] + (/[A-Za-z0-9]$/.test(r[0]) ? end[2] : mark(end[2])), r[1]]; }   // the same text with a full stop or a comma after it,
+  (s, d) => { const end = /^([\s\S]*[^\s.!?:;…,])([.!?:;…,]+)$/.exec(s); if (end) { const r = direct(end[1], d); if (r) return [r[0] + (end[2] === '.' && /[.।۔]$/.test(r[0]) ? '' : /[A-Za-z0-9]$/.test(r[0]) ? end[2] : mark(end[2])), r[1]]; }   // the same text with a full stop or a comma after it,
     if (!/[.!?:;…,]$/.test(s)) for (const e of ['.', ':']) { const r = direct(s + e, d); if (r) return [r[0].replace(e === '.' ? ENDS : /[:：]+$/, ''), r[1]]; } },   // or without the one it has in the table
   (s, d) => { for (let i = s.length - 2; i > 0; i--) { if (!SEPS.some(x => s.startsWith(x, i))) continue; const t = direct(s.slice(i), d); if (!t) continue; const h = part(s.slice(0, i), d); return [h[0] + t[0], h[1] && t[1]]; } },   // a tail that carries its separator: ", 250 km away"
   (s, d) => { const parts = s.split(/(?<=[.!?…])\s+/), N = parts.length; if (N < 2 || N > 14) return; let n = 0, all = true; const o = [];   // several sentences: the longest run that the table holds as one text first
     for (let i = 0; i < N;) { let hit = null, j = N; for (; j > i + 1; j--) { if (i === 0 && j === N) continue; hit = direct(parts.slice(i, j).join(' '), d); if (hit) break; } if (hit) { o.push(hit[0]); n++; if (!hit[1]) all = false; i = j; } else { const r = part(parts[i], d); o.push(r[0]); if (r[2]) n++; if (!r[1]) all = false; i++; } }
     if (n) return [o.join(' '), all]; },
+  (s, d) => { const m = /^([·,;:—–-]\s+)(\S[\s\S]*)$/.exec(s); if (!m) return; const r = part(m[2], d); if (r[2]) return [(r[1] ? mark(m[1]) : m[1]) + r[0], r[1]]; },   // a part that begins with its separator: "· Karnataka"
   (s, d) => { const m = /^\(([^()]+)\)([.!?:;…,]*)$/.exec(s); if (!m) return; const r = part(m[1], d); if (r[2]) return ['(' + r[0] + ')' + (r[1] ? mark(m[2]) : m[2]), r[1]]; },   // all of it in brackets: "(official site)."
   (s, d) => { const par = /^([\s\S]*[^\s(])(\s*)\(([^()]+)\)([.!?:;…,]*)$/.exec(s); if (!par) return; const a = part(par[1], d), b = part(par[3], d); if (a[2] || b[2]) return [a[0] + par[2] + '(' + b[0] + ')' + par[4], a[1] && b[1]]; },   // "Agra Airport (AGR)", "A warm jacket (Taj Mahal; Agra Fort)."
   ...[' · ', '; ', ', ', ': '].map(sep => (s, d) => { const parts = s.split(sep); if (parts.length < 2) return; let n = 0, all = true; const o = parts.map(q => { const r = part(q, d); if (r[2]) n++; if (!r[1]) all = false; return r[0]; }); if (n) return [o.join(all ? mark(sep) : sep), all]; }),   // the items of a list
-  s => { const words = s.split(/([A-Za-z]+)/); if (words.length <= 13 && words.every((w, i) => i % 2 === 0 || G.has(w))) return [words.map((w, i) => i % 2 ? G.get(w) : w).join(''), true]; },   // a date, a range of months, "9 am to 5 pm"
+  s => { const words = s.split(/([A-Za-z]+)/); if (words.length <= 13 && words.every((w, i) => i % 2 === 0 || G.has(w))) { const o = words.map((w, i) => i % 2 ? G.get(w) : w).join(''); return [s.includes('..') ? o : o.replace(/\.\.(?!\.)/g, '.'), true]; } }   /* a unit that is written with a full stop of its own, before the sentence's full stop */,   // a date, a range of months, "9 am to 5 pm"
 ];
 function find(s, depth) {
   const m0 = MISS.length, d = direct(s, depth); if (d && d[1]) return d;

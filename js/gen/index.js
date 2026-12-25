@@ -464,9 +464,9 @@ function run(k, p, o) {
 // archetypes that are a piece of country more than a set of buildings: the note of the walk-through words itself to suit
 // A sight whose own words speak of ruin still gets a whole building of its kind, unless its builder draws the ruin (its label then says "ruined", or it returns ruin: 1).
 // The note inside owns up to that. Only words about the present state count: "remains of" alone also means a burial, so it counts in a name only.
-const RUINED = /\b(?:in ruins|ruins of|ruined|ruinous|now (?:a |in |lies in |lying in )?ruin\w*|abandoned|abondoned|roofless|derelict|dilapidated|crumbling|nothing (?:much )?(?:is |was )?left|little (?:is |was )?left)\b/i,
+const RUINED = /\b(?:in (?:total |complete |utter )?ruins|ruins? of|(?:temple|fort|church|palace|monastery|mosque|castle|fortress|city|stupa) ruins|(?:a|small|old) ruin\b|only ruins remain|in shambles|(?:all |has |have )fallen down|ruined|ruinous|now (?:a |in |lies in |lying in )?ruin\w*|abandoned|abondoned|roofless|derelict|dilapidated|crumbling|nothing (?:much )?(?:is |was )?left|little (?:is |was )?left)\b/i,
   WHOLE = new Set([...FAITH, 'shrine', 'fort', 'palace', 'tomb', 'gate', 'tower', 'stepwell', 'house', 'museum', 'hall', 'market', 'station', 'campus', 'lighthouse']);
-export const saysRuin = row => RUINED.test(`${row[NAME]}. ${row[DESC] || ''}`) || /^(?:the )?(?:remains|remnants) of\b/i.test(row[NAME]);
+export const saysRuin = row => RUINED.test(`${row[NAME]}. ${row[DESC] || ''}`) || /^(?:the )?(?:remains|remnants) of\b|\bruins$/i.test(row[NAME]);   /* also a name that ends in "ruins" */
 const OPEN_AIR = ['lake', 'waterfall', 'dam', 'ghat', 'spring', 'garden', 'island', 'cave', 'peak', 'pass', 'forest', 'wild', 'zoo', 'golf', 'beach', 'viewpoint', 'bridge', 'cemetery'];
 // Async: the place object the walk-through takes. i: row number; row: the row itself; extra: { id, st, cat, stay, hrs } from the caller
 // (js/nearby.js knows the id and the state). Never throws for a bad builder: the sight then gets the plain fallback and says so in gen.fallback.
