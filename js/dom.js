@@ -1,4 +1,5 @@
 // Small DOM helpers shared by the page modules.
+import { SHEET } from './thumbs.js';
 export const $ = id => document.getElementById(id);
 export const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -44,3 +45,21 @@ export const ICON = {
   museum: 'M3 9l9-5 9 5M5 9.5v8.5M9.5 9.5v8.5M14.5 9.5v8.5M19 9.5v8.5M3 20h18', leaf: 'M12 21v-6M12 15c-3.6 0-6-2.6-6-6 0-3.4 2.7-6 6-6s6 2.6 6 6c0 3.4-2.4 6-6 6z', eye: 'M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12zM12 9.2a2.8 2.8 0 100 5.6 2.8 2.8 0 000-5.6z', star: 'M12 3.5l2.5 5.3 5.8.8-4.2 4 1 5.8-5.1-2.8-5.1 2.8 1-5.8-4.2-4 5.8-.8z',
   stamp: 'M9 4h6l-1 8h4v4H6v-4h4zM5 20h14', back: 'M15 5l-7 7 7 7', walk: 'M13 5.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM9 21l2-6-2-3 1-4 3 1 2 3 3 1M7 12l1-3 2-1M13 15l2 2 1 4', plus: 'M12 5v14M5 12h14', check: 'M5 12.5l4.5 4.5L19 7.5', phone: 'M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1zM11 18h2',
 };
+// The small pictures of the places (72 x 54 in the lists) are cut from sheets of 25, assets/thumbs/s/<k>.jpg: a file for each
+// place would break the page's limit on its number of files. An <img> shows its cell as a background behind one transparent
+// pixel, so its size, corners and place in a grid stay those of an ordinary picture. A sheet is fetched when one of its
+// pictures first comes into view; data-ok="1" marks a picture whose sheet has arrived.
+const PX1 = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', sheets = new Map(), sheetOk = new Set(), THI = new Map(SHEET.ids.map((id, i) => [id, i]));
+const sheet = k => { if (!sheets.has(k)) sheets.set(k, new Promise(res => { const im = new Image(); im.onload = () => { sheetOk.add(k); res(true); }; im.onerror = () => res(false); im.src = `assets/thumbs/s/${k}.jpg`; })); return sheets.get(k); };
+const thSeen = typeof IntersectionObserver === 'function' ? new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { thSeen.unobserve(e.target); e.target._th?.(); } }, { rootMargin: '200px' }) : null;
+export function thumb(im, id) {
+  const i = THI.get(id), s = im.style; im.dataset.th = id; delete im.dataset.ok; im._th = null; s.backgroundImage = 'none'; if (im.getAttribute('src') !== PX1) im.setAttribute('src', PX1);
+  if (i == null) return im;
+  const k = Math.floor(i / SHEET.per), j = i % SHEET.per, W = SHEET.cols * SHEET.cw, H = SHEET.rows * SHEET.ch, show = () => { s.backgroundImage = `url(assets/thumbs/s/${k}.jpg)`; im.dataset.ok = '1'; };
+  s.backgroundRepeat = 'no-repeat'; s.backgroundSize = `${W / SHEET.vw * 100}% ${H / SHEET.vh * 100}%`;
+  s.backgroundPosition = `${(j % SHEET.cols * SHEET.cw + SHEET.px) / (W - SHEET.vw) * 100}% ${(Math.floor(j / SHEET.cols) * SHEET.ch + SHEET.py) / (H - SHEET.vh) * 100}%`;
+  if (sheetOk.has(k)) { show(); return im; }
+  im._th = () => sheet(k).then(ok => { if (ok && im.dataset.th === id) show(); });
+  if (thSeen) { thSeen.unobserve(im); thSeen.observe(im); } else im._th();
+  return im;
+}

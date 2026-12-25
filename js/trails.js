@@ -9,7 +9,7 @@
 import { PLACES } from './places.js';
 import { KIDS } from './kids.js';
 import { sheet } from './intro.js';
-import { $, h, icon, reduced, km, ICON } from './dom.js';
+import { $, h, icon, reduced, km, ICON, thumb } from './dom.js';
 
 const O = (typeof window !== 'undefined' && window.TRAILS) || {}, WAIT = Math.max(.05, O.wait ?? 9) * 1000, SETTLE = Math.max(0, O.settle ?? 6) * 1000, TICK = Math.min(200, Math.max(40, WAIT / 4));
 const BY = Object.fromEntries(PLACES.map(p => [p.id, p])), phone = () => innerWidth <= 760, now = () => performance.now();
@@ -120,7 +120,7 @@ function card(p) {
 export function mount(a) {
   const F = $('finder'), C = $('card'); if (bar || !a?.open || !a.trip || !F || !C || !TOURS.length) return; api = a;
   const row = h('ul', { id: 'trailrow' }, TOURS.map(t => h('li', null, h('button', { type: 'button', class: 'trcard', 'data-tour': t.id, title: t.note || null, on: { click: () => start(t) } },
-    h('img', { alt: '', width: 64, height: 48, loading: 'lazy', decoding: 'async', src: `assets/thumbs/s/${t.ids[0]}.jpg`, on: { error: e => { e.target.style.visibility = 'hidden'; } } }), h('b', null, t.n), h('span', null, `${t.ids.length} places`)))));
+    thumb(h('img', { alt: '', width: 64, height: 48 }), t.ids[0]), h('b', null, t.n), h('span', null, `${t.ids.length} places`)))));
   // A finger swipes the row and the keyboard walks through its cards. A mouse gets two small round buttons beside the heading (css/trails.css shows them to a mouse only).
   const nav = (d, t) => h('button', { type: 'button', class: 'trnav', 'data-to': d, tabindex: -1, 'aria-label': t, title: t, on: { click: () => row.scrollBy({ left: d * 250, behavior: reduced() ? 'auto' : 'smooth' }) } }, icon(d < 0 ? ICON.left : ICON.right));
   const back = nav(-1, 'Earlier tours'), on = nav(1, 'More tours'), ends = () => { back.disabled = row.scrollLeft < 4; on.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 4; };

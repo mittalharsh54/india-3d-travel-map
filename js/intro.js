@@ -2,7 +2,7 @@
 // the name of the state under it, the legend button and the three heights of the phone sheet.
 // The drawing itself (the camera move, the landmarks rising, rings, ripples, dots) is in js/map.js. Nothing here needs 3D,
 // so the sheet and the legend also work when the map cannot start.
-import { $, h, store } from './dom.js';
+import { $, h, store, thumb } from './dom.js';
 const root = document.documentElement, phone = () => innerWidth <= 760, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const session = { get(k) { try { return sessionStorage.getItem('india3d.' + k); } catch { return null; } }, set(k) { try { sessionStorage.setItem('india3d.' + k, '1'); } catch { } } };
 
@@ -85,7 +85,7 @@ export function opening(map, o = {}) {
     const hide = () => { clearTimeout(pt); PV.classList.remove('on'); PV.hidden = true; };
     const show = p => { if (map.hov !== p || !map.on || document.hidden) return; nm.textContent = p.p.n; stt.textContent = p.p.st; lv.textContent = p.txt || ''; dot.style.background = '#' + p.tcol.getHexString(); PV.hidden = false;
       const w = PV.offsetWidth, hh = PV.offsetHeight, m = 8, top = p.sy - (p.r || 16) * 1.35 - hh - 8, x = clamp(p.sx - w / 2, (map.pad[0] || 0) + m, innerWidth - w - m), y = top < (map.pad[2] || 0) + m ? Math.min(innerHeight - hh - m, p.gy + (p.lh || 20) + 16) : top; PV.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; PV.classList.add('on'); };
-    map.fx.hover = p => { const was = !PV.hidden; hide(); if (!p) return; im.style.display = ''; im.src = `assets/thumbs/s/${p.p.id}.jpg`; pt = setTimeout(() => show(p), was ? 90 : 320); };
+    map.fx.hover = p => { const was = !PV.hidden; hide(); if (!p) return; im.style.display = ''; thumb(im, p.p.id); pt = setTimeout(() => show(p), was ? 90 : 320); };
     addEventListener('blur', hide); document.addEventListener('visibilitychange', hide); addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
   }
   // -- the state under the pointer, or under a tap on empty land --
