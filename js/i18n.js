@@ -26,8 +26,8 @@ function compile(src, out) {
   const parts = src.split(/\{(\d+)\}/), lits = parts.filter((_, i) => i % 2 === 0), order = parts.filter((_, i) => i % 2 === 1).map(Number), letters = lits.join('').replace(/[^A-Za-z]/g, '').length;
   if (!letters) return null;   // "{0}, {1}" would fit anything
   const num = letters < 3;        // "{0} of {1}" would fit nearly anything too: it is used for numbers only ("2 of 3")
-  // a hole at either end, or right beside another hole, may be empty ("{0} places{1}" with nothing after it)
-  let re = '^'; lits.forEach((l, i) => { re += esc(l); if (i < lits.length - 1) re += num ? '([\\d.,:]+)' : l === '' || lits[i + 1] === '' ? '([\\s\\S]*?)' : '([\\s\\S]+?)'; });
+  // a hole at either end, right beside another hole, or stuck between a word and its full stop ("of rain{3}.") may be empty
+  let re = '^'; lits.forEach((l, i) => { re += esc(l); if (i < lits.length - 1) re += num ? '([\\d.,:]+)' : l === '' || lits[i + 1] === '' || /[A-Za-z0-9)]$/.test(l) && /^[.,;:!?)]/.test(lits[i + 1]) ? '([\\s\\S]*?)' : '([\\s\\S]+?)'; });
   return { re: new RegExp(re + '$'), order, out, probe: lits.reduce((a, b) => b.length > a.length ? b : a, ''), w: letters };
 }
 // Returns [text, whole]: whole says that every part of it was found (a name or a number in a hole counts as found)
@@ -36,7 +36,9 @@ function look(s) {
   if (cache.size > 8000) cache.clear(); cache.set(s, r); return r;
 }
 // An exact text or a text with holes; null where neither fits
-function direct(s, depth) {
+// (the code writes some words small and shows them with a capital, "pleasant" as "Pleasant", or the other way round: both are tried)
+function direct(s, depth) { return exact(s, depth) || (/^[A-Za-z][a-z]/.test(s) ? exact((/^[A-Z]/.test(s) ? s[0].toLowerCase() : s[0].toUpperCase()) + s.slice(1), depth) : null); }
+function exact(s, depth) {
   const x = T.get(s); if (x) return [x, true];
   for (const p of P) { if (!s.includes(p.probe)) continue; const m = p.re.exec(s); if (!m) continue; let whole = true;
     const o = p.out.replace(/\{(\d+)\}/g, (_, i) => { const k = p.order.indexOf(+i); if (k < 0) return ''; const v = m[k + 1]; if (depth >= 3) return v; const r = look2(v, depth + 1); if (!r[1] && !nameLike(v)) { whole = false; MISS.push(v.trim()); } return r[0]; });
@@ -57,6 +59,7 @@ const WAYS = [
   (s, d) => { const parts = s.split(/(?<=[.!?…])\s+/), N = parts.length; if (N < 2 || N > 14) return; let n = 0, all = true; const o = [];   // several sentences: the longest run that the table holds as one text first
     for (let i = 0; i < N;) { let hit = null, j = N; for (; j > i + 1; j--) { if (i === 0 && j === N) continue; hit = direct(parts.slice(i, j).join(' '), d); if (hit) break; } if (hit) { o.push(hit[0]); n++; if (!hit[1]) all = false; i = j; } else { const r = part(parts[i], d); o.push(r[0]); if (r[2]) n++; if (!r[1]) all = false; i++; } }
     if (n) return [o.join(' '), all]; },
+  (s, d) => { const m = /^\(([^()]+)\)([.!?:;…,]*)$/.exec(s); if (!m) return; const r = part(m[1], d); if (r[2]) return ['(' + r[0] + ')' + (r[1] ? mark(m[2]) : m[2]), r[1]]; },   // all of it in brackets: "(official site)."
   (s, d) => { const par = /^([\s\S]*[^\s(])(\s*)\(([^()]+)\)([.!?:;…,]*)$/.exec(s); if (!par) return; const a = part(par[1], d), b = part(par[3], d); if (a[2] || b[2]) return [a[0] + par[2] + '(' + b[0] + ')' + par[4], a[1] && b[1]]; },   // "Agra Airport (AGR)", "A warm jacket (Taj Mahal; Agra Fort)."
   ...[' · ', '; ', ', ', ': '].map(sep => (s, d) => { const parts = s.split(sep); if (parts.length < 2) return; let n = 0, all = true; const o = parts.map(q => { const r = part(q, d); if (r[2]) n++; if (!r[1]) all = false; return r[0]; }); if (n) return [o.join(all ? mark(sep) : sep), all]; }),   // the items of a list
   s => { const words = s.split(/([A-Za-z]+)/); if (words.length <= 13 && words.every((w, i) => i % 2 === 0 || G.has(w))) return [words.map((w, i) => i % 2 ? G.get(w) : w).join(''), true]; },   // a date, a range of months, "9 am to 5 pm"

@@ -26,8 +26,8 @@ const collect = async state => {
     const bare = s => { let d = 0, o = ''; for (const c of s) { if (c === '⟦') d++; else if (c === '⟧') d = Math.max(0, d - 1); else if (!d) o += c; } return o.trim(); };
     const where = e => { const p = []; for (let x = e; x && x !== document.body && p.length < 4; x = x.parentElement) p.unshift(x.id ? '#' + x.id : x.tagName.toLowerCase() + (x.classList[0] ? '.' + x.classList[0] : '')); return p.join(' > '); };
     if (!pseudo) return window.I18N.missing.map(m => [m[0], '']);
-    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { const e = n.parentElement; if (!e || off(e) || !vis(e)) continue; const t = n.nodeValue.trim(); if (t && /[A-Za-z]{2}/.test(bare(t))) out.push([t, where(e)]); }
-    for (const e of document.querySelectorAll('[aria-label],[title],[placeholder],[alt]')) { if (off(e) || !vis(e)) continue; for (const a of ['aria-label', 'title', 'placeholder', 'alt']) { const t = e.getAttribute(a); if (t && /[A-Za-z]{2}/.test(bare(t))) out.push([t, where(e) + ' @' + a]); } }
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { const e = n.parentElement; if (!e || off(e) || !vis(e)) continue; const t = n.nodeValue.trim(); if (t && /[a-z]{2}/.test(bare(t))) out.push([t, where(e)]); }
+    for (const e of document.querySelectorAll('[aria-label],[title],[placeholder],[alt]')) { if (off(e) || !vis(e)) continue; for (const a of ['aria-label', 'title', 'placeholder', 'alt']) { const t = e.getAttribute(a); if (t && /[a-z]{2}/.test(bare(t))) out.push([t, where(e) + ' @' + a]); } }
     return out; }, !!pseudo);
   let fresh = 0; for (const [t, w] of L) { const k = t.replace(/\d+/g, '0'); const f = found.get(k); if (f) f.n++; else { found.set(k, { text: t, where: w, state, n: 1 }); fresh++; } }
   log.push(`${state}: ${fresh} new`); if (shots) await pg.screenshot({ path: path.join(shots, `${String(log.length).padStart(2, '0')}-${state.replace(/[^a-z0-9]+/gi, '-').slice(0, 40)}.png`) }).catch(() => { });

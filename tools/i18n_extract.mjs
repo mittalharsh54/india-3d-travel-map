@@ -42,7 +42,7 @@ const noise = s => /^(https?:|assets\/|\.\/|\.\.\/|#[0-9a-f]{3,8}$)/.test(s) || 
 // word or phrase that stands beside text in a choice (hi < 21 ? 'cool' : 'mild days, cold nights') or is listed in ALSO
 function textish(s, sibling) { const b = s.replace(/\{\d+\}/g, ' x ').trim(); if (letters(b.replace(/\bx\b/g, '')) < 2) return false;
   if (/(^|[\s(“"'‘,.:;·–≈-])[A-Z][a-z]|^[A-Z]\b/.test(b)) return true; if (/[.,:;!?…()°%₹≈·]/.test(b) && /[a-z]{2}/.test(b)) return true;
-  const w = b.split(/\s+/).filter(x => x !== 'x'), long = w.some(x => x.length >= 4); if (/\{\d+\}/.test(s)) return long;   // with a hole in it: "{0} local sights", but not "lm {0}"
+  const w = b.split(/\s+/).filter(x => x !== 'x'), long = w.some(x => x.length >= 4); if (/\{\d+\}/.test(s)) return long || /^\{\d+\} (of|to|and|or|from) (\{\d+\}|\d+)$/.test(s.trim());   // with a hole in it: "{0} local sights", "{0} of {1}", but not "lm {0}"
   return sibling || (w.length >= 2 ? long && w.some(x => WORDS.has(x)) : ALSO.has(b)); }
 // Lowercase single words that are shown as they are
 const ALSO = new Set(['about', 'via', 'overnight', 'closed', 'free', 'estimate', 'today', 'tomorrow', 'now']);
@@ -54,13 +54,24 @@ const out = { ui: new Map(), places: new Map(), guide: new Map(), gen: new Map()
 function add(part, en, kind, from, force, sibling) { if (force) { en = en.trim(); if (!/[A-Za-z]{2}/.test(en) || /[|?\\]/.test(en)) return; } else if (!en.trim() || noise(en.trim()) || !textish(en, sibling)) return; en = en.trim();
   if (kind === 'KP' && !/\{\d+\}/.test(en)) kind = 'K'; const first = seen.get(kind + en); if (first) { if (!first.from.includes(from)) first.from.push(from); return; } const e = { en, kind, from: [from] }; seen.set(kind + en, e); out[part].set(kind + en, e); }
 // ---- the code ----
-// The values a hole can take when the code picks between fixed texts (n > 1 ? 's' : ''), so that each whole sentence is listed; null when it can be anything
+// Every text an expression can be, so that each whole sentence is listed: a choice gives each of its branches, a + or a template
+// joins its parts, a constant set to fixed text stands for that text, and anything else is a hole. A variant is a list of pieces:
+// text, or HOLE. More than 12 sentences from one expression and it is left as a hole.
 let DECL = new Map();   // the constants of the file being read: name → what they are set to (null where a name is declared more than once)
-function fixed(n, deep = 0) { if (!n) return null; if (n.type === 'Identifier') { const d = DECL.get(n.name); return d && deep < 2 ? fixed(d, deep + 1) : null; } if (n.type === 'Literal' && typeof n.value === 'string') return [n.value]; if (n.type === 'TemplateLiteral' && !n.expressions.length) return [n.quasis[0].value.cooked];
-  if (n.type === 'ConditionalExpression') { const a = fixed(n.consequent, deep), b = fixed(n.alternate, deep); return a && b ? [...a, ...b] : null; } if (n.type === 'LogicalExpression' && n.operator === '&&') { const b = fixed(n.right, deep); return b ? [...b, ''] : null; }
-  if (n.type === 'LogicalExpression' && n.operator === '||') { const a = fixed(n.left, deep), b = fixed(n.right, deep); return a && b ? [...a, ...b] : null; } return null; }
-// pieces: fixed strings and holes, in order. Every choice between fixed texts is written out (up to 12 sentences), every other hole numbered.
-function spell(pieces) { let V = [['', 0]]; for (const p of pieces) { if (typeof p === 'string') V = V.map(([s, k]) => [s + p, k]); else { const f = fixed(p); if (f && V.length * f.length <= 12) V = V.flatMap(([s, k]) => [...new Set(f)].map(x => [s + x, k])); else V = V.map(([s, k]) => [s + `{${k}}`, k + 1]); } } return [...new Set(V.map(v => v[0]))]; }
+const HOLE = { hole: 1 }, MAXV = 12, isPlus = n => n.type === 'BinaryExpression' && n.operator === '+', flatPlus = n => isPlus(n) ? [...flatPlus(n.left), ...flatPlus(n.right)] : [n];
+const sig = v => v.map(x => x === HOLE ? '\u0000' : x).join('\u0001'), uniq = V => { const seen = new Set(); return V.filter(v => !seen.has(sig(v)) && seen.add(sig(v))); }, whole = V => V.every(v => !v.includes(HOLE));
+function cross(lists) { let V = [[]]; for (const L of lists) { if (V.length * L.length > MAXV) return null; V = V.flatMap(v => L.map(x => [...v, ...x])); } return uniq(V); }
+function vary(n, deep = 0) { const hole = [[HOLE]]; if (!n) return hole;
+  if (n.type === 'Identifier') { const d = DECL.get(n.name); if (!d || deep >= 2) return hole; const v = vary(d, deep + 1); return whole(v) ? v : hole; }
+  if (n.type === 'Literal') return typeof n.value === 'string' ? [[n.value]] : hole;
+  if (n.type === 'TemplateLiteral') return cross(n.quasis.flatMap((q, i) => i < n.expressions.length ? [[[q.value.cooked]], vary(n.expressions[i], deep)] : [[[q.value.cooked]]])) || hole;
+  if (isPlus(n)) { const ops = flatPlus(n); return ops.some(o => o.type === 'Literal' && typeof o.value === 'string' || o.type === 'TemplateLiteral') ? cross(ops.map(o => vary(o, deep))) || hole : hole; }   // a sum of numbers is one hole
+  if (n.type === 'ConditionalExpression') { const v = uniq([...vary(n.consequent, deep), ...vary(n.alternate, deep)]); return v.length <= MAXV ? v : hole; }
+  if (n.type === 'LogicalExpression') { if (n.operator === '&&') { const v = vary(n.right, deep); return whole(v) ? uniq([...v, ['']]) : hole; } const v = uniq([...vary(n.left, deep), ...vary(n.right, deep)]); return v.length <= MAXV ? v : hole; }
+  return hole; }
+// pieces: fixed strings and expressions, in order → the sentences, holes numbered
+function spell(pieces) { let V = [[]]; for (const p of pieces) { const L = typeof p === 'string' ? [[p]] : vary(p); V = V.length * L.length <= MAXV ? V.flatMap(v => L.map(x => [...v, ...x])) : V.map(v => [...v, HOLE]); }
+  return [...new Set(V.map(v => { let k = 0; return v.map(x => x === HOLE ? `{${k++}}` : x).join(''); }))]; }
 function code(part, file) {
   const src = fs.readFileSync(path.join(ROOT, file), 'utf8'), ast = acorn.parse(src, { ecmaVersion: 'latest', sourceType: 'module' });
   DECL = new Map(); walk.simple(ast, { VariableDeclaration(n) { for (const d of n.declarations) if (d.id.type === 'Identifier') DECL.set(d.id.name, DECL.has(d.id.name) || n.kind !== 'const' ? null : d.init); },
@@ -83,7 +94,8 @@ function code(part, file) {
     Literal(n, st, anc) { if (typeof n.value !== 'string') return; const p = anc[anc.length - 2]; if (!p) return; if (label(anc) && !(p.type === 'Property' && p.key === n)) { add('ui', n.value, 'K', file, true); return; } if (skip(anc)) return;
       if (/^(Import|Export)/.test(p.type) || p.type === 'Property' && p.key === n && !p.computed || p.type === 'MemberExpression' && p.property === n || p.type === 'BinaryExpression' && /^[!=]==?$|^in$/.test(p.operator) || p.type === 'SwitchCase' || plus(p)) return;
       if (p.type === 'CallExpression' && p.callee.type === 'MemberExpression' && /^(getElementById|querySelector|querySelectorAll|getAttribute|setAttribute|removeAttribute|hasAttribute|addEventListener|removeEventListener|add|remove|toggle|contains|matches|closest|get|set|has|includes|startsWith|endsWith|indexOf|split|join|getItem|setItem|createElement|test|replace|use)$/.test(p.callee.property?.name || '') && !(p.callee.property.name === 'join' || p.callee.property.name === 'set' && p.arguments[1] === n)) { if (!/ [a-z]+ /.test(n.value)) return; }
-      add(part, n.value, GLOSS.has(n.value) ? 'KG' : 'K', file, false, beside(n, anc)); },
+      if (file === 'js/places.js' && p.type === 'CallExpression' && p.callee.name === 'P' && p.arguments[1] === n && n.value.includes(',')) add(part, n.value.replace(/,.*/, ''), 'K', file, true);   // lists show "City Palace" for "City Palace, Udaipur"
+      add(part, n.value, GLOSS.has(n.value) ? 'KG' : 'K', file, false, beside(n, anc) || p.type === 'Property' && p.value === n && (p.key.name || p.key.value) === 'kind' && / /.test(n.value)); },
     TemplateLiteral(n, st, anc) { const p = anc[anc.length - 2]; if (p && (p.type === 'TaggedTemplateExpression' || plus(p)) || skip(anc)) return; for (const s of spell(piecesOf(n))) add(part, s, 'KP', file); },
     BinaryExpression(n, st, anc) { if (!plus(n)) return; const p = anc[anc.length - 2]; if (p && plus(p) || skip(anc)) return; const ops = flat(n); if (!ops.some(o => o.type === 'Literal' && typeof o.value === 'string' && /[A-Za-z]{2}/.test(o.value) || o.type === 'TemplateLiteral')) return; for (const s of spell(ops.flatMap(piecesOf))) add(part, s, 'KP', file); },
   });
