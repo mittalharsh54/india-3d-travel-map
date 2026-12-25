@@ -48,7 +48,7 @@ export function labelOf(arch, variant, style) {
 
 // ---- classification: one table, read top to bottom, first match wins ----
 // Words are tested as whole words on the name with accents and punctuation removed, then (in the second table) on the description.
-const CAVE = W('caves?|gufa|gufas|gumpha|guha|cavern|caverns|rock shelters?|leni|lena'), ROCKCUT = W('rock cut|temple|temples|vihara|chaitya|buddhist|jain|leni|lena|gumpha|monastery|shrine');
+const CAVE = W('caves?|gufa|gufas|gumpha|guha(?! memorial)|cavern|caverns|rock shelters?|leni|lena'), ROCKCUT = W('rock cut|temple|temples|vihara|chaitya|buddhist|jain|leni|lena|gumpha|monastery|shrine');
 const ZOO = W('zoo|zoos|zoological|aquarium|safari park|lion safari|deer park|snake park|crocodile (park|bank|farm)|butterfly park|bird park');
 const WILD = W('sanctuary|sanctuaries|national park|tiger reserve|wildlife|biosphere|reserve forest|elephant reserve|conservation reserve|community reserve|wetland|wetlands|marine park');
 const wildKind = t => W('marine|coral|turtle|turtles|gulf').test(t) ? 'marine' : W('bird|birds|wetland|wetlands|lake|jheel|jhil|tal|beel|pakshi|mangrove|mangroves|backwaters?|ramsar|heronry|waterfowl|creek|lagoon').test(t) ? 'wetland' : W('grassland|grasslands|blackbuck|bustard|wild ass|florican|desert').test(t) ? 'grass' : 'forest';
@@ -189,13 +189,13 @@ const RULES = [   // [archetype, variant, words in the name, kinds the rule is f
   ['tomb', '', 'tomb|tombs|maqbara|makbara|maqbaras|gumbad|gumbaz|gumbaj|mausoleum|rauza|roza'],
   ['cemetery', '', 'cemetery|cemeteries|graveyard|burial ground|kabristan|qabristan'],
   ['palace', '', 'palace|palaces|mahal|mahals|rajbari|rajbati|rajwada|haveli|havelis|kothi|mansion|vilas|castle|wada|manzil'],
-  ['stadium', '', 'stadium|stadia|cricket|sports complex|arena|race ?course|gymkhana|velodrome'],   // before the fort and memorial rules: "Shaheed ... Cricket Stadium", "Siri Fort Sports Complex"
+  ['stadium', '', 'stadium|stadia|cricket|eden gardens|sports complex|arena|race ?course|gymkhana|velodrome'],   // before the fort and memorial rules: "Shaheed ... Cricket Stadium", "Siri Fort Sports Complex"
   ['fort', '', 'fort|forts|fortress|qila|quila|qilla|killa|kila|garh|gadh|gad|durg|durgam|kote|kotta|kottai|citadel|bastion|burj|ramparts?', DRY],
   ['fort', '', '\\w{3,}(gad|gadh|garh|durg|kottai)', ['monument'], 'archaeological|archeological|excavat\\w*|mound|mounds|village|town|city'],   // Sinhagad, Kumbhalgarh, Padmadurg: the ending is the word for a fort
   ['memorial', 'statue', 'statue|statues|murti|bust'],
   ['memorial', 'pillar', 'pillar|pillars|stambh|stambha|sthambh\\w*|column|obelisk'],
   ['memorial', '', 'memorial|memorials|smarak|smriti|smruti|martyrs?|shaheed|amar jawan|monument|fountain|fountains', ['monument', 'other', 'museum', 'fun', 'view']],
-  ['gate', '', 'gate|gates|gateway|darwaza|darwaja|toran|torana|pol', ['monument', 'other', 'view']],
+  ['gate', '', '(?<!(?:canal|sluice|flood|regulator) )gates?|gateway|darwaza|darwaja|toran|torana|pol', ['monument', 'other', 'view']],   // not the gate of a canal, which is a piece of waterworks
   ['tower', 'clock', 'clock ?tower|ghanta ?ghar|clock', ['monument', 'other', 'view', 'fun']],
   ['tower', 'minar', 'minar|minars|minaret|minarets', ['monument', 'other', 'view']],
   ['tower', '', 'tower|towers', ['monument', 'other', 'view', 'fun']],
@@ -224,7 +224,7 @@ const RULES = [   // [archetype, variant, words in the name, kinds the rule is f
   ['peak', '', 'hill station|hill|hills|peak|peaks|mountain|mountains|hillock', ['other']],
   ['forest', '', 'forest|forests|jungle|woods|grove|groves|shola|mangrove|mangroves|bamboo', ['nature', 'other', 'fun', 'view']],
   ['campus', '', '(parliament|assembly|custom|customs|council|legislative) house', MO],
-  ['site', '', '(boat|glass|guest|rest|circuit|coffee|bath) house', MO],
+  ['site', '', '(boat|glass|guest|rest|circuit|coffee|bath) house|(canal|sluice|flood|regulator) gates?', MO],
   ['house', '', 'house|bungalow|bungalows|birth ?place|janmasthan|villa|cottage|kuthi|kutir|niwas|nivas|residency|residence|lodge|home', ['monument', 'other']],
   ['ashram', '', 'ashram|ashrama|math|mutt', ['monument', 'other', 'nature', 'fun']],
   ['site', '', '(research|experimental) station|bus (stand|station|terminus|terminal)', MO],
@@ -361,7 +361,8 @@ const SEA = -5, LAND = 2;   // sea cells are stored at -5 m; land is kept at 2 m
 const n2 = (x, y, s) => { const h = (i, j) => { let t = Math.imul(i * 374761393 + j * 668265263 ^ s, 1274126177); t ^= t >>> 15; return (t >>> 0) / 4294967296; }, i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return (h(i, j) * (1 - a) + h(i + 1, j) * a) * (1 - b) + (h(i, j + 1) * (1 - a) + h(i + 1, j + 1) * a) * b; };
 // 17 x 17 coarse heights to the engine's 97 x 97 grid (100 m apart, row 0 north): smooth curves through the samples, a little
 // relief of our own where the land is steep (none on level ground, none near the site), and a clean sea.
-// sea: false when no stored height of this sight lies below sea level. Low ground is then land (the delta round Kolkata is not open sea).
+// sea: whether the baker found open water in this sight's square. It tells sea from low land by the tiles themselves and stores water at -2 m or
+// lower and land at 0.6 m or higher (tools/bake_local_terrain.py), so demOf passes lo <= -2. When false, any low ground is land.
 export function upsample(c, seed = 1, sea = true) {
   const G = 17, N = 97, out = new Float32Array(N * N), at = (i, j) => c[Math.max(0, Math.min(G - 1, j)) * G + Math.max(0, Math.min(G - 1, i))], cr = (p0, p1, p2, p3, t) => p1 + .5 * t * (p2 - p0 + t * (2 * p0 - 5 * p1 + 4 * p2 - p3 + t * (3 * (p1 - p2) + p3 - p0)));
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {

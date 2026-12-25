@@ -139,8 +139,9 @@ export function mount(a) {
   live = h('p', { id: 'trsay', class: 'sr', role: 'status', 'aria-live': 'polite' });   // says "2 of 8: <place>" to a screen reader at each stop
   C.before(bar, live);
   if (a.X) { const was = a.X.card; a.X.card = p => { was?.(p); card(p); }; }
-  // the card was closed (All places, Escape, a tap on empty map): the tour is over
-  new MutationObserver(() => { if (T && C.hidden) end('card'); }).observe(C, { attributes: true, attributeFilter: ['hidden'] });
+  // The card was closed (All places, Escape, a tap on empty map): the tour is over. Or the card of a local sight took the place
+  // of the stop's card (js/nearby.js draws it, with its name in h2#cardname): the tour stays at its stop and Previous leads back to it.
+  new MutationObserver(() => { if (!T) return; if (C.hidden) return end('card'); if (!away && C.querySelector('#cardname')) { away = true; play(false); paint(); } }).observe(C, { attributes: true, attributeFilter: ['hidden'], childList: true });
   // the trip changed somewhere else: "Add all to my trip" says what is still true
   if ($('tripcount')) new MutationObserver(() => { if (T) paint(); }).observe($('tripcount'), { childList: true, characterData: true, subtree: true });
   // Play ends with any tap, scroll or key. Its own button is left out: that press is the button's to answer.

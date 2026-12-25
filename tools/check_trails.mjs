@@ -208,6 +208,13 @@ CHECKS.reduced = async () => {
     ok(s.bar && s.card === BY.redfort.n && s.count === '2 of 8' && s.name === 'Qutub Minar' && s.st.away && !s.prevOff, 'a place outside the tour, opened from the map, leaves the bar at its stop', [s.card, s.count, s.name]);
     await p.press('#trprev'); await p.wait(300); s = await see(); ok(s.card === 'Qutub Minar' && s.count === '2 of 8' && !s.st.away, 'and Previous goes back to that stop', [s.card, s.count]);
     await p.T(() => window.APP.open('hampi', { still: true })); await p.wait(300); s = await see(); ok(s.count === '6 of 8' && s.name === 'Hampi' && s.card === 'Hampi' && s.live === '6 of 8: Hampi', 'a stop of the tour opened from the map moves the tour there', [s.count, s.name]);
+    // the card of a local sight, opened from the stop's own list of sights nearby
+    if (await p.until(() => !!document.querySelector('#nearbox .near.local li button'), null, 40000)) {
+      const first = await p.T(() => { const b = document.querySelector('#nearbox .near.local li button'), n = b.querySelector('b')?.textContent || ''; b.click(); return n; });
+      await p.until(() => !!document.getElementById('lstep'), null, 10000); await p.wait(300); s = await see(); const prev = await p.T(() => document.getElementById('trprev').getAttribute('aria-label'));
+      ok(s.bar && s.st.away && s.count === '6 of 8' && s.name === 'Hampi' && !s.prevOff && prev === 'Back to Hampi' && s.card === first, 'the card of a local sight near the stop leaves the bar at its stop, and Previous reads "Back to Hampi"', [s.card, s.count, prev]);
+      await p.press('#trprev'); await p.wait(400); s = await see(); ok(s.card === 'Hampi' && !s.st.away && s.count === '6 of 8', 'and it leads back to the card of the stop', [s.card, s.count]);
+    } else notes.add('the list of local sights near Hampi did not load in time, so the card of a local sight during a tour was not checked');
     await p.press('#trclose'); ok(!(await see()).bar, 'Close ends it');
     // the tenth tour is worked out by the page
     await p.press('#cardback'); await p.until(() => !document.getElementById('finder').hidden, null, 4000);

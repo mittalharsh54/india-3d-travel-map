@@ -271,8 +271,9 @@ function reserve(k, p, g, grassland) {
   for (let i = 0; i < 4; i++) { const a = 3.6 + i * .55; wader(b.S, wx + Math.cos(a) * (wr - .6), -.06, wz + Math.sin(a) * (wr - .6), g.rg(0, 6), g.rg(.85, 1.1)); }
   // the forest itself, or the open grass
   const clear = (x, z) => !(z > gz - 3 && Math.abs(x) < 17) && Math.hypot(x - wx, z - wz) > wr + 4.5 && !(Math.abs(x - wx) < wr + 2 && z > wz && z < twz + 4), off = (x, z) => clear(x, z) && Math.abs(x - tx(z)) > 2.6 && !(z > gz - 2 && z < gz + 12 && Math.abs(x) < 16) && Math.hypot(x - twx, z - twz - 4) > 8 && Math.hypot(x, z) < R + 4;
-  if (grassland) { g.trees(22, 14, R + 60, { kinds: set.flora === 'conifer' ? (p.lat < 21 ? ['tree'] : ['pine', 'tree']) : dry ? ['dry'] : ['dry', 'dry', 'tree'], s: 1.15, ok: clear }).scatter('grass', 900, 5, R + 6, { s: 1.5, ok: clear }).scatter('bush', 36, 10, R, { ok: clear }); tufts(g, b, 1100, 4, R + 3, off); }
-  else { g.trees(dry ? 130 : 250, 9, R + 34, { kinds: wildTrees(set, p), s: set.flora === 'conifer' && p.lat >= 21 ? 1.15 : 1.4, ok: clear }).scatter('bush', dry ? 60 : 110, 7, R, { ok: clear }).scatter('grass', dry ? 260 : 420, 5, R, { s: 1.1, ok: clear }); if (dry) tufts(g, b, 260, 5, R, off); if (set.biome === 'hills' || set.biome === 'mountain') g.rocks(7, 24, R - 10); }
+  const nb = BEASTS.filter(([kind]) => g.animal(kind)).length;   // every kind of animal shown costs about as much as a dozen trees
+  if (grassland) { g.trees(22, 14, R + 60, { kinds: set.flora === 'conifer' ? (p.lat < 21 ? ['tree'] : ['pine', 'tree']) : dry ? ['dry'] : ['dry', 'dry', 'tree'], s: 1.15, ok: clear }).scatter('grass', 560 - nb * 40, 5, R + 6, { s: 1.5, ok: clear }).scatter('bush', 36, 10, R, { ok: clear }); tufts(g, b, 1100, 4, R + 3, off); }
+  else { g.trees(dry ? 130 - nb * 8 : 146 - nb * 14, 9, R + (dry ? 34 : 16), { kinds: wildTrees(set, p), s: set.flora === 'conifer' && p.lat >= 21 ? 1.2 : 1.55, ok: clear }).scatter('bush', dry ? 60 : 70, 7, R, { ok: clear }).scatter('grass', 200, 5, R, { s: 1.1, ok: clear }); if (dry) tufts(g, b, 260, 5, R, off); if (set.biome === 'hills' || set.biome === 'mountain') g.rocks(7, 24, R - 10); }
   g.birds(grassland ? 5 : 7, { z: -20 }); b.flush(k);
   const tiger = g.named('tiger'), sx = tx(31) + sd * 1.1;
   return {
@@ -343,7 +344,7 @@ function wetland(k, p, g) {
   b.G.ribbon([[0, top + 5], [tw.foot[0] * .5, tw.foot[1] + 3], tw.foot], 1.7, earth, Y.path); for (let i = 1; i < 6; i++) g.keep(tw.foot[0] * i / 6, top + 5 + (tw.foot[1] - top - 3) * i / 6, 2.4); g.keep(twx, twz - 7, 6);
   const zl = ring(.17)[1], xe = lx + sd * Math.sqrt(lr * lr - (zl - lz) ** 2); boardwalk(k, b, xe, zl, 2.2, 13, y0 - .1, 'x', 0); k.floor(xe + sd * 7.2, zl, 1.6, 2.2, sd > 0 ? y0 - .1 : 0, sd > 0 ? 0 : y0 - .1, 'x'); b.S.slab([[xe + sd * 6.5, y0 - .1, zl - 1.1], [xe + sd * 6.5, y0 - .1, zl + 1.1], [xe + sd * 8, 0, zl + 1.1], [xe + sd * 8, 0, zl - 1.1]], .1, TIMBER);
   k.scatter('boat', [[xe - sd * 3.5, -.09, zl - 2.1, 1.15, PI / 2 + .1], [xe - sd * 5, -.09, zl + 2.2, 1, PI / 2 - .2], ...(S > .3 ? [[lx + sd * 20, -.09, lz - 24, 1.1, g.rg(0, 6)]] : [])]); bigBoard(k, b, xe + sd * 10.5, zl + 4.2, -sd * 1.2, 2.4); g.keep(xe + sd * 9, zl, 4);
-  g.trees(bare ? 0 : 80, 12, R + 40, { kinds: wildTrees(set, p), s: 1.2 }).scatter('bush', 50, 8, R).scatter('grass', 380, 5, R, { s: 1.2 }).birds(16, { z: lz - 6, y: 14 }); if (bare) g.rocks(10, 20, R - 8); b.flush(k);
+  g.trees(bare ? 0 : 80, 12, R + 40, { kinds: wildTrees(set, p), s: 1.2 }).scatter('bush', 50, 8, R).scatter('grass', 290, 5, R, { s: 1.2 }).birds(16, { z: lz - 6, y: 14 }); if (bare) g.rocks(10, 20, R - 8); b.flush(k);
   return {
     R, ground: gc, people: Math.round(5 + S * 7),
     ...g.stops([g.at(sd * 1, gz + 6.5, -sd * 1, gz, 2.2), g.at(0, bank - 5, 0, hz, 1.6), g.at(0, hz - .7, isles[0][0], isles[0][1], .4), g.at(twx, twz - .9, lx - sd * 3, lz - 12, 0)], g.at(0, gz + 14.5, 0, gz, 2.4)),
@@ -356,7 +357,7 @@ function wetland(k, p, g) {
 // ---- wild:marine: the shore of a marine reserve. A jetty for the boats, the tideline, a fringe of mangrove; coral heads only where the row speaks of coral ----
 function marine(k, p, g) {
   if (!g.set.coast) { const r = wetland(k, p, g); r.label = 'wetland reserve'; return r; }   // the land data has no sea here: a sheltered creek or lagoon
-  const st = g.style, set = g.set, b = batch(), sd = g.chance(.5) ? 1 : -1, S = g.size, R = 96, gz = 50, wz = -24, wl = -1.6, sand = set.shore, RR = R * 1.03, o = gateOf(g, sd), coral = g.has('coral', 'corals', 'reef', 'reefs'), mud = mix(sand, '#5f5a48', .5), y1 = 1;
+  const st = g.style, set = g.set, b = batch(), sd = g.chance(.5) ? 1 : -1, S = g.size, R = 96, gz = 50, wz = -24, wl = -1.6, sand = set.shore, RR = R * 1.03, o = gateOf(g, sd), coral = g.named('coral', 'corals', 'reef', 'reefs') || g.opens('coral', 'corals', 'reef', 'reefs'), mud = mix(sand, '#5f5a48', .5), y1 = 1;
   g.sea(wz, { sand }); const edge = x => 5 + 3 * Math.sin(x * .05 + sd);
   for (let i = 0; i < 40; i++) { const a = -RR + 2 * RR * i / 40, e = a + 2 * RR / 40, m = Math.sqrt(Math.max(0, RR * RR - Math.max(a * a, e * e))); if (m > 6) b.G.face([a, Y.lawn, Math.min(m, edge(a))], [e, Y.lawn, Math.min(m, edge(e))], [e, Y.lawn, Math.max(-m, wz)], [a, Y.lawn, Math.max(-m, wz)], [0, 1, 0], sand); }
   band(b.G, RR, wz, wz + 3.5, dk(sand, .12), Y.lawn + .03); band(b.G, RR, wz, wz + 6, mix(sand, mud, .6), Y.lawn + .06, -sd > 0 ? 24 : -RR, -sd > 0 ? RR : -24); band(b.G, RR, wz + 6, wz + 9.5, mix(sand, mud, .25), Y.lawn + .06, -sd > 0 ? 27 : -RR, -sd > 0 ? RR : -27);
@@ -576,11 +577,11 @@ function stadium(k, p, g) {
   const st = g.style, set = g.set, b = batch(), sd = g.chance(.5) ? 1 : -1, S = g.size, B = b.S;
   const nm = (...w) => g.named(...w), silent = !nm('cricket', 'football', 'soccer', 'hockey', 'athletics', 'athletic', 'race', 'racecourse', 'race course', 'turf', 'derby', 'circuit', 'speedway', 'raceway', 'velodrome', 'karting');
   const motor = nm('circuit', 'speedway', 'raceway', 'karting') || (silent && g.opens('motor', 'motorsport', 'formula')), velo = nm('velodrome'), horse = !motor && !velo && (nm('race', 'racecourse', 'race course', 'turf', 'derby') || (silent && g.opens('racecourse', 'race course', 'horse', 'horses'))), race = motor || velo || horse;
-  const hockey = !race && (nm('hockey') || (silent && g.opens('hockey'))), mode = race ? 'race' : !nm('cricket') && (hockey || nm('football', 'soccer', 'athletics', 'athletic', 'sports') || (silent && g.opens('football', 'soccer', 'athletics', 'athletic', 'multi-purpose', 'multipurpose'))) ? 'field' : 'cricket';
-  const plain = !nm('stadium', 'stadia', 'arena') && nm('ground', 'grounds', 'gymkhana', 'maidan', 'club', 'oval', 'ovals', 'academy', 'centre', 'center');   // a club ground: a pavilion, a short stand and grass banks
-  const [a, c] = { cricket: [44, 40], field: [51, 35], race: [56, 36] }[mode], rb = (a + c) / 2, sx = a / rb, sz = c / rb, nt = plain ? 6 + Math.round(S * 3) : 10 + Math.round(S * 8), tr = .8, ri = .45, r0 = rb + 3, rT = r0 + nt * tr, top = 1 + nt * ri, r1 = rT + 2.6, full = mode !== 'race' && !plain && S > .3;
-  const R = mode === 'cricket' ? 86 : 88, zin = r0 * sz, zout = (r1 + .4) * sz, GAP = 9, conc = '#c9c5b9', wallc = g.pick(['#e9e2d0', '#e3d9c2', '#dcd9cf', '#e6dccb']), riser = '#b3afa4', sc = [g.pick(SEATS), g.pick(SEATS)], seatc = i => sc[Math.floor(i / 4) % 2];
-  const at = (t, r) => [Math.cos(t) * r * sx, -Math.sin(t) * r * sz], G0 = 1.5 * PI, dA = (GAP / 2 + .2) / (r0 * sx), aw = 3.5 / (r0 * sx), A1 = dA + aw, pa = mode === 'race' ? 0 : 19 / (r0 * sx);
+  const indoor = !race && nm('indoor'), hockey = !race && !indoor && (nm('hockey') || (silent && g.opens('hockey'))), mode = race ? 'race' : indoor ? 'hall' : !nm('cricket') && (hockey || nm('football', 'soccer', 'athletics', 'athletic', 'sports') || (silent && g.opens('football', 'soccer', 'athletics', 'athletic', 'multi-purpose', 'multipurpose'))) ? 'field' : 'cricket';
+  const plain = !indoor && !nm('stadium', 'stadia', 'arena') && nm('ground', 'grounds', 'gymkhana', 'maidan', 'club', 'oval', 'ovals', 'academy', 'centre', 'center');   // a club ground: a pavilion, a short stand and grass banks
+  const [a, c] = { cricket: [44, 40], field: [51, 35], race: [56, 36], hall: [30, 22] }[mode], rb = (a + c) / 2, sx = a / rb, sz = c / rb, nt = plain ? 6 + Math.round(S * 3) : indoor ? 8 + Math.round(S * 4) : 10 + Math.round(S * 8), tr = .8, ri = .45, r0 = rb + 3, rT = r0 + nt * tr, top = 1 + nt * ri, r1 = rT + 2.6, full = indoor || (mode !== 'race' && !plain && S > .3);
+  const R = indoor ? 76 : mode === 'cricket' ? 86 : 88, zin = r0 * sz, zout = (r1 + .4) * sz, GAP = 9, conc = '#c9c5b9', wallc = g.pick(['#e9e2d0', '#e3d9c2', '#dcd9cf', '#e6dccb']), riser = '#b3afa4', sc = [g.pick(SEATS), g.pick(SEATS)], seatc = i => sc[Math.floor(i / 4) % 2];
+  const at = (t, r) => [Math.cos(t) * r * sx, -Math.sin(t) * r * sz], G0 = 1.5 * PI, dA = (GAP / 2 + .2) / (r0 * sx), aw = 3.5 / (r0 * sx), A1 = dA + aw, pa = mode === 'race' || indoor ? 0 : 19 / (r0 * sx);
   // solid ground a visitor cannot enter: squares along an arc
   const ring = (tA, tB, r, size, h) => { const m = Math.max(1, Math.ceil(Math.abs(tB - tA) * r * Math.max(sx, sz) / (size - .4))); for (let i = 0; i < m; i++) { const [x, z] = at(tA + (tB - tA) * (i + .5) / m, r); k.block(x, z, size, size, 0, h); } };
   // the stands: tiers of seats in a ring of sectors, with an outer wall
@@ -594,8 +595,11 @@ function stadium(k, p, g) {
     endFace(prof, far, -s); ring(t0, t1, r0 + .9, 2.5, top - .3); ring(t0, t1, r1 - .8, 3, top - .3); for (let r = r0 + 2; r < r1 - 1; r += 2.1) { const [x, z] = at(far - s * 1.2 / r0, r); k.block(x, z, 2.3, 2.3, 0, top - .3); }
     const D = nt * tr - 1.85, rows = Math.ceil(D / 4.6), sq = D / rows + .5; for (let j = 0; j < rows; j++) ring(near + s * .35 / r0, near + s * Math.min(.6, Math.abs(far - near)), r0 + 2.15 + D * (j + .5) / rows, sq, top - .3);   // near the gate the inside of the stand is closed too
     for (let t = t0 + .06; t < t1 - .03; t += .14) { const [x, z] = at(t, r1 + .55); b.W.box(x, 0, z, .9, top + 1.1, .5, dk(wallc, .1), t + PI / 2); const [x2, z2] = at(t + .07, r1 + .42); if (t + .1 < t1) B.box(x2, 0, z2, 3.2, 2.7, .12, '#3a3d40', t + .07 + PI / 2); }
-    if (!plain && (S > .45 || mode === 'race')) { const u0 = mode === 'race' ? t0 : s > 0 ? t1 - (t1 - t0) * .5 : t0, u1 = mode === 'race' ? t1 : s > 0 ? t1 : t0 + (t1 - t0) * .5, m = Math.max(3, Math.round((u1 - u0) / .09)); b.D.lathe(0, 0, 0, [[r1 + .9, top + 5], [r0 + nt * tr * .35, top + 6.8]], '#d9dcdd', m, sx, sz, u0, u1); for (let i = 0; i <= m; i += 2) { const [x, z] = at(u0 + (u1 - u0) * i / m, r1 + .2); B.post(x, top + 1.1, z, .13, 3.9, '#9aa0a4', .1, 6); } }
+    if (!plain && !indoor && (S > .45 || mode === 'race')) { const u0 = mode === 'race' ? t0 : s > 0 ? t1 - (t1 - t0) * .5 : t0, u1 = mode === 'race' ? t1 : s > 0 ? t1 : t0 + (t1 - t0) * .5, m = Math.max(3, Math.round((u1 - u0) / .09)); b.D.lathe(0, 0, 0, [[r1 + .9, top + 5], [r0 + nt * tr * .35, top + 6.8]], '#d9dcdd', m, sx, sz, u0, u1); for (let i = 0; i <= m; i += 2) { const [x, z] = at(u0 + (u1 - u0) * i / m, r1 + .2); B.post(x, top + 1.1, z, .13, 3.9, '#9aa0a4', .1, 6); } }
   }
+  // an indoor stadium: one shallow dome over everything, carried on short posts above the outer wall so that daylight comes in under its rim
+  if (indoor) { const yb = top + 3.2, rd = r1 + 1.3; b.D.lathe(0, 0, 0, [[rd, yb], [rd * .8, yb + 4.2], [rd * .5, yb + 7], [rd * .2, yb + 8.3], [.01, yb + 8.6]], '#d3d8db', 48, sx, sz); B.lathe(0, 0, 0, [[rd + .1, yb - .5], [rd + .1, yb + .1]], sc[0], 48, sx, sz); for (let i = 0; i < 40; i++) { const [x, z] = at(i * TAU / 40 + .04, r1 + .2); B.post(x, top + 1.1, z, .16, 1.7, '#9aa0a4', .16, 6); }
+    for (let i = 0; i < 10; i++) { const [x, z] = at(i * TAU / 10 + .3, rb * .62); b.L.box(x, top + 6.2, z, 1.7, .16, 1.7, '#fff6d8'); B.rod([x, top + 6.3, z], [x, top + 10.4, z], .03, IRON, 4); } for (const s of [-1, 1]) k.light(s * 12, top + 5.6, 0, '#fff1d6', 420, 80); }
   if (!full && mode !== 'race') for (const [t0, t1] of [[G0 + half, G0 + PI - pa], [G0 - PI + pa, G0 - half]]) { const n = Math.round((t1 - t0) / .09); b.W.lathe(0, 0, 0, [[r0 + 2.9, 0], [r0 + 2.9, 2.3], [r0 + 2.5, 2.3], [r0 + 2.5, 0]], wallc, n, sx, sz, t0, t1); b.G.lathe(0, 0, 0, [[r0 + 2.5, 1.5], [r0, .05]], g.white(mix(set.grass, set.ground, .3)), n, sx, sz, t0, t1); ring(t0, t1, r0 + 1.6, 3.4, 2.5); }
   // a flight of steps on either side of the way in climbs between the seats to the walk along the top
   const ra = r0 - 1.76, STEPC = '#d8b340', ap = [[ra, 0]], ac = []; for (let j = 1; j <= 4; j++) { ap.push([ra + (j - 1) * .44, j * .25], [ra + j * .44, j * .25]); ac.push(STEPC, conc); }
@@ -615,10 +619,10 @@ function stadium(k, p, g) {
   B.box(0, 4.3, zg, GAP + 1.4, .9, .5, sc[0]); B.box(0, 5.2, zg, GAP - 2, 1.5, .16, IRON).box(0, 5.32, zg + .1, GAP - 2.4, 1.26, .04, PANEL);
   for (const x of [-3.35, 0, 3.35]) { B.post(x, 0, zg, .04, 1, IRON, .04, 5); for (let i = 0; i < 3; i++) B.rod([x, .95, zg], [x + Math.cos(i * 2.094) * .5, .82, zg + Math.sin(i * 2.094) * .5], .022, '#c9ccce', 4); }
   // floodlight masts
-  const mh = 24 + Math.round(S * 14); for (let i = 0; i < (plain ? 0 : 4); i++) { const t = PI / 4 + i * PI / 2, [x, z] = at(t, (full || mode === 'race' && Math.sin(t) < 0 ? r1 : r0 + 4) + 4.5), ry = Math.atan2(-x, -z); B.post(x, 0, z, .55, mh, '#b4b8bb', .26, 8); B.box(x, mh - .4, z, 5.6, 3.6, .45, '#6f767b', ry); for (let u = -2; u <= 2; u++) for (let v = 0; v < 3; v++) b.L.box(x + Math.cos(ry) * u * 1.02 + Math.sin(ry) * .26, mh - .1 + v * 1.1, z - Math.sin(ry) * u * 1.02 + Math.cos(ry) * .26, .8, .8, .12, '#fff6d8', ry); k.block(x, z, 1.2, 1.2, 0, 8); g.keep(x, z, 3); }
+  const mh = 24 + Math.round(S * 14); for (let i = 0; i < (plain || indoor ? 0 : 4); i++) { const t = PI / 4 + i * PI / 2, [x, z] = at(t, (full || mode === 'race' && Math.sin(t) < 0 ? r1 : r0 + 4) + 4.5), ry = Math.atan2(-x, -z); B.post(x, 0, z, .55, mh, '#b4b8bb', .26, 8); B.box(x, mh - .4, z, 5.6, 3.6, .45, '#6f767b', ry); for (let u = -2; u <= 2; u++) for (let v = 0; v < 3; v++) b.L.box(x + Math.cos(ry) * u * 1.02 + Math.sin(ry) * .26, mh - .1 + v * 1.1, z - Math.sin(ry) * u * 1.02 + Math.cos(ry) * .26, .8, .8, .12, '#fff6d8', ry); k.block(x, z, 1.2, 1.2, 0, 8); g.keep(x, z, 3); }
   // the pavilion opposite the gate: club rooms below, a terrace of seats, glazed boxes above and a roof on thin posts; beside it a blank scoreboard
   const zp = -zin + .5;
-  if (mode !== 'race') { const pw = 34, C = st.plaster; b.W.box(0, 0, zp - 6.5, pw, 4.2, 13, C); B.box(0, 4.2, zp - 9, pw, 5.6, 8, lt(C, .08)); k.block(0, zp - 6.5, pw, 13, 0, 13);
+  if (mode !== 'race' && !indoor) { const pw = 34, C = st.plaster; b.W.box(0, 0, zp - 6.5, pw, 4.2, 13, C); B.box(0, 4.2, zp - 9, pw, 5.6, 8, lt(C, .08)); k.block(0, zp - 6.5, pw, 13, 0, 13);
     winRow(b, 0, zp, 'S', pw - 3, 9, .3, 1.5, 2.3, { tc: st.trim, gc: '#2c3a42', bars: 1 }); for (let i = 0; i < 3; i++) B.box(0, 4.2 + i * .42, zp - 1 - i * 1.25, pw - 1, .42, 1.3, i % 2 ? sc[0] : sc[1]);
     for (let i = 0; i < 11; i++) B.box((i - 5) * (pw - 2) / 11, 5.7, zp - 4.96, (pw - 2) / 11 - .35, 3.3, .1, '#31434c'); B.box(0, 9.8, zp - 6, pw + 1.6, .3, 15, '#d9dcdd').box(0, 9.3, zp - 5, pw, .5, .3, sc[0]); for (let i = 0; i < 7; i++) B.post((i - 3) * (pw - 1.5) / 6, 4.2, zp - .35, .1, 5.6, '#9aa0a4', .1, 6);
     B.box(0, 10.1, zp - 9, 7, 1.6, 5, lt(C, .08)); roofOn(b, 'hip', 0, 11.7, zp - 9, 7, 5, { rc: st.roof, ov: .5, rise: 1.6 });
@@ -631,6 +635,10 @@ function stadium(k, p, g) {
     for (const s of [-1, 1]) { line(s * 8.84, -1.83, s * 8.84, 1.83, .06, yl + .09); line(s * 10.06, -1.32, s * 10.06, 1.32, .06, yl + .09); for (const z of [-.115, 0, .115]) B.post(s * 10.06, 0, z, .02, .74, '#ead9a8', .02, 5); B.box(s * 10.06, .74, 0, .03, .025, .27, '#ead9a8');
       const x = s * (a - 5); B.box(x, .7, 0, .22, 4.4, 7.4, white).box(x, 0, -3, .5, .7, .5, IRON).box(x, 0, 3, .5, .7, .5, IRON); k.block(x, 0, .6, 7.6, 0, 5); }
     for (let i = 0; i < 36; i++) { const t0 = i * TAU / 36 + .012, t1 = (i + 1) * TAU / 36 - .012, tm = (t0 + t1) / 2; if (Math.abs(tm - G0) < .3 || (Math.abs(tm - PI / 2) < pa * .9)) continue; b.D.lathe(0, 0, 0, [[rb + 1.5, .04], [rb + 1.5, .8]], [sc[0], white, sc[1], '#d8d6cc'][i % 4], 2, sx, sz, t0, t1); ring(t0, t1, rb + 1.5, 1.6, .8); }
+  } else if (indoor) {   // a clear floor marked for a court game, a hoop on a stand at each end
+    B.lathe(0, yl, 0, [[r0 + .3, 0], [.01, 0]], '#4f8fb0', 48, sx, sz).face([-14, yl + .03, 7.5], [14, yl + .03, 7.5], [14, yl + .03, -7.5], [-14, yl + .03, -7.5], [0, 1, 0], '#e3b877').lathe(0, yl + .07, 0, [[1.86, 0], [1.74, 0]], white, 24);
+    line(-14, 7.5, 14, 7.5); line(-14, -7.5, 14, -7.5); line(0, -7.5, 0, 7.5); for (const s of [-1, 1]) { const x = s * 14; line(x, -7.5, x, 7.5); line(x, -2.45, x - s * 5.8, -2.45); line(x, 2.45, x - s * 5.8, 2.45); line(x - s * 5.8, -2.45, x - s * 5.8, 2.45);
+      B.box(x + s * 1.2, 0, 0, .25, 3.1, .25, IRON).box(x + s * .5, 3, 0, 1.6, .14, .14, IRON).box(x - s * .2, 2.9, 0, .06, 1.05, 1.8, '#f1efe6').lathe(x - s * .5, 3.05, 0, [[.25, 0], [.21, 0], [.21, -.03], [.25, -.03]], '#d9483b', 10); k.block(x + s * 1.2, 0, .5, .5, 0, 3.2); }
   } else if (mode === 'field') {
     const turf = hockey ? ['#2f7f8f', '#37899a'] : [g1, g2], pl = 62, pd = 40, rt = 25, Ls = 44, path = rr => { const q = []; for (let i = 0; i <= 14; i++) q.push([Ls / 2 + Math.sin(i / 14 * PI) * rr, -Math.cos(i / 14 * PI) * rr]); for (let i = 0; i <= 14; i++) q.push([-Ls / 2 - Math.sin(i / 14 * PI) * rr, Math.cos(i / 14 * PI) * rr]); q.push(q[0], q[1]); return q; };
     b.G.lathe(0, yl, 0, [[r0 + .3, 0], [.01, 0]], g.white(mix(set.grass, '#5c8f45', .5)), 60, sx, sz); b.G.ribbon(path(rt), 5.2, '#a8533c', yl + .03); for (let i = 0; i < 5; i++) b.G.ribbon(path(rt - 2.5 + i * 1.25), .07, white, yl + .06);
@@ -656,14 +664,16 @@ function stadium(k, p, g) {
   const outside = (x, z) => (x / ((r1 + 4) * sx)) ** 2 + (z / ((r1 + 4) * sz)) ** 2 > 1 || (!full && Math.sin(Math.atan2(-z / sz, x / sx) - G0) < Math.cos(half) - .05 && (x / ((r0 + 5) * sx)) ** 2 + (z / ((r0 + 5) * sz)) ** 2 > 1);
   g.trees(mode === 'race' ? 44 : 30, 30, R + 30, { ok: (x, z) => outside(x, z) && !(z > zout && Math.abs(x) < 20) }).scatter('bush', 18, 40, R, { ok: outside }).birds(6, { z: 0, y: 34 }); b.flush(k);
   const s2 = mode === 'cricket' ? ['The boundary', 'A cricket ground is an oval of mown grass of no fixed size. A rope marks the boundary, and the large white screens at each end give the batter a plain background against which to see the ball.']
+    : indoor ? ['The court side', 'An indoor stadium is a hall with a clear floor for court games such as badminton, basketball, volleyball and table tennis, with banks of seats on all sides under one wide roof.']
     : mode === 'field' ? ['The touchline', 'Many Indian stadiums are built for several sports at once: a pitch for football or hockey inside a running track of several lanes. ' + (hockey ? 'Hockey is now usually played on artificial turf, which is often blue or green.' : 'The lines are usually painted on the grass again before each match.')]
       : ['The rails', motor ? 'A motor racing circuit is a ribbon of smooth asphalt with painted kerbs at the bends and barriers along its edge; grandstands usually face the main straight, where races start and finish.' : velo ? 'A velodrome is an oval track for cycle racing, usually banked steeply at the two ends so that riders can hold their speed through the turns.' : 'A racecourse is a long oval of turf or sand between white rails, usually with the stands along the last straight, where the races finish.'];
   const s3 = mode === 'cricket' ? ['The pitch', 'Play centres on the pitch, a strip of rolled clay twenty-two yards long with three stumps at each end. Groundsmen usually keep several strips side by side on the square and use them in turn.']
+    : indoor ? ['The court', 'The floor of such a hall is usually of sprung wood or a synthetic mat, often marked with the lines of more than one game; nets and posts are set up as each sport needs them.']
     : mode === 'field' ? ['The centre circle', 'Each half begins from the centre spot. The stands of such a ground usually stand well back from the pitch because the running track lies between them.'] : ['The infield', 'The ground inside the track is often left as open grass, with a board that shows the runners and the results. The board in this model is blank.'];
   return {
-    R, ground: mix(set.ground, '#8f8a7c', .2), label: plain ? (mode === 'cricket' ? 'cricket ground' : horse ? 'racecourse' : 'sports ground') : mode === 'cricket' ? 'cricket stadium' : motor ? 'racing circuit' : velo ? 'velodrome' : horse ? 'racecourse' : 'stadium', people: Math.round(14 + S * 14),
-    ...g.stops([g.at(sd * 1.5, zg + 10, 0, zg, 4.5), g.at(-sd * 2.5, zin - 4.5, 0, zp, 3.5), mode === 'cricket' ? g.at(sd * 3, 8.5, -sd * 9, 0, .3) : mode === 'field' ? g.at(sd * 2, 9, -sd * 30, 0, 1) : g.at(sd * 4, zin * .55, -sd * 15, 7, 3), g.at(land[sd][0], land[sd][1], -sd * 6, mode === 'race' ? -c : zp, 1)], g.at(sd * 2.5, Math.min(R - 4, zg + 24), 0, zg, 6)),
-    see: g.tell(['The gates', s2, s3, ['The upper tier', 'Stands are raked in steps so that each row sees over the one in front' + (plain ? '; a club ground often has only a short stand and a pavilion, with grass banks round the rest of the field. ' : ', and tall masts carry banks of lamps for play after dark. ') + VIEW]])
+    R, ground: mix(set.ground, '#8f8a7c', .2), label: plain ? (mode === 'cricket' ? 'cricket ground' : horse ? 'racecourse' : 'sports ground') : indoor ? 'indoor stadium' : mode === 'cricket' ? 'cricket stadium' : motor ? 'racing circuit' : velo ? 'velodrome' : horse ? 'racecourse' : 'stadium', people: Math.round(14 + S * 14),
+    ...g.stops([g.at(sd * 1.5, zg + 10, 0, zg, 4.5), g.at(-sd * 2.5, zin - 4.5, 0, zp, 3.5), mode === 'cricket' ? g.at(sd * 3, 8.5, -sd * 9, 0, .3) : indoor ? g.at(sd * 2, 5, -sd * 13.5, 0, 2.2) : mode === 'field' ? g.at(sd * 2, 9, -sd * 30, 0, 1) : g.at(sd * 4, zin * .55, -sd * 15, 7, 3), g.at(land[sd][0], land[sd][1], -sd * 6, mode === 'race' ? -c : zp, 1)], g.at(sd * 2.5, Math.min(R - 4, zg + 24), 0, zg, 6)),
+    see: g.tell(['The gates', s2, s3, ['The upper tier', 'Stands are raked in steps so that each row sees over the one in front' + (plain ? '; a club ground often has only a short stand and a pavilion, with grass banks round the rest of the field. ' : indoor ? '; in an indoor stadium the roof usually spans the whole floor without a column in the way. ' : ', and tall masts carry banks of lamps for play after dark. ') + VIEW]])
   };
 }
 
@@ -848,7 +858,7 @@ function rides(k, p, g, wet) {
       for (const [dx, dz] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) railing(k, b, x + (dx ? dx * 8 : -8), z + (dz ? dz * 5 : -5), x + (dx ? dx * 8 : 8), z + (dz ? dz * 5 : 5), 1, IRON); g.keep(x, z, 9);
       const hx = -sd * 30, hz = -13; shelter(k, g, b, hx, hz, 12, 8, 3.3, { roof: 'hip', rc: C1, c: IRON }); for (let i = 0; i < 6; i++) { const ux = hx - 4 + (i % 3) * 4 + g.rg(-.8, .8), uz = hz - 1.8 + Math.floor(i / 3) * 3.6 + g.rg(-.5, .5), ry = g.rg(0, 6); B.box(ux, .2, uz, 1.3, .42, .85, BRIGHT[i], ry).box(ux, .62, uz, .5, .2, .7, '#2b2622', ry); B.post(ux, .6, uz, .02, 2.7, '#8c9296', .02, 4); } k.block(hx, hz, 11.4, 7.4, 0, 2); g.keep(hx, hz, 8);
     }
-    stops = [g.at(sd * 1.6, 60.5, 0, zg, 4.4), g.at(sd * 3, 27.5, 0, 14, 2.8), g.at(-sd * 13.5, 21, -sd * 27, 16, 6), g.at(sd * 3.5, zw + 27, 0, zw, hy * .62)];
+    stops = [g.at(sd * 1.6, 60.5, 0, zg, 4.4), g.at(sd * .6, 27.6, 0, 14, 2.8), g.at(-sd * 13.5, 21, -sd * 27, 16, 6), g.at(sd * 3.5, zw + 27, 0, zw, hy * .62)];
     see = ['The gate', ['The roundabout', 'The roundabout is one of the oldest fairground rides: seats on poles circle under a painted canopy, usually to music. Parks like this often keep one near the gate for small children.'],
       ['The helter-skelter', 'A helter-skelter is a tower with a slide that winds down round the outside: riders usually climb the stairs inside and come down on a mat. Across the square a swing ride lifts its seats outwards as it turns.'],
       ['The big wheel', 'The big wheel is usually the landmark of an amusement park, seen from far outside it. Its cabins hang free, so they stay level as the wheel turns. Every board in this model is blank. ' + VIEW]];
@@ -931,4 +941,174 @@ function themeGarden(k, p, g) {
       ['The hall of panels', 'The story is usually told in a hall or along a walk, by sculptures, models and painted panels. None of them are reproduced here: the panels in this model are blank. ' + VIEW]]) };
 }
 
-export const ARCH = { wild: forest, 'wild:forest': forest, 'wild:grass': grass, 'wild:wetland': wetland, 'wild:marine': marine, hall, stadium, zoo, funpark };
+// ---- village: houses of the regional kind round a tree with a platform and a well; a pond, fields on the way in, a cart track ----
+const HOMEWORDS = { tiled: 'Houses here usually carry tiled roofs with deep eaves against the rain, and a verandah along the front.',
+  thatch: 'Houses of mud walls under thick thatch are common in this region; the thatch usually comes down low to shield the walls from the rain.',
+  stilt: 'In much of the north-east, houses are often raised on posts and built of bamboo and timber, which keeps the floor dry in the rains.',
+  slate: 'In these hills, houses are usually built of stone and timber under pitched roofs of slate or metal sheet that shed rain and snow.',
+  white: 'In the high dry valleys, houses usually have thick whitewashed walls and flat roofs, where fodder and fuel are stacked for the winter.',
+  flat: 'Village houses in this region usually have thick walls of brick or mud and flat roofs, used for drying grain and for sleeping out in the hot months.',
+  round: 'In the desert, round huts under conical thatch are common; the shape usually stays cool and stands up well to the wind.' };
+const CROPS = { paddy: ['#5f7f5c', '#7fb347', .28], wheat: ['#b9a160', '#d2b55a', .5], mustard: ['#7f9a48', '#d6c43a', .55], millet: ['#8f7f56', '#6f9440', .8], barley: ['#a39a63', '#a9b556', .45], fallow: [null, null, 0], stubble: ['#c9b27c', '#b39a60', .1] };
+// one house, its front to +z. kinds: tiled, thatch, stilt, slate, white, flat, round. o: w, d, c, tin
+function home(k, g, b, x, z, kind, o = {}) {
+  const st = g.style, S = b.S, W = b.W, w = o.w || 7, d = o.d || 5, zf = z + d / 2, sn = c => g.snow ? g.white(c, .8) : c, dark = '#3a2f28';
+  const body = (y, h, c, M, q = {}) => { M.box(x, y, z, w, h, d, c); k.block(x, z, w, d, 0, y + h + 1); const tc = q.tc || dk(c, .3), dx = q.dx || 0;
+    S.box(x + dx, y, zf + .03, 1.2, 1.95, .08, tc).box(x + dx, y, zf + .06, 1, 1.85, .08, q.dc || DARKWOOD);
+    for (const u of q.win || [-w * .31, w * .31]) S.box(x + u, y + h * .4, zf + .03, .95, .95, .08, tc).box(x + u, y + h * .4 + .08, zf + .06, .79, .79, .08, q.wc || dark);
+    for (const e of [-1, 1]) S.box(x + e * (w / 2 + .03), y + h * .4, z, .08, .9, .9, tc).box(x + e * (w / 2 + .06), y + h * .4 + .08, z, .08, .74, .74, q.wc || dark); };
+  g.keep(x, z + 1, Math.max(w, d) * .5 + 2.6);
+  if (kind === 'round') { const r = Math.min(w, d) * .5, c = o.c || '#d6b98a'; W.lathe(x, 0, z, [[r + .14, 0], [r + .14, .3], [r, .3], [r, 2.05]], c, 14); S.lathe(x, 1.3, z, [[r + .02, 0], [r + .02, .2]], '#f1ead8', 14);
+    roofOn(b, 'cone', x, 2.05, z, r * 2, r * 2, { rc: sn(THATCH), ov: .55, rise: r * 1.1 }); S.box(x, .3, z + r - .03, 1, 1.6, .12, '#f1ead8').box(x, .3, z + r + .02, .78, 1.5, .1, DARKWOOD); k.block(x, z, r * 1.9, r * 1.9, 0, 4); return; }
+  if (kind === 'tiled') { const c = o.c || st.plaster, rc = sn(st.roof), n = Math.max(2, Math.round(w / 2.6) + 1); W.box(x, 0, z + 1.1, w + .7, .3, d + 2.9, dk(st.stone, .08)); k.floor(x, zf + 1.3, w + .7, 2.5, .3); body(.3, 2.6, c, S);
+    for (let i = 0; i < n; i++) { const px = x - w / 2 + .1 + i * (w - .2) / (n - 1); S.box(px, .3, zf + 2.2, .16, 2.55, .16, DARKWOOD); k.block(px, zf + 2.2, .2, .2, 0, 2.9); } S.box(x, 2.85, zf + 2.2, w + .1, .14, .16, DARKWOOD);
+    roofOn(b, 'hip', x, 2.9, z + 1.15, w + .3, d + 2.5, { rc, ov: .7, rise: 2.3, turn: false }); return; }
+  if (kind === 'thatch') { const c = o.c || '#c9a877'; S.box(x, 0, z + .7, w + 1, .32, d + 2.2, dk(c, .16)); k.floor(x, zf + .9, w + 1, 1.6, .32); body(.32, 2.1, c, S, { tc: dk(c, .25) }); roofOn(b, st.key === 'bengal' ? 'bangla' : 'thatch', x, 2.42, z, w, d, { rc: sn(THATCH), c, m: 'smooth', ov: .9 }); return; }
+  if (kind === 'stilt') { const c = o.c || BAMBOO; for (const u of [-1, 0, 1]) for (const v of [-1, 1, 2.1]) S.post(x + u * (w / 2 - .3), 0, z + v * (d / 2 - .3), .11, 1.4, DARKWOOD, .11, 6);
+    S.box(x, 1.4, z + 1, w + .3, .14, d + 2.2, TIMBER); body(1.54, 2.1, c, S, { tc: DARKWOOD }); k.block(x, z + 1, w + .3, d + 2.2, 0, 2.6); roofOn(b, o.tin ? 'tin' : 'thatch', x, 3.64, z + .6, w, d + 1.4, { rc: sn(o.tin ? '#8a4a3c' : THATCH), c, m: 'smooth', ov: .7, turn: false });
+    for (const u of [-.3, .3]) S.rod([x + u + 1.7, 0, zf + 3.3], [x + u + 1.7, 1.56, zf + 2.1], .04, TIMBER, 4); for (let q = 1; q < 5; q++) S.box(x + 1.7, q * .31, zf + 3.3 - q * .24, .6, .04, .04, TIMBER);
+    S.bar([x - w / 2, 2.4, zf + 2.05], [x + 1.2, 2.4, zf + 2.05], .05, .05, TIMBER); for (let q = 0; q < 4; q++) S.box(x - w / 2 + .05 + q * (w / 2 + 1.1) / 3, 1.54, zf + 2.05, .05, .9, .05, TIMBER); return; }
+  if (kind === 'slate') { const c = o.c || st.stone, up = '#8a6a48', rc = sn('#5f6468'); W.box(x, 0, z, w, 2.3, d, c); S.box(x, 0, zf + .03, 1.1, 1.8, .08, DARKWOOD).box(x - w * .3, .9, zf + .03, .7, .6, .08, dark).box(x + w * .28, 0, zf + .45, 1.7, .9, .6, '#7b6248');
+    S.box(x, 2.3, zf + .6, w + .5, .12, 1.3, DARKWOOD); body(2.42, 2.1, up, S, { dx: w * .28, win: [-w * .28, 0], tc: DARKWOOD }); for (let i = 0; i <= 4; i++) S.box(x - w / 2 - .15 + i * (w + .3) / 4, 2.42, zf + 1.18, .1, 2.05, .1, DARKWOOD); S.box(x, 3.3, zf + 1.18, w + .4, .08, .08, DARKWOOD);
+    roofOn(b, 'gable', x, 4.52, z + .5, w + .4, d + 1.4, { rc, c: up, m: 'smooth', ov: .7, rise: 1.6, turn: false }); return; }
+  if (kind === 'white') { const c = o.c || '#efe9dc', h = 4.7; W.box(x, 0, z, w, h, d, c); k.block(x, z, w, d, 0, h + 1.5); S.box(x, h, z, w + .3, .45, d + .3, '#6b3a2c').box(x, h + .45, z, w + .36, .1, d + .36, sn(c));
+    for (const [u, y, ww, hh] of [[0, 0, 1.1, 1.75], [-w * .3, 1, .6, .5], [w * .3, 1, .6, .5], [-w * .28, 2.75, 1, 1.15], [w * .28, 2.75, 1, 1.15]]) { S.box(x + u, y, zf + .03, ww + .3, hh + (y ? .3 : .15), .08, '#2e2622').box(x + u, y + (y ? .15 : 0), zf + .07, ww, hh, .08, y ? '#6a8296' : DARKWOOD); if (y > 2) S.box(x + u, y + hh + .3, zf + .2, ww + .5, .1, .4, '#2e2622'); }
+    S.box(x - w * .22, h + .55, z - d * .3, w * .45, .5, .9, sn('#bfae6e')).box(x + w * .3, h + .55, z + d * .1, .8, .4, d * .55, '#7b6248'); return; }
+  const c = o.c || '#cdb48c'; body(0, 2.9, c, W, { tc: dk(c, .3), dc: '#4f6a74' }); roofOn(b, 'flat', x, 2.9, z, w, d, { rc: dk(c, .1), c, par: .5 });   // flat: a thatch shade on posts and a cot before the door
+  for (const u of [-1, 1]) { S.post(x + u * (w / 2 - .4), 0, zf + 2.3, .07, 2.2, TIMBER, .07, 5); k.block(x + u * (w / 2 - .4), zf + 2.3, .2, .2, 0, 2.2); } S.slab([[x - w / 2, 2.6, zf], [x + w / 2, 2.6, zf], [x + w / 2, 2.2, zf + 2.6], [x - w / 2, 2.2, zf + 2.6]], .14, sn(THATCH), dk(THATCH, .25));
+  S.box(x - w * .2, .42, zf + 1.3, 1.9, .07, .95, '#c9b68a'); for (const [u, v] of [[-.9, -.42], [.9, -.42], [-.9, .42], [.9, .42]]) S.box(x - w * .2 + u, 0, zf + 1.3 + v, .07, .42, .07, DARKWOOD); k.block(x - w * .2, zf + 1.3, 1.9, .95, 0, .6);
+}
+function village(k, p, g) {
+  const st = g.style, set = g.set, b = batch(), sd = g.chance(.5) ? 1 : -1, S = g.size, B = b.S, W = b.W, G = b.G, R = 84, key = st.key, earth = earthOf(g), X = x => sd * x;
+  const bare = set.flora === 'none' || set.biome === 'alpine', desert = set.biome === 'desert', hilly = bare || set.biome === 'hills' || set.biome === 'mountain', coast = !!set.coast && !bare, wetl = !desert && (set.wet || ['kerala', 'bengal', 'assam', 'kalinga'].includes(key));
+  const kind = bare || key === 'tibetan' ? 'white' : key === 'himalaya' ? 'slate' : key === 'assam' ? 'stilt' : key === 'bengal' || key === 'kalinga' ? 'thatch' : key === 'maru' && desert ? 'round' : ['kerala', 'dravida', 'deccan', 'maru'].includes(key) ? 'tiled' : 'flat';
+  const craft = g.named('crafts', 'craft', 'artists', 'artist', 'arts', 'shilparamam', 'shilpgram', 'haat'), tree = bare ? null : set.flora === 'conifer' && p.lat >= 21 ? 'pine' : 'tree', rockc = g.white(set.rock, .4);
+  // the cart track with its two ruts
+  const tr = [[X(2), R - 2], [X(1), 60], [0, 40], [0, 22], [X(3), 10], [X(2), -4], [0, -14], [0, -24], ...(coast ? [[0, -33]] : [[X(-6), -44], [X(-14), -72]])]; g.path(tr, 3.2, earth);
+  for (const o of [-.8, .8]) G.ribbon(tr.map(([x, z], i) => { const a = tr[Math.max(0, i - 1)], e = tr[Math.min(tr.length - 1, i + 1)], l = Math.hypot(e[0] - a[0], e[1] - a[1]); return [x + o * (e[1] - a[1]) / l, z - o * (e[0] - a[0]) / l]; }), .34, g.white(dk(earth, .13)), Y.path + .02);
+  G.disc(X(1), Y.lawn + .012, 8, 15, 12, g.white(mix(earth, set.ground, .35)), 26);
+  // the tree and its platform (above the tree line: the paved threshing floor)
+  const TX = X(-6.5), TZ = 5;
+  if (tree) { W.box(TX, 0, TZ, 5.2, .5, 5.2, st.stone); B.box(TX, .5, TZ, 5.4, .07, 5.4, lt(st.stone, .12)); k.floor(TX, TZ, 5.4, 5.4, .57); G.disc(TX, .585, TZ, 1.5, 1.5, earth, 12); k.scatter(tree, [[TX, .57, TZ, tree === 'pine' ? 1.7 : 1.9, g.rg(0, 6)]]); k.block(TX, TZ, 1.1, 1.1, 0, 8); }
+  else { W.lathe(TX, 0, TZ, [[4.4, 0], [4.4, .22], [.01, .22]], rockc, 20); k.floor(TX, TZ, 6.2, 6.2, .22); B.post(TX, .22, TZ, .09, 2.4, DARKWOOD, .07, 6); k.block(TX, TZ, .4, .4, 0, 2.6); } g.keep(TX, TZ, 5.4);
+  // the well (above the tree line: a trough fed by a pipe)
+  const WX = X(8.5), WZ = 11.5;
+  if (!bare) { W.lathe(WX, 0, WZ, [[1.5, 0], [1.5, .85], [1.12, .85], [1.12, .2]], st.stone, 16); B.disc(WX, .3, WZ, 1.12, 1.12, '#2a4650', 14); for (const e of [-1, 1]) { W.box(WX + e * 1.7, 0, WZ, .32, 2.5, .32, st.stone); k.block(WX + e * 1.7, WZ, .34, .34, 0, 2.6); }
+    B.box(WX, 2.5, WZ, 4, .16, .2, DARKWOOD).rod([WX, 2.2, WZ - .12], [WX, 2.2, WZ + .12], .22, DARKWOOD, 10, .22, 1).rod([WX, 2.2, WZ], [WX, .4, WZ], .015, '#c9b98f', 3).lathe(WX + 1.3, .85, WZ + .25, [[.15, 0], [.19, .3]], '#8a8f92', 8); k.block(WX, WZ, 3, 3, 0, 1.2); g.disc(WX, WZ, 3.6, lt(st.stone, .1)); }
+  else { W.box(WX, 0, WZ, 2.4, .6, .9, rockc).box(WX - sd * 1.9, 0, WZ, .4, 1.05, .4, rockc); B.box(WX, .5, WZ, 2.1, .11, .6, '#3f6470').rod([WX - sd * 1.9, 1, WZ], [WX - sd * 1.1, .75, WZ], .04, '#5a5f62', 5); k.block(WX - sd * .3, WZ, 3.2, 1, 0, 1.1); } g.keep(WX, WZ, 4.2);
+  // the pond
+  const PX = X(30), PZ = 40, pr = 8 + Math.round(S * 2); if (!bare) { g.lake(PX, PZ, pr, { shore: 1.6, reeds: desert ? 0 : 12, lilies: wetl ? 8 : 0 }); W.box(PX - sd * (pr + .5), 0, PZ + 3, 2.2, .14, 3.4, st.stone); }
+  // fields with bunds (on slopes: terraces held by dry stone walls)
+  const plots = [[-14.5, 62, 19, 18], [-34.5, 62, 19, 18], [-14.5, 42.5, 19, 17], [-34.5, 42.5, 19, 17], [14.5, 62, 19, 18], [34.5, 62, 19, 18], ...(coast ? [] : [[-30, -42, 32, 18], [14.5, -42, 29, 18], [-32, -61, 28, 14], [10, -61, 34, 14]])].map(([x, z, w, d]) => [X(x), z, w, d]);
+  const inPlot = (x, z, m = 1.5) => plots.some(([px, pz, w, d]) => Math.abs(x - px) < w / 2 + m && Math.abs(z - pz) < d / 2 + m), crops = bare ? ['barley', 'barley', 'fallow'] : desert ? ['millet', 'stubble', 'fallow'] : wetl ? ['paddy', 'paddy', 'paddy', 'fallow'] : hilly ? ['wheat', 'millet', 'mustard', 'paddy'] : ['wheat', 'mustard', 'millet', 'fallow'];
+  for (const [x, z, w, d] of plots) { const [c0, c1, h] = CROPS[g.pick(crops)], along = g.chance(.5); G.face([x - w / 2, Y.lawn, z - d / 2], [x + w / 2, Y.lawn, z - d / 2], [x + w / 2, Y.lawn, z + d / 2], [x - w / 2, Y.lawn, z + d / 2], [0, 1, 0], g.white(c0 || mix(earth, '#8a6f4d', .4)));
+    const n = Math.floor((along ? w : d) / 1.3); if (!g.snow) for (let i = 0; i < n; i++) { const u = (i + .5 - n / 2) * 1.3, hh = h || .08, cc = h ? c1 : dk(earth, .2); along ? G.box(x + u, 0, z, .5, hh, d - 1, cc) : G.box(x, 0, z + u, w - 1, hh, .5, cc); }
+    const M = hilly ? W : G, wc = hilly ? rockc : g.white(dk(earth, .08)), bh = hilly ? .5 : .2; M.box(x, 0, z + d / 2 + .3, w + 1.2, bh, .5, wc).box(x, 0, z - d / 2 - .3, w + 1.2, bh, .5, wc).box(x - w / 2 - .3, 0, z, .5, bh, d + .1, wc).box(x + w / 2 + .3, 0, z, .5, bh, d + .1, wc); }
+  // the houses (in a crafts village two of them are open sheds where things are made and sold)
+  const shed = (k2, g2, x, z) => { shelter(k2, g2, b, x, z, 6.4, 4.4, 2.5, { roof: 'thatch', rc: g.snow ? g.white(THATCH, .8) : THATCH }); B.box(x, .12, z - .6, 4.6, .7, 1.2, '#8a6f4d');
+    for (let i = 0; i < 6; i++) { const u = -1.9 + i * .76; i % 3 === 0 ? B.lathe(x + u, .82, z - .6, [[.14, 0], [.26, .18], [.2, .42], [.12, .5], [.16, .56]], '#b5653a', 8) : i % 3 === 1 ? B.box(x + u, .82, z - .6, .5, .22, .7, g.pick(BRIGHT)) : B.lathe(x + u, .82, z - .6, [[.28, 0], [.34, .2], [.3, .22]], '#c9aa5c', 8); } k2.block(x, z - .6, 4.6, 1.2, 0, 1.4); g2.keep(x, z, 5); };
+  const slots = [[-16, 22, 1], [-19.5, 4, 1], [20, 2, 3], [-8, -16.5, 0], [9, -17.5, 0], [17, 24, 3], [-30, -10, 0], [31, -12, 3], [-24, -26, 0], [22, -28, 0]], nh = Math.min(slots.length, (kind === 'tiled' ? 6 : 7) + Math.round(S * 3)), cols = townLook(g).cols;
+  slots.slice(0, nh).forEach(([x, z, q], i) => { const w = g.rg(6.4, 8), d = g.rg(4.6, 5.4), c = kind === 'tiled' ? g.pick(cols) : kind === 'flat' ? g.pick(['#cdb48c', '#d9c4a0', '#c2a67c', '#e0d2b4']) : undefined;
+    turned(k, g, b, X(x), z, sd > 0 ? q : (4 - q) % 4, (k2, g2) => craft && (i === 1 || i === 2) ? shed(k2, g2, X(x), z) : home(k2, g2, b, X(x), z, kind, { w, d, c, tin: set.alt > 600 })); });
+  if (kind === 'tiled') { const L = []; for (let i = 0; i < 9 + Math.round(S * 6); i++) { const a = g.rg(-.12, 1.12) * PI, rr = g.rg(41, 60), x = Math.cos(a) * rr, z = -Math.sin(a) * rr * (coast ? .5 : 1) + 2, t = g.chance(.5), sc = g.rg(.9, 1.08);
+      if (inPlot(x, z, 5) || (z < -22 && Math.abs(x + sd * 6) < 9) || L.some(q => Math.hypot(q[0] - x, q[2] - z) < 10) || slots.some(q => Math.hypot(X(q[0]) - x, q[1] - z) < 11) || Math.hypot(x - PX, z - PZ) < pr + 7) continue; L.push([x, 0, z, sc, t ? PI / 2 : 0]); k.block(x, z, t ? 5.6 : 6.9, t ? 6.9 : 5.6, 0, 6); g.keep(x, z, 5.6); } k.scatter('house', L); }
+  // a haystack, a cart with its pole on the ground
+  const hay = (x, z, s = 1) => { B.lathe(x, 0, z, [[1.5 * s, 0], [1.75 * s, .9 * s], [1.2 * s, 1.9 * s], [.12, 2.8 * s]], g.snow ? g.white('#c9aa5c', .6) : '#c9aa5c', 10); B.post(x, 2.7 * s, z, .03, .5, DARKWOOD, .03, 4); k.block(x, z, 2.6 * s, 2.6 * s, 0, 2.6); g.keep(x, z, 3); };
+  if (!bare) { hay(X(-25.5), 29.5); if (S > .3) hay(X(26.5), -4.5, .85); }
+  { const x = X(5.6), z = 31; for (const e of [-1, 1]) B.rod([x + e * .85, .75, z], [x + e * .95, .75, z], .75, DARKWOOD, 12, .75, 1).rod([x + e * .8, .75, z], [x + e * 1.02, .75, z], .12, '#3a2f28', 6, .12, 1);
+    B.box(x, .95, z, 1.5, .1, 2.6, TIMBER).box(x - .72, 1.05, z, .06, .35, 2.6, TIMBER).box(x + .72, 1.05, z, .06, .35, 2.6, TIMBER).rod([x, .95, z + 1.3], [x, .12, z + 3.6], .05, TIMBER, 5).box(x, .12, z + 3.6, 1.3, .07, .07, TIMBER); k.block(x, z + .6, 2.1, 4.6, 0, 1.3); g.keep(x, z + 1, 3.4); }
+  // by the sea: boats drawn up on the sand and a net hung out to dry
+  if (coast) { g.sea(-44); const L = [[X(-6), .22, -36.5, 1.5, .3], [X(4.5), .22, -37.5, 1.4, -.25], [X(-15), .22, -38, 1.5, .5]]; k.scatter('boat', L); for (const q of L) { k.block(q[0], q[2], 4.6, 2.4, 0, .9); g.keep(q[0], q[2], 3.4); }
+    const nx = Math.min(X(9), X(15.4)), nz = -35; for (const u of [0, 3.2, 6.4]) { B.post(nx + u, 0, nz, .05, 2, TIMBER, .05, 5); k.block(nx + u, nz, .2, .2, 0, 2); } B.bar([nx, 1.95, nz], [nx + 6.4, 1.95, nz], .05, .05, TIMBER); b.D.quad([nx, 1.9, nz], [nx + 6.4, 1.9, nz], [nx + 6.4, .5, nz + .5], [nx, .5, nz + .5], '#7d8a86'); }
+  const palm = set.trees.includes('palm') ? 'palm' : tree; if (palm) for (const [x, z] of [[-25, 13], [26, 12], [-14, -23], [15.5, -24.5], [-36, -1], [37, 1], [-11, 30], [12, 33]]) g.plant(palm, X(x), z, g.rg(.9, 1.25));
+  g.trees(bare ? 0 : 34, 20, R + 22, { ok: (x, z) => !inPlot(x, z, 2.5) && (!coast || z > -30) }).scatter('bush', bare ? 0 : 16, 16, R, { ok: (x, z) => !inPlot(x, z, 1) && (!coast || z > -30) }).birds(5, { z: 0, y: 24 }); if (bare) g.rocks(12, 24, R - 4, {}); b.flush(k);
+  const s4 = coast ? g.at(X(.5), -24.5, 0, -45, 1) : bare ? g.at(X(-24.5), 52.2, 0, 5, 3) : g.at(PX - sd * (pr + 3.4), PZ + 4, PX + sd * 3, PZ - 5, .3);
+  return { R, ground: set.ground, label: craft ? 'crafts village' : undefined, people: Math.round(8 + S * 6),
+    ...g.stops([g.at(X(.8), 37, TX, TZ, 3), g.at(X(4), 17.8, TX, TZ, tree ? 3.6 : 1.2), craft ? g.at(X(9.5), 6, X(20), 2, 1.3) : g.at(WX + sd * 1.5, WZ + 6.5, WX, WZ, 1.2), s4], g.at(X(1.4), 68, 0, 14, 3)),
+    see: g.tell(['The cart track', tree ? ['The village tree', (tree === 'pine' ? 'Many hill villages keep one large old tree, often a deodar, an oak or a walnut, with a stone platform round its trunk' : 'Many villages keep one large old tree, often a banyan, a peepal or a neem, with a masonry platform round its trunk') + ': usually the place where people sit, talk and settle the affairs of the village. ' + HOMEWORDS[kind]]
+      : ['The threshing floor', 'Where flat ground is scarce, a village usually keeps one paved circle where the harvest is threshed and winnowed; it often serves as the meeting place too. ' + HOMEWORDS[kind]],
+      craft ? ['The craft sheds', 'A crafts village is usually laid out like a real one: under thatched sheds potters, weavers, metal workers and painters show and sell their work, often making it while visitors watch.']
+      : bare ? ['The water point', 'High villages usually take their water from a spring or from a channel led off a stream of snow melt; a trough by the path often serves both people and animals.']
+      : ['The well', 'Before piped water and hand pumps, an open well was usually the main source of drinking water, and drawing it was a daily task. Many villages still keep their old well.'],
+      coast ? ['The shore', 'In a village by the sea, boats are usually drawn up on the sand above the tide line, and nets are often hung out to dry in the open air. ' + VIEW]
+      : bare ? ['The fields', 'At this height there is usually one short growing season: barley, peas and fodder are grown in small walled plots watered by channels. ' + VIEW]
+      : ['The pond', 'A village pond usually stores the monsoon rain: it serves for washing, for cattle and for watering the fields, and is often stocked with fish. ' + (hilly ? 'On slopes the fields around are usually cut as terraces held by dry stone walls. ' : '') + VIEW]]) };
+}
+
+// ---- market: a street of small shops under awnings that opens into a chowk; stalls of fruit, cloth and brassware, handcarts, a tea stall, a line of lamp posts, many people ----
+function stallOf(k, g, b, x, z, e, what) {   // an open stall whose front faces e (1: towards +x, -1: towards -x)
+  const S = b.S, c = g.pick(AWN);
+  for (const dz of [-1.3, 1.3]) for (const dx of [-.9, .9]) S.post(x + dx, 0, z + dz, .04, dx * e > 0 ? 2.05 : 2.4, TIMBER, .04, 5); S.slab([[x - e * 1.1, 2.45, z - 1.5], [x - e * 1.1, 2.45, z + 1.5], [x + e * 1.3, 2, z + 1.5], [x + e * 1.3, 2, z - 1.5]], .05, c, dk(c, .2)); S.box(x, 0, z, 1.7, .8, 2.6, '#8a6f4d');
+  if (what === 'fruit') for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) S.lathe(x - .55 + j * .55, .8, z - .95 + i * .64, [[.26, 0], [.2, .14], [.03, .22]], ['#e08a1e', '#c8442f', '#e3c23a', '#7fa83c'][i], 7);
+  else if (what === 'cloth') { for (let i = 0; i < 5; i++) S.box(x - e * .2, .8 + (i % 2) * .16, z - 1 + i * .5, 1.2, .16, .42, g.pick(BRIGHT)); for (let i = 0; i < 4; i++) S.box(x - e * .95, 1, z - .95 + i * .63, .04, 1.3, .5, g.pick(BRIGHT)); }
+  else for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) S.lathe(x - .35 + j * .7, .8, z - .95 + i * .64, [[.16, 0], [.26, .12], [.2, .3], [.12, .34], [.17, .42]], j ? '#c9a03a' : '#d8b24a', 8);
+  k.block(x, z, 2, 2.9, 0, 2.2); g.keep(x, z, 2.6);
+}
+function market(k, p, g) {
+  const st = g.style, set = g.set, b = batch(), sd = g.chance(.5) ? 1 : -1, S = g.size, B = b.S, W = b.W, R = 70, look = townLook(g), key = st.key, X = x => sd * x, bare = set.flora === 'none' || set.biome === 'alpine';
+  const old = key === 'himalaya' || key === 'tibetan' || key === 'maru' || set.biome === 'mountain', road = g.white(old ? dk(st.pave, .1) : '#6f6d68', .45), walk = g.white(lt(st.pave, .04), .6), zc = -7, cw = 10, plaza = g.named('chowk', 'circle', 'square', 'chauraha', 'crossing'), ir = plaza ? 5 : 3;
+  g.patch(0, 6, 9, 124, road, 'pave', Y.pave); g.patch(0, zc, 120, cw, road, 'pave', Y.pave);
+  // shops on both sides: each a house with its front to the street
+  const tin = look.roof === 'tin', house = (x, z, q, w, d, one) => { const f0 = 1 + (g.chance(.4 + S * .4) ? 1 : 0) + (g.chance(S * .45) ? 1 : 0), fl = one ? 1 : f0, c = g.pick(look.cols), rc = tin ? g.pick(['#8a4a3c', '#5f7a6a', '#7d8488', '#9a3f33']) : look.rc, bal = g.chance(.4); turned(k, g, b, x, z, q, (k2, g2) => townHouse(k2, g2, b, x, z, w, d, fl, { c, roof: look.roof, rc, bal })); g.keep(x, z, Math.max(w, d) * .5 + 2); };
+  const rowOf = (s, z0, z1) => { let z = z0; while (z - z1 > 5.4) { const w = Math.min(g.rg(5.6, 9), z - z1), d = g.rg(7, 9); house(s * (7 + d / 2), z - w / 2, s < 0 ? 1 : 3, w - .25, d); b.P.box(s * 5.75, 0, z - w / 2, 2.5, .12, w, walk); z -= w; } };
+  for (const s of [-1, 1]) { house(s * 10.5, 55.8, 0, 6.4, 3.4, 1); b.P.box(s * 5.75, 0, 56, 2.5, .12, 4, walk); for (const e of [-1, 1]) b.P.box(s * 33, 0, zc + e * (cw / 2 + .75), 52, .12, 1.5, walk); rowOf(s, 54, zc + cw / 2 + 1.5); rowOf(s, zc - cw / 2 - 1.5, -48); for (const x0 of [21.5, 31]) { house(s * x0, zc - cw / 2 - 5.5, 0, 8.6, 8); house(s * x0, zc + cw / 2 + 5.5, 2, 8.6, 8); } }
+  // the houses behind the street: plain blocks under the roofs of the region
+  for (let i = 0; i < 16; i++) { const s = i % 2 ? 1 : -1, x = s * g.rg(21, 46), z = g.rg(-46, 50), w = g.rg(6, 9), d = g.rg(6, 9), h = g.rg(3, 6.4), c = g.pick(look.cols); if (Math.abs(z - zc) < cw / 2 + 12 || Math.hypot(x, z) > R - 8 || k.solids.some(q => Math.abs(q[0] - x) < 11 && Math.abs(q[1] - z) < 11 && q[3] > 4)) continue;
+    B.box(x, 0, z, w, h, d, c); for (const e of [-1, 1]) for (let f = 0; f * 3 + 2.6 < h; f++) B.box(x + e * w * .22, f * 3 + 1.1, z + d / 2 + .02, .8, 1.1, .06, GLASS).box(x - s * (w / 2 + .02), f * 3 + 1.1, z + e * d * .22, .06, 1.1, .8, GLASS); roofOn(b, look.roof, x, h, z, w, d, { c, rc: tin ? '#7d8488' : look.rc, m: 'smooth' }); k.block(x, z, w, d, 0, h + 2); g.keep(x, z, Math.max(w, d) * .5 + 1.5); }
+  // the island in the chowk: a fountain, a tree or a cluster of lamps
+  const tree = bare ? null : set.trees.find(t => t !== 'bush') || null, isle = g.pick(!tree ? ['lamp', 'fountain'] : plaza ? ['fountain', 'fountain', 'tree'] : ['tree', 'lamp', 'fountain']);
+  W.lathe(0, 0, zc, [[ir, 0], [ir, .45], [ir - .35, .45], [ir - .35, .3]], st.stone, 20);
+  if (isle === 'fountain') { B.disc(0, .3, zc, ir - .35, ir - .35, '#3f7f96', 18); W.lathe(0, .3, zc, [[.9, 0], [.5, .5], [.3, 1.3], [1.1, 1.45], [1.1, 1.55], [.2, 1.6]], lt(st.stone, .1), 12); B.rod([0, 1.9, zc], [0, 3, zc], .05, '#dff1f6', 5); for (let i = 0; i < 6; i++) B.rod([Math.cos(i * 1.05) * .2, 2.9, zc + Math.sin(i * 1.05) * .2], [Math.cos(i * 1.05) * 1, 1.9, zc + Math.sin(i * 1.05) * 1], .02, '#dff1f6', 3); }
+  else if (isle === 'tree') { b.G.disc(0, .32, zc, ir - .35, ir - .35, earthOf(g), 16); k.scatter(tree, [[0, .32, zc, 1.35, g.rg(0, 6)]]); }
+  else { b.G.disc(0, .32, zc, ir - .35, ir - .35, g.white(set.grass), 16); B.post(0, .3, zc, .12, 5, IRON, .08, 8); for (let i = 0; i < 4; i++) { const a = i * PI / 2 + .6; B.rod([0, 5, zc], [Math.cos(a) * 1.1, 5.3, zc + Math.sin(a) * 1.1], .04, IRON, 4); b.L.box(Math.cos(a) * 1.1, 4.95, zc + Math.sin(a) * 1.1, .34, .34, .34, '#ffe9b0'); } }
+  roundBlock(k, 0, zc, ir, 1.5); g.keep(0, zc, ir + 1);
+  // stalls, handcarts, a tea stall with its bench, parked cars, the lamp posts
+  stallOf(k, g, b, X(-5.7), 27, sd, 'fruit'); stallOf(k, g, b, X(5.7), 38, -sd, 'cloth'); stallOf(k, g, b, X(-5.7), 17.5, sd, 'brass');
+  handcart(k, b, X(3.3), 44, .25); handcart(k, b, X(-3.4), 6.5, 2.8, ['#e3c23a', '#7fa83c', '#c8442f']); handcart(k, b, X(15), zc + 3.3, 1.6, ['#7fa83c', '#e9e2d0', '#d98a2b']);
+  { const x = X(10.4), z = zc - cw / 2 - .25, c = g.pick(AWN); B.box(x, 0, z, 2.6, .9, .8, '#7a6248').box(x, 0, z - .75, 2.6, 2.1, .12, dk(st.plaster, .2)).box(x, 1.5, z - .6, 2.4, .05, .3, TIMBER); for (const e of [-1.2, 1.2]) B.post(x + e, 0, z + 1.3, .04, 2.1, TIMBER, .04, 5);
+    B.slab([[x - 1.5, 2.5, z - .8], [x + 1.5, 2.5, z - .8], [x + 1.5, 2.1, z + 1.5], [x - 1.5, 2.1, z + 1.5]], .05, c, dk(c, .2)).lathe(x - .7, .9, z, [[.3, 0], [.32, .12], [.1, .14]], '#2e2c2a', 10).lathe(x - .7, 1.04, z, [[.2, 0], [.24, .2], [.12, .3]], '#b9bcc0', 8).lathe(x + .1, .9, z + .1, [[.13, 0], [.16, .22], [.07, .32]], '#b9bcc0', 8);
+    for (let i = 0; i < 5; i++) B.box(x + .55 + i * .14, .9, z + .15, .07, .11, .07, '#e9e4d2'); for (let i = 0; i < 4; i++) B.lathe(x - .8 + i * .5, 1.55, z - .6, [[.1, 0], [.12, .22], [.09, .26]], g.pick(['#c9a03a', '#d9d2bd', '#a8573a']), 6);
+    k.block(x, z - .3, 2.8, 1.6, 0, 2.2); g.bench(x + sd * 3.6, z + .5, 0); g.keep(x, z, 3.2); }
+  car(k, b, X(-14.5), zc + 2.6, PI / 2, g.pick(CARS)); car(k, b, X(-22), zc - 2.6, -PI / 2, g.pick(CARS));
+  lamps(g, [[X(-4.9), 46], [X(4.9), 33], [X(-4.9), 22.5], [X(4.9), 9], [X(-5.6), zc - cw / 2 - .7], [X(5.6), -24], [X(-4.9), -36]], 2);
+  if (tree) g.trees(22, 24, R + 18, {}).scatter('bush', 8, 26, R, {}); g.birds(5, { z: 0, y: 26 }); b.flush(k);
+  return { R, ground: set.ground, people: Math.round(30 + S * 10),
+    ...g.stops([g.at(X(.8), 47, 0, 0, 3.2), g.at(X(2.6), 34, X(-5.7), 26, 1.3), g.at(X(1.8), zc + 14.8, 0, zc, 2.2), g.at(X(6.2), zc + .8, X(10.4), zc - cw / 2 - .4, 1.3)], g.at(X(1.2), 64, 0, 10, 3.4)),
+    see: g.tell(['The street', ['The stalls', 'A market street usually mixes permanent shops with stalls and handcarts at the roadside. Fruit and vegetables, cloth sold by the length and vessels of brass and steel, often sold by weight, are common sights.'],
+      ['The chowk', 'A chowk is a crossing or small square where market streets meet. It is often the busiest spot of an old town, and its name often becomes the name of the whole quarter.'],
+      ['The tea stall', 'The tea stall is usually the meeting place of a market: tea is boiled with milk and sugar in an open pan and served in small glasses or clay cups. Every sign board in this model is blank. ' + VIEW]]) };
+}
+
+// ---- golf: a clubhouse with a verandah, the first tee, a fairway between trees with a pond beside it, bunkers and a green with a flag ----
+function golf(k, p, g) {
+  const st = g.style, set = g.set, b = batch(), sd = g.chance(.5) ? 1 : -1, S = g.size, B = b.S, G = b.G, R = 104, X = x => sd * x, wh = c => g.white(c, .9), look = townLook(g);
+  const fair = wh(mix(set.grass, '#86c463', .5)), fair2 = wh(mix(set.grass, '#74b455', .5)), green = wh('#84d267'), sand = wh('#ead9a6'), line = [[X(9), 40], [X(7), 18], [X(1), -8], [X(-7), -32], [X(-11), -52]], gx = X(-13), gz = -64, hx = gx + sd * 2.5, hz = gz - 1.5;
+  const dLine = (x, z) => { let m = 1e9; for (let i = 0; i < line.length - 1; i++) { const [ax, az] = line[i], [ex, ez] = line[i + 1], t = clamp(((x - ax) * (ex - ax) + (z - az) * (ez - az)) / ((ex - ax) ** 2 + (ez - az) ** 2), 0, 1); m = Math.min(m, Math.hypot(x - ax - t * (ex - ax), z - az - t * (ez - az))); } return m; };
+  G.disc(X(9), Y.lawn + .01, 40, 14, 6, fair, 20).disc(X(-11), Y.lawn + .01, -52, 14, 7, fair, 20); for (let i = -2; i <= 2; i++) G.ribbon(line.map(([x, z]) => [x + i * 5.6, z]), 5.7, i % 2 ? fair2 : fair, Y.lawn + .012);
+  // the green: a fringe, the putting surface, the hole and its flag; bunkers round it and one beside the fairway
+  G.disc(gx, Y.lawn + .02, gz, 13, 11, fair2, 28).disc(gx, Y.lawn + .03, gz, 10.8, 8.8, green, 28); B.disc(hx, Y.lawn + .04, hz, .1, .1, '#1c1c1c', 8).post(hx, 0, hz, .02, 2.3, '#f2f2ee', .02, 5); b.D.tri([hx, 2.28, hz], [hx, 1.86, hz], [hx + .75, 2.07, hz + .1], '#d9483b'); k.block(hx, hz, .2, .2, 0, 2.3);
+  for (const [x, z, rx, rz, a] of [[gx + sd * 14.5, gz + 5, 5, 3.1, .4], [gx - sd * 14, gz + 1, 4.2, 3, -.5], [gx + sd * 4, gz - 13.5, 5.2, 2.6, .1], [X(19), -6, 4.6, 3, .7]]) { G.disc(x, Y.lawn + .02, z, rx + .5, rz + .5, wh(dk(set.grass, .12)), 16, a).disc(x, Y.lawn + .035, z, rx, rz, sand, 16, a); g.keep(x, z, rx + 1); }
+  B.rod([gx + sd * 13, .06, gz + 6.5], [gx + sd * 14.6, .06, gz + 5.6], .02, TIMBER, 4).box(gx + sd * 14.7, .03, gz + 5.5, .1, .06, .5, IRON, .5);
+  g.lake(X(-21.5), 6, 8.5, { shore: 1.4, reeds: 8, lilies: set.alt < 1200 && !set.dry ? 6 : 0 });
+  // the first tee: a level box of mown turf with its two markers, a bench and a blank board
+  const tx = X(9), tz = 48; G.box(tx, 0, tz, 7, .25, 9, fair2); k.floor(tx, tz, 7, 9, .25); for (const e of [-2.4, 2.4]) B.lathe(tx + e, .25, tz - 3.4, [[.11, 0], [.13, .1], [.02, .2]], '#d9483b', 8); g.bench(tx + sd * .5, tz + 6.4, PI); bigBoard(k, b, tx + sd * 5.6, tz + 2.5, -sd * .5, 1.6);
+  // the clubhouse, its verandah towards the course, tables under sunshades on the terrace, cars behind
+  const cx = X(-28), cz = 50, rk = look.roof === 'flat' ? 'hip' : look.roof, rc = g.snow ? g.white(look.rc, .8) : look.rc;
+  turned(k, g, b, cx, cz, sd > 0 ? 1 : 3, (k2, g2) => { cabin(k2, g2, b, cx, cz, 18, 9, 3.6, { c: g.pick(look.cols), m: 'smooth', roof: rk, rc, door: 'S', rise: rk === 'tin' ? 1.9 : 2.6 }); verandah(k2, g2, b, cx, cz, 18, 9, 3.6, 2.8, rc); b.P.box(cx, 0, cz + 10.4, 19, .08, 6.4, g.white(st.pave, .6));
+    for (const u of [-6, 0, 6]) { const zz = cz + 10.6; umbrella(b, cx + u, zz, g.pick(AWN), 2.5); B.lathe(cx + u, 0, zz, [[.08, 0], [.08, .72], [.6, .72], [.6, .78], [.01, .78]], '#e9e4d8', 10); for (let i = 0; i < 3; i++) B.box(cx + u + Math.cos(i * 2.1 + 1) * 1, 0, zz + Math.sin(i * 2.1 + 1) * 1, .42, .46, .42, '#8a6a48'); k2.block(cx + u, zz, 1.3, 1.3, 0, 1); }
+    g2.keep(cx, cz + 4, 14); });
+  car(k, b, X(-41), 63, .1, g.pick(CARS)); car(k, b, X(-44.4), 63, -.06, g.pick(CARS)); b.P.box(X(-42.5), 0, 63, 10, .05, 6.4, g.white('#77756f', .5));
+  g.path([[X(-2), R - 4], [X(-4), 68], [X(-10), 58], [X(-14), 52.5]], 2.6); g.path([[X(-4), 68], [X(3), 60], [X(8), 54.2]], 2.2);
+  // a practice green by the path and a cart
+  { const x = X(13), z = 72; G.disc(x, Y.lawn + .02, z, 6.6, 5, fair2, 20).disc(x, Y.lawn + .03, z, 5.6, 4, green, 20); for (const [u, v] of [[-2.5, .8], [.4, -1.4], [2.8, 1.2]]) { B.disc(x + u, Y.lawn + .04, z + v, .09, .09, '#1c1c1c', 8).post(x + u, 0, z + v, .015, .9, '#f2f2ee', .015, 4); b.D.tri([x + u, .9, z + v], [x + u, .68, z + v], [x + u + .3, .79, z + v], '#e3c23a'); } g.keep(x, z, 7); }
+  { const x = X(1.2), z = 63.5, a = sd * .8; B.box(x, .32, z, 1.2, .45, 2.3, '#f1efe6', a).box(x, .77, z, 1.1, .3, .7, '#3a3d40', a).box(x, 1.9, z, 1.3, .07, 2, '#f1efe6', a); for (const [u, v] of [[-.55, -.9], [.55, -.9], [-.55, .9], [.55, .9]]) { const px = x + u * Math.cos(a) + v * Math.sin(a), pz = z - u * Math.sin(a) + v * Math.cos(a); B.post(px, .7, pz, .025, 1.2, '#3a3d40', .025, 4).rod([px - Math.cos(a) * .08, .22, pz + Math.sin(a) * .08], [px + Math.cos(a) * .08, .22, pz - Math.sin(a) * .08], .22, '#26282a', 8, .22, 1); } k.block(x, z, 2.2, 2.2, 0, 1.9); g.keep(x, z, 3); }
+  const tk = set.trees.filter(t => t !== 'bush'); if (tk.length) for (let i = 0; i < line.length - 1; i++) { const [ax, az] = line[i], [ex, ez] = line[i + 1], l = Math.hypot(ex - ax, ez - az), nx = (ez - az) / l, nz = -(ex - ax) / l; for (let t = .15; t < 1; t += .3) for (const e of [-1, 1]) { const o = e * (19 + g.rg(0, 5)); g.plant(g.pick(tk), ax + (ex - ax) * t + nx * o, az + (ez - az) * t + nz * o, g.rg(1, 1.35)); } }
+  g.trees(120, 14, R + 18, { ok: (x, z) => dLine(x, z) > 19 && Math.hypot(x - gx, z - gz) > 19 && !(z > 36 && Math.abs(x - X(-8)) < 34 && z < 82) }).scatter('bush', 20, 20, R, { ok: (x, z) => dLine(x, z) > 17 && Math.hypot(x - gx, z - gz) > 17 && z < 36 }).birds(5, { z: 0, y: 26 }); b.flush(k);
+  return { R, ground: wh(dk(set.grass, .06)), people: Math.round(6 + S * 6),
+    ...g.stops([g.at(X(-8.5), 57.5, cx, cz, 2.6), g.at(tx, tz + 1.5, X(5), 0, 1.3), g.at(X(-5), 12, X(-21.5), 5, .2), g.at(gx + sd * 5, gz + 14, hx, hz, .9)], g.at(X(-3), 82, X(-12), 46, 2.6)),
+    see: g.tell(['The clubhouse', ['The first tee', 'A round of golf is usually played over eighteen holes. Each begins on a level tee, from which the ball is driven down a mown fairway between rough grass and trees.'],
+      ['The pond', 'Ponds, trees and sand bunkers are placed as hazards: they are meant to punish a wayward shot and make the player think about the line to take.'],
+      ['The green', 'The hole is cut in the green, a patch of very closely mown turf. A flag on a thin stick marks it from afar and is usually taken out while players putt. ' + VIEW]]) };
+}
+
+export const ARCH = { wild: forest, 'wild:forest': forest, 'wild:grass': grass, 'wild:wetland': wetland, 'wild:marine': marine, hall, stadium, zoo, funpark, village, market, golf };

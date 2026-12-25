@@ -6,6 +6,12 @@
 import { T, PI, TAU, Y, mix, dk, lt, grows } from './common.js';
 
 const VIEW = 'The hills, plain or water beyond the site follow the real land around this place at coarse detail: one height every 600 metres.';
+// When the land round a sight could not be loaded the engine hands every builder a level sheet of one height. Nothing may then be
+// said about what the land shows, and nothing is decided from it. The shared setting has no flag for this, so the heights are looked
+// at: a sheet of one height is either that stand-in or (rarely) real ground that is dead level, and the sentences used in that case
+// are true of both. They never say that loading failed (the engine says so itself when it did) and never use its trigger words.
+const realLand = p => !!(p && p.dem) && p.dem.some(h => h !== p.dem[0]);
+const landLine = p => realLand(p) ? VIEW : 'Beyond the site the country is drawn level.';
 const SNOW = '#eef3f6', WOOD = '#7a5a3c', IRON = '#3a4043', FOAM = '#eef5f4';
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
 const sst = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };   // smooth step from a to b (a may be the larger)
@@ -289,7 +295,7 @@ function fallScene(k, p, g, o = {}) {
   return { R, ground: set.ground, label: o.label, ...g.stops(stops, start), see: g.tell(['The path to the fall',
     ['The viewing platform', `${season} Railed platforms like this one are typical: the rock near a fall is wet and slippery, and the pool below is often deeper and colder than it looks.`],
     ['The footbridge', `${shape} The stream that leaves the pool typically runs over boulders brought down by floods, and a plain footbridge is often the only crossing.`],
-    ['The lookout', `The height and width of this fall are set from the real relief around the site, not from the fall itself: the cliff, the pool and the stream are those of a typical waterfall in such country. ${VIEW}`]]) };
+    ['The lookout', realLand(p) ? `The height and width of this fall are set from the real relief around the site, not from the fall itself: the cliff, the pool and the stream are those of a typical waterfall in such country. ${VIEW}` : 'The height and width of this fall are not taken from the fall itself: the cliff, the pool and the stream are those of a typical waterfall, and the country beyond the site is drawn level.']]) };
 }
 ARCH.waterfall = (k, p, g) => fallScene(k, p, g);
 
@@ -300,7 +306,7 @@ ARCH.waterfall = (k, p, g) => fallScene(k, p, g);
 const BOATC = ['#2f6f8c', '#c7452f', '#e0b030', '#3f8c58', '#f1ead8', '#274a66'];
 function beachScene(k, p, g, o = {}) {
   const st = g.style, set = g.set, U = tools(k, g), { B, W, Rk, Gd, Tw } = U, sd = g.chance(.5) ? 1 : -1, Q = Array.from({ length: 6 }, () => g.r() * TAU);
-  const sea = !!set.coast, big = g.size > .6, R = Math.round(84 + g.size * 14), wz = -22, sand = set.shore, wl = -1.6;
+  const sea = !!set.coast, real = realLand(p), big = g.size > .6, R = Math.round(84 + g.size * 14), wz = -22, sand = set.shore, wl = -1.6;
   const kutch = set.dry || (p.lat > 21.9 && p.lon < 71.2), isle = p.lon > 91.5 || (p.lon < 74.2 && p.lat < 13), east = sea && !isle && !kutch && p.lon > 77.6 && (set.seaDir == null || (set.seaDir > 15 && set.seaDir < 205));
   const mang = sea && !kutch && (g.has('mangrove', 'mangroves', 'sundarbans', 'sundarban') || (p.lon > 88 && p.lat < 22.4 && p.lat > 21.3));
   const zv = x => (big ? 12 : 14) + 3.5 * Math.sin(x * .045 + Q[0]) + 2 * Math.sin(x * .11 + Q[1]), x0 = -sd * 2, zp = 22.5, z0 = (big ? zp : zv(x0)) + 15, RR = R * 1.035, zm = x => Math.sqrt(Math.max(0, RR * RR - x * x));
@@ -327,22 +333,22 @@ function beachScene(k, p, g, o = {}) {
   // the way in: a track through the trees, or the promenade of a town beach with its lamps, benches and stalls
   if (big) { g.path([[-R * .78, zp], [R * .78, zp]], 4.2, st.pave).path([[x0, z0 + 8], [x0, zp + 2]], 2.8, st.pave); W.box(0, 0, zp - 2.3, R * 1.56, .34, .34, st.stone); for (const x of [-48, -24, 24, 48]) g.lampPost(x, zp + 2.6); for (const x of [-36, -12, 12, 36]) g.bench(x, zp + 2.3, PI); for (let i = 0; i < 3; i++) U.stall(-sd * (15 + i * 7), 0, zp + 4.6, PI, g.pick(['#d8442f', '#2f6f8c', '#e0b030'])); }
   else g.path([[x0, z0 + 8], [x0, zv(x0) - 1]], 2.4, mix(sand, '#8a7a5c', .4));
-  g.board(x0 - sd * 2.6, z0 - 4, sd * PI / 2); if (!big) g.bench(x0 + sd * 3, zv(x0 + sd * 3) + 2.5, PI);
+  g.board(x0 - sd * 2.6, big ? zp + 3.5 : zv(x0) + 1.6, sd * .35); if (!big) g.bench(x0 + sd * 3, zv(x0 + sd * 3) + 2.5, PI);
   // a rocky headland at one end where the land is steep; a chain of shoals for the one sight that is nothing else
   if (sea && (set.relief > 40 || set.slope > .02)) for (let i = 0; i < 18; i++) { const a = g.r() * TAU, d = Math.sqrt(g.r()) * 19, x = sd * R * .8 + Math.cos(a) * d * 1.15, z = wz + 3 + Math.sin(a) * d * .9, s = 5.4 - d * .2 + g.r() * 1.2; Rk.rock(x, z < wz ? -1.2 + s * .3 : s * .32, z, s * 1.25, s * .85, s * 1.1, mix(set.rock, dk(set.rock, .3), g.r()), g.r() * 90); if (Math.hypot(x, z) < R) k.block(x, z, s * 1.9, s * 1.7, -3, s); U.keep(x, z, s * 1.4); }
-  if (o.shoals) for (let i = 0; i < 9; i++) { const cx = sd * (4 + 9 * Math.sin(i * .7 + Q[5])), cz = wz - 16 - i * 17, a = 9 + g.r() * 7, b = 4 + g.r() * 3, ry = g.r() * 3; Gd.sheet(14, 3, (u, v) => { const t = u / 14 * TAU, r = 1 - v / 3, c = Math.cos(t) * a * r, s = Math.sin(t) * b * r; return [cx + c * Math.cos(ry) + s * Math.sin(ry), wl - .5 + (1 - r * r) * 1.05, cz - c * Math.sin(ry) + s * Math.cos(ry), v ? sand : dk(sand, .15)]; }, true); }
+  if (o.shoals) for (let i = 0; i < 9; i++) { const cx = sd * (4 + 9 * Math.sin(i * .7 + Q[5])), cz = wz - 16 - i * 17, a = 9 + g.r() * 7, b = 4 + g.r() * 3, ry = g.r() * 3; Gd.sheet(14, 3, (u, v) => { const t = u / 14 * TAU, r = 1 - v / 3, c = Math.cos(t) * a * r, s = Math.sin(t) * b * r; return [cx + c * Math.cos(ry) + s * Math.sin(ry), wl - .4 + (1 - r * r) * 1.35, cz - c * Math.sin(ry) + s * Math.cos(ry), v ? sand : dk(sand, .15)]; }, true); }
   // trees and scrub behind the sand
   const ok = (x, z) => z > zv(x) + 1.5 && (!big || Math.abs(z - zp) > 3.4), n = Math.round(R * .62);
   if (!sea) g.trees(n, 0, R + 24, { ok }); else if (kutch) g.trees(14, 0, R + 24, { kinds: ['dry'], ok }).scatter('bush', 34, 0, R + 10, { ok }); else if (mang) g.trees(n, 0, R + 24, { kinds: ['mangrove', 'mangrove', 'pine'], ok }); else if (east) g.trees(n, 0, R + 24, { kinds: ['pine'], s: .72, ok }).trees(9, 0, R, { kinds: ['palm'], ok }); else g.trees(n + 8, 0, R + 24, { kinds: ['palm', 'palm', 'palm', 'palm', 'tree'], ok });
   g.scatter(kutch ? ['grass'] : ['grass', 'bush'], 46, 0, R, { ok: (x, z) => z > zv(x) - 1.2 && z < zv(x) + 6 && (!big || Math.abs(z - zp) > 3.2) });
   if (mang) U.sow(16, ['mangrove'], () => { const s = g.r() < .5 ? -1 : 1; return [s * (R * .5 + g.r() * R * .55), wz + 1 + g.r() * 9]; }, () => -.25, (x, z) => Math.abs(x - sd * R * .8) > 26 || !(set.relief > 40 || set.slope > .02));
   g.birds(sea ? 9 : 5, { z: wz - 14, y: 9 }); U.flush();
-  const zb = zv(-sd * 12), stops = [g.at(x0 + sd * .6, (big ? zp - 3.2 : zv(x0) + .5), sd * 10, wz - 40, 1.1), g.at(sd * 1.5, wz + 1.3, -sd * 52, wz - 5, .6), g.at(sd * 8, wz + 13.5, sd * 26, wz - 2, .9), g.at(-sd * 13, zb - 7.5, sd * 64, wz + 1, 1.4)];
-  const line = !sea ? 'Along a river the trees and fields of the bank usually begin where the yearly flood stops.' : kutch ? 'On the dry coasts of Kutch and the desert there is usually little behind the sand but thorn scrub and tufts of grass.' : mang ? 'In the deltas mangroves typically edge the shore, standing on arched roots in the mud between the tides.' : east ? 'On the east coast belts of casuarina are often planted behind the beach to hold the sand and to break the wind of cyclones; they are drawn here with the conifer model of this map.' : 'Coconut palms usually line the sandy shores of the west coast, the far south and the islands.';
-  return { R, ground: set.ground, noTrees: kutch ? 1 : undefined, label: o.label || (sea ? undefined : 'river beach'), ...g.stops(stops, g.at(x0, z0, x0 + sd * 6, wz - 30, 1.2)), see: g.tell(['The way down to the sand',
-    [sea ? 'The edge of the sea' : 'The edge of the river', sea ? 'The surf on the open coasts of India is usually heaviest during the monsoon, when currents are strong and bathing is often unsafe. On a popular beach a lifeguard\'s chair like this one typically marks the stretch that is watched.' : 'A river beach is usually a bank of sand that the falling river leaves bare after the rains: it is typically widest in the dry months and often goes under the flood during the monsoon.'],
-    o.shoals ? ['The shoals', 'Chains of shoals and sandbanks like the one drawn out to sea here typically form where currents drop sand over a shallow ridge of rock or reef. They are usually awash at high tide and shift from year to year.'] : ['The fishing boats', sea ? 'Fishing boats are typically launched through the surf before dawn and hauled up above the high-water mark when they return, as here. Open wooden boats with pointed ends are usual, and nets are often spread on the sand or on racks to dry.' : 'Country boats like these typically ferry people across the river and are drawn up on the sand when they are not in use.'],
-    ['The line of trees', `${line} Thatched shacks of palm leaf and bamboo are typically put up afresh each season. The ${sea ? 'sea lies on the side where the land data puts it' : 'land data shows no sea within three kilometres, so a river is drawn'}; the shape of the beach itself is typical, not surveyed.`]]) };
+  const zb = zv(-sd * 12), stops = [g.at(x0 + sd * .6, (big ? zp - 3.2 : zv(x0) + .5), sd * 10, wz - 40, 1.1), g.at(sd * 1.5, wz + 1.3, -sd * 52, wz - 5, .6), o.shoals ? g.at(-sd * 11, wz + 1.5, sd * 6, wz - 75, -1.2) : g.at(sd * 8, wz + 13.5, sd * 26, wz - 2, .9), g.at(-sd * 13, zb - 7.5, sd * 64, wz + 1, 1.4)];
+  const line = !real ? 'The trees behind a beach usually begin where the highest water stops.' : !sea ? 'Along a river the trees and fields of the bank usually begin where the yearly flood stops.' : kutch ? 'On the dry coasts of Kutch and the desert there is usually little behind the sand but thorn scrub and tufts of grass.' : mang ? 'In the deltas mangroves typically edge the shore, standing on arched roots in the mud between the tides.' : east ? 'On the east coast belts of casuarina are often planted behind the beach to hold the sand and to break the wind of cyclones; they are drawn here with the conifer model of this map.' : 'Coconut palms usually line the sandy shores of the west coast, the far south and the islands.';
+  return { R, ground: set.ground, noTrees: kutch ? 1 : undefined, label: o.label || (sea || !real ? undefined : 'river beach'), ...g.stops(stops, g.at(x0, z0, x0 + sd * 6, wz - 30, 1.2)), see: g.tell(['The way down to the sand',
+    [sea ? 'The edge of the sea' : real ? 'The edge of the river' : 'The edge of the water', !real ? 'Sand at the edge of the water is usually laid down and reshaped by the water itself: by the surf on a sea coast, and by the falling flood along a river.' : sea ? 'The surf on the open coasts of India is usually heaviest during the monsoon, when currents are strong and bathing is often unsafe. On a popular beach a lifeguard\'s chair like this one typically marks the stretch that is watched.' : 'A river beach is usually a bank of sand that the falling river leaves bare after the rains: it is typically widest in the dry months and often goes under the flood during the monsoon.'],
+    o.shoals ? ['The shoals', 'Chains of shoals and sandbanks like the one drawn out in the water here typically form where currents drop sand over a shallow ridge of rock or reef. They are usually awash at high tide and shift from year to year.'] : ['The fishing boats', sea ? 'Fishing boats are typically launched through the surf before dawn and hauled up above the high-water mark when they return, as here. Open wooden boats with pointed ends are usual, and nets are often spread on the sand or on racks to dry.' : real ? 'Country boats like these typically ferry people across the river and are drawn up on the sand when they are not in use.' : 'Open wooden boats like these are typically drawn up on the sand when they are not in use.'],
+    ['The line of trees', `${line} Thatched shacks of palm leaf and bamboo are typically put up afresh each season. ${!real ? 'The model does not know where the water lies at this spot and draws a strip of it in front' : sea ? 'The sea lies on the side where the land data puts it' : 'The land data shows no sea within three kilometres, so a river is drawn'}; the shape of the beach itself is typical, not surveyed.`]]) };
 }
 ARCH.beach = (k, p, g) => beachScene(k, p, g);
 
@@ -374,10 +380,10 @@ ARCH.lighthouse = (k, p, g) => {
   for (let i = 0; i < 18; i++) { const x = (g.r() - .5) * 150, s = 1 + g.r() * 1.7, z = (sea ? wz + 1.5 : -30) + g.r() * 6; if (Math.abs(x - sd * 30) < 4 && z > -30) continue; Rk.rock(x, s * .28, z, s * 1.3, s * .8, s * 1.05, mix(set.rock, dk(set.rock, .3), g.r()), g.r() * 90); if (Math.hypot(x, z) < R) k.block(x, z, s * 1.8, s * 1.5, 0, s); U.keep(x, z, s * 1.3); }
   g.trees(20, 26, R + 22, { ok: (x, z) => z > -18 || Math.abs(x) > 34 }).scatter(set.trees.length ? ['bush', 'grass'] : ['grass'], 30, 6, R, { ok: (x, z) => Math.abs(x) > X1 + 1.5 || z < Z0 - 1.5 || z > Z1 + 1.5 || (Math.abs(x) > 15 && z < -12) });
   g.birds(sea ? 8 : 4, { z: -30, y: 16 }); U.flush();
-  return { R, ground: set.ground, note: sea ? undefined : 'The land data of this map shows no sea within three kilometres of this spot, so none is drawn.', ...g.stops([g.at(sd * 1.2, 24, 0, tz, Ht * .5), g.at(sd * 2.4, tz + r0 + 3 + ph * 1.55 + 3, 0, tz, Ht * .78), g.at(sd * 31, -27, 0, tz, Ht * .5), g.at(-sd * 6, 11.5, sd * 3, tz - 30, Ht * .45)], g.at(sd * 2, 44, 0, tz, Ht * .45)), see: g.tell(['The gate of the light station',
+  return { R, ground: set.ground, note: sea ? undefined : realLand(p) ? 'The land data of this map shows no sea within three kilometres of this spot, so none is drawn.' : 'The model does not know where the sea lies at this spot and draws none.', ...g.stops([g.at(sd * 1.2, 24, 0, tz, Ht * .5), g.at(sd * 2.4, tz + r0 + 3 + ph * 1.55 + 3, 0, tz, Ht * .78), g.at(sd * 31, -27, 0, tz, Ht * .5), g.at(-sd * 6, 11.5, sd * 3, tz - 30, Ht * .45)], g.at(sd * 2, 44, 0, tz, Ht * .45)), see: g.tell(['The gate of the light station',
     ['The tower', 'A lighthouse tower is usually tall, round and tapering, so that the wind has little to hold. Bands or other bold paint typically make it a daymark: the lights along a coast are often painted differently so that sailors can tell by day which one they see.'],
     ['The seaward side', 'The lamp stands in a glazed lantern at the top, with a gallery round it for cleaning the glass. At night each lighthouse typically shows its own rhythm of flashes, by which sailors know it.'],
-    ['The keeper\'s house', `A light station usually has a house for the keepers, a store and a walled yard beside the tower. Many lights now work automatically, and the old quarters are often offices or small museums. The model shows a typical station of this kind, not this one. ${VIEW}`]]) };
+    ['The keeper\'s house', `A light station usually has a house for the keepers, a store and a walled yard beside the tower. Many lights now work automatically, and the old quarters are often offices or small museums. The model shows a typical station of this kind, not this one. ${landLine(p)}`]]) };
 };
 
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -434,7 +440,7 @@ function ghatScene(k, p, g) {
   return { R, ground: set.ground, ...g.stops(stops, g.at(sd * (XW - 5), zf - 3.3, -sd * 9, zf + 3.4, T * .55)), see: g.tell(['The water\'s edge',
     ['The head of the steps', 'A ghat is a flight of steps down to a river. The steps usually run the whole length of the bank, so that the water can be reached at any level: in the monsoon the river often rises over the lower flights, and in the dry months it may lie well below them.'],
     ['The lane behind', 'Behind a ghat there is usually a lane with stalls for flowers, sweets and tea, and the old houses of the town. Small shrines and pavilions often stand along the head of the steps; in this model their niches are left empty.'],
-    ['The bastion', `Stone platforms and bastions often jut into the stream at the ends of a ghat, and boats usually tie up along the steps between them. The model shows a typical ghat of this region, not this one. ${VIEW}`]]) };
+    ['The bastion', `Stone platforms and bastions often jut into the stream at the ends of a ghat, and boats usually tie up along the steps between them. The model shows a typical ghat of this region, not this one. ${landLine(p)}`]]) };
 }
 
 // A river named without a ghat: a natural bank with a footpath, a timber landing and country boats. A canal has lined edges, a
@@ -479,10 +485,10 @@ function bankScene(k, p, g) {
   return { R, ground: set.ground, label: canal ? 'canal bank' : undefined, ...g.stops(stops, canal ? g.at(sd * 4.4, 24, xj, wz - ww / 2, .8) : g.at(sd * 3.7, 20, xj, wz - 6, .2)), see: g.tell(canal ? ['The towpath',
     ['The footbridge', 'Small bridges typically cross a canal every few kilometres, where a village road meets it. The water is let in at the headworks, so its level usually follows the irrigation season rather than the rain.'],
     ['The far bank', 'An irrigation or navigation canal usually runs straight between raised banks, with a service path along one side and often a line of trees planted for shade.'],
-    ['The regulator', `Gates and regulators along a canal share the water out to smaller channels and to the fields. The model shows a typical stretch of canal in this region, not this one. ${VIEW}`]] : ['The landing stage',
+    ['The regulator', `Gates and regulators along a canal share the water out to smaller channels and to the fields. The model shows a typical stretch of canal in this region, not this one. ${landLine(p)}`]] : ['The landing stage',
     ['The bank', 'A river in the plains usually runs between low natural banks of sand and silt, which the monsoon flood often reshapes from year to year. Villages typically stand a little above the flood line and come down to the water by footpaths.'],
     ['Along the water', 'Where there is no bridge, a small landing with country boats is often the way across, and the same boats are used for fishing. In the dry season the stream may shrink to a few channels between sandbanks.'],
-    ['The reach downstream', `The model shows a typical stretch of river bank in this region, not this one. ${VIEW}`]]) };
+    ['The reach downstream', `The model shows a typical stretch of river bank in this region, not this one. ${landLine(p)}`]]) };
 }
 
 // A "ghat" that is a pass: in the west and south the word also means the road up the escarpment. A road cut into the slope, a
@@ -518,7 +524,7 @@ function roadScene(k, p, g, o = {}) {
   return { R, ground: set.ground, label: o.label || 'ghat road', ...g.stops(stops, g.at(at(-1.2, 42), 42, at(-3, 0), -4, 1.2)), see: g.tell(['The lay-by',
     ['The tea stall', 'In the west and south of India the word ghat often means a pass through the hills, and the road that climbs it, as well as steps down to a river. Stalls and shelters usually stand where such a road has room to stop.'],
     ['The bend', 'A ghat road typically winds up the slope in loops and hairpin bends. It is usually cut into the hillside, with a bank or a retaining wall on the uphill side and whitewashed stones or a parapet on the outer edge.'],
-    ['The slope above', `In the monsoon these slopes usually turn green, mist often lies on the road and small falls may run beside it. The model shows a typical hill road of this region, not this one. ${VIEW}`]]) };
+    ['The slope above', `In the monsoon these slopes usually turn green, mist often lies on the road and small falls may run beside it. The model shows a typical hill road of this region, not this one. ${landLine(p)}`]]) };
 }
 ARCH.ghat = (k, p, g) => g.opens('waterfall', 'waterfalls') ? fallScene(k, p, g, { label: 'waterfall' })
   : g.opens('mountain pass', 'mountain passes', 'mountain road', 'ghat road', 'hill road', 'mountain range', 'hill station') && !g.named('river', 'nadi') ? roadScene(k, p, g, { label: g.opens('mountain range', 'hill station') ? 'hill road' : 'ghat road' }) : ghatScene(k, p, g);
@@ -530,9 +536,9 @@ ARCH['ghat:bank'] = (k, p, g) => bankScene(k, p, g);
 // them, the spillway chute and the nearly dry channel. Flat country, or a name that says so, gives a barrage: low, gates all the way.
 ARCH.dam = (k, p, g) => {
   const st = g.style, set = g.set, U = tools(k, g), { B, W, Rk, Gd, Pv, Tw } = U, sd = g.chance(.5) ? 1 : -1, gx = X => sd * X;
-  const barrage = set.relief < 30 || g.named('barrage', 'weir', 'anicut', 'anicuts', 'regulator');
+  const real = realLand(p), barrage = g.named('barrage', 'weir', 'anicut', 'anicuts', 'regulator') || (real && set.relief < 30);
   const R = 104, wz = -6, zu = wz - 5.5, zdn = wz + 2.5, zc = wz - 1.5, Yc = .3, Ys = -3.4, Yg = -.35, fs = .72;
-  const Hd = barrage ? 6.5 : clamp(Math.round(9 + set.relief * .05 + g.size * 9), 10, 30), ng = barrage ? 9 + Math.round(g.size * 3) : 4 + Math.round(g.size * 4), bay = 6, pier = 1.7;
+  const Hd = barrage ? 6.5 : clamp(Math.round(9 + (real ? set.relief * .05 : 4) + g.size * 9), 10, 30), ng = barrage ? 9 + Math.round(g.size * 3) : 4 + Math.round(g.size * 4), bay = 6, pier = 1.7;
   const Ws = ng * (bay + pier) + pier, Xs = Ws / 2, Xv = Xs + 5, Xa = Xv + (barrage ? 12 : 26), XL = Xa + 8, zB = zdn + fs * (Hd + Yc), zE = zB + 12;
   const CONC = mix(st.stone, '#b9b6ac', barrage ? .75 : .55), DARK = dk(CONC, .16), STEEL = '#48667a', grass = g.white(set.grass || '#6f9a4f', .8);
   const zg = zdn + 6, GX0 = Xa + 1, GX1 = Xa + 31, ZT = [zdn, zg + 10, zg + 16, zg + 22, zg + 28, zg + 34, zg + 46], inG = (X, z) => X >= GX0 && X <= GX1 && z >= zg && z <= zg + 46, ter = z => .5 * clamp(Math.floor((z - zg - 10) / 6) + 1, 0, 5);
@@ -583,7 +589,7 @@ ARCH.dam = (k, p, g) => {
     barrage ? ['The viewing platform', 'A barrage is a low dam of many gates across a river in the plains. It typically stores little water: it raises the level just enough to turn part of the flow into canals, and in flood the gates are usually all opened.']
       : ['The viewing platform', 'A dam of this kind usually closes a river valley with a wall of concrete or masonry that is thickest at the base, where the water presses hardest. The spillway gates are opened to let floods pass; for much of the year the channel below is often almost dry.'],
     ['The crest road', 'The water behind a dam typically rises during the monsoon and is drawn down through the dry months for irrigation, drinking water and often for power, so its level usually changes a good deal in the course of a year.'],
-    ['Above the spillway', `Gates are usually raised and lowered by hoists on the piers or by a gantry crane that runs along the top. The model shows a typical ${barrage ? 'barrage' : 'dam'} of this region, not this one. ${VIEW}`]]) };
+    ['Above the spillway', `Gates are usually raised and lowered by hoists on the piers or by a gantry crane that runs along the top. The model shows a typical ${barrage ? 'barrage' : 'dam'} of this region, not this one. ${landLine(p)}`]]) };
 };
 
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -594,7 +600,7 @@ ARCH.dam = (k, p, g) => {
 ARCH.island = (k, p, g) => {
   const st = g.style, set = g.set, U = tools(k, g), { B, W, Rk, Gl, Gd, Pv, Tw } = U, sd = g.chance(.5) ? 1 : -1, Q = Array.from({ length: 4 }, () => g.r() * TAU);
   const lakey = !set.coast && (g.named('lake', 'lagoon', 'backwater', 'backwaters', 'tal', 'sagar', 'jheel', 'beel', 'tso', 'dal', 'kayal', 'reservoir') || g.opens('lake', 'lagoon', 'backwater', 'backwaters', 'reservoir'));
-  const mode = set.coast ? 'sea' : lakey ? 'lake' : 'river', R = 88, Yw = mode === 'lake' ? Y.water : -1.6, y0 = mode === 'lake' ? 1.57 : 0, A = 25 + Math.round(g.size * 13), Bz = 19 + Math.round(g.size * 8), zc = -8, n = 2.6, wz = R - 14, ww = 150, bed = Yw - 3;
+  const real = realLand(p), mode = set.coast ? 'sea' : lakey ? 'lake' : 'river', R = 88, Yw = mode === 'lake' ? Y.water : -1.6, y0 = mode === 'lake' ? 1.57 : 0, A = 25 + Math.round(g.size * 13), Bz = 19 + Math.round(g.size * 8), zc = -8, n = 2.6, wz = R - 14, ww = 150, bed = Yw - 3;
   const kind = g.named('volcano', 'volcanic', 'barren', 'rock', 'rocks', 'rocky') || g.opens('volcano', 'volcanic') ? 'rock' : g.named('fort', 'durg', 'durga', 'kot', 'qila', 'killa', 'kila') ? 'fort' : g.named('bird', 'birds', 'pakshi') ? 'tower' : mode === 'sea' && g.chance(.4) ? 'light' : 'ruin';
   const wob = a => 1 + .07 * Math.sin(3 * a + Q[0]) + .04 * Math.sin(5 * a + Q[1]), rad = (a, s) => s * wob(a) / Math.pow(Math.pow(Math.abs(Math.cos(a)) / A, n) + Math.pow(Math.abs(Math.sin(a)) / Bz, n), 1 / n), pt = (a, s) => [Math.cos(a) * rad(a, s), zc + Math.sin(a) * rad(a, s)];
   const sOf = (x, z) => Math.pow(Math.pow(Math.abs(x) / A, n) + Math.pow(Math.abs(z - zc) / Bz, n), 1 / n) / wob(Math.atan2(z - zc, x)), isl = (x, z) => { const s = sOf(x, z); return s <= 1 ? y0 : Math.max(bed, y0 - (s - 1) * Bz * .62); };
@@ -602,13 +608,16 @@ ARCH.island = (k, p, g) => {
   mode === 'sea' ? g.sea(wz) : mode === 'river' ? g.river(wz, ww) : g.lake(0, 0, R - 1, { shore: 0 });
   // the level top is floored in strips, the rim is sand or rock
   for (let zi = zc - Bz; zi < zc + Bz; zi += 2) { const inx = x => [zi, zi + 1, zi + 2].every(z => sOf(x, z) <= .93); if (!inx(0)) continue; let xl = 0, xr = 0; while (inx(xl - .25)) xl -= .25; while (inx(xr + .25)) xr += .25; if (xr - xl > 1) k.floor((xl + xr) / 2, zi + 1, xr - xl, 2, y0); }
-  const rimc = kind === 'rock' ? mix(set.rock, '#3d3935', .5) : set.shore;
-  Gd.sheet(48, 3, (i, j) => { const a = i / 48 * TAU, [x, z] = pt(a, [.9, 1, 1.16, 1.5][j]); return [x, isl(x, z) + .04, z, j === 0 ? mix(rimc, set.ground, .7) : j === 3 ? dk(rimc, .2) : rimc]; });
+  const gnd = kind === 'rock' ? '#5d574f' : set.ground, rimc = kind === 'rock' ? mix(set.rock, '#3d3935', .5) : set.shore;
+  Gd.sheet(48, 3, (i, j) => { const a = i / 48 * TAU, [x, z] = pt(a, [.9, 1, 1.16, 1.5][j]); return [x, isl(x, z) + .04, z, j === 0 ? mix(rimc, gnd, .7) : j === 3 ? dk(rimc, .2) : rimc]; });
+  // round a sea island the bed is drawn dark, like the engine's own sea bed: without it the square of fine ground shows through the water from above
+  // (that ground rises by three tenths towards its edge, and the sheet rises with it)
+  if (mode === 'sea') Gd.sheet(48, 48, (i, j) => { const x = -96 + i * 4, z = -96 + j * 4; return [x, k.height(x, z) <= bed + .25 ? bed * (1 - .3 * sst(88, 97, Math.hypot(x, z))) + .4 : bed - 3, z, '#5a6a5c']; }, true);
   // the jetty, where the visitor has just landed
   const xj = sd * 3, ze = zc + rad(PI / 2, .88), zh = ze + 15, zm = (ze - 1 + zh) / 2, deck = g.size > .55 ? '#b9b4a8' : WOOD;
   B.box(xj, y0 - .2, zm, 2.8, .22, zh - ze + 1, deck); for (let z = ze + 1.5; z <= zh; z += 3.4) for (const s of [-1, 1]) B.post(xj + s * 1.25, bed, z, .11, y0 - bed, dk(WOOD, .3), .1, 6);
   k.floor(xj, zm - 1, 2.8, zh - ze + 3, y0 + .02); U.rail([[xj - 1.3, ze + .6], [xj - 1.3, zh], [xj + 1.3, zh], [xj + 1.3, ze + .6]], y0, 1, deck === WOOD ? WOOD : IRON);
-  const fb = mode === 'lake' ? .12 : .2; for (let i = 0; i < 3 + Math.round(g.size * 2); i++) { const s = 1 + g.r() * .25; U.inst('boat', xj + (i % 2 ? 3.2 : -3.2) + (g.r() - .5), Yw + fb * s, zh - 2.5 - Math.floor(i / 2) * 4.2, s, (g.r() - .5) * .4); }
+  const fb = mode === 'lake' ? .12 : .2; for (const [bx, bz, ba] of [[xj - 3.2, zh - 3.6, .1], [xj + 3.2, zh - 3.1, -.12], [xj + sd * .4, zh + 2.3, PI / 2], [xj - sd * 9.5, zh - .5, .6]].slice(0, Math.min(4, 2 + Math.round(g.size * 2.4)))) { const s = 1 + g.r() * .2; U.inst('boat', bx, Yw + fb * s, bz, s, ba + (g.r() - .5) * .2); }
   if (mode !== 'lake') for (let i = 0; i < 3; i++) { const a = g.r() * TAU, d = 52 + g.r() * 26; if (Math.sin(a) * d + zc < wz - 8 && (mode === 'sea' || Math.sin(a) * d + zc > wz - ww + 8)) U.inst('boat', Math.cos(a) * d, -1.4, zc + Math.sin(a) * d, 1.1, g.r() * 6); }
   const earth = mix(set.ground, '#b59a72', .55), way = [[xj, ze - .4], [xj * .6, zc + 9], [0, zc + 3.6]]; drape(Pv, way, 2.1, () => y0, kind === 'rock' ? mix(earth, '#55504a', .5) : earth, .05); U.way(way, 4).keep(xj, ze, 3);
   // what stands on the island
@@ -628,13 +637,16 @@ ARCH.island = (k, p, g) => {
     for (const a of [-1.55, 1.55]) B.box(x + a, yb + 4.16, fz, .08, .9, 3.3, WOOD).box(x, yb + 4.16, fz + a, 3.3, .9, .08, WOOD); for (let i = 0; i < 9; i++) B.box(x + 1.75, yb + .4 + i * .42, fz, .06, .06, .7, c);
     Tw.tri([x - 2.2, yb + 6.2, fz + 2.2], [x + 2.2, yb + 6.2, fz + 2.2], [x, yb + 7.4, fz], '#a8894f').tri([x + 2.2, yb + 6.2, fz + 2.2], [x + 2.2, yb + 6.2, fz - 2.2], [x, yb + 7.4, fz], '#98793f').tri([x + 2.2, yb + 6.2, fz - 2.2], [x - 2.2, yb + 6.2, fz - 2.2], [x, yb + 7.4, fz], '#a8894f').tri([x - 2.2, yb + 6.2, fz - 2.2], [x - 2.2, yb + 6.2, fz + 2.2], [x, yb + 7.4, fz], '#98793f');
     k.block(x, fz, 3.4, 3.4, yb - .3, yb + 5); U.keep(x, fz, 3.4); }
-  else { for (let i = 0; i < 7; i++) { const a = g.r() * TAU, d = g.r() * 5, s = 1.6 + g.r() * 1.8, x = Math.cos(a) * d, z = fz + Math.sin(a) * d * .7; Rk.rock(x, y0 + s * .3, z, s * 1.3, s * .9, s, mix(set.rock, '#35312e', .55 + g.r() * .2), g.r() * 90); k.block(x, z, s * 1.6, s * 1.4, y0 - .3, y0 + s); } U.keep(0, fz, 8); }
+  else { for (let i = 0; i < 10; i++) { const a = g.r() * TAU, d = i ? 2 + g.r() * 5.5 : 0, h = i ? 2.2 + g.r() * 3.4 * (1 - d / 9) : 6.8, x = Math.cos(a) * d, z = fz - 1.5 + Math.sin(a) * d * .7; Rk.rock(x, y0 + h * .3, z, h * (.5 + g.r() * .25), h * .6, h * .5, mix(set.rock, '#35312e', .55 + g.r() * .2), g.r() * 90); } k.block(0, fz - 1.5, 13, 9, y0 - .3, y0 + 9); U.keep(0, fz - 1.5, 9); }
   if (kind !== 'ruin' && kind !== 'light') U.keep(0, fz, 7);
-  U.bench(sd * 6.5, y0, zc + 6.5, PI - sd * .5).bench(-sd * 3.2, y0, zc - Bz * .62, PI).board(xj + sd * 2.8, y0, ze - 3.2, PI - sd * .6); if (g.size > .35) U.lamp(xj - sd * 2.2, y0, ze - 1.6, 4, 1);
+  U.bench(sd * 6.5, y0, zc + 6.5, PI - sd * .5).bench(-sd * 3.2, y0, zc - Bz * .62, PI).board(xj + sd * 2.8, y0, ze - 3.2, PI - sd * .6); if (g.size > .35 && kind !== 'rock') U.lamp(xj - sd * 2.2, y0, ze - 1.6, 4, 1);
   for (let i = 0; i < 9; i++) { const a = g.r() * TAU, [x, z] = pt(a, 1.02 + g.r() * .12), s = .5 + g.r() * (kind === 'rock' ? 1.4 : .8); if (Math.abs(x - xj) < 4 && z > zc) continue; Rk.rock(x, isl(x, z) + s * .15, z, s * 1.3, s * .7, s, mix(set.rock, '#6f6a60', .4), g.r() * 90); }
   // plants are set out by hand: the shared planter keeps off everything that lies in the engine's water
-  const start = g.at(xj, zh - 2.6, 0, fz, y0 + 3), af = -PI / 2 + sd * .25, as = sd > 0 ? PI * .96 : .04 * PI, [fx, fzz] = pt(af, .68), [gx2, gz2] = pt(as, .7);
-  const stops = [g.at(xj + sd * .2, ze - 2.4, xj - sd * 6, zh + 40, Yw), g.at(sd * 2.6, zc + 5, 0, fz - 1, y0 + (kind === 'light' ? 4.5 : 2.4)), g.at(fx, fzz, fx * 2.2, zc - 90, Yw), g.at(gx2, gz2, xj, ze + 9, y0 + .6)], poses = [start, ...stops];
+  // at the far point a boat lies drawn up on the sand among a few boulders
+  const af = -PI / 2 + sd * .25, [hx0, hz0] = pt(af - sd * .22, .93), [lx, lz] = pt(af - sd * .75, 1.12); U.hull(hx0, y0 + .05, hz0, 6.2, 1.6, PI / 2 - (af - sd * .22), '#7b4a2b', g.pick(BOATC), { roll: sd * .16 });
+  for (const [da, ds] of [[.2, 1.03], [.34, 1.08], [-.5, 1.05]]) { const [x, z] = pt(af + sd * da, ds), q = .6 + g.r() * .7; Rk.rock(x, isl(x, z) + q * .2, z, q * 1.3, q * .7, q, mix(set.rock, '#6f6a60', .4), g.r() * 90); }
+  const start = g.at(xj, zh - 2.6, 0, fz, y0 + 3), as = sd > 0 ? PI * .96 : .04 * PI, [fx, fzz] = pt(af, .68), [gx2, gz2] = pt(as, .7);
+  const stops = [g.at(xj + sd * .2, ze - 2.4, xj - sd * 6, zh + 40, Yw), g.at(sd * 2.6, zc + 5, 0, fz - 1, y0 + (kind === 'light' ? 4.5 : 2.4)), g.at(fx, fzz, lx, lz, Yw + .8), g.at(gx2, gz2, xj, ze + 9, y0 + .6)], poses = [start, ...stops];
   const mang = g.has('mangrove', 'mangroves', 'sundarbans', 'sundarban') || (p.lon > 88 && p.lat < 22.4 && p.lat > 21.3), top = () => { const a = g.r() * TAU, s = Math.sqrt(g.r()) * .86; return pt(a, s); };
   if (kind !== 'rock') { U.sow(kind === 'fort' ? 12 : 16 + Math.round(g.size * 10), set.trees, top, () => y0, (x, z, kd, pad) => !inView(poses, x, z, TALLK[kd], pad) && !(Math.abs(x) < 6.5 && Math.abs(z - fz) < 6));
     if (mang) U.sow(26, ['mangrove'], () => pt(g.r() * TAU, .92 + g.r() * .16), (x, z) => isl(x, z) - .1, (x, z, kd, pad) => !inView(poses, x, z, 1, pad) && !(Math.abs(x - xj) < 5 && z > zc)); }
@@ -646,8 +658,8 @@ ARCH.island = (k, p, g) => {
     fort: ['The fort wall', 'Island forts were typically built to command a harbour or a sea lane. Their walls usually stand right at the water\'s edge, so that no boat could land unseen.'],
     tower: ['The watch tower', 'Islands with few people are often roosting and nesting places for water birds, which are safer there from animals that hunt on land. Watch towers usually stand back from the trees the birds use.'],
     rock: ['The rocks', 'Some islands are bare rock with almost no soil: lava, or stone swept clean by wind and salt. Plants typically take hold only in cracks and hollows where a little water stays.'] }[kind];
-  const far = mode === 'sea' ? 'Round a sea island one shore is often sheltered by a reef or a sandbank, and that is usually where the boats land; the open side takes the swell.' : mode === 'river' ? 'A river island is typically built of the sand and silt that floods leave behind. Its shape often changes from one monsoon to the next, and the upstream end is usually the first to wear away.' : 'An island in a lake often keeps trees and birds that the busier shore has lost, and a boat is typically the only way across.';
-  return { R, ground: kind === 'rock' ? mix(set.ground, '#4a4540', .6) : set.ground, people: Math.round(3 + 10 * g.size), label: mode === 'lake' ? 'lake island' : mode === 'river' ? 'river island' : undefined, ...g.stops(stops, start), see: g.tell(['The landing', F, ['The far point', far], ['The quiet side', `The model shows a typical small island of this region, not this one. ${VIEW}`]]) };
+  const far = mode === 'river' && !real ? 'The model does not know whether this island lies in the sea, in a lake or in a river, so it is drawn in a broad strip of water. Small islands are often little more than a bank of sand or a knob of rock with a few trees.' : mode === 'sea' ? 'Round a sea island one shore is often sheltered by a reef or a sandbank, and that is usually where the boats land; the open side takes the swell.' : mode === 'river' ? 'A river island is typically built of the sand and silt that floods leave behind. Its shape often changes from one monsoon to the next, and the upstream end is usually the first to wear away.' : 'An island in a lake often keeps trees and birds that the busier shore has lost, and a boat is typically the only way across.';
+  return { R, ground: gnd, heightGround: kind === 'rock' ? gnd : undefined, people: Math.round(3 + 10 * g.size), label: mode === 'lake' ? 'lake island' : mode === 'river' && real ? 'river island' : undefined, ...g.stops(stops, start), see: g.tell(['The landing', F, ['The far point', far], ['The quiet side', `The model shows a typical small island of this region, not this one. ${landLine(p)}`]]) };
 };
 
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -660,16 +672,17 @@ const BRIDGES = [['susp', ['suspension', 'hanging', 'jhula', 'jhoola', 'rope']],
   ['deck', ['new', 'naya', 'modern']], ['low', ['causeway']], ['arch', ['arch', 'arches', 'arched', 'stone', 'masonry', 'shahi', 'pul', 'purana']]];
 ARCH.bridge = (k, p, g) => {
   const st = g.style, set = g.set;
-  if (set.coast && (g.named('shoal', 'shoals') || g.opens('shoal', 'shoals', 'sandbank', 'sandbanks'))) return beachScene(k, p, g, { shoals: 1, label: 'chain of shoals' });
+  if (g.named('shoal', 'shoals') || g.opens('shoal', 'shoals', 'sandbank', 'sandbanks')) return beachScene(k, p, g, { shoals: 1, label: 'chain of shoals' });
   const U = tools(k, g), { B, W, Rk, Pv } = U, sd = g.chance(.5) ? 1 : -1;
-  let type = (BRIDGES.find(q => g.named(...q[1])) || (/pula?$/.test(String(p.n).trim().toLowerCase()) ? ['arch'] : null) || BRIDGES.find(q => g.opens(...q[1])) || ['deck'])[0];
-  const sea = !!set.coast && (g.named('sea', 'sea link', 'harbour', 'harbor') || g.opens('sea bridge', 'sea bridges', 'sea link')); if (sea && type !== 'stay') type = 'deck';
-  const foot = type === 'susp' || (type === 'deck' && !sea && (g.named('footbridge', 'foot', 'pedestrian') || g.opens('footbridge', 'pedestrian'))), railway = type === 'truss' && (g.named('rail', 'railway', 'train') || g.opens('rail', 'railway'));
+  const over = g.named('overbridge', 'flyover', 'flyovers', 'overpass');   // a bridge over a road or a railway: no water is drawn under it
+  let type = over ? (g.opens('cable stayed', 'cable', 'stayed') ? ['stay'] : ['deck'])[0] : (BRIDGES.find(q => g.named(...q[1])) || (/pula?$/.test(String(p.n).trim().toLowerCase()) ? ['arch'] : null) || BRIDGES.find(q => g.opens(...q[1])) || ['deck'])[0];
+  const sea = !over && !!set.coast && (g.named('sea', 'sea link', 'harbour', 'harbor') || g.opens('sea bridge', 'sea bridges', 'sea link')); if (sea && type !== 'stay') type = 'deck';
+  const foot = type === 'susp' || (type === 'deck' && !sea && !over && (g.named('footbridge', 'foot', 'pedestrian') || g.opens('footbridge', 'pedestrian'))), railway = type === 'truss' && (g.named('rail', 'railway', 'train') || g.opens('rail', 'railway'));
   const R = 104, wz = 12, ww = Math.round(58 + g.size * 12), zf = wz - ww, wl = -1.6, CONC = mix(st.stone, '#b9b6ac', .7), DARK = dk(CONC, .14);
   const wd = type === 'susp' ? 2.6 : foot ? 3.4 : type === 'truss' ? 7.4 : type === 'arch' ? 6.2 : type === 'low' ? 6 : 8.4 + Math.round(g.size * 2), H = type === 'low' ? 1.05 : type === 'arch' ? 4.2 : type === 'susp' ? 3.4 : type === 'stay' ? 4.4 : 3.7;
-  const Lr = H * (type === 'low' ? 6 : 7.5), zN = wz + 2, zF = sea ? -(R + 90) : zf - 2, L = zN - zF, zm = (zN + zF) / 2, zE = Math.max(zF, -R - 1), hAt = z => H * clamp(z > zN ? 1 - (z - zN) / Lr : z < zF ? 1 - (zF - z) / Lr : 1, 0, 1);
+  const Lr = H * (type === 'low' ? 6 : 7.5), zN = wz + 2, zF = sea ? -1500 : zf - 2, zRl = Math.max(zF, -R - 30), L = zN - zF, zm = (zN + zF) / 2, zE = Math.max(zF, -R - 1), hAt = z => H * clamp(z > zN ? 1 - (z - zN) / Lr : z < zF ? 1 - (zF - z) / Lr : 1, 0, 1), nsp = Math.max(2, Math.round(L / 17)), zx = type === 'stay' ? zN - L * .72 : zN - (Math.floor(nsp / 2) + .5) * L / nsp;
   const wall = type === 'arch' || type === 'susp' ? st.stone : CONC, road = type === 'arch' ? st.pave : foot ? '#a9a59a' : '#57595c', xr = wd / 2 - (type === 'arch' ? .22 : type === 'truss' ? .67 : .14), xw = xr - .6, slab = type === 'susp' ? .16 : .4;
-  sea ? g.sea(wz) : g.river(wz, ww);
+  if (over) g.path([[-R - 6, zx], [R + 6, zx]], 8, '#57595c'); else sea ? g.sea(wz) : g.river(wz, ww);   // under a flyover a road crosses between two piers
   // the approaches: a ramp between retaining walls on either bank, with a floor to walk up and the parapet or railing of the bridge
   for (const [za, zb] of sea ? [[zN + Lr, zN]] : [[zN + Lr, zN], [zF, zF - Lr]]) { const ya = hAt(za), yb = hAt(zb), n = Math.ceil((za - zb) / 2.2);
     Pv.quad([-wd / 2, ya + .02, za], [wd / 2, ya + .02, za], [wd / 2, yb + .02, zb], [-wd / 2, yb + .02, zb], road);
@@ -685,15 +698,15 @@ ARCH.bridge = (k, p, g) => {
   k.floor(0, (zN + zE) / 2, wd - .5, zN - zE, H + .03);
   if (type === 'deck' || type === 'stay' || type === 'low') { const gd = type === 'low' ? .3 : 1.05, top = H - slab - gd, piers = [];
     if (type === 'stay') { const Hp = 21 + g.size * 9, CAB = '#f4f1e8', ns = 6, xo = wd / 2 + 1, zp = sea ? zN - 51 : zN - L * .42, yb = H - 1, leg = t => lerp(xo - .6, .9, t);
-      for (const s of [-1, 1]) { W.box(s * xo, -6, zp, 1.7, H + 5, 2.8, CONC).bar([s * (xo - .6), yb, zp], [s * .9, H + Hp, zp], 2.2, 1.3, CONC); }
+      for (const s of [-1, 1]) { if (over) k.block(s * xo, zp, 1.7, 2.8, -.3, H); W.box(s * xo, -6, zp, 1.7, H + 5, 2.8, CONC).bar([s * (xo - .6), yb, zp], [s * .9, H + Hp, zp], 2.2, 1.3, CONC); }
       W.box(0, H - 1.6, zp, 2 * xo + 1.7, 1.2, 2.4, CONC).box(0, yb + .7 * (Hp + 1), zp, 2 * leg(.7) + 1.4, 1.1, 1.9, CONC).box(0, H + Hp - 2.4, zp, 4.8, 2.7, 2.4, CONC);
       for (const dir of [1, -1]) { const gz = sea ? 7 : Math.min(7, ((dir > 0 ? .42 : .58) * L - 3) / ns); for (const s of [-1, 1]) for (let j = 1; j <= ns; j++) { const t = .5 + .44 * j / ns; B.rod([s * (leg(t) + .6), yb + t * (Hp + 1), zp], [s * (wd / 2 - .05), H + .15, zp + dir * j * gz], .05, CAB, 5); } }
-      if (sea) for (let z = zp - ns * 7 - 9; z > zF; z -= 17) piers.push(z); }
-    else { const n = Math.max(2, Math.round(L / (type === 'low' ? 6.5 : 17))); for (let i = 1; i < n; i++) piers.push(zN - i * L / n); }
+      if (sea) for (let z = zp - ns * 7 - 9; z > -470; z -= 17) piers.push(z); }
+    else if (sea) for (let z = zN - 17; z > -470; z -= 17) piers.push(z); else { const n = Math.max(2, Math.round(L / (type === 'low' ? 6.5 : 17))); for (let i = 1; i < n; i++) piers.push(zN - i * L / n); }
     for (const x of foot ? [-wd * .3, wd * .3] : [-wd * .34, 0, wd * .34]) B.box(x, top, zm, .7, gd, L, DARK);
-    for (const z of piers) { W.box(0, -6, z, wd * .7, top + 5.5, 1.1, CONC).box(0, top - .5, z, wd + .1, .5, 1.7, CONC); for (const s of [-1, 1]) W.lathe(s * wd * .35, -6, z, [[.55, 0], [.55, top + 5.5]], CONC, 10); }
+    for (const z of piers) { if (over) k.block(0, z, wd * .7 + 1.1, 1.2, -.3, top); W.box(0, -6, z, wd * .7, top + 5.5, 1.1, CONC).box(0, top - .5, z, wd + .1, .5, 1.7, CONC); for (const s of [-1, 1]) W.lathe(s * wd * .35, -6, z, [[.55, 0], [.55, top + 5.5]], CONC, 10); }
     if (type === 'low') { for (const s of [-1, 1]) for (let z = zN - .6, i = 0; z > zF; z -= 2.4, i++) B.box(s * (wd / 2 - .22), H, z, .3, .36, 1, i % 2 ? '#e9e6dc' : '#2c2f31'); }
-    else { if (!foot) for (const s of [-1, 1]) B.box(s * (wd / 2 - .8), H, zm, 1.3, .1, L, '#a9a59a'); for (const s of [-1, 1]) U.rail([[s * xr, zN], [s * xr, zF]], H, 1.05, IRON, { gap: 2.4 });
+    else { if (!foot) for (const s of [-1, 1]) B.box(s * (wd / 2 - .8), H, zm, 1.3, .1, L, '#a9a59a'); for (const s of [-1, 1]) U.rail([[s * xr, zN], [s * xr, zRl]], H, 1.05, IRON, { gap: 2.4 });
       for (let z = zN - 7, i = 0; z > zE + 4; z -= 22, i++) U.lamp((i % 2 ? 1 : -1) * (wd / 2 - .42), H + .1, z, 5.4, i === 1); } }
   else if (type === 'truss') { const n = Math.max(2, Math.round(L / 31)), Ls = L / n, np = 2 * Math.max(2, Math.round(Ls / 12.6)), pl = Ls / np, Ht = 6.4, ST = g.pick(['#8c3b2e', '#7f8b90', '#5f6f7a', '#40695b']), xt = wd / 2 - .22, y0 = H + .05, y1 = H + Ht;
     for (let i = 1; i < n; i++) { const z = zN - i * Ls; W.box(0, -6, z, wd + .8, H + 5, 2.4, st.stone).box(0, H - 1, z, wd + 1.4, .55, 3, lt(st.stone, .05)); for (const s of [-1, 1]) W.lathe(s * (wd / 2 + .4), -6, z, [[1.2, 0], [1.2, H + 4.4], [.1, H + 5.1]], st.stone, 4); }
@@ -715,31 +728,37 @@ ARCH.bridge = (k, p, g) => {
     for (let i = 1; i < n; i++) for (const s of [-1, 1]) W.lathe(s * wd / 2, yb, zN - i * Ls, [[.95, 0], [.95, crown - rise + .4], [.08, crown - rise + 1.5]], lt(st.stone, .04), 4);
     for (const s of [-1, 1]) { W.box(s * xr, H, zm, .44, .95, L, st.stone); B.box(s * xr, H + .95, zm, .56, .1, L, dk(st.stone, .1)).box(s * (wd / 2 + .04), H - .34, zm, .1, .16, L, dk(st.stone, .12)); k.block(s * xr, zm, .44, L, H - .3, H + 1.7); } }
   // the banks: the road to the bridge, a footpath down to the water with benches, a stall, boats where the river is gentle
-  const xs = sd * 38, zs = wz + 27, earth = mix(set.ground, '#b59a72', .55);
+  const xs = sd * (type === 'low' ? 24 : 30), zs = wz + (type === 'low' ? 15 : 21), earth = mix(set.ground, '#b59a72', .55);
   g.path([[0, R + 6], [0, zN + Lr - .6]], wd + 1.2, road); if (!sea) g.path([[0, zF - Lr + .6], [0, -R - 6]], wd + 1.2, road);
   g.path([[xs, zs + 9], [xs, zs - 3], [sd * 16, wz + 3.6]], 2.2, earth).path([[xs, zs + 5.5], [sd * (wd / 2 + 1), zN + Lr + 3]], 2.2, earth);
   U.bench(sd * 19.5, 0, wz + 4.8, PI).bench(sd * 25, 0, wz + 4.5, PI - sd * .2).board(xs + sd * 2.8, 0, zs - 1.5, -sd * .5).lamp(sd * (wd / 2 + 1.7), 0, zN + Lr + 1.2, 4.4, 1);
-  if (g.size > .35) U.stall(sd * 42, 0, wz + 9.5, -sd * PI / 2, g.pick(['#d8442f', '#2f6f8c', '#e0b030']));
-  if (set.relief < 60 && !set.high) { const nb = 2 + Math.round(g.size * 2); for (let i = 0; i < nb; i++) { const s = 1 + g.r() * .3; U.inst('boat', sd * (15 + i * 6.5 + g.r() * 2), wl + .2 * s, wz - 7.8 - g.r() * 1.5, s, PI / 2 + (g.r() - .5) * .3); }
+  if (g.size > .35) U.stall(sd * 31.5, 0, wz + 6.2, -sd * PI / 2, g.pick(['#d8442f', '#2f6f8c', '#e0b030']));
+  if (over) { for (const s of [-1, 1]) for (let x = 14; x < R; x += 26) U.lamp(s * x, 0, zx + (x % 4 ? 4.8 : -4.8), 5.4, 0); }
+  else if (set.relief < 60 && !set.high) { const nb = 2 + Math.round(g.size * 2); for (let i = 0; i < nb; i++) { const s = 1 + g.r() * .3; U.inst('boat', sd * (15 + i * 6.5 + g.r() * 2), wl + .2 * s, wz - 7.8 - g.r() * 1.5, s, PI / 2 + (g.r() - .5) * .3); }
     for (let i = 0; i < 2; i++) U.inst('boat', (g.r() < .5 ? -1 : 1) * (24 + g.r() * 50), wl + .25, wz - (sea ? 30 + g.r() * 50 : ww * (.3 + g.r() * .4)), 1.2, PI / 2 + (g.r() - .5)); }
   else if (!sea) for (let i = 0; i < 14; i++) { const x = (g.r() < .5 ? -1 : 1) * (wd / 2 + 5 + g.r() * 60), z = wz - 5 - g.r() * (ww - 10), s = .7 + g.r() * 1.5; Rk.rock(x, -1.55 + s * .2, z, s * 1.4, s * .8, s * 1.1, mix(set.rock, '#8d8778', .4), g.r() * 90); }
-  const off = x => Math.abs(x) > wd / 2 + 3.5;
-  g.trees(Math.round(34 + g.size * 14), 0, R + 24, { ok: (x, z) => off(x) && (z > wz + 6 || z < zf - 6) });
-  g.scatter(set.trees.length ? ['grass', 'grass', 'bush'] : ['grass'], 60, 0, R, { ok: (x, z) => off(x) && ((z > wz + .5 && z < wz + 9) || (z < zf - .5 && z > zf - 9)) });
+  // no tree may stand between the visitor and the bridge, from the start or from the far bank
+  const tri = (x, z, a, b, c) => { const e = (q, w) => (x - w[0]) * (q[1] - w[1]) - (q[0] - w[0]) * (z - w[1]), d1 = e(a, b), d2 = e(b, c), d3 = e(c, a); return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0)); };
+  const off = x => Math.abs(x) > wd / 2 + 3.5, seen = (x, z) => tri(x, z, [xs + sd * 3, zs + 3], [0, zN + Lr + 4], [0, zf - 4]) || (!sea && tri(x, z, [-sd * 28, zf - 12], [0, zF - Lr - 4], [0, wz + 4]));
+  g.trees(Math.round(34 + g.size * 14), 0, R + 24, { ok: (x, z) => off(x) && (over ? Math.abs(z - zx) > 7.5 : z > wz + 6 || z < zf - 6) && !seen(x, z) });
+  g.scatter(set.trees.length ? ['grass', 'grass', 'bush'] : ['grass'], 60, 0, R, { ok: (x, z) => off(x) && (over ? Math.abs(z - zx) > 5.5 : (z > wz + .5 && z < wz + 9) || (z < zf - .5 && z > zf - 9)) });
   g.birds(7, { x: -sd * 20, z: wz - ww / 2, y: 14 }); U.flush();
-  const up = type === 'stay' ? 7 : type === 'susp' || type === 'truss' ? 2.5 : 0, start = g.at(xs, zs, 0, wz - ww * .42, H * .55 + up);
+  const up = type === 'stay' ? 7 : type === 'susp' || type === 'truss' ? 2.5 : 0, start = type === 'low' ? g.at(xs, zs, -sd * 3, wz - ww * .4, 0) : g.at(xs, zs, -sd * 4, wz - ww * .45, H * .5 + up);
   const stops = [g.at(sd * (wd / 2 + 8), wz + 1.8, -sd * 2, wz - ww * .62, H * .35), g.at(0, zN + 4.5, 0, zN - 40, H + 1.7 + up),
-    sea ? g.at(sd * (xw - .15), -44, sd * 90, -70, -1) : g.at(sd * (xw - .15), zm, sd * 90, zm - 14, -1), sea ? g.at(-sd * (xw - .15), -(R - 10), -sd * 70, wz + 6, 1) : g.at(-sd * 25, zf - 9, 0, wz - ww * .36, H * .6)];
-  const label = { susp: 'suspension footbridge', stay: 'cable-stayed bridge', truss: 'steel truss bridge', arch: 'stone arch bridge', low: 'causeway', deck: sea ? 'sea bridge' : foot ? 'footbridge' : undefined }[type];
-  const kindText = { deck: ['On the approach', sea ? 'A sea bridge typically stands on many piers founded in the sea bed, with a longer span or two left where boats pass under. Salt, wind and waves usually make such a bridge harder to build and to keep up than one over a river.' : 'A modern road bridge is typically a row of concrete or steel girders resting on piers, with the deck laid on top. The piers usually stand on wells or piles sunk deep below the bed, because rivers in flood often scour the bed away around them.'],
+    sea ? g.at(sd * (xw - .15), -44, sd * 90, -70, -1) : over ? g.at(sd * (xw - .15), zx, sd * 90, zx, -2) : g.at(sd * (xw - .15), zm, sd * 90, zm - 14, -1), sea ? g.at(-sd * (xw - .15), -(R - 10), -sd * 70, wz + 6, 1) : g.at(-sd * 25, zf - 9, 0, wz - ww * .36, H * .6)];
+  const label = over ? 'flyover' : { susp: 'suspension footbridge', stay: 'cable-stayed bridge', truss: 'steel truss bridge', arch: 'stone arch bridge', low: 'causeway', deck: sea ? 'sea bridge' : foot ? 'footbridge' : undefined }[type];
+  const kindText = over ? ['On the approach', `A flyover carries a road over another road or over railway tracks, so that neither stream of traffic has to stop for the other. It is typically a row of concrete girders on piers, reached by long ramps of earth held between retaining walls.${type === 'stay' ? ' Where the gap is wide and no pier can stand in it, the deck is sometimes hung by cables from a tall pylon instead.' : ''}`] : { deck: ['On the approach', sea ? 'A sea bridge typically stands on many piers founded in the sea bed, with a longer span or two left where boats pass under. Salt, wind and waves usually make such a bridge harder to build and to keep up than one over a river.' : 'A modern road bridge is typically a row of concrete or steel girders resting on piers, with the deck laid on top. The piers usually stand on wells or piles sunk deep below the bed, because rivers in flood often scour the bed away around them.'],
     stay: ['Under the cables', 'In a cable-stayed bridge straight cables run from a tall pylon directly to the deck and hold it up, so that a long span needs few piers in the water. The form is typical of large road bridges built in recent decades.'],
     truss: ['Under the trusses', `Many of the older bridges over large rivers are steel trusses: frames of triangles that carry a heavy load across a long span with little metal.${railway ? ' Such spans were usually built for railways, often with a road or a footway alongside or on a second level; the model draws the roadway only.' : ' Such spans were often built for railways and later for roads as well.'}`],
     susp: ['Between the towers', 'A suspension bridge hangs its deck from cables slung over a tower on either bank and anchored in the ground behind. Footbridges of this kind are often used in hill country, where a river is hard to bridge from below, and they usually sway a little underfoot.'],
     arch: ['On the approach', 'A masonry bridge typically crosses a river on many short arches, since a single stone arch spans only a few metres. The piers usually have pointed cutwaters towards the current, which part the flood and turn aside drifting wood.'],
     low: ['On the causeway', 'A causeway is a low crossing built only a little above the usual level of the river. In the monsoon the flood often runs over it and the crossing is typically closed until the water drops, which is why it usually has no high parapet.'] }[type];
+  if (over) return { R, ground: set.ground, label, ...g.stops(stops, start), see: g.tell(['Beside the flyover', kindText,
+    ['Over the crossing', 'Flyovers have typically been built in recent decades, where a busy road used to wait at a junction or at the gates of a level crossing. The ground beneath is often put to use for a road, a market or parking.'],
+    ['The far end', `The model shows a typical flyover of this region, not this one, and draws it over a road: what lies under this one is not known to the model. ${landLine(p)}`]]) };
   return { R, ground: set.ground, label, ...g.stops(stops, start), see: g.tell([sea ? 'The shore beside the bridge' : 'The bank beside the bridge', kindText,
     sea ? ['Out over the water', 'From the deck of a sea bridge the shore usually shows as a low line. Tides and currents run under the spans twice a day, and fishing boats often work close to the piers.'] : ['In mid-stream', 'Rivers in most of India typically run low and clear in the dry months and high and brown with silt during the monsoon, so a bridge is usually built far longer and higher than the winter river seems to need.'],
-    [sea ? 'Looking back at the land' : 'The far bank', `The model shows a typical ${label || 'bridge'} of this region, not this one. ${VIEW}`]]) };
+    [sea ? 'Looking back at the land' : 'The far bank', `The model shows a typical ${label || 'bridge'} of this region, not this one. ${landLine(p)}`]]) };
 };
 
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -766,15 +785,16 @@ ARCH.spring = (k, p, g) => {
   if (wild) for (const [cx, cz, r, n] of two ? [[0, zp + .4, 4.7, 15], [X(v2), zp + 1, 3, 10]] : [[0, zp + .4, 4.7, 15]]) for (let i = 0; i < n; i++) { const a = (i + g.r() * .6) / n * TAU, s = .35 + g.r() * .45, d = r + .35 + g.r() * .5; if (Math.abs(Math.sin(a)) > .9 && Math.sin(a) < 0 && cx === 0) continue; Rk.rock(cx + Math.cos(a) * d, s * .2, cz + Math.sin(a) * d, s * 1.3, s * .7, s, mix(rc, lt(rc, .2), g.r()), g.r() * 90, top); }
   g.path([[0, 37], [0, 2.4]], 2.6, wild ? mix(set.ground, '#b59a72', .5) : st.pave);
   // the rock the water comes out of: tall behind the spout, low where the ledge looks over it
-  const hx = v => v > 20.6 ? Hr * .8 : v > 11.5 ? 1.25 : v > 6 ? lerp(Hr, 1.25, sst(6, 11.5, v)) : Hr * (.75 + .25 * Math.cos(v * .16));
-  for (let v = -31; v <= 31; v += 2.5) { if (v > 13.6 && v < 20.6) continue; for (let row = 0; row < 2; row++) { const s = hx(v) * (.8 + g.r() * .35) * (row ? 1.3 : 1), x = X(v) + (g.r() - .5) * 1.4, z = zr - 1.1 - s * .5 - row * (2.2 + s * .5) - g.r(); Rk.rock(x, s * .3, z, s * (1 + g.r() * .35), s * .72, s * .95, mix(rc, dk(rc, .25), g.r()), g.r() * 90, top); } }
+  // (the boulders are only turned a little, so that none of them leans out over the pool or the ledge: the kit's rock turns by 1.7 times its shape number)
+  const hx = v => v > 20.6 ? lerp(1.6, Hr * .8, sst(21, 29, v)) : v > 9 ? 1.25 : v > 3 ? lerp(Hr, 1.25, sst(3, 9, v)) : Hr * (.75 + .25 * Math.cos(v * .16)), turn = () => Math.floor(g.r() * 24) * TAU / 1.7 + (g.r() - .5) * .24;
+  for (let v = -31; v <= 31; v += 2.5) { if (v > 13.6 && v < 20.6) continue; for (let row = 0; row < 2; row++) { const h = hx(v) * (.8 + g.r() * .35) * (row ? 1.35 : 1), sz = Math.max(1, h * .3), x = X(v) + (g.r() - .5) * 1.4, z = zr - .6 - sz * 1.4 - row * sz * 1.5 - g.r() * .6; Rk.rock(x, h * .3, z, Math.min(2.2 * sz, Math.max(1.6, h * .5) * (1 + g.r() * .25)), h * .58, sz, mix(rc, dk(rc, .25), g.r()), turn(), top); } }
   for (let v = 12.5; v <= 22; v += 2.3) Rk.rock(X(v), 2.4 + Hr * .15, zr - 10.4 - g.r() * 1.5, 2.6, 2.6 + Hr * .45, 2.3, mix(rc, dk(rc, .25), g.r()), g.r() * 90, top);
-  Rk.rock(0, Hr * .42, zr - 2.4, 4.2, Hr * .78, 2.9, dk(rc, .12), 7, top);
+  Rk.rock(0, Hr * .36, zr - 2.6, 3.6, Hr * .62, 2.3, dk(rc, .12), 2 * TAU / 1.7 + .05, top);
   chain(k, [[X(-32), zr - .9], [X(13.6), zr - .9]], 1.8, -1, 30); chain(k, [[X(20.6), zr - .9], [X(32), zr - .9]], 1.8, -1, 30);
   // the spout: a plain stone trough and the jet falling from it
   B.box(0, 1.22, zr + .9, .56, .1, 2.6, dk(stone, .1)); for (const s of [-1, 1]) B.box(s * .25, 1.32, zr + .9, .08, .12, 2.6, dk(stone, .1));
   { let a = [0, 1.36, zr + 2.15]; for (let i = 1; i <= 5; i++) { const t = i / 5, b = [0, 1.36 - 1.4 * t * t, zr + 2.15 + .55 * t]; B.rod(a, b, .07 + .016 * (i - 1), '#d3ecee', 6, .07 + .016 * i); a = b; } B.rock(0, -.02, zr + 2.75, .55, .05, .45, FOAM, 2); }
-  if (hot) { (k.falls ||= []).push([0, -.98, -1, zp - 9.5, 7, 0]); if (two) k.falls.push([X(v2), -.98, -1, zp - 9, 4.5, 0]); }
+  if (hot) (k.falls ||= []).push([0, -.98, -1, zr - 8.5, 5, 0]);   // the mist rises from the rock and the back of the pool, clear of the places to stand
   // steps up to a railed ledge on the rock
   const xf = X(17), zl = zr - 5.7, yl = 2.38;
   flight(U, k, xf, zr + 1.5, zr - 3.2, 1.6, 0, yl, stone); for (let j = 1; j < 4; j++) k.block(xf, lerp(zr + 1.5, zr - 3.2, (j + .5) / 4), 1.6, 4.7 / 4, -.3, yl * j / 4 + .3);
@@ -788,12 +808,12 @@ ARCH.spring = (k, p, g) => {
   g.trees(Math.round(18 + g.size * 10), 0, R + 22, { ok: (x, z) => z > 4.5 || Math.abs(x) > 31 || z < zr - 13 });
   g.scatter(set.trees.length ? ['bush', 'grass', 'grass', 'flower'] : ['grass'], 34, 0, R, { ok: (x, z) => z > 3.5 && Math.abs(x) > 2.5 }); g.rocks(7, 24, 54);
   g.birds(5, { z: -22, y: 13 }); U.flush();
-  const stops = [g.at(sd * 1.6, wild ? -2.2 : -3.4, 0, zr, 1.1), g.at(sd * 9.2, -2.5, X(13), zp - 1.5, .3), g.at(X(16.4), -3.2, sd * 2, zr + 1, 1.2), g.at(xf + sd * 1.4, zl + 1, sd * 3, zp + 1, -.4)];
+  const stops = [g.at(sd * 1.6, wild ? -2.2 : -3.4, 0, zr, 1.1), g.at(sd * 9.2, -2.5, X(13), zp - 1.5, .3), g.at(X(16.4), -3.2, sd * 2, zr + 1, 1.2), g.at(xf + sd * 1.9, zl + 1.7, sd * 3, zp + 1, -.4)];
   const label = hot ? 'hot spring' : kund ? 'spring pool (kund)' : undefined;
   return { R, ground: set.ground, label, ...g.stops(stops, g.at(sd * .6, 27, 0, zr, 1.6)), see: g.tell(['The pool below the spout',
     ['Where the water runs off', 'A spring is a place where water that has soaked into the ground comes out again, often along a crack or at the foot of a bed of rock. Its flow is usually steadier through the year than that of a stream fed by rain, and the overflow typically leaves as a small channel like this one.'],
     wild ? ['The shelter', `In the high mountains a spring pool is usually left much as it is: a hollow ringed with stones, with a rough stone shelter beside it and little else.${hot ? ' The water of a hot spring has typically been warmed deep in the earth before it rises along a fault.' : ''}`]
       : hot ? ['The bathing pools', 'The water of a hot spring has typically been warmed deep in the earth before it rises along a fault. It is often led into stone pools for bathing, with sheds to change in; where it first comes out it can be too hot to touch, and it commonly smells of sulphur.']
       : ['The changing sheds', 'A kund is a pool or small tank, usually edged with stone, that gathers the water of a spring or a stream. Such pools are often held sacred and bathed in on festival days, which is why plain sheds for changing typically stand beside them.'],
-    ['The ledge on the rock', `From a little way up, a small spring can usually be taken in at a glance: the source, the pool and the run-off. The model shows a typical ${label || 'spring'} of this region, not this one. ${VIEW}`]]) };
+    ['The ledge on the rock', `From a little way up, a small spring can usually be taken in at a glance: the source, the pool and the run-off. The model shows a typical ${label || 'spring'} of this region, not this one. ${landLine(p)}`]]) };
 };

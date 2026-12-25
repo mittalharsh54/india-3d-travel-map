@@ -3,7 +3,7 @@
 .lcta{flex-wrap:wrap}.lcta #lstep{flex:1 1 100%}.lcta .btn{min-width:0}.lcta .btn:not(.pri){padding:0 10px}
 /* Step inside, straight from a row of a list: a control of its own at the end of the row, so the rest of the row still opens the card. */
 #list li,.near.local li,.nrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 6px}
-#list li>button:first-child,.near.local li>button:first-child,.nrow>button:first-child{width:auto;margin:0 0 0 -8px}
+#list li>button:first-child,.near.local li>button:first-child,.nrow>button:first-child{width:auto;margin:0 0 0 -8px}.nrow{padding:3px 0}
 #list .rin,.near .rin,.near.local .rin,.stops .rin{display:grid;grid-template-columns:none;justify-items:center;align-content:center;align-items:center;gap:2px;width:60px;min-height:56px;margin:0;padding:5px 2px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-size:13px;font-weight:600;line-height:1.12;text-align:center}
 .rin svg{width:20px;height:20px;color:var(--acc)}#list .rin span,.near .rin span,.near.local .rin span,.stops .rin span{display:block;grid-column:auto;color:inherit;font-size:13px;line-height:1.12;-webkit-line-clamp:unset;overflow:visible}
 #list .rin:hover,.near .rin:hover,.near.local .rin:hover,.stops .rin:hover{background:var(--tint);border-color:var(--acc)}
@@ -118,7 +118,9 @@ body.in #toast{top:104px}
 @media(max-height:520px) and (min-width:561px){
 #walk #wtop{padding:8px 12px 22px}#walk #wname{font-size:20px;-webkit-line-clamp:1}#walk #wsub{font-size:14px}
 #walk #wdock{bottom:8px;gap:6px}#walk #wbot{padding:8px 12px 10px}
-#walk #wseg{margin-bottom:6px}#walk #wprog{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#walk #wbot:is([data-mode=tour],[data-mode=paused]){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
+#walk #wbot:is([data-mode=tour],[data-mode=paused]) #wseg{margin:0}#walk #wprog{grid-column:2;grid-row:1;margin:0;line-height:1.2;white-space:nowrap}
+#walk #wbot:is([data-mode=tour],[data-mode=paused]) :is(#wcap,#wbar){grid-column:1/-1}#walk #wbot:is([data-mode=tour],[data-mode=paused]) #wcap{margin-top:5px}
 #walk #wcap{margin-bottom:8px}#walk #wtext{min-height:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14.5px;line-height:1.38}
 #walk #wtext b{display:inline;font-size:15.5px;margin-right:7px}#walk #wtext span{display:inline;font-size:14.5px}
 #walk #wtext.open{display:block;max-height:40vh;overflow:auto;padding-bottom:26px}#walk #wtext.open span{display:inline;max-height:none;overflow:visible}

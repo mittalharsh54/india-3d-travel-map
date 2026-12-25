@@ -160,10 +160,10 @@ function tools(k, g) {
     for (let i = 1; i < m; i++) { const q = i / m; S.box(x1 + (x2 - x1) * q, wh + .08, z1 + (z2 - z1) * q, .035, h - wh - .28, .035, IRON); }
     k.block(cx, cz, ax ? L + .5 : .5, ax ? .5 : L + .5, 0, h); return Q;
   };
-  // two gate piers gw apart on the line z, with iron leaves standing open towards the building
+  // two gate piers gw apart on the line z; the iron leaves are folded back against the railing inside
   Q.gate = (x, z, gw, c, ph = 3) => {
-    for (const q of [-1, 1]) { const px = x + q * (gw / 2 + .45), lx = x + q * (gw / 2 - .05), L = gw / 2 - .2; W.box(px, 0, z, .9, ph, .9, c); S.box(px, ph, z, 1.14, .16, 1.14, lt(c, .14)).frust(px, ph + .16, z, .9, .9, .4, .4, .3, lt(c, .1)).lathe(px, ph + .46, z, BALL(.27), lt(c, .14), 8); k.block(px, z, .9, .9, 0, ph);
-      S.box(lx, .12, z - L / 2 - .3, .05, .06, L, IRON).box(lx, 1.95, z - L / 2 - .3, .05, .06, L, IRON); for (let i = 0; i <= 6; i++) S.box(lx, .12, z - .3 - L * i / 6, .045, i % 6 ? 1.86 : 2.05, .045, IRON); }
+    for (const q of [-1, 1]) { const px = x + q * (gw / 2 + .45), L = gw / 2 - .2, lx = x + q * (gw / 2 + L / 2), lz = z - .52, lh = Math.min(1.95, ph - .35); W.box(px, 0, z, .9, ph, .9, c); S.box(px, ph, z, 1.14, .16, 1.14, lt(c, .14)).frust(px, ph + .16, z, .9, .9, .4, .4, .3, lt(c, .1)).lathe(px, ph + .46, z, BALL(.27), lt(c, .14), 8); k.block(px, z, .9, .9, 0, ph);
+      S.box(lx, .12, lz, L, .06, .05, IRON).box(lx, lh, lz, L, .06, .05, IRON); for (let i = 0; i <= 6; i++) S.box(x + q * (gw / 2 + L * i / 6), .12, lz, .045, i % 6 ? lh - .09 : lh + .1, .045, IRON); }
     g.keep(x, z, gw / 2 + 2); return Q;
   };
   // a clipped hedge along x or z, and a flower bed
@@ -172,7 +172,7 @@ function tools(k, g) {
   // a shade tree on a round masonry seat, the meeting place of many an Indian court
   Q.treeSeat = (x, z, c, r = 2.1, s = 1.15) => { W.lathe(x, 0, z, [[r, 0], [r, .48], [r - .2, .55]], c, 16, true); Gd.lathe(x, .55, z, [[r - .2, 0], [r - .21, .01]], g.white(SOIL), 16); k.block(x, z, r * 1.75, r * 1.75, 0, 1.1); Q.plant(Q.tall, x, .55, z, s); g.keep(x, z, r + 1.4); return Q; };
   // a tub with a bush in it
-  Q.tub = (x, y, z, s = 1, c = '#a8583c') => { S.lathe(x, y, z, [[.26 * s, 0], [.36 * s, .5 * s], [.4 * s, .52 * s]], c, 8); Q.plant('bush', x, y + .42 * s, z, .7 * s); return Q; };
+  Q.tub = (x, y, z, s = 1, c = '#a8583c') => { S.lathe(x, y, z, [[.26 * s, 0], [.36 * s, .5 * s], [.4 * s, .52 * s]], c, 8); if (grows('bush', set)) Gd.lathe(x, y + .46 * s, z, [[.3 * s, 0], [.46 * s, .24 * s], [.4 * s, .52 * s], [.18 * s, .72 * s], [.001, .76 * s]], Q.green('#4a7a35'), 7); return Q; };
   // a block of stone or masonry to stand something on
   Q.stand = (x, z, w, d, h, c, y = 0) => { W.box(x, y, z, w, h, d, c); S.box(x, y + h, z, w + .14, .08, d + .14, lt(c, .12)); k.block(x, z, w + .1, d + .1, y, y + h + 1); g.keep(x, z, Math.max(w, d) / 2 + .8); return y + h + .08; };
   // a low wall with a coping, along x or z
@@ -285,7 +285,7 @@ function hallLights(Q, M, kind, fr, cy = 1.15) {
   if (!M.back) for (const q of [-1, 1]) { win(M.hb, q * cw * .25, ph + 1.6, 1.3, Math.min(3, M.hi - 2.2), { kind, fr }); face(Gl, q * cw * .25, M.zi1, 0).arch(0, ph + 1.6, 1.3, Math.min(3, M.hi - 2.2), kind, '#fff4d6', .03); }
   k_light(Q, M);
 }
-const k_light = (Q, M) => Q.k.light(0, M.ph + M.hi - .9, M.zh, '#ffdcae', 34, Math.max(M.cw, M.hd) + 10);
+const k_light = (Q, M) => Q.k.light(0, M.ph + Math.min(M.hi - .8, 4.6), M.zh, '#ffd9a8', 44 + (M.cw - 9) * 4, Math.max(M.cw, M.hd) + 12);
 // a platform before the hall with steps down to the ground; returns the z of the foot of the steps
 function porch(Q, k, g, M, pd, sw, base) { const { z0, cw, ph } = M, run = ph * 1.55, zp = z0 + pd / 2; Q.W.box(0, 0, zp, cw + .6, ph, pd, base); k.block(0, zp, cw + .6, pd, 0, ph); k.floor(0, zp, cw + .6, pd + .1, ph); g.steps(0, z0 + pd + run, sw, 0, ph, 'S', base); return z0 + pd + run; }
 // one wing's roof: it runs into the hall at xi and ends at xo in a hip or in a gable wall
@@ -471,20 +471,20 @@ const LAWN = { stone: 'Museums in India often stand their heaviest pieces out of
 function museum(k, p, g) {
   const st = g.style, set = g.set, s = g.size, Q = tools(k, g), { S, W, Gl } = Q, sd = g.chance(.5) ? 1 : -1, theme = themeOf(g), look = lookOf(g, theme === 'art'), col = colours(g, look), P0 = plan(g), bare = isBare(set);
   const Wd = P0.W, D0 = clamp(Wd * .72, 17, 36), z = Math.round((P0.wd + 24.5 - D0) / 2), M = LOOKS[look](Q, k, g, { ...P0, z, col }), { cw, hd, ph, wd } = M, zb = z - wd, zs = M.foot, zg = Math.max(z + D0, zs + 9.5), pw = 3.2 + s * 1.2, hx = Wd / 2 + 10, R = clamp(Math.max(62, hx + 26, zg + 20), 62, 100);
-  const green = g.snow ? set.grass : mix(set.grass, '#5f9a3c', .4), stoneC = mix(st.stone, STONE, .5), sx = sd * (Wd / 2 + 4.6), zc = zs + 1.4, lz0 = zs + 2.9, lz1 = zg - 1.2, lw = hx - 1.6 - pw / 2 - 1, lx = pw / 2 + 1 + lw / 2, lzc = (lz0 + lz1) / 2, gz = zb - 14, tz = zb - 26;
+  const green = g.snow ? set.grass : mix(set.grass, '#5f9a3c', set.dry ? .15 : .4), stoneC = mix(st.stone, STONE, .5), sx = sd * (Wd / 2 + 4.6), zc = zs + 1.4, lz0 = zs + 2.9, lz1 = zg - 1.2, lw = hx - 1.6 - pw / 2 - 1, lx = pw / 2 + 1 + lw / 2, lzc = (lz0 + lz1) / 2, gz = zb - 14, tz = zb - 26;
   // the way in: a gate in a railing, the path to the steps, a walk along the front that leads round one side to the garden behind
   g.path([[0, R - 4], [0, zs - .2]], pw).path([[-(Wd / 2 + 4.6), zc], [Wd / 2 + 4.6, zc]], 2.2).path([[sx, zc], [sx, zb - 7], [0, zb - 7], [0, gz + 3]], 2.2);
   compound(Q, k, g, { zg, zback: tz - 8, hx, pw, base: col.base });
   for (const q of [-1, 1]) {
     bare ? g.patch(q * lx, lzc, lw, lz1 - lz0, mix(set.ground, '#b9ad95', .5)) : g.lawn(q * lx, lzc, lw, lz1 - lz0, green);
-    Q.hedge(q * (pw / 2 + 1), lz0 + .4, q * (pw / 2 + 1), lz1 - 3.4, .5, .6).lamp(q * (pw / 2 + .5), zg - 2.6).lamp(q * (pw / 2 + .5), zc + 1.8).bench(q * (cw / 2 + 3), lz0 + .7, 0);
+    Q.hedge(q * (pw / 2 + 1), lz0 + .4, q * (pw / 2 + 1), lz1 - 3.4, .5, .6).lamp(q * (pw / 2 + .5), zg - 2.6).lamp(q * (cw / 2 + 2), zc + 1.8).bench(q * (cw / 2 + 3), lz0 + .7, 0);
     if (!bare && zc - 1.1 - M.fz > 2.4) Q.bed(q * M.xw, M.fz + 1.4, P0.ww - 1.6, 1.2, 4 + P0.n * 2);
   }
-  if (s >= .25) { const kx = -sd * (pw / 2 + 3.2), kz = zg - 3.2; S.box(kx, 0, kz, 2.4, 2.5, 2.4, col.wall); hip(S, kx, 2.5, kz, 2.4, 2.4, .9, Q.roof(col.roof), .5); face(S, kx, kz - 1.2, PI).rect(0, 1, 1.1, .9, GLASS, .04).box(0, .92, 1.5, .08, .35, WOOD); k.block(kx, kz, 2.4, 2.4, 0, 3); g.keep(kx, kz, 2.6); }
+  if (s >= .25) { const kx = -sd * (pw / 2 + 7.6), kz = zg - 3; S.box(kx, 0, kz, 2.4, 2.5, 2.4, col.wall); hip(S, kx, 2.5, kz, 2.4, 2.4, .9, Q.roof(col.roof), .5); face(S, kx, kz - 1.2, PI).rect(0, 1, 1.1, .9, GLASS, .04).box(0, .92, 1.5, .08, .35, WOOD); k.block(kx, kz, 2.4, 2.4, 0, 3); g.keep(kx, kz, 2.6); }
   Q.board(sd * (Wd / 2 + 2.4), zc + 2, 0);
   // what stands on the lawns: it follows the name of the museum
   const ex = pw / 2 + 4.6, ez = lzc, E = (q, dx = 0, dz = 0) => [q * sd * (ex + dx), ez + dz], [x1, z1] = E(1), [x2, z2] = E(-1, 0, .3), e2 = Q.stand(x2, z2, 1.3, 1.3, .7, stoneC);
-  if (theme === 'art') { const y = Q.stand(x1, z1, 1.5, 1.5, .9, stoneC); S.geo(new T.TorusGeometry(.95, .2, 8, 20), x1, y + 1.12, z1, '#6b5a3e', .5); S.lathe(x2, e2, z2, BALL(.5), '#8a8f92', 10).box(x2 + .3, e2 + .9, z2, .9, .16, .5, '#b5623f', .5); }
+  if (theme === 'art') { const y = Q.stand(x1, z1, 1.5, 1.5, .9, stoneC); S.geo(new T.TorusGeometry(.95, .2, 8, 20), x1, y + 1.12, z1, '#6b5a3e', sd * .9); S.lathe(x2, e2, z2, BALL(.5), '#8a8f92', 10).box(x2 + .3, e2 + .9, z2, .9, .16, .5, '#b5623f', .5); }
   else {
     if (theme === 'rail') { const x = x1 + sd * 2.4; track(Q, x - 4.6, x + 4.6, z1); loco(Q, k, x, .24, z1, -sd * PI / 2, g.pick(['#2f5d8a', '#3f6b4a', '#26282a'])); g.keep(x, z1, 5.6); }
     else if (theme === 'air') aircraft(Q, k, g, x1 + sd * 2.6, z1, -sd * 1.1, Math.min(.95, (lz1 - lz0) / 7.6));
@@ -500,7 +500,7 @@ function museum(k, p, g) {
   if (theme === 'art') {
     const fc = ['#b5623f', '#c9a36a', '#5f7f8f', '#8a9a5b', '#7a4a6a', '#d9d2c0', '#3f5e6a'], fr = (F, u, w, h) => F.rect(u, ph + 1.25, w + .16, h + .16, '#3a2c20', .03).rect(u, ph + 1.33, w, h, g.pick(fc), .05);
     for (const q of [-1, 1]) for (let i = 0; i < nc; i++) fr(face(S, q * a, M.zh, -q * PI / 2), (i + .5 - nc / 2) * dz * q - q * .2, 1.5 + g.r() * .5, 1.1 + g.r() * .3);
-    fr(face(S, 0, M.zi1, 0), 0, 2.2, 1.5); Q.bench(0, M.zh - .3, PI / 2, y0); S.box(0, y0, M.zi1 + 1.7, .9, .9, .9, '#e6dfcc').geo(new T.TorusGeometry(.42, .12, 8, 16), 0, y0 + 1.44, M.zi1 + 1.7, '#6b5a3e', .6); k.block(0, M.zi1 + 1.7, .9, .9, ph, ph + 2);
+    fr(face(S, 0, M.zi1, 0), 0, 2.2, 1.5); if (hd > 7) Q.bench(0, M.zh + .3, PI, y0); S.box(0, y0, M.zi1 + 1.7, .9, .9, .9, '#e6dfcc').geo(new T.TorusGeometry(.42, .12, 8, 16), 0, y0 + 1.44, M.zi1 + 1.7, '#6b5a3e', .6); k.block(0, M.zi1 + 1.7, .9, .9, ph, ph + 2);
   } else {
     for (const q of [-1, 1]) for (let i = 0; i < nc; i++) tableCase(Q, k, g, q * (a - .62), y0, M.z1 + 2.8 + (i + .5) * dz, false);
     S.box(0, ph, M.zi1 + .8, 2 * a - 2.6, .3, 1.5, '#7b6a58'); k.block(0, M.zi1 + .8, 2 * a - 2.6, 1.5, ph, ph + 1.8); stone(Q, 'slab', -a * .42, ph + .3, M.zi1 + .8, STONE, .15, 1.1); stone(Q, 'jar', 0, ph + .3, M.zi1 + .85, '#b5623f', 0, 1.25); stone(Q, 'drums', a * .42, ph + .3, M.zi1 + .8, '#a59c8a', 0, .9);
@@ -515,11 +515,373 @@ function museum(k, p, g) {
   Q.done();
   return {
     R, ground: set.ground,
-    ...g.stops([g.at(0, zg - 3, 0, z, M.lookY), g.at(sd * (pw / 2 - .5), ez + 2.6, sd * (ex + 1), ez - 1.6, 1.3), [0, M.zi0 - 1.3, 0, ph + 1.5, M.z1], g.at(0, gz + .4, -sd * 5, tz - 40, 1.2)], g.at(0, zg + 5.5, 0, z, M.lookY)),
+    ...g.stops([g.at(0, zg - 3, 0, z, M.lookY), g.at(sd * (pw / 2 - .5), ez + 2.6, sd * (ex + 1), ez - 1.6, 1.3), [0, M.zi0 - 1.3, 0, ph + 1.5, M.z1], g.at(0, gz - 1.5, -sd * 5, tz - 40, 1.2)], g.at(0, zg + 5.5, 0, z, M.lookY)),
     see: g.tell(['The gate', ['The lawn', LAWN[theme] + ' The pieces of this model are plain shapes, not copies of anything kept here.'],
       ['The gallery', theme === 'art' ? 'A picture gallery is usually a tall, evenly lit room with benches down the middle. The frames of this model are left as plain fields of colour, because this map does not know the pictures that hang here.' : 'A typical gallery keeps small finds such as pots, tools and coins under glass and larger pieces on open stands. Nothing in this model is labelled, because this map does not know what the real cases hold.'],
       ['The garden behind', manner(g, look) + LAND]])
   };
 }
 
-export const ARCH = { museum };
+// ---- campus: an institute, a college, a library, a court, a secretariat ----
+// what crowns the hall of a public building: a dome on a drum, a clock tower whose dials are blank, a turret on the ridge, or a plain
+// upper block with a bare mast. Returns the height of its top.
+function crown(Q, k, g, M, look, col, s) {
+  const { S, Au } = Q, { cw, hd, zh, z0 } = M, y = M.roofY, { trim, wall } = col, four = (x, z, w, fn) => { for (let i = 0; i < 4; i++) { const ry = i * PI / 2; fn(face(S, x + Math.sin(ry) * w / 2, z + Math.cos(ry) * w / 2, ry)); } };
+  if (look === 'saracenic') return M.top;
+  if (look === 'pitched') { const zt = z0 - 2.2, w = 1.8; S.box(0, y - .7, zt, w, 2.5, w, lum(trim) > .6 ? trim : wall).box(0, y + 1.8, zt, w + .3, .14, w + .3, col.timber); four(0, zt, w, F => F.rect(0, y + .7, w - .7, .8, col.shut, .03)); hip(S, 0, y + 1.94, zt, w + .3, w + .3, 1.7, Q.roof(col.roof), .25, false); S.post(0, y + 3.6, zt, .05, 1, IRON, .012, 5); return y + 4.4; }
+  if (look === 'modern') { const w = cw - 1.6, d = hd - 1.6; S.box(0, y, zh, w, 3.2, d, wall).box(0, y + 3.2, zh, w + .8, .26, d + .8, trim).post(-w / 2 + 1, y + 3.46, zh, .06, 5, '#d9dcdd', .03, 6); for (const q of [1, -1]) face(S, 0, zh + q * d / 2, q > 0 ? 0 : PI).rect(0, y + 1.1, w - 1.4, 1.4, GLASS, .04); return y + 4; }
+  if (look === 'tibetan') { const w = cw - 2.4, d = hd - 2.4; S.box(0, y, zh, w, 2.6, d, wall).box(0, y + 1.8, zh, w + .1, .6, d + .1, trim).box(0, y + 2.6, zh, w + .5, .16, d + .5, '#2a2522'); for (const q of [-1, 0, 1]) face(S, 0, zh + d / 2, 0).rect(q * w * .3, y + .45, .9, 1.1, col.shut, .04); return y + 2.8; }
+  if (g.chance(.5)) {   // a dome on an eight-sided drum
+    const r = Math.min(cw, hd) * .34, ap = r * Math.cos(PI / 8), dc = g.pick(['#6f7478', '#7fa08c', col.dome]);
+    S.post(0, y, zh, r * 1.08, .4, trim, r * 1.08, 8, PI / 8).post(0, y + .4, zh, r, 2.2, wall, r, 8, PI / 8).post(0, y + 2.6, zh, r * 1.1, .25, trim, r * 1.1, 8, PI / 8).lathe(0, y + 2.85, zh, DOME(r * .98, 1, 0, 8), Q.roof(dc), 20);
+    for (let i = 0; i < 8; i++) { const a = i * PI / 4; face(S, Math.sin(a) * ap, zh + Math.cos(a) * ap, a).arch(0, y + .8, r * .34, 1.45, 'r', GLASS, .03); }
+    S.post(0, y + 2.85 + r * .95, zh, r * .17, r * .34, trim, r * .17, 8).lathe(0, y + 2.85 + r * 1.29, zh, DOME(r * .2, 1.1, 0, 4), Q.roof(dc), 8); Au.post(0, y + 2.85 + r * 1.5, zh, .05, r * .4, '#d8b45a', .01, 5); return y + 2.85 + r * 1.9;
+  }
+  const zt = z0 - 2.7, w = Math.min(4.6, cw * .42), H = 7 + s * 5, yt = y + H; M.tower = 1;   // a clock tower
+  S.box(0, y - .2, zt, w, H + .2, w, wall).box(0, y + H * .46, zt, w + .3, .22, w + .3, trim).box(0, yt, zt, w + .7, .3, w + .7, trim).lathe(0, yt + .3, zt, DOME(w * .44, 1.15, .06, 6), Q.roof(col.dome), 12); Au.post(0, yt + .3 + w * .55, zt, .05, 1, '#d8b45a', .01, 5);
+  for (const a of [-1, 1]) for (const b of [-1, 1]) S.box(a * (w / 2 - .18), y, zt + b * (w / 2 - .18), .5, H, .5, trim);
+  four(0, zt, w, F => F.arch(0, y + H * .52, w * .3, H * .2, 'r', GLASS, .04).disc(0, yt - w * .42, w * .3, trim, .04, 18).disc(0, yt - w * .42, w * .25, '#f3efe4', .06, 18).arch(0, y + H * .12, w * .22, H * .2, 'r', GLASS, .04));
+  return yt + w * .6 + 1;
+}
+// a bookcase against a side wall: the books have blank spines
+function bookcase(Q, k, g, x, y, z, q, L = 2.2) {
+  const { S } = Q, c = '#5a4028', cl = ['#7a2f2f', '#2f4a6b', '#3f5e3a', '#8a6a3a', '#4a3a5a', '#6b5a48', '#9a8a70'];
+  S.box(x + q * .19, y, z, .06, 2.5, L, dk(c, .2)).box(x, y, z, .44, .1, L, c).box(x, y + 2.5, z, .5, .08, L + .1, c); for (const e of [-1, 1]) S.box(x, y, z + e * (L / 2 - .03), .44, 2.5, .06, c);
+  for (let j = 0; j < 4; j++) { const sy = y + .1 + j * .6; S.box(x, sy + .52, z, .42, .05, L - .1, c); for (let u = -L / 2 + .12; u < L / 2 - .2;) { const w = .06 + g.r() * .07; if (g.chance(.9)) S.box(x - q * .04, sy, z + u + w / 2, .3, .3 + g.r() * .18, w, g.pick(cl)); u += w + .012; } }
+  k.block(x, z, .5, L, y, y + 2.5); return Q;
+}
+function campus(k, p, g) {
+  if (g.named('observatory', 'observatories', 'vedhshala', 'jantar', 'mantar')) return observatory(k, p, g);
+  const st = g.style, set = g.set, s = g.size, Q = tools(k, g), { S, Gl } = Q, sd = g.chance(.5) ? 1 : -1, look = lookOf(g), col = colours(g, look), lib = g.named('library', 'libraries', 'granthalaya', 'pustakalaya'), bare = isBare(set);
+  const P0 = plan(g, { n: 3 + Math.round(s * 3), fl: s > .3 ? 2 : 1, cw: 10 + s * 4.5 }), Wd = P0.W, D0 = clamp(Wd * .7, 24, 40), z = Math.round((P0.wd + 24.5 - D0) / 2), M = LOOKS[look](Q, k, g, { ...P0, z, col }), { cw, hd, ph, wd } = M, zb = z - wd, zs = M.foot, zg = Math.max(z + D0, zs + 20), pw = 4.6, hx = Wd / 2 + 10, R = clamp(Math.max(64, hx + 26, zg + 20), 64, 112);
+  const top = crown(Q, k, g, M, look, col, s), lookY = Math.max(M.lookY, top * .4), green = g.snow ? set.grass : mix(set.grass, '#5f9a3c', .4), stoneC = mix(st.stone, STONE, .5), sx = sd * (Wd / 2 + 4.6), zA = zg - 7.4, zB = zs + 2.4, dx = clamp(cw / 2 + 2, 7, 10.5), dv = 3.6, zF = (zA + zB) / 2, ld = zA - zB - dv, qz = zb - 17;
+  // a drive from the gate round a lawn to the steps; a walk along the front that leads round one side to the court behind
+  g.path([[0, R - 4], [0, zA]], pw).path([[-dx - dv / 2, zA], [dx + dv / 2, zA]], dv).path([[-(Wd / 2 + 4.6), zB], [Wd / 2 + 4.6, zB]], dv).path([[-dx, zA], [-dx, zB]], dv).path([[dx, zA], [dx, zB]], dv).path([[0, zB], [0, zs - .2]], pw).path([[sx, zB], [sx, zb - 7], [0, zb - 7], [0, qz + 4]], 2.2);
+  compound(Q, k, g, { zg, zback: qz - 14, hx, pw, base: col.base });
+  bare ? g.patch(0, zF, 2 * dx - dv, ld, mix(set.ground, '#b9ad95', .5)) : g.lawn(0, zF, 2 * dx - dv, ld, green);
+  if (set.flora === 'none' || ld < 5) Q.urn(0, Q.stand(0, zF, 1.1, 1.1, .8, stoneC), zF, 1, col.trim); else { const fr = clamp(ld * .24, 1.3, 2.3); Q.fountain(0, zF, fr, stoneC); if (!bare) for (const q of [-1, 1]) Q.bed(q * (fr + 1.5), zF, 1, Math.min(3.4, ld - 1), 6); }
+  const lw = hx - 1.6 - dx - dv / 2 - .6, lx = dx + dv / 2 + .6 + lw / 2;
+  for (const q of [-1, 1]) {
+    bare ? g.patch(q * lx, zF + .6, lw, zA - zB - 1.2, mix(set.ground, '#b9ad95', .5)) : g.lawn(q * lx, zF + .6, lw, zA - zB - 1.2, green);
+    Q.lamp(q * (dx + dv / 2 + .5), zA + .4).lamp(q * (dx + dv / 2 + .5), zB + 2.4).bench(q * (dx + dv / 2 + 1.6), zF, -q * PI / 2); if (!bare && zB - dv / 2 - M.fz > 2.6) Q.bed(q * M.xw, M.fz + 1.5, P0.ww - 1.6, 1.2, 4 + P0.n * 2);
+    // a lodge on each side of the gate
+    const x = q * 7.2, zl = zg - 2.6, flat = look === 'modern' || look === 'tibetan'; S.box(x, 0, zl, 3.2, 2.9, 3.2, col.wall).box(x, 0, zl, 3.36, .4, 3.36, col.base); flat ? S.box(x, 2.9, zl, 3.8, .22, 3.8, col.trim) : hip(S, x, 2.9, zl, 3.2, 3.2, 1.15, Q.roof(col.roof), .5);
+    win(face(S, x - q * 1.6, zl, -q * PI / 2), 0, 1.05, .9, 1.2, { fr: col.trim, bars: 1 }); face(S, x, zl - 1.6, PI).rect(0, .4, .95, 2, WOOD, .04); k.block(x, zl, 3.3, 3.3, 0, 3.4); g.keep(x, zl, 3);
+  }
+  Q.board(sd * (Wd / 2 + 2.4), zB + 2.4, 0);
+  // inside the hall
+  const a = M.a, y0 = ph + .04, nb = Math.max(1, Math.floor((hd - 3) / 2.6)), db = (hd - 3) / nb;
+  S.box(0, y0, M.zi1 + 1.5, 3, .95, .8, WOOD).box(0, y0 + .95, M.zi1 + 1.5, 3.2, .06, .95, dk(WOOD, .25)); k.block(0, M.zi1 + 1.5, 3.2, .95, ph, ph + 1.2); for (const q of [-1, 1]) { S.box(q * (a - .45), y0, M.zi1 + .5, .9, 2.1, .6, dk(WOOD, .1)).box(q * (a - .45), y0 + 2.1, M.zi1 + .5, 1, .06, .7, dk(WOOD, .3)); k.block(q * (a - .45), M.zi1 + .5, .9, .6, ph, ph + 2.1); }
+  if (lib) { for (const q of [-1, 1]) for (let i = 0; i < nb; i++) bookcase(Q, k, g, q * (a - .3), y0, M.z1 + 2.9 + (i + .5) * (db - .25), q, Math.min(2.2, db - .5)); S.box(0, y0 + .72, M.zh - .6, 1.1, .07, 2.6, WOOD); for (const u of [-1, 1]) for (const v of [-1, 1]) S.box(u * .45, y0, M.zh - .6 + v * 1.2, .08, .72, .08, dk(WOOD, .2)); k.block(0, M.zh - .6, 1.1, 2.6, ph, ph + 1); }
+  else { for (const q of [-1, 1]) { for (let i = 0; i < nb; i++) Q.bench(q * (a - .4), M.z1 + 2.6 + (i + .5) * db, -q * PI / 2, y0); face(S, q * a, M.zh, -q * PI / 2).rect(0, ph + 1.35, 1.9, 1.1, '#5a4630', .03).rect(0, ph + 1.42, 1.76, .96, '#d9cfb4', .05); } }
+  for (const q of [-1, 1]) { S.box(q * a * .4, ph + M.hi - 1.3, M.zh, .03, 1.3, .03, IRON); Gl.lathe(q * a * .4, ph + M.hi - 1.62, M.zh, BALL(.2), '#ffe9b8', 8); }
+  // the court behind: a tree on a round seat where the walks cross
+  g.disc(0, qz, 4.4).path([[-12, qz], [12, qz]], 2.2).path([[0, qz - 4], [0, qz - 10]], 2.2); if (Q.tall) Q.treeSeat(0, qz, stoneC, 2.1, 1.3); else stone(Q, 'pillar', 0, Q.stand(0, qz, 1.3, 1.3, .6, stoneC), qz, stoneC, .2);
+  for (const q of [-1, 1]) { for (const e of [-1, 1]) if (!bare) g.lawn(q * 7.6, qz + e * 5.6, 10.6, 8.4, green); Q.bench(q * 5.6, qz + 1.7, -q * PI / 2).lamp(q * 1.8, qz + 5.6); if (Q.tall) g.plant(Q.tall, q * (Wd / 2 + 6.5), zb - 3, 1.1); }
+  Q.hedge(-13, qz - 10.6, -1.6, qz - 10.6, .8, .9).hedge(1.6, qz - 10.6, 13, qz - 10.6, .8, .9);
+  g.trees(20 + Math.round(s * 14), hx + 4, R + 34).scatter('bush', 8, hx + 2, R - 2).birds(5);
+  Q.done();
+  return {
+    R, ground: set.ground,
+    ...g.stops([g.at(0, zg - 2.8, 0, z, lookY), g.at(sd * dx, zF + 2.4, -sd * 1.5, z, lookY), [0, M.zi0 - 1.3, 0, ph + 1.5, M.z1], g.at(sd * 6.5, qz - 5.2, -sd * 2, zb, top * .42)], g.at(0, zg + 5.5, 0, z, lookY)),
+    see: g.tell(['The gate', ['The lawn', 'Institutions of this kind are usually set back from the road behind a lawn, with a drive that sweeps round it from the gate to the steps and a lodge at the gate.' + (M.tower ? ' The dials of the clock tower in this model are left blank.' : '')],
+      ['The hall', lib ? 'A public library of the older kind usually opens into a high reading room lined with shelves, with a long table down the middle. The books of this model are blank: this map does not know what the real shelves hold.' : 'The entrance hall of a public building is usually a tall plain room, with benches for those who wait and a desk for enquiries. This model shows a typical hall, not the real one.'],
+      ['The court behind', manner(g, look) + (Q.tall ? ' A tree with a masonry seat round it is a usual meeting place in such a court.' : '') + LAND]])
+  };
+}
+// an observatory: telescopes under white domes that turn, or, where the name says so, the great masonry instruments of the eighteenth century
+function observatory(k, p, g) {
+  const st = g.style, set = g.set, s = g.size, Q = tools(k, g), { S, W, Tw } = Q, sd = g.chance(.5) ? 1 : -1, bare = isBare(set), old = g.named('jantar', 'mantar', 'vedhshala', 'vedh', 'yantra'), R = 68, zg = old ? 31 : 25, hx = 31, stoneC = mix(st.stone, STONE, .5), green = g.snow ? set.grass : mix(set.grass, '#5f9a3c', .35), wt = '#efe9dc';
+  compound(Q, k, g, { zg, zback: -40, hx, pw: 3.2, base: stoneC }); const lawn = (x, z, w, d) => bare ? g.patch(x, z, w, d, mix(set.ground, '#b9ad95', .45)) : g.lawn(x, z, w, d, green);
+  let stops, see;
+  if (old) {
+    const pc = g.pick(['#c98a6a', '#d9b48c', '#c9a383']), L = 18 + s * 8, H = L * .5, zc = -3, n = 24, al = Math.atan2(H, L), rq = H * .45, C = [0, H / 2 + .2, zc], bx = -sd * 12, rx = sd * 12, bz = 22.5, r = 3.1;
+    g.path([[0, R - 4], [0, 15]], 3.2).path([[-L / 2 - 5.1, 15], [L / 2 + 5.1, 15]], 2.2).path([[-L / 2 - 4, 15], [-L / 2 - 4, zc - 9]], 2.2).path([[-L / 2 - 5.1, zc - 9], [L / 2 + 5.1, zc - 9]], 2.2).path([[L / 2 + 4, zc - 9], [L / 2 + 4, 15]], 2.2); for (const q of [-1, 1]) lawn(q * 11.1, 22.5, 17.8, 11);
+    // the great gnomon: a stepped triangular wall between two parapets, and a curved scale on either side of it
+    for (let i = 0; i < n; i++) W.box(-L / 2 + (i + .5) * L / n, 0, zc, L / n, (i + 1) * H / n, 2.4, pc); k.block(0, zc, L + .4, 2.8, 0, H); g.keep(0, zc, L / 2 + 2);
+    for (const q of [-1, 1]) { const zz = zc + q * 1.2, F = [[-L / 2, 0, zz], [L / 2, H, zz], [L / 2, H + .75, zz], [-L / 2, .75, zz]]; S.slab(q > 0 ? F : F.slice().reverse(), .24, wt);
+      for (let j = 0; j < 8; j++) { const pt = (t, e) => { const c = Math.cos(t) * rq; return [C[0] + c * Math.sin(al) + e * Math.cos(al), C[1] - c * Math.cos(al) + e * Math.sin(al), zc + q * (1.2 + Math.sin(t) * rq)]; }, t0 = .26 + j * .164, t1 = t0 + .164, A = [pt(t0, -.45), pt(t0, .45), pt(t1, .45), pt(t1, -.45)], m = pt((t0 + t1) / 2, 0);
+        S.slab(q < 0 ? A : A.slice().reverse(), .22, wt, pc); W.box(m[0], 0, m[2], 1.1, Math.max(.1, m[1] - .3), Math.abs(pt(t1, 0)[2] - pt(t0, 0)[2]) + .02, pc); k.block(m[0], m[2], 1.1, .9, 0, m[1]); } }
+    // a bowl sunk in a round platform under two crossed wires; a ring of pillars round a post
+    W.lathe(bx, 0, bz, [[r + .5, 0], [r + .5, .7], [r + .42, .72]], pc, 20, true, false); S.lathe(bx, .72, bz, [[r + .42, 0], [r, .001]], wt, 20, true, false).lathe(bx, 0, bz, Array.from({ length: 7 }, (_, i) => { const q = 1 - i / 6; return [Math.max(.001, r * q), .72 - .6 * (1 - q * q)]; }), '#e6dcc6', 20, false, false);
+    S.rod([bx - r, .8, bz], [bx + r, .8, bz], .02, IRON, 4).rod([bx, .8, bz - r], [bx, .8, bz + r], .02, IRON, 4).post(bx, .78, bz, .12, .04, '#b08d3c', .12, 8); k.block(bx, bz, 2 * r + 1, 2 * r + 1, 0, 1.4); g.keep(bx, bz, r + 1.6);
+    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, x = rx + Math.cos(a) * r, z = bz + Math.sin(a) * r; W.box(x, 0, z, .55, 3, .55, pc, -a); k.block(x, z, .6, .6, 0, 3); } Tw.lathe(rx, 3, bz, [[r - .32, 0], [r + .32, 0], [r + .32, .4], [r - .32, .4], [r - .32, 0]], wt, 24, true, false); S.post(rx, 0, bz, .25, 1.1, wt, .2, 8).post(rx, 1.1, bz, .5, .06, pc, .5, 12); k.block(rx, bz, .6, .6, 0, 1.2); g.keep(rx, bz, r + 1.4);
+    Q.bench(-4.5, 17.2, PI).bench(4.5, 17.2, PI).lamp(-2.2, 27).lamp(2.2, 27);
+    stops = g.stops([g.at(0, zg - 3, 2, zc, H * .45), g.at(-L / 2 - 3.2, zc + 5.5, L * .1, zc - 1, H * .5), g.at(bx + sd * 4.6, bz - 3.2, bx - sd * .5, bz + .5, .5), g.at(rx - sd * 5.2, bz - 3.4, rx + sd, bz + .6, 1.7)], g.at(0, zg + 5.5, 2, zc, H * .45));
+    see = g.tell(['The gate', ['The gnomon', 'Masonry observatories of the eighteenth century in India usually have one great gnomon: a triangular wall whose sloping edge points at the pole of the sky, with a curved scale on either side on which its shadow tells the time. The scales of this model carry no marks.'],
+      ['The bowl', 'A bowl sunk into a platform is another usual instrument of such observatories: the shadow of a marker hung over its middle falls on lines cut inside, which map the sky upside down.'], ['The ring of pillars', 'Round instruments open to the sky were usually used to read the height and the bearing of a star or of the sun against the pillars and the floor.' + LAND]]);
+  } else {
+    const r = 4.6 + s * 1.6, hw = 4.2 + s * 1.5, cx = 0, cz = -6, N = 16, pwd = 2 * r * Math.tan(PI / N) + .03, ap = r * Math.cos(PI / N), wall = '#eeeae0', psi = sd * .9, grey = '#5a5f63', dome = (x, y, z, rr, B) => {
+      B.lathe(x, y, z, DOME(rr, 1, 0, 10), Q.roof('#f3f1ea'), 24); const d = [Math.sin(psi), Math.cos(psi)], pp = [d[1], -d[0]];
+      for (let j = 0; j < 7; j++) { const e0 = .14 + j * .215, e1 = e0 + .215, pt = (e, u) => [x + (rr + .06) * Math.cos(e) * d[0] + u * pp[0], y + (rr + .06) * Math.sin(e), z + (rr + .06) * Math.cos(e) * d[1] + u * pp[1]], w = rr * .15; S.poly([pt(e0, -w), pt(e0, w), pt(e1, w), pt(e1, -w)], '#2a2d30'); }
+    }, px = -sd * (r + 10.5);
+    g.path([[0, R - 4], [0, cz + r + .4]], 3.2).path([[0, 12], [px, 12], [px, -36], [0, -36], [0, -38.8]], 2.2); for (const q of [-1, 1]) lawn(q * 13.6, 16, 23, 14);
+    // the dome: a round room of flat panels that the visitor can enter, with a telescope on its pier
+    for (let i = 0; i < N; i++) { const t = i * TAU / N, x = cx + Math.sin(t) * ap, z = cz + Math.cos(t) * ap; if (i) { S.box(x, 0, z, pwd, hw + .32, .36, wall, t); for (const u of [-1, 0, 1]) k.block(x + Math.cos(t) * u * pwd / 3, z - Math.sin(t) * u * pwd / 3, .7, .7, 0, hw); } else S.box(x, 2.7, z, pwd, hw - 2.38, .36, wall, t).box(x, 0, z + .3, pwd + .5, .3, .5, stoneC); }
+    S.post(cx, 0, cz, r - .15, .3, '#9a9488', r - .15, N, PI / N + PI / 2).lathe(cx, hw, cz, [[r + .16, 0], [r + .16, .26], [r, .3]], '#d9d4c8', 24, true, false); for (const [w, d] of [[.92, .38], [.7, .7], [.38, .92]]) k.floor(cx, cz, 2 * r * w, 2 * r * d, .3); dome(cx, hw + .3, cz, r, Tw); g.keep(cx, cz, r + 1.5);
+    const t = [Math.sin(psi) * .57, .82, Math.cos(psi) * .57], c0 = [cx, 3.2, cz], at = e => [c0[0] + t[0] * e, c0[1] + t[1] * e, c0[2] + t[2] * e], sdw = [Math.cos(psi) * .46, 0, -Math.sin(psi) * .46], off = e => { const q = at(e); return [q[0] + sdw[0], q[1], q[2] + sdw[2]]; };
+    S.post(cx, .3, cz, .7, 1.7, '#9a9a96', .5, 10).rod([cx, 1.9, cz], [cx, 3.1, cz], .15, grey, 8).rod(at(-1.9), at(1.9), .33, '#e9e6df', 10).rod(at(1.9), at(2.05), .36, '#3a3d40', 10).rod(at(-1.9), at(-2.2), .2, '#3a3d40', 8, .1).rod(off(-.6), off(.8), .07, grey, 6);
+    k.block(cx, cz, 2.4, 2.4, .3, 2.6); k.light(cx, hw - .4, cz, '#ffdcae', 30, 2 * r + 9);
+    // a low block beside it, a smaller dome, and the instruments of the garden: a sundial with a blank plate, a louvred box on legs
+    const ax = sd * (r + 5.2), F = face(S, ax, cz + 3, 0); S.box(ax, 0, cz, 9, 3.5, 6, wall).box(ax, 0, cz, 9.2, .4, 6.2, stoneC).box(ax, 3.5, cz, 9.8, .24, 6.8, '#d9d4c8'); F.rect(-sd * 2.8, .4, 1, 2.1, WOOD, .04); for (const u of [0, 2.6]) win(F, sd * u, 1.2, 1.5, 1.3, { fr: '#d9d4c8', bars: 1 }); k.block(ax, cz, 9, 6, 0, 3.8); g.keep(ax, cz, 6);
+    if (s > .2) { const x = -sd * (r + 6.5), z = cz + 5, r2 = 2.3; S.lathe(x, 0, z, [[r2, 0], [r2, 2.7], [r2 + .1, 2.8]], wall, 16, true, false); dome(x, 2.8, z, r2, S); face(S, x, z + r2, 0).rect(0, 0, .9, 2, WOOD, .06); k.block(x, z, r2 * 1.8, r2 * 1.8, 0, 3); g.keep(x, z, r2 + 1); }
+    const dxs = -sd * 6.5, dzs = 9, yd = Q.stand(dxs, dzs, .9, .9, 1, stoneC); S.post(dxs, yd, dzs, .44, .05, '#c9c4b8', .44, 16).slab([[dxs, yd + .05, dzs - .3], [dxs, yd + .05, dzs + .32], [dxs, yd + .42, dzs + .32]], .03, '#8d7a4a');
+    const wx = sd * 8.5, wz = 13.6; for (const u of [-1, 1]) for (const v of [-1, 1]) S.box(wx + u * .3, 0, wz + v * .3, .05, 1.25, .05, wt); S.box(wx, 1.25, wz, .75, .7, .75, wt); for (let j = 0; j < 4; j++) face(S, wx, wz + .375, 0).rect(0, 1.35 + j * .14, .6, .03, '#9a9a96', .02); gable(S, wx, 1.95, wz, .75, .75, .18, wt, { ov: .1, th: .04 }); k.block(wx, wz, .8, .8, 0, 2); g.keep(wx, wz, 1.4);
+    // a terrace at the back of the hill
+    const tz = -42; g.pave(0, tz, 12, 6); for (const [x1, z1, x2, z2] of [[-6, tz - 3, 6, tz - 3], [-6, tz - 3, -6, tz + 3], [6, tz - 3, 6, tz + 3]]) Q.wallLow(x1, z1, x2, z2, stoneC, .55); Q.bench(-3.6, tz + 1.8, PI).bench(3.6, tz + 1.8, PI);
+    // a small telescope on a tripod and a mast with wind cups stand on it
+    const ux = sd * 2.2, uz = tz - 1.2, vx = -sd * 1.5, vz = tz - 2.4; for (let i = 0; i < 3; i++) S.rod([ux + Math.cos(i * 2.1) * .5, 0, uz + Math.sin(i * 2.1) * .5], [ux, 1.3, uz], .025, '#5a4630', 4); S.rod([ux - sd * .45, 1.1, uz + .35], [ux + sd * .5, 1.75, uz - .4], .07, '#e9e6df', 8).rod([ux + sd * .5, 1.75, uz - .4], [ux + sd * .58, 1.8, uz - .46], .085, '#3a3d40', 8); k.block(ux, uz, .9, .9, 0, 1.8);
+    S.post(vx, 0, vz, .06, 4.2, '#8b8982', .04, 6); for (let i = 0; i < 3; i++) { const q = i * 2.094 + .4, ex = vx + Math.cos(q) * .45, ez = vz + Math.sin(q) * .45; S.rod([vx, 4.2, vz], [ex, 4.2, ez], .012, '#55585a', 3).lathe(ex, 4.12, ez, BALL(.08, 4), '#3a3d40', 6); } k.block(vx, vz, .3, .3, 0, 4);
+    stops = g.stops([g.at(0, zg - 3, 0, cz, hw * .8), g.at(dxs - sd * 2.4, dzs + 6.5, dxs + sd * 4, cz, 2.4), [cx, cz + r * .55, cx - Math.sin(psi) * 2, 3.3, cz - r * .5], g.at(-sd * 1.2, tz + 1.6, sd * 30, tz - 60, 2.2)], g.at(0, zg + 5.5, 0, cz, hw * .8));
+    see = g.tell(['The gate', ['The garden', 'Observatories usually keep a few simple instruments out of doors: a sundial, and a white louvred box on legs that shades the thermometers. The dial of this model is blank.'],
+      ['Under the dome', 'A telescope usually stands on a heavy pier of its own, apart from the floor, under a dome that turns so that its slit can face any part of the sky. The instrument of this model is a plain shape, not a copy of the one kept here.'], ['The terrace', 'Observatories are usually built on high or dry ground away from the lights and the dust of towns, which is why so many of them look out over open country.' + LAND]]);
+  }
+  g.trees(old ? 16 : 8, hx + 5, R + 34).birds(4); Q.done();
+  return { R, ground: set.ground, ...stops, see, label: 'observatory' };
+}
+
+// ---- house: a heritage house, a bungalow, a birthplace, a memorial home ----
+// a town house of Rajasthan: a carved front on the street, balconies that hang out over it and a raised seat on each side of the door
+function haveli(Q, k, g, P) {
+  const { S } = Q, { n, fl, bw, ww, wd, cw, ph, hG, wh, z } = P, { wall, trim, base, dome } = P.col, hh = wh + .9, hd = wd + .6, top = ph + wh, dkc = '#4a3626';
+  const M = massing(Q, k, g, { ...P, hd, hh, fw: .5, dw: 2, dh: 2.9, kind: 'c', wall, base }), Fh = M.hf, foot = porch(Q, k, g, M, 2.2, 3, base);
+  // a balcony hung on brackets: three small arches under a sloping eave and a curved roof
+  const jh = (F, u, v, w) => { F.box(u, v - .22, w + .2, .22, .85, trim).box(u, v, w, 2.15, .7, lt(wall, .1)).box(u, v + 2.15, w + .5, .1, 1, trim); for (const q of [-1, 1]) F.box(u + q * (w / 2 - .2), v - .75, .16, .55, .5, trim); for (let i = -1; i <= 1; i++) F.arch(u + i * w * .3, v + .75, w * .22, 1.1, 'c', dkc, .72); F.rect(u, v + .12, w - .2, .5, dk(wall, .2), .72); const p = F.at(u, 0, .4); S.frust(p[0], v + 2.25, p[2], w + .1, .75, w * .5, .25, .45, dome, F.ry); };
+  // a window behind a pierced stone screen
+  const jali = (F, u, v, w, h) => { F.arch(u, v, w, h, 'c', dk(wall, .35), .05).box(u, v - .16, w + .4, .14, .2, trim).box(u, v + h + .12, w + .7, .1, .45, trim); for (let i = 1; i < 4; i++) F.rect(u - w / 2 + i * w / 4, v, .05, h * .8, lt(wall, .1), .07); for (let j = 1; j < 4; j++) F.rect(u, v + j * h * .2, w, .05, lt(wall, .1), .07); };
+  for (const q of [-1, 1]) Fh.box(q * 1.25, ph, .36, 3.3, .12, trim); Fh.box(0, ph + 3.1, 3, .3, .16, trim); fl === 2 ? jh(Fh, 0, ph + hG + .5, Math.min(2.6, cw - 2.4)) : jali(Fh, 0, ph + 3.7, 1.2, Math.max(.7, hh - 4.6));
+  S.box(0, ph + hh - .2, M.zh, cw + .4, .2, hd + .4, trim).box(0, ph + hh, M.zh, cw + .1, .6, hd + .1, wall); for (let i = 0, m = Math.round(cw / .9); i < m; i++) Fh.box((i + .5 - m / 2) * cw / m, ph + hh + .6, .42, .34, .2, trim, -.1);
+  for (const q of [-1, 1]) {
+    const x = q * M.xw, F = M.wf(q), Fs = M.ws(q), Fb = M.wb(q), ns = Math.max(1, Math.round(wd / 3.6));
+    for (let i = 0; i < n; i++) { const u = (i + .5 - n / 2) * bw; jali(F, u, ph + 1, 1.1, 1.7); if (fl === 2) jh(F, u, ph + hG + .5, 1.9); jali(Fb, u, ph + 1.1, 1, 1.5); if (fl === 2) jali(Fb, u, ph + hG + .9, 1, 1.5); }
+    for (let i = 0; i < ns; i++) { const u = (i + .5 - ns / 2) * wd / ns; jali(Fs, u, ph + 1.1, 1, 1.5); if (fl === 2) jali(Fs, u, ph + hG + .9, 1, 1.5); }
+    if (fl === 2) S.box(x, ph + hG - .1, M.zw, ww + .16, .2, wd + .16, trim);
+    S.box(x, top - .2, M.zw, ww + .4, .2, wd + .4, trim).box(x, top, M.zw, ww + .1, .6, wd + .1, wall); for (let i = 0, m = Math.round(ww / .9), F0 = face(S, x, z, 0); i < m; i++) F0.box((i + .5 - m / 2) * ww / m, top + .6, .42, .34, .2, trim, -.1);
+    if (P.s > .4) Q.chhatri(q * (cw / 2 + ww - .8), top + .6, z - .8, .7, trim, dome);
+  }
+  hallLights(Q, M, 'c', trim);
+  return { ...M, foot, fz: z, roofY: ph + hh + .6, top: ph + hh + .9, lookY: ph + wh * .55 };
+}
+LOOKS.haveli = haveli;
+// a well with a pulley on a beam; a court open to the sky inside a ring of tiled roof on timber posts
+function well(Q, k, g, x, z, c) {
+  const { S, W } = Q; W.lathe(x, 0, z, [[1.15, 0], [1.15, .8], [.85, .8], [.85, .1]], c, 14, true, false); S.post(x, .2, z, .85, .02, '#2f4a52', .85, 14);
+  for (const q of [-1, 1]) S.box(x + q * 1.05, 0, z, .14, 2.1, .14, WOOD); S.box(x, 2.1, z, 2.5, .12, .14, WOOD).rod([x, 1.93, z - .1], [x, 1.93, z + .1], .17, IRON, 8).box(x + .17, .95, z, .02, 1, .02, '#b9a67a').lathe(x + .17, .72, z, [[.13, 0], [.17, .28]], '#8d8a80', 8, false, false);
+  k.block(x, z, 2.4, 2.4, 0, 1.3); g.keep(x, z, 2.3); return Q;
+}
+function court(Q, k, g, x, z, wc, tc, rc, rough) {
+  const { S, W } = Q, Wl = rough ? W : S, a = 4.3, b = 2, yo = 2.9, yi = 2.2; g.pave(x, z, 2 * a, 2 * a, mix(g.style.pave, '#a08a70', .4)).patch(x, z, 2 * b - .3, 2 * b - .3, '#8f877a', 'pave', Y.path);
+  for (let i = 0; i < 4; i++) { const cs = Math.round(Math.cos(i * PI / 2)), sn = Math.round(Math.sin(i * PI / 2)), R2 = (u, v) => [x + u * cs + v * sn, z - u * sn + v * cs];
+    S.slab([[...R2(-a, a), yo], [...R2(a, a), yo], [...R2(b, b), yi], [...R2(-b, b), yi]].map(([px, pz, y]) => [px, y, pz]), .08, rc, dk(tc, .1)); const e = R2(0, b), ax = Math.abs(cs) > .5;
+    W.box(e[0], 0, e[1], ax ? 2 * b + .3 : .3, .22, ax ? .3 : 2 * b + .3, wc); for (const u of [-b, 0, b]) { const p2 = R2(u, b); S.box(p2[0], 0, p2[1], .16, yi - .05, .16, tc); k.block(p2[0], p2[1], .22, .22, 0, yi); }
+    if (i) { const m = R2(0, a), gap = i === 2; for (const q of gap ? [-1, 1] : [0]) { const c2 = R2(q * (a / 2 + .45), a), L = gap ? a - .9 : 2 * a; Wl.box(c2[0], 0, c2[1], ax ? L : .35, 2.85, ax ? .35 : L, wc); k.block(c2[0], c2[1], ax ? L : .4, ax ? .4 : L, 0, 2.9); } } }
+  Q.tub(x, 0, z, 1.5); k.block(x, z, .8, .8, 0, 1); g.keep(x, z, a + 1); return Q;
+}
+const FRONT = { classical: 'Older town houses of Bengal usually have tall louvred shutters, often painted green, which keep out the sun and let the air through, and a columned porch on the street.', haveli: 'Town houses of Rajasthan often turn a carved stone front to the street, with balconies that hang out over it, pierced screens in the windows and a raised seat on each side of the door.',
+  tibetan: MANNER.tibetan, kerala: 'Traditional houses of Kerala usually have steep tiled roofs with deep eaves, timber posts along a verandah with a seat built into it, and rooms set round a small court open to the sky.', hill: 'Houses of the hill stations usually have stone or timber-framed walls, a steep roof of metal sheets or slate, chimneys, and a verandah that faces the view.',
+  assam: 'Older houses of the north-east are usually of a light timber frame filled with plastered reed panels under a roof of metal sheets, a way of building that stands up well to heavy rain and to earthquakes.', plain: 'A bungalow of the colonial period is usually a single tall storey under a wide tiled roof, with a deep verandah where much of the day was spent.' };
+function house(k, p, g) {
+  const st = g.style, set = g.set, s = g.size, K = st.key, Q = tools(k, g), { S, W, Gl, Au } = Q, sd = g.chance(.5) ? 1 : -1, bare = isBare(set);
+  const look = K === 'bengal' ? 'classical' : K === 'maru' ? 'haveli' : K === 'tibetan' ? 'tibetan' : 'pitched', col = colours(g, look === 'haveli' ? 'saracenic' : look), two = look === 'pitched' ? false : look === 'tibetan' ? s > .3 : s > .15 || g.chance(.6), kind = look !== 'pitched' ? look : K === 'kerala' ? 'kerala' : K === 'assam' ? 'assam' : K === 'himalaya' ? 'hill' : 'plain';
+  const P0 = plan(g, { n: s > .55 ? 2 : 1, fl: two ? 2 : 1, cw: 6.4 + s * 1.6, wd: 7.6 + s, hG: 3.7, hU: 3.3, ph: look === 'pitched' ? .55 : .7, vd: 2.4, pj: 2.3, flat: 1, back: 1 }), Wd = P0.W, D0 = clamp(Wd * .8, 12, 20), z = Math.round((P0.wd + 13 - D0) / 2), M = LOOKS[look](Q, k, g, { ...P0, z, col }), { cw, hd, ph } = M, zb = M.z1, zs = M.foot, zg = Math.max(z + D0, zs + 6.5), hx = Wd / 2 + 7, R = 58, run = ph * 1.55, gw = 4.8, zy = zb - 18;
+  const green = g.snow ? set.grass : mix(set.grass, '#5f9a3c', set.dry ? .15 : .4), stoneC = mix(st.stone, STONE, .5), px = sd * (Wd / 2 + 2.8), zf = zb - .25 - run, a = M.a, y0 = ph + .04;
+  // a low wall round the plot with a gate, a path to the steps and round one side to the yard behind
+  g.path([[0, R - 4], [0, zs - .2]], 2.2).path([[0, zs + 1.2], [px, zs + 1.2], [px, zf - 1.4], [0, zf - 1.4]], 1.6).pave(0, zg, gw, 2.6); Q.gate(0, zg, gw, col.base, 1.8);
+  for (const q of [-1, 1]) { Q.wallLow(q * (gw / 2 + .9), zg, q * hx, zg, col.base, 1).wallLow(q * hx, zg, q * hx, zy, col.base, 1); bare ? g.patch(q * (hx / 2 + .4), (zs + zg) / 2, hx - 2.8, zg - zs - 2.4, mix(set.ground, '#b9ad95', .5)) : g.lawn(q * (hx / 2 + .4), (zs + zg) / 2, hx - 2.8, zg - zs - 2.4, green); if (!bare) Q.bed(q * M.xw, M.fz + 1.2, P0.ww - .8, 1, 6); Q.tub(q * 1.75, ph, M.z0 + .55, 1); }
+  Q.wallLow(-hx, zy, hx, zy, col.base, 1).lamp(-sd * (Wd / 2 + 1.3), zs + 2.6, 3.2).bench(-sd * (hx - 3.2), zs + 3.4, sd * PI / 2); if (Q.tall) Q.treeSeat(sd * (hx - 4.2), Math.min(zg - 3.6, zs + 5.5), stoneC, 1.7, 1.1);
+  // the front room: a cot, a table and chairs, a cupboard, a trunk, a shelf of brass pots; the walls are bare
+  const cot = -sd * (a - .75), tb = sd * (a - 1.15), zr = M.zh, wd2 = '#6b4a30';
+  S.box(0, y0, zr, 1.9, .012, Math.min(3, hd - 2.6), '#8a3f33').box(0, y0 + .004, zr, 1.6, .012, Math.min(3, hd - 2.6) - .3, '#b98f55');
+  S.box(cot, y0 + .4, zr - .5, .95, .09, 1.95, '#d9c9a3').box(cot, y0 + .49, zr - 1.25, .7, .1, .36, '#e9e2d0'); for (const u of [-1, 1]) for (const v of [-1, 1]) S.box(cot + u * .43, y0, zr - .5 + v * .93, .08, .5, .08, wd2); k.block(cot, zr - .5, .95, 1.95, ph, ph + .7);
+  S.post(tb, y0 + .7, zr - .2, .5, .05, wd2, .5, 12).post(tb, y0, zr - .2, .07, .7, wd2, .05, 6).post(tb, y0, zr - .2, .26, .04, wd2, .2, 8).lathe(tb, y0 + .75, zr - .2, VASE(.3), '#a8583c', 8); for (const v of [-1, 1]) S.box(tb, y0 + .42, zr - .2 + v * .85, .42, .05, .42, wd2).box(tb, y0, zr - .2 + v * .85, .38, .42, .38, dk(wd2, .25)).box(tb, y0 + .47, zr - .2 + v * 1.04, .42, .5, .05, wd2); k.block(tb, zr - .2, 1, 2.3, ph, ph + .9);
+  S.box(-sd * (a - .5), y0, M.zi1 + .35, .95, 1.9, .5, dk(wd2, .15)).box(-sd * (a - .5), y0 + 1.9, M.zi1 + .35, 1.05, .06, .58, dk(wd2, .35)).box(sd * (a - .6), y0, M.zi1 + .32, .9, .42, .5, '#4f5f4a').box(sd * (a - .6), y0 + .42, M.zi1 + .32, .94, .04, .54, '#3a4636'); k.block(-sd * (a - .5), M.zi1 + .35, .95, .5, ph, ph + 2); k.block(sd * (a - .6), M.zi1 + .32, .9, .5, ph, ph + .5);
+  const Fw = face(S, -sd * a, zr - .5, sd * PI / 2); Fw.box(0, ph + 1.55, 1.3, .05, .24, wd2); for (let i = -1; i <= 1; i++) { const pt = Fw.at(i * .4, 0, .13); Au.lathe(pt[0], ph + 1.6, pt[2], i ? BOWL(.26) : JAR(.3), '#c9a24a', 8, false, !!i); }
+  S.box(0, ph + M.hi - .9, zr, .02, .9, .02, IRON); Gl.lathe(0, ph + M.hi - 1.22, zr, [[.1, 0], [.15, .16], [.1, .32]], '#ffe2a6', 6);
+  if (col.chim) { const F = face(S, -sd * a, zr + 1.35, sd * PI / 2); F.box(0, ph, 1.5, 1.25, .28, stoneC).box(0, ph + 1.25, 1.8, .1, .36, wd2).rect(0, ph + .1, .8, .8, '#1d1b1a', .29); face(Gl, -sd * a, zr + 1.35, sd * PI / 2).rect(0, ph + .12, .5, .16, '#ff9a4a', .3); }
+  // behind: steps down from the back door to a yard with a well; in Kerala a court open to the sky comes first
+  g.steps(0, zf, 2.2, 0, ph, 'N', col.base); const ker = K === 'kerala', zc = zf - 6.3, wx = sd * (ker ? 5.6 : 4.4), wz = ker ? zy + 3.6 : zf - 6.5;
+  if (ker) court(Q, k, g, 0, zc, col.wall, col.timber, Q.roof(col.roof), col.rough); else { g.pave(0, zf - 2.6, 5, 3.2); S.box(-sd * 3.6, 0, zf - 4.6, 1.6, .16, 1.1, stoneC); if (Q.tall) for (const q of [-1, 1]) g.plant(Q.tall, q * (hx - 2.6), zy + 3, 1); if (!bare) Q.bed(-sd * (hx - 3.4), zf - 9, 3.6, 4.2, 12); }
+  well(Q, k, g, wx, wz, stoneC); g.path([[0, ker ? zc - 4.3 : zf - 4.2], [0, wz - .2], [wx - sd * 1.6, wz - .2]], 1.4); Q.bench(-sd * 2.2, zy + 1.5, 0);
+  // a shed with a lean-to roof in a back corner of the yard
+  const hxs = -sd * (hx - 2.6), hzs = zy + 2.4; S.box(hxs, 0, hzs, 3.4, 2.2, 2.8, col.wall).slab([[hxs - 2, 2.1, hzs + 1.9], [hxs + 2, 2.1, hzs + 1.9], [hxs + 2, 2.75, hzs - 1.6], [hxs - 2, 2.75, hzs - 1.6]], .08, Q.roof(col.roof)); face(S, hxs, hzs + 1.4, 0).rect(sd * .6, 0, .85, 1.8, WOOD, .04); k.block(hxs, hzs, 3.4, 2.8, 0, 2.6); g.keep(hxs, hzs, 3);
+  g.trees(22 + Math.round(s * 10), hx + 4, R + 34).scatter('bush', 8, hx + 2, R - 2).birds(4);
+  Q.done();
+  return {
+    R, ground: set.ground,
+    ...g.stops([g.at(0, zg - 2.2, 0, z, M.lookY), g.at(-sd * (hx - 2.4), zs + 5.6, sd * 1.5, z, M.lookY * .9), [sd * .5, M.zi0 - .95, -sd * (a - .8), ph + 1.05, M.zi1 + .5], ker ? g.at(-sd * 3.3, zc + 1, sd * 2.5, zc + .4, 1.2) : g.at(-sd * 2.4, zf - 10.5, sd * 2.4, zb, 1.9)], g.at(0, zg + 5, 0, z, M.lookY)),
+    see: g.tell(['The gate', ['The front', FRONT[kind]],
+      ['The front room', 'The front room of such a house was usually where visitors were received. The furniture of this model is of a plain and common kind, and its walls are bare: this map does not know what the real rooms hold.'],
+      [ker ? 'The court' : 'The yard behind', (ker ? 'A court open to the sky in the middle of the house usually brought light, air and rainwater into it; a well and the kitchen garden lay beyond.' : 'A well, a washing stone, a shed and a few fruit trees usually stood behind a house of this kind.') + LAND]])
+  };
+}
+
+// ---- museum:science: a science centre, a planetarium ----
+// the pieces of a science park: a model rocket on a pad, a parabolic dish, swings of unequal length, a lever on its fulcrum, a sundial.
+// None carries a mark, a number or a name.
+function rocket(Q, k, g, x, z, h) {
+  const { S } = Q, y = Q.stand(x, z, 2.8, 2.8, .5, '#9a958a'), r = h * .07, w = '#f1efe9', d = '#3a3d3e', yb = y + .55;
+  S.post(x, y, z, r * .95, .55, d, r * .6, 10).post(x, yb, z, r, h * .7, w, r, 14).post(x, yb + h * .42, z, r * 1.03, h * .04, d, r * 1.03, 14).lathe(x, yb + h * .7, z, [[r, 0], [r * .82, h * .09], [r * .48, h * .19], [.001, h * .27]], '#b5402f', 14);
+  for (let i = 0; i < 4; i++) { const a = i * PI / 2 + PI / 4, cx = Math.cos(a), cz = Math.sin(a), pt = (u, e) => [x + cx * u, yb + e, z + cz * u]; S.slab([pt(r * .9, .1), pt(r * 2.6, 0), pt(r * 2.6, .5), pt(r * .9, h * .2)], .07, d); }
+  S.box(x - 1.15, y, z - 1.15, .14, h * .6, .14, '#8b8982').rod([x - 1.15, y + h * .55, z - 1.15], [x - r * .7, y + h * .55, z - r * .7], .04, '#8b8982', 4);
+  k.block(x, z, 2.9, 2.9, 0, h); g.keep(x, z, 3); return Q;
+}
+function dish(Q, k, g, x, z, ry, r = 1.45) {
+  const { S, Tw } = Q, G = new T.LatheGeometry([[.06, 0], [.4, .035], [.8, .14], [1.1, .27], [1.4, .44]].map(([a, b]) => new T.Vector2(a * r / 1.4, b * r / 1.4)), 16); G.rotateX(PI / 2 - .1);
+  const fx = Math.sin(ry), fz = Math.cos(ry), yc = r + .8, c = '#6f7478', bx = x - fx * .3, bz = z - fz * .3, f = r * .95;
+  Tw.geo(G, x, yc, z, '#d9d6cc', ry); S.post(bx, 0, bz, .15, yc, c, .09, 8).box(bx, 0, bz, 1.1, .12, 1.1, '#8b8982').rod([bx, yc, bz], [x + fx * .02, yc, z + fz * .02], .08, c, 6);
+  S.rod([x, yc, z], [x + fx * f, yc + f * .1, z + fz * f], .025, c, 4).geo(new T.TorusGeometry(.15, .028, 5, 12), x + fx * f, yc + f * .1, z + fz * f, c, ry);
+  k.block(x, z, 1.6, 1.6, 0, yc + r); g.keep(x, z, r + 1.2); return Q;
+}
+function swings(Q, k, g, x, z, c) {
+  const { S } = Q, h = 2.9, L = 2.6; for (const q of [-1, 1]) for (const b of [-1, 1]) S.rod([x + q * L, 0, z + b * 1.05], [x + q * L, h, z], .05, c, 6); S.rod([x - L - .15, h, z], [x + L + .15, h, z], .055, c, 6);
+  for (const [u, len] of [[-1.6, 2.25], [0, 1.75], [1.6, 1.25]]) { for (const w of [-.22, .22]) S.rod([x + u + w, h, z], [x + u + w, h - len, z], .012, '#55585a', 4); S.box(x + u, h - len - .04, z, .56, .05, .22, '#7a5a3c'); }
+  k.block(x, z, 2 * L + .3, 2.2, 0, h); g.keep(x, z, L + 1.2); return Q;
+}
+function lever(Q, k, g, x, z, c) {
+  const { S } = Q; S.frust(x, 0, z, 1, .6, .14, .6, .78, '#8b8982').rod([x - 2.5, .36, z], [x + 1.4, 1.02, z], .06, c, 6).box(x - 2.4, .38, z, .5, .06, .36, '#7a5a3c').box(x + 1.3, 1.04, z, .5, .06, .36, '#7a5a3c').box(x + 1.3, .5, z, .46, .46, .46, '#55585a').rod([x + 1.3, .96, z], [x + 1.3, 1.02, z], .02, '#55585a', 4);
+  k.block(x - .5, z, 4.1, .8, 0, 1.2); g.keep(x - .5, z, 2.8); return Q;
+}
+function sundial(Q, k, g, x, z, c) {
+  const { S, W } = Q; W.lathe(x, 0, z, [[1.7, 0], [1.7, .5], [1.55, .56]], c, 16, true); S.post(x, .56, z, 1.45, .03, '#e9e2cf', 1.45, 16);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; S.box(x + Math.cos(a) * 1.18, .59, z + Math.sin(a) * 1.18, .3, .012, .05, '#4a4038', -a); }
+  S.slab([[x + .04, .59, z + 1.05], [x + .04, .59, z - 1.05], [x + .04, 1.8, z - 1.05]], .08, '#b9a67a'); k.block(x, z, 3.2, 3.2, 0, 1.3); g.keep(x, z, 2.6); return Q;
+}
+// a desk with something to try on it: gears, hanging balls, a sun with its planets, a prism
+function desk(Q, k, x, y, z, q, kind, c) {
+  const { S, Au } = Q, yt = y + .85, st = '#8a8f92'; S.box(x, y, z, .7, .8, 1.3, c).box(x, y + .8, z, .82, .05, 1.42, '#3a3d3e');
+  if (kind === 0) { S.box(x + q * .3, yt, z, .05, .9, 1.1, '#e6dfcc').rod([x + q * .26, yt + .5, z - .2], [x + q * .18, yt + .5, z - .2], .3, '#b08d3c', 12).rod([x + q * .26, yt + .38, z + .27], [x + q * .18, yt + .38, z + .27], .2, st, 10); }
+  else if (kind === 1) { for (const u of [-.4, .4]) for (const v of [-.14, .14]) S.box(x + v, yt, z + u, .03, .6, .03, st); for (const v of [-.14, .14]) S.box(x + v, yt + .6, z, .03, .03, .83, st); for (let i = -2; i <= 2; i++) { S.lathe(x, yt + .14, z + i * .13, BALL(.062, 4), st, 6); for (const v of [-.14, .14]) S.rod([x + v, yt + .6, z + i * .13], [x, yt + .26, z + i * .13], .006, '#55585a', 3); } }
+  else if (kind === 2) { Au.lathe(x, yt + .3, z, BALL(.13, 5), '#e0b64a', 8); S.post(x, yt, z, .03, .34, st, .03, 5); for (const [d, a, r2, cc] of [[.26, .5, .04, '#b5623f'], [.42, 2.4, .055, '#5f7f8f'], [.58, 4.1, .05, '#8a9a5b']]) { const px = x + Math.cos(a) * d * .55, pz = z + Math.sin(a) * d; S.rod([x, yt + .36, z], [px, yt + .36, pz], .008, st, 3).lathe(px, yt + .36 - r2, pz, BALL(r2, 4), cc, 6); } }
+  else { S.box(x, yt, z, .3, .06, .5, '#e6dfcc').prism(x, yt + .06, z, .3, .34, .3, '#a9c8d6', false).box(x, yt, z - .5, .2, .3, .12, st).rod([x, yt + .22, z - .44], [x, yt + .22, z - .2], .012, '#f4e9a8', 3); }
+  k.block(x, z, .82, 1.42, y, y + 1.5);
+}
+// a round hall under a dome: fins round the drum; three blocks stand for the round wall
+function roundHall(Q, k, g, x, z, rd, hdm, wall, trim, dome, joined) {
+  const { S } = Q; S.lathe(x, 0, z, [[rd, 0], [rd, hdm], [rd + .3, hdm], [rd + .3, hdm + .34], [rd - .1, hdm + .34]], wall, 28, true, false).lathe(x, hdm + .34, z, DOME(rd - .1, 1, 0, 8), dome, 28).post(x, hdm + .34 + rd - .14, z, .55, .3, trim, .35, 10);
+  S.lathe(x, 0, z, [[rd + .16, 0], [rd + .16, .9], [rd, .95]], dk(wall, .22), 28, true, false);
+  for (let i = 0, m = Math.round(rd * 1.9); i < m; i++) { const a = (i + .5) / m * TAU; if (joined && Math.sin(a) > .8) continue; S.box(x + Math.cos(a) * (rd + .06), 0, z + Math.sin(a) * (rd + .06), .42, hdm, .2, trim, PI / 2 - a); }
+  for (const [w, d] of [[2, .9], [.9, 2], [1.5, 1.5]]) k.block(x, z, rd * w, rd * d, 0, hdm + rd); g.keep(x, z, rd + 1.5); return Q;
+}
+function science(k, p, g) {
+  const st = g.style, set = g.set, s = g.size, Q = tools(k, g), { S, W, Gl, Au } = Q, sd = g.chance(.5) ? 1 : -1, bare = isBare(set), col = colours(g, 'modern'), plm = g.named('planetarium', 'planetaria', 'taramandal');
+  const P0 = plan(g, { n: plm ? 1 : 1 + Math.round(s * 2), fl: 1, cw: 9.4 + s * 3, wd: 9 }), Wd = P0.W, rd = plm ? 7.5 + s * 3.5 : 5 + s * 2.5, D0 = clamp(Wd * .8, 22, 32), z = Math.round((P0.wd + 24.5 - D0) / 2), M = modern(Q, k, g, { ...P0, z, col }), { cw, hd, ph, wd } = M;
+  const zb = z - wd, zs = M.foot, zg = Math.max(z + D0, zs + 16), pw = 3.2 + s * 1.2, hx = plm ? Wd / 2 + 17 : Wd / 2 + Math.max(10, 2 * rd + 6.5), R = clamp(Math.max(62, hx + 26, zg + 20), 62, 100);
+  const green = g.snow ? set.grass : mix(set.grass, '#5f9a3c', set.dry ? .15 : .4), stoneC = mix(st.stone, STONE, .5), sx = sd * (Wd / 2 + 4.6), zc = zs + 1.4, lz0 = zs + 2.9, lz1 = zg - 1.2, lw = hx - 1.6 - pw / 2 - 1, lx = pw / 2 + 1 + lw / 2, lzc = (lz0 + lz1) / 2, D = lz1 - lz0;
+  // the round hall: behind the entrance when the place is named a planetarium, beside the block otherwise
+  const xd = plm ? 0 : sd * (Wd / 2 + 1.8 + rd), zdm = plm ? M.z1 - rd + .2 : z - wd / 2 - 1, hdm = plm ? ph + M.hh + 2.8 : 4.4 + s * 1.2, vx = sd * (Wd / 2 + 14), vz = zb - 3;
+  roundHall(Q, k, g, xd, zdm, rd, hdm, col.wall, col.trim, '#f4f2ec', plm);
+  g.path([[0, R - 4], [0, zs - .2]], pw).path([[-sd * (Wd / 2 + 4.6), zc], [sd * Math.max(Wd / 2 + 4.6, Math.abs(xd) + 1.2), zc]], 2.2);
+  if (plm) g.path([[sx, zc], [sx, vz], [vx, vz]], 2.2);
+  else { const zp = zdm + rd; S.box(sd * (Wd / 2 + 1.4), 0, zdm + 1, 3.4, 3.2, 3.6, col.wall).box(sd * (Wd / 2 + 1.4), 3.2, zdm + 1, 3.6, .2, 3.9, col.trim); k.block(sd * (Wd / 2 + 1.4), zdm + 1, 3.4, 3.6, 0, 3.4);
+    S.box(xd, 0, zp + .6, 4.2, 3.3, 2.2, col.wall).box(xd, 3.3, zp + 1.3, 5.2, .18, 3.8, col.trim); const F = face(S, xd, zp + 1.7, 0); F.rect(0, .12, 2.6, 2.6, GLASS, .04).rect(0, .12, .07, 2.6, col.trim, .06).rect(0, 2.72, 2.8, .1, col.trim, .06); for (const q of [-1, 1]) { F.rect(q * 1.35, .12, .1, 2.7, col.trim, .06); S.post(xd + q * 2.3, 0, zp + 2.9, .08, 3.3, col.shut, .08, 8); k.block(xd + q * 2.3, zp + 2.9, .25, .25, 0, 3.3); }
+    k.block(xd, zp + .6, 4.2, 2.2, 0, 3.4); g.pave(xd, zp + 2.6, 6, 2.8).path([[xd, zc], [xd, zp + 3.4]], 2.6); }
+  compound(Q, k, g, { zg, zback: Math.min(zb - 16, zdm - rd - 8), hx, pw, base: col.base });
+  for (const q of [-1, 1]) { bare ? g.patch(q * lx, lzc, lw, D, mix(set.ground, '#b9ad95', .5)) : g.lawn(q * lx, lzc, lw, D, green); Q.hedge(q * (pw / 2 + 1), lz0 + .4, q * (pw / 2 + 1), lz1 - 3.4, .5, .6).lamp(q * (pw / 2 + .5), zg - 2.6).lamp(q * (cw / 2 + 2), zc + 1.8).bench(q * (cw / 2 + 3.4), lz0 + .7, 0); }
+  Q.board(-sd * (Wd / 2 + 2.4), zc + 2, 0);
+  // the science park on the two lawns: two dishes face each other across the path, the rocket stands tall on the far side from the round hall
+  const X = (q, f) => q * sd * (pw / 2 + 1 + lw * f), tc = g.pick(['#b5623f', '#3f6b8a', '#c9a23a']), rx = X(-1, .6), rz = lz0 + Math.max(3, D * .26), rh = 6.5 + s * 3;
+  rocket(Q, k, g, rx, rz, rh); for (const q of [-1, 1]) dish(Q, k, g, X(q, .74), lzc + 2.4, -q * sd * PI / 2); swings(Q, k, g, X(-1, .3), lz1 - 5.9, tc); lever(Q, k, g, X(1, .36), lz1 - 3.2, tc); sundial(Q, k, g, X(1, .22), lz0 + Math.max(2.8, D * .24), stoneC);
+  // inside the hall: a long pendulum over a ring of pegs, desks with things to try, a globe
+  const a = M.a, y0 = ph + .04, nc = Math.max(1, Math.floor((hd - 3.6) / 2.4)), dz = (hd - 3.6) / nc, zm = M.zh - .2, Fb = face(S, 0, M.zi1, 0), gx = plm ? -sd * a * .56 : 0, gz = M.zi1 + 1.3;
+  for (const q of [-1, 1]) for (let i = 0; i < nc; i++) { desk(Q, k, q * (a - .6), y0, M.z1 + 2.8 + (i + .5) * dz, q, (i * 2 + (q > 0 ? 1 : 0)) % 4, i % 2 ? col.accent : lt(col.accent, .2)); face(S, q * a, M.zh, -q * PI / 2).rect((i + .5 - nc / 2) * dz * q - q * .2, ph + 1.85, 1.5, 1, '#3a2c20', .03).rect((i + .5 - nc / 2) * dz * q - q * .2, ph + 1.92, 1.36, .86, g.pick(['#5f7f8f', '#c9a36a', '#8a9a5b', '#b5623f']), .05); }
+  if (hd > 8.4) { const ring = new T.TorusGeometry(1.75, .022, 5, 24); ring.rotateX(PI / 2); S.post(0, y0, zm, 1.5, .1, '#d9d2c0', 1.5, 20).geo(ring, 0, y0 + .85, zm, '#7a2f2f').rod([0, ph + M.hi, zm], [.45, y0 + 1.02, zm + .15], .012, '#55585a', 4);
+    for (let i = 0; i < 12; i++) { const q = i / 12 * TAU; S.post(Math.cos(q) * 1.28, y0 + .1, zm + Math.sin(q) * 1.28, .03, .16, '#7a2f2f', .03, 5); if (i % 2 === 0) S.post(Math.cos(q) * 1.75, y0, zm + Math.sin(q) * 1.75, .03, .87, '#b08d3c', .03, 6); }
+    Au.lathe(.45, y0 + .74, zm + .15, [[.001, 0], [.13, .1], [.16, .22], [.05, .3]], '#c9a24a', 10); k.block(0, zm, 3.4, 3.4, ph, ph + 1.2); }
+  S.post(gx, y0, gz, .5, .9, WOOD, .34, 8).lathe(gx, y0 + .98, gz, BALL(.62, 8), '#3f6f9a', 14).geo(new T.TorusGeometry(.7, .025, 5, 20), gx, y0 + 1.6, gz, '#b08d3c', .5).rod([gx - .2, y0 + .9, gz], [gx + .2, y0 + 2.3, gz], .02, '#b08d3c', 4); k.block(gx, gz, 1.3, 1.3, ph, ph + 2.2);
+  for (const q of [-1, 1]) { S.box(q * a * .4, ph + M.hi - 1.3, M.zh + 2.2, .03, 1.3, .03, IRON); Gl.lathe(q * a * .4, ph + M.hi - 1.62, M.zh + 2.2, BALL(.2), '#ffe9b8', 8); }
+  if (plm) Fb.rect(0, ph + .04, 2.3, 2.8, '#4a3626', .03).rect(0, ph + .04, .05, 2.8, '#2a2019', .05).box(0, ph + 2.84, 2.7, .16, .1, col.trim);
+  if (Q.tall) for (const q of [-1, 1]) g.plant(Q.tall, q * (hx - 5), zb - 6, 1.1);
+  g.trees(18 + Math.round(s * 14), hx + 4, R + 34).scatter('bush', 8, hx + 2, R - 2).birds(5);
+  Q.done();
+  return {
+    R, ground: set.ground, ...(plm ? { label: 'planetarium' } : {}),
+    ...g.stops([g.at(0, zg - 3, plm ? 0 : sd * 3, z, plm ? hdm * .7 : M.lookY), g.at(-sd * (pw / 2 - .4), Math.min(lz1 - 4.8, rz + 9), rx, rz, rh * .45), [0, M.zi0 - 1.3, 0, ph + 1.5, M.z1],
+      plm ? g.at(vx, vz, 0, zdm, hdm) : g.at(xd + sd * 2, zc + 2.6, xd, zdm, hdm * .9)], g.at(plm ? 0 : -sd * 1.3, zg + 5.5, plm ? 0 : sd * 3.5, z, plm ? hdm * .7 : M.lookY)),
+    see: g.tell(['The gate', ['The science park', 'Science centres in India usually keep a park of working exhibits out of doors: a pair of dishes that carry a whisper across a lawn, swings and levers that show how forces work, a sundial, and often a model rocket. The pieces of this model are plain shapes, not copies of anything kept here.'],
+      ['The hall', 'The halls of a science centre are usually filled with things to try by hand rather than to look at through glass. A long pendulum is a common centrepiece: the slow turning of its swing during the day shows that the Earth rotates.'],
+      ['The dome', (plm ? 'A planetarium projects the night sky onto the inside of a dome, usually from a projector in the middle of a round hall with reclining seats.' : 'Many science centres have a round hall under a dome beside the galleries, where the night sky is projected onto the inside of the dome.') + ' The dome of this model is closed: this map does not know what is shown here.' + LAND]])
+  };
+}
+
+// ---- station: a railway station on a branch or a hill line ----
+// a water column for steam locomotives (its arm lies along the track towards q), a signal with one arm, a footbridge of iron lattice
+function waterColumn(Q, k, x, z, q, c) {
+  const { S } = Q; S.post(x, 0, z, .3, .3, c, .2, 8).post(x, .3, z, .14, 3, c, .11, 8).post(x, 3.3, z, .19, .16, c, .19, 8).rod([x, 3.38, z], [x + q * 1.9, 3.38, z], .085, c, 6).rod([x, 2.3, z], [x + q * 1.15, 3.3, z], .028, c, 4).rod([x + q * 1.9, 3.36, z], [x + q * 1.96, 2.2, z], .1, '#5a4a3a', 6, .07).post(x, 1.1, z + .2, .1, .04, '#a3322a', .1, 6);
+  k.block(x, z, .5, .5, 0, 3.4); return Q;
+}
+function semaphore(Q, k, x, z, q) {
+  const { S, Gl } = Q, c = '#e9e6dc', d = '#55585a'; S.box(x, 0, z, .5, .2, .5, '#8b8982').post(x, .2, z, .15, 6.2, c, .085, 6).lathe(x, 6.4, z, [[.11, 0], [.03, .3], [.001, .5]], '#a3322a', 6);
+  S.box(x + q * .78, 5.5, z + .1, 1.5, .28, .04, '#a3322a').box(x + q * 1.22, 5.5, z + .125, .16, .28, .02, '#f1ece0').box(x - q * .12, 5.42, z + .1, .32, .44, .05, '#26282a'); Gl.box(x - q * .12, 5.52, z + .13, .14, .14, .02, '#d94a3a');
+  for (const u of [-.16, .16]) S.rod([x + u, 0, z - .42], [x + u, 5.5, z - .16], .018, d, 4); for (let i = 1; i < 14; i++) S.box(x, i * .39, z - .42 + i * .0185, .32, .02, .02, d);
+  k.block(x, z - .15, .5, .8, 0, 6); return Q;
+}
+// the deck runs along z from z0 (over the platform, whose floor is at yN) to z1 (on the ground beyond the tracks); a flight of steps
+// leads down from each end towards sd; zl is where the legs between the tracks stand
+function footbridge(Q, k, g, xb, z0, z1, sd, yN, c, base, zl) {
+  const { S } = Q, h = 4.4, w = 1.9, zc = (z0 + z1) / 2, L = z1 - z0, dir = sd > 0 ? 'E' : 'W', sw = 1.7;
+  S.box(xb, h - .18, zc, w, .18, L, '#5a5f62'); k.floor(xb, zc, w, L, h);
+  for (const q of [-1, 1]) { const x = xb + q * (w / 2 - .04), a = q === sd ? z0 + sw : z0, b = q === sd ? z1 - sw : z1, m = Math.max(1, Math.round((b - a) / 1.5)), dz = (b - a) / m;
+    S.box(x, h + 1.05, (a + b) / 2, .07, .07, b - a, c).box(x, h, (a + b) / 2, .07, .07, b - a, c);
+    for (let i = 0; i <= m; i++) { const zz = a + i * dz; S.box(x, h, zz, .06, 1.1, .06, c); if (i < m) S.rod([x, h + .06, zz], [x, h + 1.05, zz + dz], .02, c, 4).rod([x, h + 1.05, zz], [x, h + .06, zz + dz], .02, c, 4); } }
+  for (const zz of [z0, z1]) S.box(xb, h + 1.05, zz, w, .07, .07, c).box(xb, h + .5, zz, w, .05, .05, c);
+  const rN = g.steps(xb + sd * (w / 2 + (h - yN) * 1.55), z0 + sw / 2, sw, yN, h, dir, base), rS = g.steps(xb + sd * (w / 2 + h * 1.55), z1 - sw / 2, sw, 0, h, dir, base);
+  for (const [zz, y0, run] of [[z0 + sw / 2, yN, rN], [z1 - sw / 2, 0, rS]]) for (const e of [-1, 1]) S.rod([xb + sd * (w / 2 + run), y0 + .95, zz + e * (sw / 2 - .05)], [xb + sd * w / 2, h + 1.05, zz + e * (sw / 2 - .05)], .03, c, 4).box(xb + sd * (w / 2 + run), y0, zz + e * (sw / 2 - .05), .07, 1, .07, c);
+  for (const [dx, zz] of [[-sd * .8, z0 + .3], [-sd * .8, z1 - .3], [-.8, zl], [.8, zl]]) { S.box(xb + dx, 0, zz, .14, h - .18, .14, c); k.block(xb + dx, zz, .22, .22, 0, h - .2); }
+  g.keep(xb, zc, L / 2 + 1).keep(xb + sd * 4.5, z1 - sw / 2, 5); return Q;
+}
+function station(k, p, g) {
+  const st = g.style, set = g.set, s = g.size, Q = tools(k, g), { S, W, Gl } = Q, sd = g.chance(.5) ? 1 : -1, C = colours(g, 'pitched'), { wall, trim, base, shut, timber } = C, rc = Q.roof(C.roof), iron = g.pick(['#3f5548', '#5a3a30', '#3d4650']), stoneC = mix(st.stone, STONE, .5);
+  const P = plan(g, { n: 1 + Math.round(s * 2), fl: s > .6 ? 2 : 1, cw: 7.6 + s * 3, wd: 6.6 + s * 1.6, hG: 4.2, hU: 3.6, ph: .55 }), { n, fl, bw, ww, wd, cw, ph, hG, wh } = P, Wd = P.W, sl = C.sl, rise = wd / 2 * sl, hh = wh + rise + .35, rh = cw / 2 * Math.min(sl, .62), top = ph + wh;
+  const z = -3, pdp = 4.8, zt = z + pdp + 1.15, zt2 = zt + 3.5, zb = z - wd, R = clamp(Wd / 2 + 44, 62, 80), run = ph * 1.55, hilly = set.biome === 'hills' || set.biome === 'mountain' || set.biome === 'alpine' || set.high;
+  const M = massing(Q, k, g, { ...P, z, hd: wd, hh, hi: Math.min(hh - .3, wh + .6), vd: 0, fw: 0, dw: 2.4, dh: 3, kind: 'f', back: 1, wall, base, smooth: !C.rough }), Fh = M.hf, a = M.a, y0 = ph + .04;
+  // the roofs, a clock without figures in the gable over the platform, windows and doors
+  for (const q of [-1, 1]) wingRoof(S, q, cw / 2 - .05, cw / 2 + ww, M.zw, wd, top, rise, rc, .7, !C.gab, wall);
+  gable(S, 0, ph + hh, M.zh, cw, wd, rh, rc, { turn: true, ov: .7, og: .8, wall, ridge: dk(rc, .15) });
+  const yk = ph + hh + rh * .36, rk = Math.min(.6, rh * .27); Fh.disc(0, yk, rk + .09, '#2a2522', .04).disc(0, yk, rk, '#f1ece0', .06).rect(0, yk, .05, rk * .78, '#2a2522', .08).rect(rk * .26, yk - .025, rk * .52, .05, '#2a2522', .08).box(0, ph + hh - .1, cw + .2, .16, .1, timber);
+  for (const q of [-1, 1]) {
+    const F = M.wf(q), Fs = M.ws(q), Fb = M.wb(q);
+    for (let i = 0; i < n; i++) { const u = (i + .5 - n / 2) * bw; win(F, u, ph + .95, 1.2, 2.1, { fr: trim, sh: shut, bars: 1 }); win(Fb, u, ph + 1, 1.2, 2, { fr: trim, sh: shut }); if (fl === 2) { win(F, u, ph + hG + .9, 1.2, 1.9, { fr: trim, sh: shut }); win(Fb, u, ph + hG + .9, 1.2, 1.9, { fr: trim, sh: shut }); } }
+    win(Fs, 0, ph + 1, 1.15, 2, { fr: trim, sh: shut }); if (fl === 2) win(Fs, 0, ph + hG + .9, 1.15, 1.9, { fr: trim, sh: shut });
+    if (C.frame) for (const [G, w2] of [[F, ww], [Fb, ww], [Fs, wd]]) { G.box(0, ph + .7, w2, .12, .05, timber).box(0, top - .16, w2, .14, .05, timber); for (let i = 0, mm = Math.round(w2 / 1.65); i <= mm; i++) G.box(-w2 / 2 + .07 + i * (w2 - .14) / mm, ph, .13, wh, .05, timber); }
+    if (C.chim) { const x = q * (cw / 2 + ww * .55); S.box(x, top + rise - 1.3, M.zw, .9, 2.3, .9, base).box(x, top + rise + 1, M.zw, 1.1, .15, 1.1, lt(base, .1)); }
+  }
+  for (const F2 of [Fh, M.hb]) { for (const q of [-1, 1]) F2.box(q * 1.35, ph, .28, 3.14, .08, trim); F2.box(0, ph + 3, 3, .26, .12, trim); }
+  // the canopy over the platform: a sloping roof on iron posts with brackets and a valance
+  const Lc = Wd + 1.6, yv = ph + (fl === 2 ? hG : wh) - .3, zc1 = z + pdp - 1, yp = yv - .9, m = Math.max(3, Math.round(Lc / 3.6));
+  S.slab([[-Lc / 2, yp - .12, zc1 + .8], [Lc / 2, yp - .12, zc1 + .8], [Lc / 2, yv, z], [-Lc / 2, yv, z]], .08, rc, dk(timber, .1)).box(0, yp - .3, zc1, Lc, .16, .12, iron).box(0, yp - .56, zc1 + .78, Lc, .36, .04, trim);
+  for (let i = 0; i <= m; i++) { const x = -Lc / 2 + .5 + i * (Lc - 1) / m; if (Math.abs(x) < 1.3) continue; S.post(x, ph, zc1, .11, .7, iron, .075, 8).post(x, ph + .7, zc1, .07, yp - .3 - ph - .7, iron, .055, 8).rod([x, yp - .2, zc1], [x, yv - .12, z + .1], .035, iron, 4); for (const e of [-1, 1]) S.rod([x, yp - .95, zc1], [x + e * .7, yp - .32, zc1], .028, iron, 4); k.block(x, zc1, .22, .22, ph, yp); }
+  // the platform: a low stone bank with a pale edge and a ramp at each end
+  const xa = -sd * (Wd / 2 + 13.5), xe = sd * Math.max(Wd / 2 + 6, 22.5), cxp = (xa + xe) / 2, Lp = Math.abs(xe - xa), zpc = z + .25 + (pdp - .25) / 2, zf1 = z + pdp, zf0 = z + .25;
+  W.box(cxp, 0, zpc, Lp, ph, pdp - .25, base); S.box(cxp, ph - .1, zf1 - .16, Lp, .13, .32, '#d9d4c4'); g.pave(cxp, z + pdp / 2 - .08, Lp, pdp - .5, mix(st.pave, '#8f877a', .35), ph + .012); k.block(cxp, zpc, Lp, pdp - .25, 0, ph); k.floor(cxp, zpc, Lp, pdp - .25, ph);
+  for (const [xr, q] of [[xa, -sd], [xe, sd]]) { const x2 = xr + q * 3; W.poly(q > 0 ? [[xr, ph, zf1], [x2, .02, zf1], [x2, .02, zf0], [xr, ph, zf0]] : [[x2, .02, zf1], [xr, ph, zf1], [xr, ph, zf0], [x2, .02, zf0]], base).poly(q > 0 ? [[xr, 0, zf1], [x2, 0, zf1], [xr, ph, zf1]] : [[x2, 0, zf1], [xr, 0, zf1], [xr, ph, zf1]], base); k.floor(xr + q * 1.5, zpc, 3, pdp - .25, q > 0 ? ph : 0, q > 0 ? 0 : ph, 'x'); }
+  // two tracks, the train at the platform, a boarded crossing, the water column and the signal
+  track(Q, -(R - 3), R - 3, zt); track(Q, -(R - 3), R - 3, zt2); for (const zz of [zt, zt2]) S.box(0, .2, zz, 2.6, .12, 2.6, '#6b5a48');
+  const lc = g.pick(['#2f5d8a', '#3f6b4a', '#26282a']), c1 = g.pick(['#2f5d8a', '#7a2f2a', '#3f6b4a']); loco(Q, k, sd * 5.4, .24, zt, -sd * PI / 2, lc); coach(Q, k, sd * 11.15, .24, zt, -sd * PI / 2, c1); coach(Q, k, sd * 17, .24, zt, -sd * PI / 2, c1);
+  g.path([[0, R - 4], [0, zt2 + 1.35]], 2.6).path([[0, zt2 - 1.35], [0, zt + 1.35]], 2.6); waterColumn(Q, k, sd * 2.3, zt + 1.75, sd, iron); semaphore(Q, k, -sd * 6, zt2 + 2.3, -sd);
+  const xb = -sd * (Wd / 2 + 9); footbridge(Q, k, g, xb, z + 1.2, zt2 + 3.4, sd, ph, iron, base, (zt + zt2) / 2);
+  // on the platform: benches, lamps, a blank name board, a trolley with luggage
+  for (const q of [-1, 1]) Q.bench(q * (cw / 2 + ww / 2), z + .75, 0, ph); Q.lamp(sd * (Wd / 2 + 3.2), z + .9, 3.6, ph).lamp(xa + sd * 1.4, z + pdp / 2, 3.6, ph).lamp(xe - sd * 1.4, z + .9, 3.6, ph);
+  const nb = sd * (Wd / 2 + 6.4); for (const e of [-1, 1]) S.box(nb + e * 1.25, ph, z + .9, .12, 2, .12, '#3a3d3e'); S.box(nb, ph + 1.05, z + .9, 2.7, .95, .07, '#2a2522').box(nb, ph + 1.11, z + .94, 2.56, .83, .02, '#e2c24a'); k.block(nb, z + .9, 2.7, .3, ph, ph + 2);
+  const tx = sd * (Wd / 2 + 1.7), tz = z + 2.7; S.box(tx, ph + .3, tz, 1.7, .08, .9, WOOD).rod([tx - sd * .85, ph + .36, tz], [tx - sd * 1.5, ph + .9, tz], .025, '#3a3d3e', 4).box(tx - .3, ph + .38, tz, .8, .42, .55, '#6b4a30').box(tx + .45, ph + .38, tz + .05, .55, .3, .45, '#4f5f4a').box(tx - .25, ph + .8, tz, .6, .26, .42, '#8a3f33');
+  for (const u of [-.6, .6]) for (const v of [-.4, .4]) S.rod([tx + u, ph + .17, tz + v - .03], [tx + u, ph + .17, tz + v + .03], .17, '#3a3d3e', 8); k.block(tx, tz, 1.8, 1, ph, ph + 1.2);
+  // inside the hall: a booking window, benches, a blank board, a weighing machine, luggage
+  const Fk = face(S, -sd * a, M.zh, sd * PI / 2); Fk.rect(0, ph + 1.05, 1.3, 1.1, '#241f1b', .03).box(0, ph + .98, 1.7, .07, .32, WOOD).box(0, ph + 2.15, 1.6, .1, .08, WOOD); for (let i = -2; i <= 2; i++) Fk.rect(i * .26, ph + 1.05, .03, 1.1, '#8a8f92', .05); for (const e of [-1, 1]) Fk.box(e * .72, ph + 1.05, .1, 1.1, .08, WOOD);
+  for (const e of [-1, 1]) Q.bench(sd * (a - .42), M.zh + e * 1.25, -sd * PI / 2, y0); face(S, sd * a, M.zh, -sd * PI / 2).rect(0, ph + 1.6, 2.2, 1.2, '#3a2c20', .03).rect(0, ph + 1.68, 2.04, 1.04, '#e7dfcc', .05);
+  const wx = -sd * (a - .55), wz = M.zi1 + .6; S.box(wx, y0, wz, .55, .12, .7, '#8a2f2a').box(wx, y0 + .12, wz - .22, .16, 1.25, .16, '#8a2f2a').rod([wx, y0 + 1.5, wz - .3], [wx, y0 + 1.5, wz - .14], .24, '#8a2f2a', 12).rod([wx, y0 + 1.5, wz - .14], [wx, y0 + 1.5, wz - .13], .2, '#f1ece0', 12); k.block(wx, wz, .6, .75, ph, ph + 1.8);
+  S.box(sd * (a - .6), y0, M.zi1 + .5, .9, .45, .55, '#4f5f4a').box(sd * (a - .6), y0 + .45, M.zi1 + .5, .7, .3, .45, '#6b4a30'); k.block(sd * (a - .6), M.zi1 + .5, .9, .55, ph, ph + .8);
+  S.box(0, ph + M.hi - .9, M.zh, .02, .9, .02, IRON); Gl.lathe(0, ph + M.hi - 1.22, M.zh, [[.1, 0], [.15, .16], [.1, .32]], '#ffe2a6', 6); hallLights(Q, M, 'f', trim);
+  // the town side: steps, a paved yard, a tree on a round seat, the road away
+  g.steps(0, zb - .25 - run, 2.6, 0, ph, 'N', base); g.pave(0, zb - 6.5, 16, 10).path([[0, zb - 11], [0, -(R - 4)]], 3); if (Q.tall) Q.treeSeat(sd * 10.5, zb - 7, stoneC, 1.9, 1.15); Q.lamp(-sd * 6.5, zb - 2.2).lamp(sd * 6.5, zb - 2.2).bench(-sd * 4.6, zb - 1.2, PI);
+  for (const q of [-1, 1]) Q.wallLow(q * 8.6, zb - 11.6, q * (Wd / 2 + 5), zb - 11.6, base, .9);
+  const ok = (x, zz) => zz < zt - 3 || zz > zt2 + 3; g.trees(22 + Math.round(s * 10), 26, R + 34, { ok }).scatter('bush', 8, 24, R - 2, { ok }).birds(4);
+  Q.done();
+  return {
+    R, ground: set.ground,
+    ...g.stops([g.at(0, zt2 + 4.6, sd * 1.5, z, 2.6), g.at(-sd * .7, z + pdp - 1.6, sd * 9, zt - .4, 1.9), [0, M.zi0 - 1.2, -sd * a * .5, ph + 1.4, M.zi1], [xb, (zt + zt2) / 2, sd * 5, 1.5, zt - 1.5]], g.at(0, zt2 + 10.5, sd * 1.5, z, 2.6)),
+    see: g.tell(['Across the line', ['The platform', 'Stations on India\'s branch and hill lines usually have a low platform under a canopy on iron posts, with the name of the station on a board at each end. A water column beside the track filled the tank of a steam locomotive. The boards of this model are blank, and its engine and coaches are plain shapes, not copies of any that run here.'],
+      ['The booking hall', 'The hall of a small station usually holds a booking window, a bench or two and a board for the timetable; a weighing machine often stands in a corner.' + (hilly ? ' Many hill lines in India were built to a narrow gauge so that the track could turn tightly round the slopes.' : '')],
+      ['The footbridge', 'A footbridge of iron lattice often crosses the line at one end of the platform. From it the whole station can be seen: the line beside the platform, a loop where trains can pass each other, and the signal that guards them.' + LAND]])
+  };
+}
+
+export const ARCH = { museum, 'museum:science': science, campus, station, house };
