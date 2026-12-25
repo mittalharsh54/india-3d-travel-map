@@ -1,14 +1,19 @@
 // Sound for the walk-through. Nothing here is a recording: rain, wind, water, birds, crickets and a bell are
-// made in the browser with the Web Audio API. The guide is read out in a Claude voice where the page is opened as a
-// Claude artifact that offers one, and by the device's own voice everywhere else.
-// It stays silent until the visitor turns it on.
+// made in the browser with the Web Audio API. It stays silent until the visitor turns it on.
+// The guide is read out by a voice from India wherever there is one: for English the device's own Indian English voice, for
+// an Indian language the device's voice for that language. Where the device has none, the Claude voice reads (it is offered
+// when the page is opened as a Claude artifact in some browsers, and it has no Indian accent to choose), and failing that
+// whatever voice the device has for the language. The visitor can pick any of them in Options.
 const AC = globalThis.AudioContext || globalThis.webkitAudioContext;
+const base = l => String(l || '').toLowerCase().split(/[-_]/)[0], IN = v => /[-_]IN$/i.test(v.lang), fine = v => /natural|neural|enhanced|premium|online/i.test(v.name) ? 1 : 0;
+const what = v => { let d = ''; try { d = new Intl.DisplayNames(['en'], { type: 'language', languageDisplay: 'standard' }).of(String(v.lang).replace('_', '-')) || ''; } catch { /* an odd language tag: the name alone */ } return d && !v.name.toLowerCase().includes(d.toLowerCase()) ? `${v.name}, ${d}` : v.name; };
 export class Sound {
-  constructor() { this.on = false; this.talking = false; this.m = {}; }
+  constructor() { this.on = false; this.talking = false; this.m = {}; this.pref = 'auto'; this.denied = false; this.langs = null; try { speechSynthesis.addEventListener('voiceschanged', () => this.onvoices?.()); } catch { /* no device voices here */ } }   // a device's voices often arrive a moment after the page
   get can() { return !!AC; }
-  get canSpeak() { return !!this.tts || 'speechSynthesis' in globalThis && 'SpeechSynthesisUtterance' in globalThis; }
+  get dev() { return 'speechSynthesis' in globalThis && 'SpeechSynthesisUtterance' in globalThis; }
+  get canSpeak() { return !this.denied && (!!this.tts || this.dev); }
   // Looks once for the host's voice. The host may take long to answer, so the wait is capped and a late answer is still used from then on.
-  voice(wait = 2500) { this.vp ||= (async () => { try { const c = globalThis.claude; if (typeof c?.use === 'function') this.tts = await c.use('tts') || null; } catch { this.tts = null; } return this.tts; })(); return Promise.race([this.vp, new Promise(r => setTimeout(r, wait, null))]); }
+  voice(wait = 2500) { this.vp ||= (async () => { try { const c = globalThis.claude; if (typeof c?.use === 'function') this.tts = await c.use('tts') || null; } catch { this.tts = null; } if (this.tts) { try { const L = await this.tts.languages?.(); if (Array.isArray(L)) this.langs = L.map(String); } catch { /* the list is optional */ } this.onvoices?.(); } return this.tts; })(); return Promise.race([this.vp, new Promise(r => setTimeout(r, wait, null))]); }
   get busy() { return this.talking && performance.now() - this.tk < 40000; }
   start() {
     if (!AC) return false; try { const A = this.ctx ||= new AC(); A.resume?.(); if (!this.out) this.build(A); this.on = true; this.out.gain.cancelScheduledValues(A.currentTime); this.out.gain.setTargetAtTime(.9, A.currentTime, .5); clearInterval(this.tm); this.tm = setInterval(() => this.life(), 260); return true; } catch { return false; }
@@ -36,10 +41,26 @@ export class Sound {
     for (let i = 0; i < n; i++) { const o = A.createOscillator(), g = A.createGain(), t = t0 + i * (.09 + Math.random() * .05), d = .05 + Math.random() * .06; o.frequency.setValueAtTime(f0 * (1 + (Math.random() - .5) * .12), t); o.frequency.exponentialRampToValueAtTime(f0 * up, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0004, t + d); o.connect(g); g.connect(dst); o.start(t); o.stop(t + d + .02); } }
   ring(A) { const t = A.currentTime + .02, f = 500 + Math.random() * 160; for (const [k, a, d] of [[1, .05, 3.4], [2.01, .03, 2.4], [2.76, .022, 1.8], [5.4, .012, 1.1], [8.93, .006, .6]]) { const o = A.createOscillator(), g = A.createGain(); o.frequency.value = f * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + .006); g.gain.exponentialRampToValueAtTime(.0003, t + d); o.connect(g); g.connect(this.L.bell); o.start(t); o.stop(t + d + .05); } }
   // ---- the spoken guide ----
-  speak(text) {
-    if (!text) return false; const n = this.turn = (this.turn || 0) + 1;
-    if (this.tts) { try { globalThis.speechSynthesis?.cancel(); } catch { /* nothing to stop */ } this.talking = true; this.tk = performance.now(); Promise.resolve().then(() => this.tts.speak(String(text).slice(0, 2000))).catch(e => { if (e?.code === 'not_granted') this.tts = null; }).finally(() => { if (this.turn === n) this.talking = false; }); return true; }
-    if (!this.canSpeak) return false; try { const S = speechSynthesis; S.cancel(); const u = new SpeechSynthesisUtterance(text), V = S.getVoices(), v = V.find(x => /^en[-_]IN/i.test(x.lang)) || V.find(x => /^en[-_]GB/i.test(x.lang)) || V.find(x => /^en/i.test(x.lang)); if (v) u.voice = v; u.lang = v?.lang || 'en-IN'; u.rate = .96; u.onend = u.onerror = () => { if (this.turn === n) this.talking = false; }; this.talking = true; this.tk = performance.now(); S.speak(u); return true; } catch { this.talking = false; return false; }
+  // The device's voices for a language, best first: one from India before any other, a finer one before a plain one.
+  device(lang = 'en') { if (!this.dev) return []; try { const b = base(lang); return speechSynthesis.getVoices().filter(v => base(v.lang) === b).sort((x, y) => IN(y) - IN(x) || fine(y) - fine(x) || (b === 'en' ? /GB/i.test(y.lang) - /GB/i.test(x.lang) : 0) || !!y.default - !!x.default); } catch { return []; } }
+  // Whether the Claude voice reads this language. It says which it reads only in some versions: where it does not say, English is taken as read and any other language is tried.
+  claude(lang) { return !!this.tts && !this.denied && (base(lang) === 'en' || !this.langs || this.langs.some(x => base(x) === base(lang))); }
+  // What can read a text in this language, for the menu in Options: [{ id, label, indian, hindi, v }]. For English a Hindi voice counts too (it reads English with an Indian accent, sometimes stumbling), and is said to be one.
+  choices(lang = 'en') {
+    const out = this.device(lang).map(v => ({ id: 'd:' + v.voiceURI, v, label: what(v), indian: IN(v) }));
+    if (base(lang) === 'en') for (const v of this.device('hi')) if (IN(v)) out.push({ id: 'd:' + v.voiceURI, v, label: `${what(v)}, reading English`, indian: true, hindi: true });
+    if (this.claude(lang)) out.push({ id: 'claude', label: 'Claude voice' });
+    return out;
+  }
+  // The automatic choice: a voice from India in the text's own language, then the Claude voice, then a Hindi voice for English, then anything that reads the language
+  auto(lang = 'en') { const C = this.choices(lang); return C.find(c => c.indian && !c.hindi) || C.find(c => c.id === 'claude') || C.find(c => c.hindi) || C[0] || null; }
+  chosen(lang = 'en') { return this.denied ? null : this.choices(lang).find(c => c.id === this.pref) || this.auto(lang); }
+  // own: the page wrote the text itself, so its language can be named to the Claude voice (never for text that came from elsewhere)
+  speak(text, { lang = 'en', own = true } = {}) {
+    if (!text || this.denied) return false; const n = this.turn = (this.turn || 0) + 1, c = this.chosen(lang); if (!c) return false;
+    if (c.id === 'claude') { try { globalThis.speechSynthesis?.cancel(); } catch { /* nothing to stop */ } this.talking = true; this.tk = performance.now(); const t = String(text).slice(0, 2000), tag = base(lang) === 'en' ? 'en-IN' : lang, tell = e => { if (e?.code === 'not_granted') { this.denied = true; this.ondenied?.(); } };   /* the viewer turned reading aloud off: the guide stays silent from here on, in every voice */
+      Promise.resolve().then(() => own ? this.tts.speak(t, { language: tag }).catch(e => e?.code && /not_granted|busy|rate_limited/.test(e.code) || this.turn !== n ? Promise.reject(e) : this.tts.speak(t)) : this.tts.speak(t)).catch(tell).finally(() => { if (this.turn === n) this.talking = false; }); return true; }
+    try { const S = speechSynthesis; S.cancel(); try { this.tts?.stop?.(); } catch { /* nothing to stop */ } const u = new SpeechSynthesisUtterance(text); u.voice = c.v; u.lang = c.v.lang; u.rate = .96; u.onend = u.onerror = () => { if (this.turn === n) this.talking = false; }; this.talking = true; this.tk = performance.now(); S.speak(u); return true; } catch { this.talking = false; return false; }
   }
   hush() { this.talking = false; this.turn = (this.turn || 0) + 1; try { this.tts?.stop?.(); } catch { /* nothing to stop */ } try { if ('speechSynthesis' in globalThis) speechSynthesis.cancel(); } catch { /* nothing to stop */ } }
 }

@@ -94,7 +94,7 @@
 #walk #wopthd{display:flex;align-items:center;justify-content:space-between;margin:0 -8px -8px 0}#walk #wopth{font:600 17px/1.2 var(--body)}
 #walk #woptx{width:44px;height:44px;display:grid;place-items:center;border-radius:10px}#walk #woptx:hover{background:var(--chip)}
 #walk .wo2{display:flex;flex-wrap:wrap;gap:10px}#walk .wo2>*{flex:1 1 calc(50% - 5px);min-width:0}
-#walk .wof{display:grid;gap:4px;min-width:0}#walk .wof>span{font-size:13.5px;font-weight:600;color:var(--dim)}
+#walk .wof{display:grid;gap:4px;min-width:0}#walk .wof>span{font-size:13.5px;font-weight:600;color:var(--dim)}#walk #wvoicen{font-size:12.5px;line-height:1.35;color:var(--dim)}#walk #wvoicen:empty{display:none}#walk .wof[hidden]{display:none}
 #walk #wopt select{width:100%;height:46px;border-radius:11px;background:#06191f;color:#fff;border:1px solid #ffffff59;font-size:16px;padding:0 6px 0 10px;min-width:0}#walk #wopt select:hover{border-color:#fff}#walk #wopt option{color:#0b2a33;background:#fff}
 #walk .seg{display:flex;flex:none;border-radius:11px;background:var(--chip);overflow:hidden}#walk .seg button{flex:1;min-height:46px;font-size:14.5px;font-weight:500;padding:0 4px}#walk .seg button[aria-pressed=true]{background:#fff;color:#0b2a33;font-weight:700}
 #walk .woa button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 10px;border-radius:11px;background:var(--chip);font-size:15px;font-weight:600;white-space:nowrap}
