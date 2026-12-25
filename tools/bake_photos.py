@@ -36,6 +36,8 @@ Downloading
   pause in between. On HTTP 429/503 it waits as long as Retry-After says; after 5 refusals in a row, or when
   told to stay away for more than 5 minutes, it stops asking, writes the manifest for what it has and ends
   with exit status 3. Run it again later: everything fetched so far is in the cache folder.
+  --patient asks more slowly (one request at a time, 6 s apart) and, when refused, waits longer each time (30 s
+  doubling to 10 minutes) before it gives up after 9 refusals in a row: for a server that keeps saying 429.
   A panorama's largest standard copy is 3840 px wide, so the 4096 x 2048 file is enlarged by 7 %.
 
 Looking at the result
@@ -108,6 +110,9 @@ PANO_SIZE, PANO_BUDGET = (4096, 2048), 60_000_000
 PHOTO_COPY, PHOTO_COPY_SMALL, PANO_COPY = 1920, 1280, 3840    # standard widths of scaled copies on Wikimedia
 THIN, SUBCATS = 12, 12                  # fewer acceptable files than THIN: look into up to SUBCATS subcategories
 IMG_AT_ONCE, IMG_PAUSE, IMG_GIVE_UP, IMG_MAX_WAIT = 2, 1.5, 5, 300
+PATIENT = '--patient' in sys.argv       # after a refusal: one request at a time, 6 s apart, and waits that double
+if PATIENT:                             # from 30 s to 10 minutes (never shorter than the server asks) before giving up
+    IMG_AT_ONCE, IMG_PAUSE, IMG_GIVE_UP, IMG_MAX_WAIT = 1, 6.0, 9, 900
 
 
 def log(*a):
@@ -280,7 +285,7 @@ class Client:
                     if self.img_refused >= IMG_GIVE_UP or ra > IMG_MAX_WAIT:
                         self.img_stop = f'HTTP {r.status_code}, {self.img_refused} refusals in a row, Retry-After {ra:.0f} s'
                     else:
-                        self.img_next = max(self.img_next, time.time() + ra + 1)
+                        self.img_next = max(self.img_next, time.time() + max(ra + 1, min(600, 30 * 2 ** (self.img_refused - 1)) if PATIENT else 0))
                 else:                   # 403 and the like, or something that is no JPEG: asking again will not help
                     self.img_stop = f'HTTP {r.status_code} from {urllib.parse.urlsplit(url).netloc}' + (', not a JPEG' if r.status_code == 200 else '')
                 if self.img_stop:

@@ -32,6 +32,7 @@ WV_API = 'https://en.wikivoyage.org/w/api.php'
 WDQS = 'https://query.wikidata.org/sparql'
 MAX_PARALLEL = 4            # never more than four requests at once, all hosts together
 CACHE = None                # set in main()
+REMEMBER = False            # set in main() with --wide: remember the queries that timed out (see sparql)
 
 
 # ---------------------------------------------------------------- network: cache, pacing, retries
@@ -107,13 +108,25 @@ def wv(params):
     return json.loads(fetch('wv', WV_API, p))
 
 
-def sparql(query):
-    """One Wikidata Query Service call; returns the bindings as plain dicts {var: value}."""
-    raw = fetch('sparql', WDQS, {'query': query, 'format': 'json'}, post=True, accept='application/sparql-results+json')
-    try: rows = json.loads(raw)['results']['bindings']
-    except ValueError:                                         # a result cut short by the 60 s limit is not valid JSON
-        os.remove(cache_path('sparql', WDQS, {'query': query, 'format': 'json'})); raise SparqlTimeout('truncated result')
-    return [{k: v['value'] for k, v in r.items()} for r in rows]
+def sparql(query, tries=1):
+    """One Wikidata Query Service call; returns the bindings as plain dicts {var: value}.
+    With REMEMBER (--wide) a query that timed out leaves an empty <cache name>.timeout file in the cache folder, so a
+    later run does not ask it again; before that it is asked `tries` times in all, with a pause in between."""
+    path = cache_path('sparql', WDQS, {'query': query, 'format': 'json'}); mark = path[:-5] + '.timeout'
+    if REMEMBER and os.path.exists(mark) and not os.path.exists(path):
+        STATS['timeouts remembered'] += 1; raise SparqlTimeout('timed out in an earlier run')
+    for attempt in range(tries):
+        try:
+            raw = fetch('sparql', WDQS, {'query': query, 'format': 'json'}, post=True, accept='application/sparql-results+json')
+            try: rows = json.loads(raw)['results']['bindings']
+            except ValueError:                                 # a result cut short by the 60 s limit is not valid JSON
+                os.remove(path); raise SparqlTimeout('truncated result')
+            return [{k: v['value'] for k, v in r.items()} for r in rows]
+        except SparqlTimeout:
+            if REMEMBER: STATS['sparql timeouts'] += 1          # (counted with --wide only: the plain build prints as before)
+            if attempt + 1 < tries: HOSTS['query.wikidata.org'].hold(20 * (attempt + 1)); continue
+            if REMEMBER: open(mark, 'w').close()
+            raise
 
 
 def qid(uri): return uri.rsplit('/', 1)[1]
@@ -440,24 +453,58 @@ SIGHT = """SELECT DISTINCT ?item WHERE {
 }"""
 
 
-def class_items(root, classes, direct=False):
-    """Items in India with coordinates and an English Wikipedia article whose type is the class or a subclass.
-    One query for the whole class tree; if that times out, the tree is split into groups of classes, then halved."""
-    if direct: return {qid(r['item']) for r in sparql(SIGHT % ('?item wdt:P31 wd:%s .' % root))}
-    try: return {qid(r['item']) for r in sparql(SIGHT % ('?item wdt:P31/wdt:P279* wd:%s .' % root))}
-    except SparqlTimeout: STATS['split'] += 1
-    out, todo = set(), [sorted(classes)[i:i + 40] for i in range(0, len(classes), 40)]
+# --wide: the same without the English Wikipedia article
+SIGHT_WIDE = """SELECT DISTINCT ?item WHERE {
+  %s
+  ?item wdt:P17 wd:Q668 .
+  FILTER EXISTS { ?item wdt:P625 [] }
+}"""
+MISSED = []                                                # --wide: the classes and designations Wikidata would not answer for
+
+
+def in_groups(form, pattern, ids, what=''):
+    """Items for a long list of classes or designations, asked 40 at a time; a group that times out is halved. A single
+    one that times out stops the build; with --wide (`what` given) it is asked three times, then noted in MISSED."""
+    out, todo = set(), [ids[i:i + 40] for i in range(0, len(ids), 40)]
     while todo:
         part = todo.pop()
-        try: out |= {qid(r['item']) for r in sparql(SIGHT % ('VALUES ?t { %s } ?item wdt:P31 ?t .' % ' '.join('wd:' + c for c in part)))}
+        try: out |= {qid(r['item']) for r in sparql(form % (pattern % ' '.join('wd:' + c for c in part)), 3 if what and len(part) == 1 else 1)}
         except SparqlTimeout:
-            if len(part) == 1: raise
-            todo += [part[:len(part) // 2], part[len(part) // 2:]]
+            if len(part) > 1: todo += [part[:len(part) // 2], part[len(part) // 2:]]
+            elif not what: raise
+            else: MISSED.append((what, part[0]))
     return out
+
+
+def class_items(root, classes, direct=False, form=SIGHT, what=''):
+    """Items in India with coordinates and an English Wikipedia article whose type is the class or a subclass.
+    One query for the whole class tree; if that times out, the tree is split into groups of classes, then halved.
+    With --wide the form is SIGHT_WIDE (no article needed) and `what` names the class in MISSED if it cannot be had."""
+    if direct: return {qid(r['item']) for r in sparql(form % ('?item wdt:P31 wd:%s .' % root))}
+    try: return {qid(r['item']) for r in sparql(form % ('?item wdt:P31/wdt:P279* wd:%s .' % root))}
+    except SparqlTimeout: STATS['split'] += 1
+    return in_groups(form, 'VALUES ?t { %s } ?item wdt:P31 ?t .', sorted(classes), what)
 
 
 def unesco_items():
     return {qid(r['item']) for r in sparql(SIGHT % ('?item wdt:P1435 wd:%s .' % UNESCO))}
+
+
+def heritage_items():
+    """--wide: items in India with coordinates and any heritage designation (P1435), whatever their type.
+    Asked as one query this passes the 60 s limit of the query service (tried on 2026-12-25), so it is split by
+    designation: one query lists every designation in use with its own country (P17), and the items are then asked
+    for, 40 designations at a time, for those whose country is India or not stated (World Heritage, Ramsar and other
+    international lists, and the many city and state lists that name no country). A designation of another country
+    alone is not asked about. Returns (items, number of designations asked about)."""
+    rows = sparql("""SELECT ?d ?c WHERE {
+  { SELECT DISTINCT ?d WHERE { [] wdt:P1435 ?d } }
+  OPTIONAL { ?d wdt:P17 ?c }
+}""")
+    country = collections.defaultdict(set)
+    for r in rows: country[qid(r['d'])].update([qid(r['c'])] if r.get('c') else [])
+    ask = sorted((d for d, c in country.items() if re.fullmatch(r'Q\d+', d) and (not c or 'Q668' in c)), key=lambda q: int(q[1:]))
+    return in_groups(SIGHT_WIDE, 'VALUES ?d { %s } ?item wdt:P1435 ?d .', ask, 'heritage designation'), len(ask)
 
 
 DETAIL = """SELECT ?item ?p ?v WHERE {
@@ -474,12 +521,30 @@ DETAIL = """SELECT ?item ?p ?v WHERE {
 }"""
 
 
-def details(ids):
-    """{id: {label, desc, pt: [(lat, lon)], sl, wp, img: [file names], her: [ids], type: [ids], country: [ids]}}"""
+# --wide: the label and description in English, else British or Indian English; the label for all languages ("mul") is
+# fetched only to count the items that have no English label but would have a name.
+ENGLISH = ('en', 'en-gb', 'en-in')
+DETAIL_WIDE = DETAIL.replace('FILTER(LANG(?v) = "en") BIND("label" AS ?p)', 'FILTER(LANG(?v) IN ("en", "en-gb", "en-in", "mul")) BIND(CONCAT("label ", LANG(?v)) AS ?p)') \
+                    .replace('FILTER(LANG(?v) = "en") BIND("desc" AS ?p)', 'FILTER(LANG(?v) IN ("en", "en-gb", "en-in")) BIND(CONCAT("desc ", LANG(?v)) AS ?p)')
+
+
+def details(ids, wide=False):
+    """{id: {label, desc, pt: [(lat, lon)], sl, wp, img: [file names], her: [ids], type: [ids], country: [ids]}}
+    With wide: label and desc in the first of ENGLISH the item has, mul: its label for all languages; a group of
+    items that times out is halved and asked again (a single item is asked three times, then the build stops)."""
     ids = sorted(set(ids), key=lambda q: int(q[1:]))
     groups = [ids[i:i + 150] for i in range(0, len(ids), 150)]
     out = {q: {'label': '', 'desc': '', 'pt': [], 'sl': 0, 'wp': '', 'img': [], 'her': [], 'type': [], 'country': []} for q in ids}
-    for rows in pmap(lambda g: sparql(DETAIL % ' '.join('wd:' + q for q in g)), groups, 3):
+
+    def ask(g):
+        if not wide: return sparql(DETAIL % ' '.join('wd:' + q for q in g))
+        try: return sparql(DETAIL_WIDE % ' '.join('wd:' + q for q in g), 3 if len(g) == 1 else 1)
+        except SparqlTimeout:
+            if len(g) == 1: raise
+            return ask(g[:len(g) // 2]) + ask(g[len(g) // 2:])
+
+    for rows in pmap(ask, groups, 3):
+        some = collections.defaultdict(dict)
         for r in sorted(rows, key=lambda r: (r['item'], r['p'], r['v'])):
             d, p, v = out[qid(r['item'])], r['p'], r['v']
             if p in ('label', 'desc', 'wp'): d[p] = v
@@ -487,7 +552,11 @@ def details(ids):
             elif p == 'pt':
                 if point(v): d['pt'].append(point(v))
             elif p == 'img': d['img'].append(urllib.parse.unquote(v.rsplit('/', 1)[1]).replace('_', ' '))
+            elif ' ' in p: some[qid(r['item'])][p] = v             # wide: 'label en-gb', 'desc en', ...
             elif v.startswith('http://www.wikidata.org/entity/Q'): d[p].append(qid(v))
+        for q, s in some.items():
+            for f in ('label', 'desc'): out[q][f] = next((s[f + ' ' + lang] for lang in ENGLISH if s.get(f + ' ' + lang, '').strip()), '')
+            out[q]['mul'] = s.get('label mul', '')
     return out
 
 
@@ -504,6 +573,8 @@ BOX = (6.0, 37.9, 67.0, 98.4)                              # lat south, lat nort
 FAR_KM = 80                                                # a listing further than this from its article is taken as wrong
 WIDE = ('region', 'country', 'extraregion', 'continent')   # articles too large for the distance check
 MAX_ROWS, MAX_BYTES = 15000, 3200000
+MAX_ROWS_WIDE, MAX_BYTES_WIDE = 60000, 9000000              # --wide: no sitelink threshold unless the file would pass these
+NATURAL = {'Q19683138', 'Q124314410', 'Q1139892'}           # designations of nature, not of monuments: Ramsar site, geological heritage site, Important Bird Area
 # Classes inside the wanted trees that are not sights (estates and office parks filed under "garden" and "park").
 NOT_SIGHTS = {'tea garden': 'Q1827414', 'business park': 'Q338313', 'industrial park': 'Q1662100',
               'technology park': 'Q1281153', 'border barrier': 'Q1314535'}
@@ -582,14 +653,65 @@ def same_place(a, b, close):
 
 
 class Grid:
-    """Points in cells of 0.02 degrees (about 2 km), to find what lies within a few hundred metres."""
-    def __init__(self): self.cells = collections.defaultdict(list)
+    """Points in cells of 0.02 degrees (about 2 km), to find what lies within a few hundred metres.
+    With cell 0.5 (44 km or more each way anywhere in India) it finds what lies within 30 km."""
+    def __init__(self, cell=0.02): self.cells, self.cell = collections.defaultdict(list), cell
 
-    def add(self, pt, x): self.cells[(int(pt[0] // 0.02), int(pt[1] // 0.02))].append((pt, x))
+    def add(self, pt, x): self.cells[(int(pt[0] // self.cell), int(pt[1] // self.cell))].append((pt, x))
 
     def near(self, pt, radius):
-        a, b = int(pt[0] // 0.02), int(pt[1] // 0.02)
+        a, b = int(pt[0] // self.cell), int(pt[1] // self.cell)
         return [(km(pt, p), x) for i in (a - 1, a, a + 1) for j in (b - 1, b, b + 1) for p, x in self.cells.get((i, j), ()) if km(pt, p) <= radius]
+
+
+# --wide: listings without coordinates. A listing may join a row found by name alone only when the two names are
+# the same words and one of them says which place it is. These words do not (kinds of sight and things to do, gods
+# and saints with temples and churches in every town, the names given to parks and roads everywhere, and words such
+# as old, new, city and government), so they must be there on both sides, letter for letter.
+GENERIC = FILLER | WHAT | set(SAME) | set(SAME.values()) | set(
+    'shiva shiv siva mahadev mahadeva shankar shankara ishwar ishwara eshwara hanuman anjaneya maruti ganesh ganesha '
+    'ganapati ganapathi ganpati vinayaka vinayagar krishna rama ram vishnu durga kali devi mata maa amman bhagavathi '
+    'bhagavathy lakshmi laxmi narayan narayana jagannath murugan subramanya subrahmanya ayyappa balaji venkateswara '
+    'sai baba radha jain jaina buddha buddhist hindu sikh muslim christian catholic jama jami juma jumma idgah swami '
+    'swamy lord holy sacred mary marys thomas george georges joseph josephs john johns peter peters paul pauls francis '
+    'xavier xaviers anthony anthonys antony antonys sebastian sebastians orthodox jacobite syrian marthoma csi baptist '
+    'methodist lutheran anglican presbyterian pentecostal protestant evangelical digambar digambara shwetambar parish '
+    'city town village old new big small great grand main central state district government govt national municipal '
+    'public royal local heritage ancient historic historical famous north south east west upper lower '
+    'gandhi nehru indira rajiv mahatma ambedkar netaji subhash shivaji vivekananda '
+    'view viewpoint sunset sunrise rock rose children childrens deer bird botanical zoological science art arts war '
+    'tribal archaeological clock hall road street bazaar bazar mall chowk square circle house bhavan bhawan club complex '
+    'area site place ruins tank kund sagar sarovar talab math mutt picnic spot water boating boat ride trek trekking '
+    'walk festival fair mela shopping safari'.split())
+NEAR_KM = 30                                               # a row this near the article may be the listing's place
+AGREE_KM = 10                                              # an article's two points (its own, Wikidata's) must agree this well
+SPREAD_KM = 60                                             # a word used for places further apart than this names no one place
+TOWN = ('city', 'district', 'park', 'ruralarea')           # articles small enough for "somewhere in or around it"
+
+
+WORDS_OF, ALIKE = {}, {}
+
+
+def alike(x, y):
+    """Two distinctive words that are the same but for a letter or two of spelling (numbers must be the same)."""
+    if (x, y) not in ALIKE:
+        m = difflib.SequenceMatcher(None, x, y, False)
+        ALIKE[x, y] = x.isalpha() and y.isalpha() and not {x, y} & GENERIC and m.real_quick_ratio() >= 0.85 and m.quick_ratio() >= 0.85 and m.ratio() >= 0.85
+    return ALIKE[x, y]
+
+
+def same_words(a, b, local=lambda w: True):
+    """Do two names say the same place by their words alone? Filler apart (the, of, sri), every word of each must be
+    in the other: the same word, or for a distinctive word (not in GENERIC) all but the same spelling; and one such
+    pair must be distinctive words of three letters or more that `local` accepts on both sides (in the build: words
+    used for places in one part of India only). 'Kaithal Fort' is 'Kaithal Qila' and 'Arunachaleswara Temple' is
+    'Arunachalesvara Temple'; 'Shiva Temple' could be anywhere; 'Kala Ghoda Festival' is not 'Kala Ghoda Statue',
+    'Thenmala' is not 'Thenmala Dam' and 'Mysore Palace' is not 'Mysore Palace Sound and Light Show'."""
+    for x in (a, b):
+        if x not in WORDS_OF: WORDS_OF[x] = tuple(w for w in norm(x).split() if w not in FILLER)
+    wa, wb = WORDS_OF[a], WORDS_OF[b]
+    if not (all(any(x == y or alike(x, y) for y in wb) for x in wa) and all(any(x == y or alike(x, y) for x in wa) for y in wb)): return False
+    return any(len(x) >= 3 and x.isalpha() and x not in GENERIC and y not in GENERIC and (x == y or alike(x, y)) and local(x) and local(y) for x in wa for y in wb)
 
 
 # ---------------------------------------------------------------- i. kind
@@ -685,9 +807,17 @@ def state_of(states, lat, lon):
 
 # ---------------------------------------------------------------- the whole build
 def main():
-    global CACHE
-    if len(sys.argv) != 2: sys.exit(__doc__)
-    CACHE = sys.argv[1]; os.makedirs(CACHE, exist_ok=True)
+    global CACHE, REMEMBER
+    args, rest, wide, path, sources = sys.argv[1:], [], False, os.path.join(ROOT, 'js', 'local.js'), ''
+    while args:
+        a = args.pop(0)
+        if a == '--wide': wide = True
+        elif a == '--out' and args: path = os.path.abspath(args.pop(0))
+        elif a.startswith('--out=') and a[6:]: path = os.path.abspath(a[6:])
+        elif a == '--sources' and args: sources = os.path.abspath(args.pop(0))
+        else: rest.append(a)
+    if len(rest) != 1 or rest[0].startswith('--'): sys.exit(__doc__)
+    CACHE = rest[0]; os.makedirs(CACHE, exist_ok=True); REMEMBER = wide
     n = collections.Counter()
 
     # a, b. destination articles and their text
@@ -718,18 +848,38 @@ def main():
     sights |= unesco_items()
     det = details(sights | {l['q'] for l in L if l['q']})
     n['Wikidata sights found (India, coordinates, English Wikipedia)'] = len(sights)
+    base, base_wp = set(sights), {d['wp']: q for q, d in det.items() if d['wp']}       # what the plain build knows
+    if wide:
+        # the same kinds of sight without the English Wikipedia article, and everything with a heritage designation
+        more = set()
+        for k, q in WANTED.items(): more |= class_items(q, trees[k], form=SIGHT_WIDE, what=k)
+        for k, q in WANTED_DIRECT.items(): more |= class_items(q, {q}, True, SIGHT_WIDE, k)
+        n['wide: Wikidata items of the wanted kinds (India, coordinates, with or without an article)'] = len(more)
+        listed, asked = heritage_items()
+        n['wide: Wikidata items with a heritage designation (India, coordinates, any type)'] = len(listed)
+        n['wide: heritage designations asked about (their country is India or not stated)'] = asked
+        more = (more | listed) - sights
+        det.update(details(more, wide=True))
+        sights |= more
+        n['wide: Wikidata items found beyond the plain build'] = len(more)
     wanted = (set().union(*(trees[k] for k in WANTED)) | set(WANTED_DIRECT.values()) | {UNESCO}) - set(NOT_SIGHTS.values())
     weak = ((trees['tourist attraction'] | trees['tourist destination']) - set().union(*(trees[k] for k in WANTED if not k.startswith('tourist')))) | set(WEAK.values())
     hard = set().union(*(trees[k] for k in HARD)) - wanted
     soft = set().union(*(trees[k] for k in SOFT)) - wanted
     classes = [(k, set().union(*(closure(q) for q in roots))) for k, roots in KINDS]
 
-    def sight(d):
-        """Is this Wikidata item a sight to add on its own?"""
+    def left_out(d, any_heritage=wide):
+        """Why a Wikidata item is not a sight to add on its own ('' when it is one). In the plain build only a World
+        Heritage designation stands in for a wanted type; with --wide any heritage designation does."""
         ts = set(d['type']) - set(NOT_SIGHTS.values())
-        if not ts & wanted and UNESCO not in d['her'] or ts & set(GONE.values()): return False
-        if ts & hard: return False
-        return not ts & soft or bool(ts & wanted - weak)
+        if ts & set(GONE.values()): return 'no longer there (destroyed or former)'
+        if not ts & wanted and not (d['her'] if any_heritage else UNESCO in d['her']): return 'not a kind of sight (tea estate, business park and the like)'
+        if ts & hard: return 'school, hospital, station, road or electoral unit'
+        return '' if not ts & soft or ts & wanted - weak else 'settlement, administrative unit, company or business'
+
+    def sight(d, any_heritage=wide):
+        """Is this Wikidata item a sight to add on its own?"""
+        return not left_out(d, any_heritage)
 
     def item_of(l):
         """The Wikidata item a listing names, unless it is not a place (a person, a list, an item with no place data)."""
@@ -739,7 +889,7 @@ def main():
         return d
 
     # c, d. coordinates and sanity checks
-    rows = []
+    rows, nowhere = [], []
     for l in L:
         if not l['name']: n['listings dropped: no name'] += 1; continue
         if LODGING.search(l['name']): n['listings dropped: a place to stay or eat'] += 1; continue
@@ -750,26 +900,42 @@ def main():
             bad = 'outside the India box' if not in_box(p) else 'over 80 km from the article' if a['pts'] and a['type'] not in WIDE and min(km(p, r) for r in a['pts']) > FAR_KM else ''
             if not bad: pt = p; break
             why = why or bad
-        if not pt: n['listings dropped: ' + (why or 'no coordinates')] += 1; continue
+        row = {'name': l['name'], 'alt': l['alt'], 'pt': pt, 'wv': l['art'], 'do': l['kind'] == 'do', 'q': l['q'] if d else '',
+               'desc': cut(clean(l['content']), 200), 'hours': cut(clean(l['hours']), 60), 'price': cut(clean(l['price']), 60),
+               'img': l['img'], 'un': l['un'], 'wp': '' if d else l['wp']}
+        if not pt:
+            n['listings dropped: ' + (why or 'no coordinates')] += 1
+            if not why: nowhere.append(row)                    # --wide looks at these again below
+            continue
         if not l['pt'] or pt != tuple(l['pt']): n['listings with coordinates taken from Wikidata'] += 1
         if l['pt'] and d and d['pt'] and min(km(l['pt'], p) for p in d['pt']) > 25: n['listings over 25 km from their Wikidata item (kept, doubtful)'] += 1
-        rows.append({'name': l['name'], 'alt': l['alt'], 'pt': pt, 'wv': l['art'], 'do': l['kind'] == 'do', 'q': l['q'] if d else '',
-                     'desc': cut(clean(l['content']), 200), 'hours': cut(clean(l['hours']), 60), 'price': cut(clean(l['price']), 60),
-                     'img': l['img'], 'un': l['un'], 'wp': '' if d else l['wp']})
+        rows.append(row)
     n['listings kept (name and coordinates)'] = len(rows)
 
     # g. listings without an item id: by Wikipedia title, else by name within 400 m
-    by_wp = {d['wp']: q for q, d in det.items() if d['wp']}
-    grid = Grid()
-    for q in sorted(sights):
-        d = det[q]
-        if sight(d) and d['pt']: grid.add(d['pt'][0], q)
-    for r in rows:
-        if r['q']: continue
-        if r['wp'] in by_wp: r['q'] = by_wp[r['wp']]; n['listings joined by Wikipedia title'] += 1; continue
-        near = sorted((dist, q) for dist, q in grid.near(r['pt'], 0.4)
-                      if any(similar(a, b) for a in (r['name'], r['alt']) if a for x in (det[q]['label'], det[q]['wp']) if x for b in {x, short(x)}))
-        if near: r['q'] = near[0][1]; n['listings joined by name within 400 m'] += 1
+    def names_of(q): return {b for x in (det[q]['label'], det[q]['wp']) if x for b in (x, short(x))}
+
+    def join(by_wp, items, ok, how):
+        grid = Grid()
+        for q in sorted(items):
+            d = det[q]
+            if ok(d) and d['pt']: grid.add(d['pt'][0], q)
+        for r in rows:
+            if r['q']: continue
+            if r['wp'] in by_wp: r['q'] = by_wp[r['wp']]; r['late'] = bool(how); n[f'listings joined by Wikipedia title{how}'] += 1; continue
+            near = sorted((dist, q) for dist, q in grid.near(r['pt'], 0.4)
+                          if any(similar(a, b) for a in (r['name'], r['alt']) if a for x in (det[q]['label'], det[q]['wp']) if x for b in {x, short(x)}))
+            if near: r['q'] = near[0][1]; r['late'] = bool(how); n[f'listings joined by name within 400 m{how}'] += 1
+
+    if not wide: join({d['wp']: q for q, d in det.items() if d['wp']}, sights, sight, '')
+    else:
+        # first exactly as the plain build joins them, so that no row of the plain build changes its item; then the
+        # rows still without an item may join one of the items only --wide knows (marked `late`). A late join must not
+        # cost a row the plain build keeps: such a row is never merged into another row of the item (the best fit
+        # has the item, the others stay without one), and the item's own name does not make it a headline place.
+        join(base_wp, base, lambda d: sight(d, False), '')
+        known = {r['q'] for r in rows if r['q']} | {q for q in base if sight(det[q], False)}      # the items the plain build can make rows of
+        join({d['wp']: q for q, d in det.items() if d['wp']}, sights, sight, ' (wide: an item the plain build does not have)')
     n['listings with a Wikidata item'] = sum(1 for r in rows if r['q'])
 
     # h. one row per Wikidata item
@@ -784,28 +950,131 @@ def main():
         if r['q']: same[r['q']].append(r)
     for q, rs in same.items():
         names = [x for x in (det[q]['label'], det[q]['wp']) if x]
-        rs.sort(key=lambda r: (not any(similar(r['name'], x) or similar(r['name'], short(x)) for x in names), -rich(r)))
+        best = lambda r: (not any(similar(r['name'], x) or similar(r['name'], short(x)) for x in names), -rich(r))
+        late, rs = sorted((r for r in rs if r.get('late')), key=best), [r for r in rs if not r.get('late')]
+        rs.sort(key=best)
         for r in rs[1:]:
             if similar(r['name'], rs[0]['name']) or any(similar(r['name'], x) or similar(r['name'], short(x)) for x in names) or km(r['pt'], rs[0]['pt']) <= 0.3:
                 merge(rs[0], r); r['dead'] = True; n['duplicates removed: same Wikidata id'] += 1
             else: r['q'] = ''; n['listings sharing an item with another, kept without it'] += 1
+        for r in late[0 if rs else 1:]:                         # --wide: one row has the item, the others stay as the plain build has them
+            r['q'], r['late'] = '', False; n['listings joined to an item another row has (wide), kept without it as in the plain build'] += 1
     rows = [r for r in rows if not r.get('dead')]
+
+    item_name = lambda d: clean(d['label'] if re.search('[A-Za-z]', d['label']) else d['wp'])     # the name of a row made from an item
+    for r in rows: r['src'] = 'wikivoyage'
+    if wide:
+        # --wide: the listings without coordinates. In turn: the row of the Wikidata item the listing names (by its id
+        # or by the Wikipedia title typed in it); else the one row or sight within 30 km of the article whose name says
+        # the same place; else, for a town-sized article whose point is sound, a row at that point marked with `at`.
+        # A row that takes a listing in keeps its own name and position. Nothing is placed by guesswork.
+        by_q, waiting, spots = {r['q']: r for r in rows if r['q']}, {}, Grid(0.5)
+        for r in rows: spots.add(r['pt'], {'row': r, 'q': r['q'], 'pt': r['pt']})
+        for q in sorted(sights - set(by_q), key=lambda q: int(q[1:])):          # the sights that will become rows below
+            d = det[q]; pts = [p for p in d['pt'] if in_box(p)]
+            if sight(d) and pts and item_name(d): waiting[q] = {'row': None, 'q': q, 'pt': pts[0]}; spots.add(pts[0], waiting[q])
+        all_wp = {d['wp']: q for q, d in det.items() if d['wp']}
+        N = 'listings without coordinates: '
+        # A word ties a listing to a row only if it belongs to one part of India: every row or sight with the word in
+        # its name lies within SPREAD_KM of the others. That lets 'Vaikom' and 'Hoysaleswara' through and stops the names
+        # no list can hold (Mariamman, Mahakali, Monkey), which name places hundreds of kilometres apart.
+        box = {}
+        for cell in spots.cells.values():
+            for pt, e in cell:
+                names = ([e['row']['name'], e['row']['alt']] if e['row'] else []) + ([det[e['q']]['label'], det[e['q']]['wp']] if e['q'] else [])
+                for w in {w for x in names if x for w in norm(x).split()}:
+                    b = box.get(w)
+                    box[w] = (pt[0], pt[0], pt[1], pt[1]) if b is None else (min(b[0], pt[0]), max(b[1], pt[0]), min(b[2], pt[1]), max(b[3], pt[1]))
+        local = lambda w: w not in box or km((box[w][0], box[w][2]), (box[w][1], box[w][3])) <= SPREAD_KM
+
+        def called(e):
+            """(the names of a row or sight: its own, its item's label and Wikipedia title, each also without what
+            follows a comma; the row's alternative name). Alternative names are free text ("Watch films"): one is
+            compared with names only, never with another alternative name."""
+            if 'names' not in e:
+                xs = ([e['row']['name']] if e['row'] else []) + ([det[e['q']]['label'], det[e['q']]['wp']] if e['q'] else [])
+                e['names'] = (sorted({b for x in xs if x for b in (x, short(x))}), [e['row']['alt']] if e['row'] and e['row']['alt'] else [])
+            return e['names']
+
+        def take(e, r, how):
+            """The listing joins this place; a sight that had no listing becomes a row under its own name."""
+            note = {'article': r['wv'], 'listing': r['name'], 'how': how}
+            if e['row']: merge(e['row'], r); e['row'].setdefault('took', []).append(note); return
+            e['row'] = {**r, 'name': item_name(det[e['q']]), 'alt': r['name'], 'pt': e['pt'], 'q': e['q'], 'wp': '', 'src': 'wikivoyage-matched', 'took': [note]}
+            rows.append(e['row']); by_q[e['q']] = e['row']; waiting.pop(e['q'], None); e.pop('names', None)
+
+        for r in nowhere:
+            a = dest[r['wv']]; pts = a['pts']
+            near = lambda p: a['type'] in WIDE or not pts or min(km(p, x) for x in pts) <= FAR_KM
+            if not r['q'] and r['wp'] in all_wp and not set(det[all_wp[r['wp']]]['type']) & NOT_PLACES: r['q'], r['wp'] = all_wp[r['wp']], ''
+            if r['q'] in by_q:                                  # the item the listing names is a row already
+                keep = by_q[r['q']]
+                if near(keep['pt']) and any(similar(r['name'], x) for x in {keep['name']} | names_of(r['q'])):
+                    merge(keep, r); keep.setdefault('took', []).append({'article': r['wv'], 'listing': r['name'], 'how': 'the listing names the Wikidata item of the row'})
+                    n[N + 'joined to the row of the Wikidata item they name'] += 1; continue
+                r['q'] = ''; n[N + 'naming the item of a row with another name or far away: treated as naming none'] += 1
+            elif r['q']:
+                d = det[r['q']]; here = [p for p in d['pt'] if in_box(p) and near(p)]
+                if r['q'] in waiting and near(waiting[r['q']]['pt']):
+                    take(waiting[r['q']], r, 'the listing names the Wikipedia article of the sight'); n[N + 'joined to the sight of the Wikipedia article typed in them'] += 1; continue
+                if here:                                        # no sight of its own, but the item says where it is
+                    r['pt'], r['src'] = here[0], 'wikivoyage-matched'; rows.append(r); by_q[r['q']] = r; spots.add(r['pt'], {'row': r, 'q': r['q'], 'pt': r['pt']})
+                    n[N + 'placed by the Wikipedia article typed in them'] += 1; continue
+                if d['pt']: n[N + 'left out, the Wikipedia article typed in them is of a place over 80 km from the article'] += 1; continue
+            if a['type'] in TOWN and pts:
+                found = {}
+                for p in pts:
+                    for dist, e in spots.near(p, NEAR_KM):
+                        if id(e) in found: continue
+                        names, alts = called(e)
+                        pair = next(((x, y) for x, ys in ((r['name'], names + alts), (r['alt'], names)) if x for y in ys if same_words(x, y, local) and similar(x, y)), None)
+                        if pair: found[id(e)] = (e, f'"{pair[0]}" is "{pair[1]}", {dist:.1f} km from the point of the article')
+                if len(found) == 1:
+                    e, how = next(iter(found.values()))
+                    if r['q'] and not e['q']: e['row']['q'] = e['q'] = r['q']; by_q[r['q']] = e['row']; e.pop('names', None)     # the row had no item: it takes the listing's
+                    take(e, r, how); n[N + 'joined to the one row within 30 km of the article with the same name'] += 1; continue
+                if found: n[N + 'left out, more than one row within 30 km of the article has the name'] += 1; continue
+            why = ('their article is a region or other wide article' if a['type'] in WIDE else 'their article has no status (city, park, region) to go by' if a['type'] not in TOWN
+                   else 'their article has no coordinates' if not pts
+                   else 'the coordinates of their article and of its Wikidata item are over 10 km apart' if len(pts) > 1 and km(pts[0], pts[1]) > AGREE_KM
+                   else '' if in_box(pts[0]) else 'their article lies outside the India box')
+            if why: n[N + 'left out, ' + why] += 1; continue
+            r['pt'], r['at'], r['src'] = pts[0], r['wv'].rsplit('/', 1)[-1], 'wikivoyage-at-town'
+            rows.append(r); spots.add(r['pt'], {'row': r, 'q': r['q'], 'pt': r['pt']}); n[N + 'placed at the point of their article (at)'] += 1
+            if r['q']: by_q[r['q']] = r
+        n['listings without coordinates'] = len(nowhere)
 
     # Wikidata-only sights
     used = {r['q'] for r in rows if r['q']}
     for q in sorted(sights - used, key=lambda q: int(q[1:])):
         d = det[q]
-        if not sight(d): n['Wikidata sights left out: settlement, business, school, hospital, station or not a sight'] += 1; continue
+        if not sight(d): n['Wikidata sights left out: ' + (left_out(d) if wide else 'settlement, business, school, hospital, station or not a sight')] += 1; continue
         pts = [p for p in d['pt'] if in_box(p)]
         if not pts: n['Wikidata sights left out: no coordinates in the India box'] += 1; continue
         name = d['label'] if re.search('[A-Za-z]', d['label']) else d['wp']
-        rows.append({'name': clean(name), 'alt': '', 'pt': pts[0], 'wv': '', 'do': False, 'q': q, 'desc': '', 'hours': '', 'price': '', 'img': '', 'un': False, 'wp': ''})
+        if not name:                                            # --wide only: the plain build's items all have an article title
+            n['Wikidata sights left out: no English label (en, en-gb, en-in)'] += 1
+            n['Wikidata sights left out: no English label, but a label for all languages (mul) in Latin letters'] += bool(re.search('[A-Za-z]', d.get('mul', ''))); continue
+        rows.append({'name': clean(name), 'alt': '', 'pt': pts[0], 'wv': '', 'do': False, 'q': q, 'desc': '', 'hours': '', 'price': '', 'img': '', 'un': False, 'wp': '',
+                     'src': 'wikidata' if q in base and sight(d, False) else 'wikidata-heritage' if not (set(d['type']) - set(NOT_SIGHTS.values())) & wanted else 'wikidata-no-enwiki'})
     for r in rows:
         d = det.get(r['q']); r['sl'] = d['sl'] if d else 0; r['types'] = d['type'] if d else []
         if d:
             r['wp'] = d['wp']; r['img'] = r['img'] or (d['img'][0] if d['img'] else '')
             r['un'] = bool(r['un'] or UNESCO in d['her'] or UNESCO in d['type'])
             r['desc'] = r['desc'] or cut(cap(clean(d['desc'])), 200)
+
+    # --wide: rows that stand at the point of their article are kept apart: their position says nothing about duplicates.
+    # Wikidata items that are clearly the same place (the same name within 400 m): a row from a listing stays, else the
+    # item with an English Wikipedia article, else the one with more sitelinks. Only rows that --wide adds can go.
+    town, rows = [r for r in rows if r.get('at')], [r for r in rows if not r.get('at')]
+    if wide:
+        grid = Grid()
+        for r in sorted(rows, key=lambda r: (not r['wv'], not r['wp'], -r['sl'], int(r['q'][1:]) if r['q'] else 0)):
+            twin = [] if r['wv'] or r['wp'] else [x for _, x in grid.near(r['pt'], 0.4) if norm(x['name']) == norm(r['name'])]
+            if twin: merge(twin[0], r); r['dead'] = True; n['duplicates removed: Wikidata item without an article, same name within 400 m of a better-known row'] += 1; continue
+            grid.add(r['pt'], r)
+        rows = [r for r in rows if not r.get('dead')]
 
     # h. same name within 300 m; then the headline places
     rows.sort(key=lambda r: (not r['wv'], -rich(r), r['name'], r['pt']))
@@ -814,14 +1083,20 @@ def main():
         twin = [x for _, x in grid.near(r['pt'], 0.3) if norm(x['name']) == norm(r['name'])]
         if twin: merge(twin[0], r); n['duplicates removed: same name within 300 m'] += 1; continue
         grid.add(r['pt'], r); kept.append(r)
+    grid = Grid()                                               # --wide: the same listing in two articles of one town
+    for r in sorted(town, key=lambda r: (-rich(r), r['name'], r['pt'], r['wv'])):
+        twin = [x for _, x in grid.near(r['pt'], 0.3) if norm(x['name']) == norm(r['name'])]
+        if twin: merge(twin[0], r); n['duplicates removed: same name at the same article point'] += 1; continue
+        grid.add(r['pt'], r); kept.append(r)
     rows, gone = [], []
     places = headline_places()
     for r in kept:
         hit = ''
         names = [x for x in (r['name'], r['alt'], det[r['q']]['label'] if r['q'] else '', r['wp']) if x]
+        if r.get('late'): names = [x for x in (r['name'], r['alt']) if x]
         for pid, pname, lat, lon in places:
             dist = km(r['pt'], (lat, lon))
-            if dist <= 30 and any(same_place(a, pname, dist <= 0.4) for a in names): hit = pid; break
+            if dist <= 30 and any(same_place(a, pname, dist <= 0.4 and not r.get('at')) for a in names): hit = pid; break
         hit = hit or HEADLINE_SAME.get(r['q']) or HEADLINE_SAME.get(r['wv'] + '|' + r['name'], '')
         if hit: gone.append((r['name'], hit)); continue
         rows.append(r)
@@ -831,13 +1106,16 @@ def main():
     for r in rows:
         r['kind'] = kind_of(r['name'], r['types'], r['do'], classes); r['score'] = score_of(r)
         if r['kind'] == 'other' and r['un']: r['kind'] = 'monument'          # a World Heritage Site of no other kind is a historic site
+        if wide and r['kind'] == 'other' and r['q'] and r['q'] not in known and set(det[r['q']]['her']) - NATURAL: r['kind'] = 'monument'
+        # (--wide: so is a protected monument of no other kind, among the items the plain build does not have: its rows keep their kind)
     rows.sort(key=lambda r: (-r['score'], r['name'], r['pt']))
     line = lambda r: js([r['name'], round(r['pt'][0], 4), round(r['pt'][1], 4), r['kind'], r['score'], r['desc'], r['wv'],
-                         int(r['q'][1:]) if r['q'] else 0, r['wp'], r['hours'], r['price'], r['img'], 1 if r['un'] else 0])
-    for least in range(1, 400):
+                         int(r['q'][1:]) if r['q'] else 0, r['wp'], r['hours'], r['price'], r['img'], 1 if r['un'] else 0] + ([r['at']] if r.get('at') else []))
+    max_rows, max_bytes = (MAX_ROWS_WIDE, MAX_BYTES_WIDE) if wide else (MAX_ROWS, MAX_BYTES)
+    for least in range(0 if wide else 1, 400):                  # --wide starts without a threshold
         out = [r for r in rows if r['wv'] or r['sl'] >= least]
         body = ',\n'.join(line(r) for r in out)
-        if len(out) <= MAX_ROWS and len(body.encode()) < MAX_BYTES - 4000: break
+        if len(out) <= max_rows and len(body.encode()) < max_bytes - 4000: break
     n['Wikidata-only sights below the sitelink threshold'] = len(rows) - len(out)
     with open(os.path.join(ROOT, 'assets', 'india.json'), encoding='utf-8') as f: states = json.load(f)['states']
     for st in states:
@@ -871,11 +1149,58 @@ def main():
 export const LOCAL_META = {json.dumps(meta, ensure_ascii=False)};
 export const LOCAL = [
 """
-    path = os.path.join(ROOT, 'js', 'local.js')
+    if wide:
+        N = 'listings without coordinates: '
+        lost = {k[len(N) + 10:]: v for k, v in n.items() if k.startswith(N + 'left out, ')}
+        region, twice = lost.pop('their article is a region or other wide article', 0), lost.pop('more than one row within 30 km of the article has the name', 0)
+        bare, zero, at_town = [r for r in out if not r['wv'] and not r['wp']], sum(1 for r in out if not r['wv'] and not r['sl']), sum(1 for r in out if r.get('at'))
+        meta = {'built': built, 'count': len(out), 'wikivoyage': meta['wikivoyage'], 'wikidataOnly': meta['wikidataOnly'], 'minSitelinks': least,
+                'wide': True, 'atTown': at_town, 'noArticle': len(bare), 'incomplete': [
+                    'No OpenStreetMap data and no tourism-board lists: a place that only they know is not here',
+                    f"Wikidata: {n['Wikidata sights left out: no English label (en, en-gb, en-in)']} sights have no English name and are left out; items without coordinates or without India as their country are never found",
+                    f"Wikivoyage: {region + twice + sum(lost.values())} See/Do listings without coordinates are still left out: {region} stand in region articles, whose centre says nothing about where a sight is; "
+                    f"{twice} have a name that fits more than one row nearby; {sum(lost.values())} are in articles without a sound point of their own",
+                    f"Wikivoyage: {at_town} rows stand at the point of their article because the listing gives no coordinates (their at field names the article): the pin marks the town or park, not the sight, and many rows share it",
+                    'Wikivoyage: {{marker}} entries and articles that are itineraries, travel topics, airports or stations are not read',
+                    f"Wikidata: {len(bare)} rows are items without an English Wikipedia article, {zero} of them with no article in any language: their names, positions and descriptions have had few readers",
+                    *([f"Wikidata gave no answer (time limit) for: {', '.join(f'{what} {q}' for what, q in MISSED)}"] if MISSED else []),
+                    'Image file names from Wikivoyage listings and Wikipedia titles typed in listings are not checked',
+                    'Coverage follows how much Wikivoyage, Wikipedia and Wikidata editors wrote. Fewest places: ' + thin]}
+        head = f"""// Local places worth visiting all over India: the layer under the headline places of js/places.js.
+// Written by tools/bake_local.py --wide on {built}: do not edit by hand.
+// Sources: See and Do listings of English Wikivoyage destination articles (text and names, CC BY-SA 4.0,
+//          https://en.wikivoyage.org, the article of each row is its wv field) and Wikidata (CC0): sights in India that
+//          have coordinates and an English name, with or without an English Wikipedia article, and everything there
+//          that carries a heritage designation (protected monuments). Images are file names on Wikimedia Commons, each
+//          under its own licence.
+// Row:     [name, lat, lon, kind, score, desc, wv, q, wp, hours, price, img, un] and, on some rows, a 14th field: at
+//          kind  monument | worship | museum | nature | view | water | beach | wild | fun | other
+//          desc  Wikivoyage listing text (200 characters at most), else the Wikidata description
+//          wv    Wikivoyage article title; q  Wikidata id without the Q (0: none); wp  English Wikipedia title
+//          hours, price  from the Wikivoyage listing; img  Commons file name; un  1: UNESCO World Heritage Site
+//          at    only on rows whose Wikivoyage listing gives no coordinates: the article (a town, a city district or
+//                a park) at whose point the row stands. lat and lon are then that article's, shared by every such row
+//                of the article: the sight is somewhere in or around it. A row without at stands at its own coordinates.
+// Score:   30 if from a Wikivoyage listing + min(50, round(12 * ln(1 + Wikidata sitelinks))) + 10 if it has an image
+//          + 10 if UNESCO World Heritage. Rows are sorted by score, highest first.
+// Wikidata-only rows need at least minSitelinks sitelinks (0: none is left out for that).
+export const LOCAL_META = {json.dumps(meta, ensure_ascii=False)};
+export const LOCAL = [
+"""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as f: f.write(head + body + '\n];\n')
+    if sources:                                                 # for reviewers: where each row comes from, by the key the review file uses
+        num = lambda v: str(int(v)) if v == int(v) else repr(v)
+        with open(sources, 'w', encoding='utf-8') as f:
+            json.dump({f"{int(r['q'][1:]) if r['q'] else 0}|{r['name']}|{num(round(r['pt'][0], 4))}|{num(round(r['pt'][1], 4))}":
+                       {'src': r['src'], **({'took': r['took']} if r.get('took') else {})} for r in out}, f, ensure_ascii=False, indent=0)
 
     for k in sorted(n): print(f'{n[k]:7d}  {k}')
     print(f"{len(out):7d}  rows written ({meta['wikivoyage']} from Wikivoyage, {meta['wikidataOnly']} Wikidata only, at least {least} sitelinks)")
+    if wide:
+        print('         by source: ' + ', '.join(f'{k} {v}' for k, v in collections.Counter(r['src'] for r in out).most_common())
+              + f"; {meta['atTown']} stand at the point of their article, {meta['noArticle']} are Wikidata items without an English Wikipedia article")
+        if MISSED: print('         NOT ANSWERED by Wikidata (time limit, asked three times): ' + ', '.join(f'{what} {q}' for what, q in MISSED))
     kinds = collections.Counter(r['kind'] for r in out)
     print('         by kind: ' + ', '.join(f'{k} {v}' for k, v in kinds.most_common()))
     print('         by state: ' + ', '.join(f'{k} {v}' for k, v in per.most_common()))

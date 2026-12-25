@@ -1,1 +1,75 @@
 /* The opening of the map: intro, hover and tap feedback, the phone layout while the map is the hero. */
+/* Loaded after app.css. The moving parts are in js/intro.js (hint, preview, sheet, legend button) and js/map.js (camera, landmarks, rings, dots). */
+
+/* ---- the map ---- */
+/* --mx: the middle of the part of the page that the panel leaves free */
+:root{--mx:calc(50% + 197px)}
+#stage{cursor:grab}body.in #stage{cursor:auto}
+/* a soft darkening towards the corners gives the relief depth; by day it is hardly there, at night it frames the lights */
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 74% at var(--mx) 48%,#0000 60%,#0b2a3320 100%)}
+body.night #stage::after{background:radial-gradient(ellipse 78% 74% at var(--mx) 48%,#0000 38%,#020a12a8 100%)}
+body.in #stage::after{display:none}
+/* labels fade and settle rather than blink; a closed place far away shows its name only */
+.lab{translate:0 4px;transition:opacity .3s ease,translate .3s ease}.lab.on{translate:0 0}
+body.opening .lab{transition-duration:.6s}
+.lab.bare span{display:none}
+#sub{min-height:2.7em}
+
+/* ---- one line on how to use the map ---- */
+#maphint{position:fixed;left:var(--mx);bottom:84px;z-index:2;translate:-50% 8px;width:max-content;max-width:min(100vw - 24px,470px);padding:9px 17px;border-radius:22px;background:var(--ink);color:var(--panel);font-size:15px;font-weight:500;line-height:1.3;text-align:center;box-shadow:var(--sh);pointer-events:none;opacity:0;transition:opacity .35s ease,translate .35s ease}
+#maphint.on{opacity:1;translate:-50% 0}
+
+/* ---- the place under the pointer ---- */
+#preview{position:fixed;left:0;top:0;z-index:4;display:flex;align-items:center;gap:11px;width:max-content;max-width:310px;padding:6px 13px 6px 6px;border-radius:13px;background:var(--panel);color:var(--ink);box-shadow:var(--sh);pointer-events:none;opacity:0;transition:opacity .14s ease}
+#preview.on{opacity:1}
+#preview img{width:92px;height:69px;border-radius:8px;object-fit:cover;background:var(--soft);flex:none}
+#preview div{display:grid;gap:1px;min-width:0}
+#preview b{font-size:15px;font-weight:700;line-height:1.2}
+#preview small{font-size:13px;line-height:1.3;color:var(--mut)}
+#preview .lvl{font-size:13.5px;font-weight:500;line-height:1.35;white-space:normal}
+#preview .dot{width:10px;height:10px}
+#preview em{font-style:normal;font-size:13px;font-weight:600;line-height:1.35;color:var(--acc)}
+
+/* ---- the state under the pointer ---- */
+#stname{position:fixed;left:0;top:0;z-index:2;display:flex;align-items:baseline;gap:7px;width:max-content;max-width:calc(100vw - 12px);padding:4px 10px;border-radius:9px;background:#0b2a33e6;color:#fff;font-size:14px;line-height:1.3;box-shadow:0 2px 8px #0b2a3340;pointer-events:none}
+#stname b{font-weight:600}#stname span{font-size:13px;opacity:.85}#stname span:empty{display:none}
+body.in #maphint,body.in #preview,body.in #stname,body.in #legbtn{visibility:hidden}
+
+/* ---- legend ---- */
+#legbtn{display:none}
+#dotnote{display:flex;align-items:center;gap:8px;margin-top:3px;font-size:13.5px;line-height:1.3;color:var(--mut)}
+#dotnote i{flex:none;width:6px;height:6px;margin-right:17px;border-radius:50%;background:#dd5a21;box-shadow:8.5px 0 #f39a05,17px 0 #2475e0}
+
+@media(max-width:1080px){:root{--mx:calc(50% + 177px)}}
+
+/* ---- phone and small tablet: the map is the hero ---- */
+@media(max-width:760px){
+:root{--mx:50%}
+#stage::after{background:radial-gradient(ellipse 100% 62% at 50% 44%,#0000 62%,#0b2a3320 100%)}
+body.night #stage::after{background:radial-gradient(ellipse 100% 62% at 50% 44%,#0000 40%,#020a12a8 100%)}
+/* The sheet has three heights, set by js/intro.js: peek (handle, tabs, search), half and tall. Until the script runs it is at peek. */
+#panel{height:calc(160px + env(safe-area-inset-bottom,0px));transition:height .34s cubic-bezier(.2,.8,.2,1);box-shadow:0 -1px 2px #0b2a331f,0 -8px 28px #0b2a3324}
+#panel.drag{transition:none}
+#panel:not(.up),#panel:not(.up) *{touch-action:none}
+#panel:not(.up) #explore,#panel:not(.up) #plan{overflow:hidden}
+#grip{height:44px;align-content:center;gap:6px;cursor:grab;touch-action:none}
+#grip i{width:40px;height:5px;background:var(--mut);opacity:.5}
+#grip span{font:400 17px/1.1 var(--disp);color:var(--ink)}
+#panel header,#panel header *{touch-action:none}
+#panel header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#panel #tabs{margin-top:0}
+#finder{display:flex;flex-direction:column}#finder>.srow{order:-1}
+/* the time bar stays at the top, a little slimmer; the legend folds into a button under it */
+#timebar{padding:4px 6px}
+#legbtn{display:grid;place-items:center;position:fixed;left:10px;top:70px;width:44px;height:44px;border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:var(--sh)}
+#legbtn[aria-expanded=true]{background:var(--ink);color:var(--panel)}
+#legend{display:none}
+#legend.open{display:block;left:62px;right:auto;top:70px;z-index:4;max-width:calc(100vw - 128px);padding:10px 13px 6px;font-size:14px}
+#legend.open>span{display:block}#legend.open #how{display:inline-block;min-height:44px}
+#legend.open #levels{margin:3px 0 4px}
+#ctl{top:70px}#room{top:122px}#toast{top:124px}
+#maphint{bottom:calc(var(--sheet,160px) + 14px);font-size:14.5px;transition:opacity .35s ease,translate .35s ease,bottom .34s cubic-bezier(.2,.8,.2,1)}
+body[data-sheet=tall] #maphint{visibility:hidden}
+#stopfollow{bottom:min(var(--sheet,46dvh) + 14px,100dvh - 190px);transition:bottom .34s cubic-bezier(.2,.8,.2,1)}
+#areabtn{bottom:min(var(--sheet,50dvh) + 12px,100dvh - 190px);transition:bottom .34s cubic-bezier(.2,.8,.2,1)}
+}

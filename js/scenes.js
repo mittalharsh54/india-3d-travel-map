@@ -3,30 +3,30 @@
 import * as T from '../vendor/three.min.js';
 import { rnd } from './kit.js';
 const PI = Math.PI, R = (a, n) => Array.from({ length: n }, (_, i) => a + i);
-const mix = (a, b, t) => '#' + new T.Color(a).lerp(new T.Color(b), t).getHexString();
-const dk = (c, t = .25) => mix(c, '#1c120c', t), lt = (c, t = .25) => mix(c, '#ffffff', t);
-const lawn = '#6f8f45', dust = '#c2a67c', pave = '#cbb797';
+export const mix = (a, b, t) => '#' + new T.Color(a).lerp(new T.Color(b), t).getHexString();
+export const dk = (c, t = .25) => mix(c, '#1c120c', t), lt = (c, t = .25) => mix(c, '#ffffff', t);
+export const lawn = '#6f8f45', dust = '#c2a67c', pave = '#cbb797';
 
-const ground = (k, x, z, w, d, c, m = 'ground', y = .02) => k.add(new T.PlaneGeometry(w, d).rotateX(-PI / 2), x, y, z, 1, 1, 1, c, m);
-const pool = (k, x, z, w, d, y = .06) => { (k.pools ||= []).push([x, z, w, d, y]); };
-const boat = (k, x, z, s = 1, a = 0) => k.scatter('boat', [[x, -1.35, z, s, a]]);
-const suspension = (k, x, z0, z1, y, c = '#b7bcc0') => { // footbridge along z
+export const ground = (k, x, z, w, d, c, m = 'ground', y = .02) => k.add(new T.PlaneGeometry(w, d).rotateX(-PI / 2), x, y, z, 1, 1, 1, c, m);
+export const pool = (k, x, z, w, d, y = .06) => { (k.pools ||= []).push([x, z, w, d, y]); };
+export const boat = (k, x, z, s = 1, a = 0) => k.scatter('boat', [[x, -1.35, z, s, a]]);
+export const suspension = (k, x, z0, z1, y, c = '#b7bcc0') => { // footbridge along z
   const L = Math.abs(z1 - z0), zc = (z0 + z1) / 2, n = 24; k.deco(x, y - .2, zc, 2.6, .2, L, '#8c6a48'); k.floor(x, zc, 2.6, L, y);
   for (const s of [-1, 1]) { k.block(x + s * 1.4, zc, .15, L, y, y + 1.2); k.deco(x + s * 1.3, y + 1.05, zc, .06, .06, L, c);
     for (const z of [z0, z1]) k.box(x + s * 1.7, 0, z, .8, y + 12, .8, '#c9553b');
     for (let i = 0; i <= n; i++) { const t = i / n, h = 1 + 10 * Math.pow(2 * t - 1, 2), z = z0 + (z1 - z0) * t; k.deco(x + s * 1.35, y, z, .04, h, .04, c); if (i < n) { const t2 = (i + 1) / n, h2 = 1 + 10 * Math.pow(2 * t2 - 1, 2), dz = (z1 - z0) / n; k.add(new T.BoxGeometry(.1, .1, Math.hypot(dz, h2 - h)), x + s * 1.35, y + (h + h2) / 2, z + dz / 2, 1, 1, 1, c, 'smooth', 0, -Math.atan2(h2 - h, dz)); } } }
 };
-const buddha = (k, x, y, z, s, c = '#e2aa36', m = 'gold') => { k.ball(x, y + .35 * s, z, 1.05 * s, .38 * s, .75 * s, c, m); k.ball(x, y + 1.25 * s, z - .05 * s, .55 * s, .85 * s, .42 * s, c, m); k.ball(x, y + 2.35 * s, z, .33 * s, .4 * s, .33 * s, c, m); k.ball(x, y + 2.75 * s, z, .16 * s, .16 * s, .16 * s, c, m); for (const e of [-1, 1]) { k.ball(x + e * .62 * s, y + 1.15 * s, z + .12 * s, .17 * s, .55 * s, .2 * s, c, m); k.ball(x + e * .6 * s, y + .5 * s, z + .35 * s, .3 * s, .18 * s, .3 * s, c, m); } };
-const lingam = (k, x, y, z, s = 1) => { k.cyl(x, y, z, 1.3 * s, .5 * s, '#4a4642', 'smooth', { s: 24, rt: 1.5 * s }); k.cyl(x, y + .5 * s, z, .42 * s, .8 * s, '#25221f', 'smooth', { s: 20 }); k.ball(x, y + 1.3 * s, z, .42 * s, .3 * s, .42 * s, '#25221f'); for (let i = 0; i < 10; i++) k.ball(x + Math.cos(i * .63) * .9 * s, y + .56 * s, z + Math.sin(i * .63) * .9 * s, .12 * s, .07 * s, .12 * s, i % 2 ? '#f39a1d' : '#e23d6d', 'leaf', 1); };
-const deity = (k, x, y, z, s, c = '#26201c') => { k.box(x, y, z, 2.6 * s, .9 * s, 1.4 * s, '#caa14a', 'gold'); k.cyl(x, y + .9 * s, z, .45 * s, 1.5 * s, c, 'smooth', { rt: .36 * s }); k.ball(x, y + 2.65 * s, z, .3 * s, .36 * s, .3 * s, c); k.cyl(x, y + 2.85 * s, z, .3 * s, .75 * s, '#e8b23c', 'gold', { rt: .08 * s }); k.ball(x, y + 1.8 * s, z + .3 * s, .42 * s, .5 * s, .18 * s, '#e77b1c', 'leaf', 1); k.niche(x, y, z - .9 * s, 3 * s, 4.4 * s, 0, '#7c1f2d', '#e8b23c', 'gold'); };
-const nandi = (k, x, y, z, s, c = '#4d463f') => { k.box(x, y, z, 2.6 * s, .6 * s, 4.4 * s, lt(c, .15)); k.ball(x, y + 1.3 * s, z, 1 * s, .85 * s, 1.7 * s, c); k.ball(x, y + 2.1 * s, z - .6 * s, .5 * s, .5 * s, .55 * s, c); k.ball(x, y + 2.4 * s, z - 1.6 * s, .42 * s, .5 * s, .65 * s, c); for (const e of [-1, 1]) k.cyl(x + e * .25 * s, y + 2.75 * s, z - 1.5 * s, .1 * s, .6 * s, c, 'smooth', { rt: .02, rz: -e * .35 }); };
-const avenueTrees = (k, kind, x, z0, z1, gap, s = 1) => { const L = []; for (let z = z0; z >= z1; z -= gap) L.push([-x, 0, z, s, z], [x, 0, z, s, z + 1]); k.scatter(kind, L); };
-const stalls = (k, x, z0, n, dz, side, C = ['#d8442f', '#f0a21c', '#2f8f9d', '#c7276b', '#3f7f4b']) => { for (let i = 0; i < n; i++) { const z = z0 - i * dz; k.box(x, 0, z, 3, .95, 2.4, '#9b7450'); k.add(new T.BoxGeometry(3.6, .06, 3), x - side * .3, 2.6, z, 1, 1, 1, C[i % 5], 'smooth', 0, 0, side * .22); for (const a of [-1, 1]) for (const b of [-1, 1]) k.deco(x + a * 1.45, 0, z + b * 1.15, .07, 2.55, .07, '#6a4d34'); for (let j = 0; j < 9; j++) k.ball(x + ((j % 3) - 1) * .85, 1.05, z + (Math.floor(j / 3) - 1) * .65, .26, .16, .22, C[(i + j) % 5], 'leaf', 1); } };
-const hut = (k, x, z, w, d, h, c, roof, o = {}) => { // small room you can enter from +z
+export const buddha = (k, x, y, z, s, c = '#e2aa36', m = 'gold') => { k.ball(x, y + .35 * s, z, 1.05 * s, .38 * s, .75 * s, c, m); k.ball(x, y + 1.25 * s, z - .05 * s, .55 * s, .85 * s, .42 * s, c, m); k.ball(x, y + 2.35 * s, z, .33 * s, .4 * s, .33 * s, c, m); k.ball(x, y + 2.75 * s, z, .16 * s, .16 * s, .16 * s, c, m); for (const e of [-1, 1]) { k.ball(x + e * .62 * s, y + 1.15 * s, z + .12 * s, .17 * s, .55 * s, .2 * s, c, m); k.ball(x + e * .6 * s, y + .5 * s, z + .35 * s, .3 * s, .18 * s, .3 * s, c, m); } };
+export const lingam = (k, x, y, z, s = 1) => { k.cyl(x, y, z, 1.3 * s, .5 * s, '#4a4642', 'smooth', { s: 24, rt: 1.5 * s }); k.cyl(x, y + .5 * s, z, .42 * s, .8 * s, '#25221f', 'smooth', { s: 20 }); k.ball(x, y + 1.3 * s, z, .42 * s, .3 * s, .42 * s, '#25221f'); for (let i = 0; i < 10; i++) k.ball(x + Math.cos(i * .63) * .9 * s, y + .56 * s, z + Math.sin(i * .63) * .9 * s, .12 * s, .07 * s, .12 * s, i % 2 ? '#f39a1d' : '#e23d6d', 'leaf', 1); };
+export const deity = (k, x, y, z, s, c = '#26201c') => { k.box(x, y, z, 2.6 * s, .9 * s, 1.4 * s, '#caa14a', 'gold'); k.cyl(x, y + .9 * s, z, .45 * s, 1.5 * s, c, 'smooth', { rt: .36 * s }); k.ball(x, y + 2.65 * s, z, .3 * s, .36 * s, .3 * s, c); k.cyl(x, y + 2.85 * s, z, .3 * s, .75 * s, '#e8b23c', 'gold', { rt: .08 * s }); k.ball(x, y + 1.8 * s, z + .3 * s, .42 * s, .5 * s, .18 * s, '#e77b1c', 'leaf', 1); k.niche(x, y, z - .9 * s, 3 * s, 4.4 * s, 0, '#7c1f2d', '#e8b23c', 'gold'); };
+export const nandi = (k, x, y, z, s, c = '#4d463f') => { k.box(x, y, z, 2.6 * s, .6 * s, 4.4 * s, lt(c, .15)); k.ball(x, y + 1.3 * s, z, 1 * s, .85 * s, 1.7 * s, c); k.ball(x, y + 2.1 * s, z - .6 * s, .5 * s, .5 * s, .55 * s, c); k.ball(x, y + 2.4 * s, z - 1.6 * s, .42 * s, .5 * s, .65 * s, c); for (const e of [-1, 1]) k.cyl(x + e * .25 * s, y + 2.75 * s, z - 1.5 * s, .1 * s, .6 * s, c, 'smooth', { rt: .02, rz: -e * .35 }); };
+export const avenueTrees = (k, kind, x, z0, z1, gap, s = 1) => { const L = []; for (let z = z0; z >= z1; z -= gap) L.push([-x, 0, z, s, z], [x, 0, z, s, z + 1]); k.scatter(kind, L); };
+export const stalls = (k, x, z0, n, dz, side, C = ['#d8442f', '#f0a21c', '#2f8f9d', '#c7276b', '#3f7f4b']) => { for (let i = 0; i < n; i++) { const z = z0 - i * dz; k.box(x, 0, z, 3, .95, 2.4, '#9b7450'); k.add(new T.BoxGeometry(3.6, .06, 3), x - side * .3, 2.6, z, 1, 1, 1, C[i % 5], 'smooth', 0, 0, side * .22); for (const a of [-1, 1]) for (const b of [-1, 1]) k.deco(x + a * 1.45, 0, z + b * 1.15, .07, 2.55, .07, '#6a4d34'); for (let j = 0; j < 9; j++) k.ball(x + ((j % 3) - 1) * .85, 1.05, z + (Math.floor(j / 3) - 1) * .65, .26, .16, .22, C[(i + j) % 5], 'leaf', 1); } };
+export const hut = (k, x, z, w, d, h, c, roof, o = {}) => { // small room you can enter from +z
   const y = o.y || 0; k.arch(x, y, z + d / 2, w, h, .25, 1.6, 2.35, c, { flat: 1, m: o.m || 'smooth' }); k.box(x, y, z - d / 2, w, h, .25, c, o.m || 'smooth'); for (const s of [-1, 1]) { k.box(x + s * w / 2, y, z, .25, h, d, c, o.m || 'smooth'); k.deco(x + s * (w / 2 + .02), y + 1.1, z, .3, 1.1, 1.5, '#3b4a50'); k.deco(x + s * w * .32, y + 1.15, z + d / 2 + .02, w * .16, 1.05, .3, '#3b4a50'); }
   k.deco(x, y + .02, z, w, .06, d, o.fl || '#8b6846'); if (o.flat) k.deco(x, y + h, z, w + .8, .25, d + .8, roof); else for (const f of [1, -1]) k.add(new T.BoxGeometry(w + 1.2, .16, d * .72), x, y + h + d * .15, z + f * d * .27, 1, 1, 1, roof, 'smooth', 0, f * .52);
   if (!o.flat) for (const s of [-1, 1]) k.add(new T.CylinderGeometry(.01, d * .5, d * .31, 4, 1).rotateY(PI / 4).scale(.05, 1, 1.42), x + s * w * .5, y + h + d * .15, z, 1, 1, 1, c); k.light(x, y + h - .5, z, '#ffc27a', 25, 14); };
-const table = (k, x, y, z, c = '#7b5a3c') => { k.box(x, y + .72, z, 1.2, .06, .8, c); k.deco(x, y, z, .1, .72, .1, c); for (const s of [-1, 1]) k.deco(x + s * 1, y, z, .42, .45, .42, dk(c)); };
+export const table = (k, x, y, z, c = '#7b5a3c') => { k.box(x, y + .72, z, 1.2, .06, .8, c); k.deco(x, y, z, .1, .72, .1, c); for (const s of [-1, 1]) k.deco(x + s * 1, y, z, .42, .45, .42, dk(c)); };
 
 export const SCENES = {
   taj(k) {

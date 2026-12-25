@@ -18,9 +18,12 @@
 <div id="labels" aria-hidden="true"></div>
 <div id="lmarks" role="group" aria-label="Local sights on the map"></div>
 <button id="areabtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11zM12 7.6a2.4 2.4 0 100 4.8 2.4 2.4 0 000-4.8z"/></svg><span>Local sights here</span></button>
+<p id="maphint" aria-hidden="true" hidden></p>
+<div id="preview" aria-hidden="true" hidden></div>
+<div id="stname" aria-hidden="true" hidden></div>
 
 <aside id="panel" aria-label="Places and trip">
-  <button id="grip" type="button" aria-label="Make the panel taller or shorter" aria-expanded="false"><i></i></button>
+  <button id="grip" type="button" aria-label="Make the panel taller or shorter" aria-expanded="false"><i></i><span>India 3D travel map</span></button>
   <header>
     <h1>India 3D travel map</h1>
     <p id="sub">121 places in every state and union territory. Pick one, step inside, then plan the trip.</p>
@@ -62,6 +65,7 @@
   <label class="sr" for="date">Date shown</label><input id="date" type="date">
   <button id="now" type="button">Now</button>
 </div>
+<button id="legbtn" type="button" aria-label="What the colours and dots mean" aria-expanded="false" aria-controls="legend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7v.01M5 12v.01M5 17v.01M10 7h9M10 12h9M10 17h9"/></svg></button>
 <div id="legend"><span>Estimated crowd</span><ul id="levels"></ul><button id="how" type="button">How it’s worked out</button></div>
 <div id="ctl" role="group" aria-label="Map controls">
   <button id="zin" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
