@@ -15,10 +15,11 @@ const sub3 = (a, c) => [a[0] - c[0], a[1] - c[1], a[2] - c[2]], crs = (a, c) => 
 // Six batches of small pieces, one kit call each when the scene is done: W masonry, S smooth, D smooth and seen from both sides
 // (roofs, awnings), G gold, F glowing, P paving. b.at(x, z, q) is the same set seen from a frame at (x, z) turned q quarter turns:
 // its +z points to the site's +z, +x, -z, -x for q = 0, 1, 2, 3. block and floor are the kit's invisible obstacle and floor.
-function frame(k) {
+// b.o is shared by all frames of a scene: { quiet: nothing burns, shines or is sold here, stone: the colour of its bare finials }.
+function frame(k, opt = {}) {
   const raw = {}; for (const n in MAT) raw[n] = parts();
   const make = (map, Q) => {
-    const b = { k, Q, xz: map };
+    const b = { k, Q, xz: map, o: opt };
     for (const n in MAT) {
       const B = raw[n], w = b[n] = {
         box(x, y, z, wd, h, d, c, ry = 0) { const [X, Z] = map(x, z); B.box(X, y, Z, wd, h, d, c, ry + Q * PI / 2); return w; },
@@ -55,8 +56,9 @@ function hip(B, x, y, z, w, d, rise, c, ridge) {
 // a pitched roof over w by d with its ridge along x (along z with lz): the eaves hang over by ov; wall is the colour of the gable ends
 function gable(b, x, y, z, w, d, rise, c, o = {}) {
   const ov = o.ov ?? .5, lz = !!o.lz, half = (lz ? w : d) / 2, len = (lz ? d : w) / 2 + ov, sp = half + ov, y0 = y - rise * ov / half, t = y + rise, B = b.D;
-  if (lz) { B.quad([x + sp, y0, z + len], [x + sp, y0, z - len], [x, t, z - len], [x, t, z + len], c); B.quad([x - sp, y0, z - len], [x - sp, y0, z + len], [x, t, z + len], [x, t, z - len], c); }
-  else { B.quad([x - len, y0, z + sp], [x + len, y0, z + sp], [x + len, t, z], [x - len, t, z], c); B.quad([x + len, y0, z - sp], [x - len, y0, z - sp], [x - len, t, z], [x + len, t, z], c); }
+  const face = (E0, E1, R0, R1) => o.n ? tileFace(B, E0, E1, R0, R1, c, o.n) : B.quad(E0, E1, R1, R0, c);   // o.n: tiles laid in n courses
+  if (lz) { face([x + sp, y0, z + len], [x + sp, y0, z - len], [x, t, z + len], [x, t, z - len]); face([x - sp, y0, z - len], [x - sp, y0, z + len], [x, t, z - len], [x, t, z + len]); }
+  else { face([x - len, y0, z + sp], [x + len, y0, z + sp], [x - len, t, z], [x + len, t, z]); face([x + len, y0, z - sp], [x - len, y0, z - sp], [x + len, t, z], [x - len, t, z]); }
   if (o.wall) for (const s of [-1, 1]) { const e = (lz ? d : w) / 2 * s; lz ? b.D.quad([x - half, y, z + e], [x + half, y, z + e], [x, t, z + e], [x, t, z + e], o.wall) : b.D.quad([x + e, y, z + half], [x + e, y, z - half], [x + e, t, z], [x + e, t, z], o.wall); }
   if (o.ridge !== false) lz ? b.S.box(x, t - .06, z, .26, .16, len * 2, o.ridge || dk(c, .2)) : b.S.box(x, t - .06, z, len * 2, .16, .26, o.ridge || dk(c, .2));
   return t;
@@ -77,17 +79,18 @@ function plat(b, x, z, w, d, y0, y1, c, o = {}) {
   if (o.base) b.W.box(x, y0, z, w + .3, Math.min(.28, (y1 - y0) * .35), d + .3, dk(c, .08)); if (o.pave) b.P.box(x, y1, z, w - .08, .03, d - .08, o.pave);
   b.floor(x, z, w, d, top); if (top - y0 > .5) b.block(x, z, w, d, y0, top); return top;   // a low platform is stepped onto from any side
 }
-const kalasha = (b, x, y, z, s = 1, n = 6) => { lathe(b.G, x, y, z, [[.2 * s, 0], [.34 * s, .16 * s], [.34 * s, .26 * s], [.15 * s, .42 * s], [.12 * s, .5 * s], [.015, .92 * s]], n, GOLD); return y + .92 * s; };
-const flame = (b, x, y, z, s = 1) => b.F.post(x, y, z, .055 * s, .17 * s, FLAME, .004, 5);
+// the finial of a tower or a roof: gilded, or of bare stone at a quiet sight
+const kalasha = (b, x, y, z, s = 1, n = 6) => { lathe(b.o.quiet ? b.S : b.G, x, y, z, [[.2 * s, 0], [.34 * s, .16 * s], [.34 * s, .26 * s], [.15 * s, .42 * s], [.12 * s, .5 * s], [.015, .92 * s]], n, b.o.quiet ? b.o.stone : GOLD); return y + .92 * s; };
+const flame = (b, x, y, z, s = 1) => { if (!b.o.quiet) b.F.post(x, y, z, .055 * s, .17 * s, FLAME, .004, 5); };
 // a standing brass oil lamp
-const standLamp = (b, x, y, z, h = 1.3) => { lathe(b.G, x, y, z, [[.2, 0], [.07, .08], [.035, .16], [.035, h - .1], [.15, h - .04], [.16, h]], 6, BRASS); flame(b, x, y + h, z, 1.1); };
+const standLamp = (b, x, y, z, h = 1.3) => { if (b.o.quiet) return; lathe(b.G, x, y, z, [[.2, 0], [.07, .08], [.035, .16], [.035, h - .1], [.15, h - .04], [.16, h]], 6, BRASS); flame(b, x, y + h, z, 1.1); };
 // a closed wooden door in a stone frame on a wall that faces +z: (x, y) the middle of the sill, z the face of the wall
 function door(b, x, y, z, w, h, o = {}) {
   const S = b.S, fc = o.frame || '#cfc6b3', wd = o.wood || WOOD;
   for (const s of [-1, 1]) S.box(x + s * (w / 2 + .13), y, z + .07, .26, h + .26, .14, fc); S.box(x, y + h, z + .07, w + .52, .26, .14, fc);
   S.box(x, y, z + .03, w, h, .06, wd).box(x, y, z + .065, .04, h, .012, dk(wd, .45)).box(x, y - .001, z + .12, w + .6, .1, .24, fc);
   if (o.studs) for (const s of [-1, 1]) for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) b.G.box(x + s * w * (.1 + i * .14), y + h * (.13 + j * .22), z + .07, .07, .07, .03, BRASS);
-  if (o.toran) for (let i = 0; i <= 10; i++) { const u = i / 10 - .5; S.box(x + u * (w + .3), y + h + .02 - .2 * (1 - 4 * u * u), z + .2, .13, .13, .1, i % 2 ? '#f0a21c' : '#e7c12c'); }
+  if (o.toran && !b.o.quiet) for (let i = 0; i <= 10; i++) { const u = i / 10 - .5; S.box(x + u * (w + .3), y + h + .02 - .2 * (1 - 4 * u * u), z + .2, .13, .13, .1, i % 2 ? '#f0a21c' : '#e7c12c'); }
 }
 // a pillar and the obstacle that goes with it. kind 0: the square, eight-sided, square stone pillar of the south with its bracket;
 // 1: a timber post on a stone foot; 2: a stout round stone pillar
@@ -136,10 +139,10 @@ function vault(b, x, y, z, L, r, o, nk) {
   for (let i = 0; i < nk; i++) kalasha(b, x + (nk > 1 ? (i / (nk - 1) - .5) * L * .84 : 0), y + r * 1.26, z, Math.max(.5, Math.min(1.15, r * .34)));
   return y + r * 1.26;
 }
-// A gate tower in its own frame: the passage runs along z through the middle of the stone base. n storeys of brick and plaster
-// stand on it under a barrel roof; with n = 0 it is the bare stone gateway that many temples never built further. Returns its height.
+// A gate tower in its own frame: the passage runs along z through the middle of the stone base, and n storeys (one or more) of
+// brick and plaster stand on it under a barrel roof. Returns its height.
 function gopuram(b, w, d, H, n, pal, o = {}) {
-  const st = pal.stone, hb = o.hb ?? (n ? H * (n > 3 ? .25 : n > 1 ? .32 : .46) : H), ow = o.ow ?? Math.max(2.8, Math.min(5.2, w * .26)), oh = Math.min(hb - .7, ow * 1.75), pw = (w - ow) / 2, W = b.W, S = b.S, L = lt(st, .12), ft = Math.min(.8, hb * .16);
+  const st = pal.stone, hb = o.hb ?? H * (n > 3 ? .25 : n > 1 ? .32 : .46), ow = o.ow ?? Math.max(2.8, Math.min(5.2, w * .26)), oh = Math.min(hb - .7, ow * 1.75), pw = (w - ow) / 2, W = b.W, S = b.S, L = lt(st, .12), ft = Math.min(.8, hb * .16);
   for (const s of [-1, 1]) { const cx = s * (ow + pw) / 2; W.box(cx, 0, 0, pw, hb, d, st).box(s * (ow / 2 + (pw + .26) / 2), 0, 0, pw + .26, ft, d + .5, dk(st, .07)); b.block(cx, 0, pw, d, 0, hb); S.box(s * (ow / 2 + pw / 2 + .04), hb * .54, 0, pw + .08, .2, d + .16, L);
     for (const f of [-1, 1]) { for (const u of [ow / 2 + .34, w / 2 - .34]) S.box(s * u, ft, f * (d / 2 + .04), .4, hb - ft, .09, L);
       if (pw > 2.2) S.box(s * (ow / 2 + pw * .5), ft + .5, f * (d / 2 + .03), Math.min(1.1, pw * .34), hb * .54 - ft - .9, .07, dk(st, .22)).box(s * (ow / 2 + pw * .5), hb * .54 - .4, f * (d / 2 + .05), Math.min(1.5, pw * .46), .2, .14, L); } }
@@ -147,7 +150,6 @@ function gopuram(b, w, d, H, n, pal, o = {}) {
   for (const f of [-1, 1]) S.box(0, oh, f * (d / 2 + .05), ow + .7, .3, .14, L);
   if (o.closed) { W.box(0, 0, 0, ow, oh, d - .7, dk(st, .1)); b.block(0, 0, ow, d, 0, oh); for (const f of [0, 2]) door(b.at(0, 0, f), 0, 0, d / 2 - .36, ow - .5, oh - .3, { studs: 1 }); }
   else for (const s of [-1, 1]) S.box(s * (ow / 2 - .08), .04, -d * .2, .1, oh * .95, d * .46, WOOD);   // the leaves of the gate stand open against the walls of the passage
-  if (!n) { S.box(0, hb + .3, 0, w + .2, .5, d + .2, st); for (const s of [-1, 1]) for (const f of [-1, 1]) lathe(S, s * (w / 2 - .3), hb + .8, f * (d / 2 - .3), [[.5, 0], [.36, .3], [.04, .6]], 4, L); return hb + .8; }
   const tp = pal.taper ?? (n <= 1 ? .24 : n === 2 ? .32 : n === 3 ? .4 : n <= 5 ? .46 : .52), dT = d * .97 * (1 - tp), rv = dT * .56, cap = rv * 1.26 + rv * .45, t = talas(b, 0, hb + .3, 0, w * .97, d * .97, Math.max(.6, H - hb - .3 - cap), n, { ...pal, taper: tp, bay: 1 });
   S.box(0, t.y, 0, t.w * .94, rv * .45, t.d * .86, pal.c); vault(b, 0, t.y + rv * .45, 0, t.w * 1.02, rv, pal, n <= 1 ? 3 : n <= 3 ? 5 : n <= 5 ? 7 : 9);
   return H;
@@ -158,7 +160,7 @@ function vimana(b, y, w, hc, H, n, pal, o = {}) {
   const S = b.S; cella(b, y, w, hc, pal.stone, o);
   const ht = H * (n === 1 ? .4 : n === 2 ? .56 : .64), tl = n ? talas(b, 0, y + hc + .32, 0, w * .93, w * .93, ht, n, { ...pal, taper: o.taper ?? (n <= 1 ? .3 : n === 2 ? .4 : .46) }) : { y: y + hc + .32, w: w * .7 }, rd = tl.w * .53, hn = H * .09, hd = H - ht - hn, sides = o.sides || 8, dc = o.dome || pal.caps[0];
   lathe(S, 0, tl.y, 0, [[rd * .78, 0], [rd * .78, hn]], sides, pal.c);
-  lathe(o.gold ? b.G : S, 0, tl.y + hn, 0, [[rd * .86, 0, pal.c2], [rd * 1.04, hd * .1], [rd * 1.08, hd * .32], [rd * .98, hd * .56], [rd * .74, hd * .78], [rd * .4, hd * .93], [rd * .14, hd]], sides, o.gold ? GOLD : dc);
+  const gold = o.gold && !b.o.quiet; lathe(gold ? b.G : S, 0, tl.y + hn, 0, [[rd * .86, 0, pal.c2], [rd * 1.04, hd * .1], [rd * 1.08, hd * .32], [rd * .98, hd * .56], [rd * .74, hd * .78], [rd * .4, hd * .93], [rd * .14, hd]], sides, gold ? GOLD : dc);
   return kalasha(b, 0, tl.y + hn + hd - .04, 0, Math.max(.7, Math.min(1.5, rd * .5)));
 }
 // The square cell of a sanctum in its own frame, door towards +z, on a floor at y: walls of height hc with pilasters and a blind
@@ -184,6 +186,7 @@ function subShrine(b, w, h, pal, o = {}) {
 // ---------- things that stand in a temple court ----------
 // the flagstaff of a southern temple: a gilded mast ringed all the way up, three perches at its head pointing to the shrine (-z)
 function flagstaff(b, x, z, h, stone) {
+  if (b.o.quiet) return lampPillar(b, x, z, Math.min(5, h * .55), stone);   // nothing gilded at a quiet sight: a stone lamp pillar stands in its place
   b.W.box(x, 0, z, 1.5, .5, 1.5, stone); b.S.box(x, .5, z, 1.2, .3, 1.2, lt(stone, .12)).box(x, .8, z, .9, .25, .9, stone); b.block(x, z, 1.5, 1.5, 0, 2.2);
   const G = b.G; G.post(x, 1.05, z, .3, .5, GOLD, .2, 10).post(x, 1.55, z, .17, h - 2.5, GOLD, .13, 10); for (let yy = 2.3; yy < h - 1.2; yy += .85) G.post(x, yy, z, .22, .09, BRASS, .22, 10);
   for (let i = 0; i < 3; i++) G.box(x, h - 1.05 + i * .3, z - .42, .1, .05, .95, GOLD).box(x, h - 1.15 + i * .3, z - .86, .09, .12, .09, BRASS); G.post(x, h - .95, z, .2, .16, GOLD, .26, 10); kalasha(b, x, h - .8, z, .62);
@@ -197,18 +200,18 @@ function lampPillar(b, x, z, h, stone) {
 }
 // a market stall in its own frame, open towards +z: a counter, four posts, a sloping awning and heaps of flowers and fruit
 function stall(b, c, goods = ['#f0a21c', '#e7c12c', '#c7276b', '#f4efe4', '#7a9a3c']) {
-  const S = b.S; S.box(0, 0, 0, 2.6, .85, 1.3, '#8f6b47').box(0, .85, 0, 2.7, .05, 1.4, '#a98458'); b.block(0, 0, 2.6, 1.3, 0, 2.4);
+  if (b.o.quiet) return; const S = b.S; S.box(0, 0, 0, 2.6, .85, 1.3, '#8f6b47').box(0, .85, 0, 2.7, .05, 1.4, '#a98458'); b.block(0, 0, 2.6, 1.3, 0, 2.4);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) S.box(sx * 1.32, 0, sz * .78, .07, sz > 0 ? 2.2 : 2.6, .07, '#6a4d34');
   b.D.quad([-1.55, 2.12, 1.25], [1.55, 2.12, 1.25], [1.55, 2.66, -.95], [-1.55, 2.66, -.95], c).quad([-1.55, 1.9, 1.27], [1.55, 1.9, 1.27], [1.55, 2.12, 1.25], [-1.55, 2.12, 1.25], lt(c, .25));
   for (let i = 0; i < 8; i++) S.box(-1.05 + (i % 4) * .7, .9, -.3 + Math.floor(i / 4) * .55, .46, .16 + (i * 7 % 3) * .05, .36, goods[(i * 3 + (i > 3 ? 2 : 0)) % goods.length]);
 }
 // a modern lamp post: its head glows but it is not one of the four real lights
-const lampPost = (b, x, z, h = 4.2) => { b.S.post(x, 0, z, .15, .32, '#2f3437', .09).post(x, .32, z, .055, h - .32, '#3a4043', .045).box(x, h, z, .3, .06, .3, '#2f3437'); b.F.post(x, h + .06, z, .13, .26, '#ffcf6b', .09, 6); b.block(x, z, .3, .3, 0, h); };
+const lampPost = (b, x, z, h = 4.2) => { if (b.o.quiet) return; b.S.post(x, 0, z, .15, .32, '#2f3437', .09).post(x, .32, z, .055, h - .32, '#3a4043', .045).box(x, h, z, .3, .06, .3, '#2f3437'); b.F.post(x, h + .06, z, .13, .26, '#ffcf6b', .09, 6); b.block(x, z, .3, .3, 0, h); };
 // a stone seat: a slab on two blocks
 const seat = (b, x, z, c, lz) => { b.S.box(x, .42, z, lz ? .5 : 1.9, .1, lz ? 1.9 : .5, lt(c, .1)); for (const s of [-1, 1]) b.S.box(x + (lz ? 0 : s * .7), 0, z + (lz ? s * .7 : 0), lz ? .4 : .22, .42, lz ? .22 : .4, c); b.block(x, z, lz ? .5 : 1.9, lz ? 1.9 : .5, 0, .8); };
 // a pattern of white rice-flour lines drawn on the ground before a doorway (a kolam): only lines and dots
 function kolam(b, x, z, s, y) {
-  const c = '#f2efe6', B = b.S, L = (x1, z1, x2, z2) => { const dx = x2 - x1, dz = z2 - z1, l = Math.hypot(dx, dz), nx = -dz / l * .04 * s, nz = dx / l * .04 * s; B.quad([x + (x1 * s) - nx, y, z + (z1 * s) - nz], [x + (x1 * s) + nx, y, z + (z1 * s) + nz], [x + (x2 * s) + nx, y, z + (z2 * s) + nz], [x + (x2 * s) - nx, y, z + (z2 * s) - nz], c); };
+  if (b.o.quiet) return; const c = '#f2efe6', B = b.S, L = (x1, z1, x2, z2) => { const dx = x2 - x1, dz = z2 - z1, l = Math.hypot(dx, dz), nx = -dz / l * .04 * s, nz = dx / l * .04 * s; B.quad([x + (x1 * s) - nx, y, z + (z1 * s) - nz], [x + (x1 * s) + nx, y, z + (z1 * s) + nz], [x + (x2 * s) + nx, y, z + (z2 * s) + nz], [x + (x2 * s) - nx, y, z + (z2 * s) - nz], c); };
   for (const q of [1, .5]) { L(0, q, q, 0); L(q, 0, 0, -q); L(0, -q, -q, 0); L(-q, 0, 0, q); } L(-1, -1, 1, -1); L(1, -1, 1, 1); L(1, 1, -1, 1); L(-1, 1, -1, -1); L(-1, 0, 1, 0); L(0, -1, 0, 1);
 }
 // A tank with stone steps down to the water on all four sides, in the site's own frame. The water is w by d; round it lie
@@ -243,18 +246,27 @@ const SHIVA_OPENS = ['shiva', 'shiv', 'siva', 'mahadev', 'mahadeva', 'lingam', '
 // names of other gods: where the sight's own name carries one of them, a mention of Shiva in its description decides nothing
 const OTHER_GODS = ['vishnu', 'perumal', 'venkateswara', 'venkateshwara', 'venkatesa', 'venkataramana', 'balaji', 'srinivasa', 'narasimha', 'narasimhaswamy', 'lakshminarasimha', 'rama', 'ram', 'ramar', 'ramaswamy', 'ramaswami', 'kodandarama', 'krishna', 'krishnaswamy', 'gopalakrishna', 'venugopala', 'venugopalaswamy', 'gopalaswamy',
   'vitthal', 'vithoba', 'vittala', 'vitthala', 'panduranga', 'ranganatha', 'ranganathaswamy', 'varadaraja', 'padmanabha', 'padmanabhaswamy', 'kesava', 'keshava', 'chennakesava', 'chennakeshava', 'narayana', 'lakshminarayana', 'laxminarayan', 'jagannath', 'murugan', 'subramanya', 'subrahmanya', 'subramaniya', 'subramanian', 'karthikeya', 'kartikeya', 'skanda',
-  'ganesh', 'ganesha', 'ganapati', 'ganapathi', 'ganapathy', 'ganpati', 'vinayaka', 'vinayagar', 'vinayak', 'pillaiyar', 'siddhivinayak', 'amman', 'ammavaru', 'devi', 'durga', 'kali', 'bhadrakali', 'bhagavathy', 'bhagavathi', 'bhagavati', 'bhagwati', 'mariamman', 'mariyamma', 'bhavani', 'lakshmi', 'laxmi', 'mahalakshmi', 'mahalaxmi',
+  'ganesh', 'ganesha', 'ganapati', 'ganapathi', 'ganapathy', 'ganpati', 'vinayaka', 'vinayagar', 'vinayak', 'pillaiyar', 'pillayar', 'pilliyar', 'siddhivinayak', 'amman', 'ammavaru', 'devi', 'durga', 'kali', 'bhadrakali', 'bhagavathy', 'bhagavathi', 'bhagavati', 'bhagwati', 'mariamman', 'mariyamma', 'bhavani', 'lakshmi', 'laxmi', 'mahalakshmi', 'mahalaxmi',
   'saraswati', 'saraswathi', 'sharada', 'parvati', 'parvathi', 'gauri', 'kamakshi', 'meenakshi', 'chamundi', 'chamundeshwari', 'yellamma', 'renuka', 'mookambika', 'annapurna', 'hanuman', 'anjaneya', 'anjaneyar', 'anjaneyaswamy', 'maruti', 'ayyappa', 'ayyappan', 'sastha', 'sasta', 'shasta', 'dharmasastha', 'ayyanar',
   'dattatreya', 'datta', 'khandoba', 'shani', 'surya', 'sun', 'brahma', 'sai', 'saibaba', 'swaminarayan', 'iskcon', 'radha', 'sita', 'shantadurga', 'mahalasa', 'navadurga', 'buddha', 'jain', 'mahavir', 'mahavira'];
 const SHIVA_END = /\b(?!venk|vign|vighn|vikn|shani|sani|sane|shane|dnyan|jnan|gyan|gnan|yog|gomm|gomat|bahubal|lok|avalok|jagad|jagd|mayur|mor|ballal|subrahm|subram|gowr|gour|gaur|hanum|ganesh|ganap|vinayak|narasimh|lakshm|laxm)[a-z]{2,}?(eshwar|eshwara|eshwarar|eswar|eswara|eswarar|eswaran|eeswar|eeswara|eeswarar|eeswaran|eesvarar|eesvara|esvara|esvarar|isvara|isvarar|iswara|iswarar|iswaran|ishwar|ishwara|ishwarar|ishvara|eshvara|eeshwara|eeshwarar|eshwaran|lingam|linga|lingeshwara|lingeswarar|lingeswara|lingaswamy|shankar)(swamy|swami)?\b/;
+// the same ending where it is another god's, a saint's or a guardian's name, or leaves the matter open, wherever it stands in the
+// word: Tiruvenkateswara and Chennakeswara (Vishnu), Harihareshwara (both), Muniswaran, Basaveshwara, Veerabhadreswara and the like
+const NOT_SHIVA = /venkat|venkad|vengad|chennake|kesav|keshav|harihar|muni(s|ees)h?war|munees|basav|veerabhad|virabhad|bherund|narasing|narasim|govind|krushn|krishn|ballal|vign|vighn|vikn|mayur|shanee|sanee|saniesh|shanish|^ad(i|ee|hee)sh?[wv]ar/;
 // A lingam and a seated bull are shown, and Shiva is named in the words, only where the sight's own NAME says whose temple it is
-// (a word of the list, or the ending -eshwara in one of its spellings, read in the part before a comma and never where it belongs
-// to another god or where the description opens by naming another god alone), or where its description OPENS by saying so and neither the name nor that opening names another god. A passing
-// mention further on in the description decides nothing.
+// (a word of the list, or the ending -eshwara in one of its spellings read in the part before a comma), never where that name also
+// carries another god or where the description opens by naming another god alone; or where its description OPENS by saying so and
+// neither the name nor that opening names another god. A passing mention further on in the description decides nothing, and closed
+// doors are always honest.
 const AFTER = /^(|temple|temples|templa|group|complex|mandir|mandira|kovil|koil|kshetram|kshethram|kshetra|devasthanam|devasthan|devalaya|alayam|aalayam|gudi|swamy|swami|shrine|sannidhi|math|mutt)$/;
-const shivaEnding = name => { const w = clean(name.split(/[,(]/)[0]).split(' '); return w.some((x, i) => SHIVA_END.test(x) && AFTER.test(w[i + 1] || '')); };   // 'Nileshwar' followed by another name is a town
-const isShiva = g => g.variant !== 'jain' && !g.named('shivaji', 'chhatrapati') && (g.named(...SHIVA) || (shivaEnding(g.row.name || '') && !g.named(...OTHER_GODS) && !(g.opens(...OTHER_GODS) && !g.opens(...SHIVA_OPENS)))
+const ASIDE = /\b(?:near|opposite|behind|beside|next to|in front of|close to|adjacent to|(?:north|south|east|west) (?:side )?of)\b.*$/i, SHIVA_WORD = new RegExp('\\b(?:' + SHIVA.join('|') + ')\\b');
+const ownName = g => (g.row.name || '').replace(ASIDE, '');   // "... temple near the Sangamesvara temple": what follows names a neighbour, not this sight
+const shivaEnding = name => { const w = clean(name.split(/[,(]/)[0]).split(' '); return w.some((x, i) => SHIVA_END.test(x) && !NOT_SHIVA.test(x) && AFTER.test(w[i + 1] || '')); };   // 'Nileshwar' followed by another name is a town
+const isShiva = g => g.variant !== 'jain' && !g.named('shivaji', 'chhatrapati') && (((SHIVA_WORD.test(clean(ownName(g))) || shivaEnding(ownName(g))) && !g.named(...OTHER_GODS) && !(g.opens(...OTHER_GODS) && !g.opens(...SHIVA_OPENS)))
   || (g.opens(...SHIVA_OPENS) && !g.named(...OTHER_GODS) && !g.opens(...OTHER_GODS)));
+// A sight whose own name, or the opening of its description, speaks of ruin is still drawn whole (the engine says so in its note),
+// but quiet: bare stone, nothing gilded, no lamps burning, no stalls, no threshold drawings.
+const isQuiet = g => g.named('ruined', 'ruins', 'ruin', 'remains', 'remnants') || g.opens('ruins', 'ruined', 'ruin', 'abandoned', 'dilapidated', 'derelict');
 
 // ---------- tiled roofs ----------
 // one slope of a tiled roof between its eave (E0 to E1) and its ridge (R0 to R1), laid in n courses of two shades
@@ -327,6 +339,14 @@ function gatePosts(b, ow, h, c, o = {}) {
     if (!o.arch) { b.S.box(x, h + .16, 0, .7, .22, .7, c); lathe(b.S, x, h + .38, 0, [[.4, 0], [.46, .16], [.34, .42], [.1, .6]], 8, cc); if (o.lamp) flame(b, x, h + .98, 0, 1.6); } }
   if (o.arch) { const w = ow + 1.9; b.S.box(0, h + .16, 0, w, .34, .7, c).box(0, h + .5, 0, w + .3, .12, .9, L).box(0, h + .62, 0, w * .62, .55, .5, cc).box(0, h + 1.17, 0, w * .4, .42, .44, c).box(0, h + 1.59, 0, w * .2, .3, .4, cc); kalasha(b, 0, h + 1.85, 0, .5); }
 }
+// The gate of a compound as an open porch, in its own frame (the way through runs along z): four stout pillars, sx apart across the
+// way and sz along it, under a flat stone roof with a deep eave; with o.crest a small stepped crest and a finial over both fronts.
+// Nothing closes it, so the court shows through and over it. Returns the height of its top.
+function porchGate(b, sx, sz, h, c, pal, o = {}) {
+  const yr = hall(b, 0, 0, 2, 2, sx, sz, 0, h, o.r || .26, c, { ov: 1, parc: pal.c });
+  if (o.crest) for (const f of [0, 2]) { const q = b.at(0, 0, f), z = sz / 2 + .85; q.S.box(0, yr, z, sx * .62, .5, .34, pal.c2).box(0, yr + .5, z, sx * .42, .45, .3, pal.c).box(0, yr + .95, z, sx * .22, .34, .26, pal.c2); kalasha(q, 0, yr + 1.25, z, .55); }
+  return yr + (o.crest ? 1.75 : .5);
+}
 // a round stone well with its posts, beam and bucket
 function well(b, x, z, c) {
   lathe(b.W, x, 0, z, [[1.25, 0], [1.25, .8], [.95, .8], [.95, .1]], 10, c); lathe(b.S, x, .24, z, [[.95, 0], [.001, 0]], 10, '#27474d');
@@ -372,7 +392,7 @@ function shrine(b, g, o) {
 // colour of the foot, s0 s1: radius of the shaft at foot and head, p0 p1: how far the ledges stand out, sides, lamps: flames a ledge,
 // niche: a dark niche on every face between the ledges (the storeyed tower of Goa), dome }
 function lampTower(b, x, z, h, n, o = {}) {
-  const c = o.c, B = o.gold ? b.G : b.S, s0 = o.s0 ?? .12, s1 = o.s1 ?? .06, p0 = o.p0 ?? .6, p1 = o.p1 ?? .14, base = o.base ?? .5, bw = o.bw || Math.max(1.3, (s0 + p0) * 2.3), sides = o.sides || 8, top = h - (o.dome ? s1 * 1.9 : .45), H = top - base, P = [[s0, base]], Y = [];
+  const gold = o.gold && !b.o.quiet, c = o.gold && !gold ? o.stone || b.o.stone : o.c, B = gold ? b.G : b.S, s0 = o.s0 ?? .12, s1 = o.s1 ?? .06, p0 = o.p0 ?? .6, p1 = o.p1 ?? .14, base = o.base ?? .5, bw = o.bw || Math.max(1.3, (s0 + p0) * 2.3), sides = o.sides || 8, top = h - (o.dome ? s1 * 1.9 : .45), H = top - base, P = [[s0, base]], Y = [];
   b.W.box(x, 0, z, bw, base * .55, bw, o.stone || c); b.S.box(x, base * .55, z, bw * .78, base * .45, bw * .78, lt(o.stone || c, .1)); b.block(x, z, bw, bw, 0, h);
   for (let i = 0; i < n; i++) { const f = n > 1 ? i / (n - 1) : 0, yy = base + (i + (o.niche ? 1 : .6)) * H / (n + (o.niche ? 0 : .2)), sr = s0 + (s1 - s0) * f, r = sr + p0 + (p1 - p0) * f; P.push([sr, yy], [r, yy, o.c2], [r, yy + .08], [sr, yy + .08]); Y.push([yy, r, sr]); }
   if (o.dome) P.push([s1, top], [s1 * 1.08, top + s1 * .5], [s1 * .8, top + s1 * 1.1], [s1 * .3, top + s1 * 1.5], [.03, top + s1 * 1.62]); else P.push([s1, top], [s1 * 2.4, top + .08], [s1 * 2.4, top + .2], [.02, top + .45]);
@@ -385,7 +405,7 @@ function lampTower(b, x, z, h, n, o = {}) {
 }
 // a basil plant in its raised stone planter, with a niche for a lamp on the side towards +z
 function tulsi(b, x, z, c, s = 1, trim) {
-  const [X, Z] = b.xz(x, z), h = .95 * s; b.W.box(x, 0, z, 1.35 * s, .3, 1.35 * s, c); b.S.box(x, .3, z, s, h, s, c).box(x, .3 + h, z, 1.2 * s, .13, 1.2 * s, trim || lt(c, .12)).box(x, .3, z, 1.08 * s, .1, 1.08 * s, trim || lt(c, .12)).box(x, .3 + h * .3, z + s / 2 + .01, s * .34, h * .4, .03, NIGHT);
+  if (b.o.quiet) return; const [X, Z] = b.xz(x, z), h = .95 * s; b.W.box(x, 0, z, 1.35 * s, .3, 1.35 * s, c); b.S.box(x, .3, z, s, h, s, c).box(x, .3 + h, z, 1.2 * s, .13, 1.2 * s, trim || lt(c, .12)).box(x, .3, z, 1.08 * s, .1, 1.08 * s, trim || lt(c, .12)).box(x, .3 + h * .3, z + s / 2 + .01, s * .34, h * .4, .03, NIGHT);
   flame(b, x, .3 + h * .32, z + s / 2 + .05, 1.2); b.block(x, z, 1.35 * s, 1.35 * s, 0, 1.6); b.k.scatter('bush', [[X, .38 + h, Z, .42 * s, 1]]);
 }
 
@@ -411,16 +431,20 @@ const TXT = {
   tower: 'The gateway tower, the gopuram, is usually the tallest part of a temple of the south: a stone base that carries storeys of brick and plaster under a barrel roof with a row of finials. Its storeys are typically crowded with painted figures, which this model leaves out.',
   line: 'An altar stone and a tall flagstaff, often sheathed in brass, usually stand in a line between the gateway and the shrine.',
   bull: ' In a temple of Shiva a stone bull, Nandi, typically sits facing the sanctum.',
-  hall: 'Worshippers usually gather in a pillared hall, the mandapa, before the sanctum. The tower over the sanctum, the vimana, is typically lower than the gateway towers.',
+  hall: 'Worshippers usually gather in a pillared hall, the mandapa, before the sanctum.',
+  vimana: ' The tower over the sanctum, the vimana, is typically lower than the gateway towers.',
+  porch: ' At a small shrine it is often no more than a porch.',
   shut: ' The doors of the sanctum are shown closed.',
   linga: ' In the sanctum of a temple of Shiva stands a lingam, drawn here as a plain stone by lamplight.',
-  tank: 'Most temples of the south keep a stepped tank for bathing before worship, often with a small pavilion in the middle. Water is drawn level with the ground in this model, so the steps rise round it instead of going down.',
-  pond: 'A pond or a small tank for washing before worship usually lies beside a village temple of the south, and a big shade tree with a stone seat round it often stands near the gate.',
+  tank: 'Many temples of the south keep a stepped tank for bathing before worship, often with a small pavilion in the middle. Water is drawn level with the ground in this model, so the steps rise round it instead of going down.',
+  pond: 'A pond or a small tank for washing before worship commonly lies beside a village temple of the south, and a big shade tree with a stone seat round it often stands near the gate.',
   small: 'Even a small temple of the south usually keeps the order of a great one: an altar stone and a lamp pillar or flagstaff before the door, a pillared porch, and the sanctum under its own small tower, the vimana.',
   bands: ' The walls are often painted in upright bands of red and white.',
   jainGate: 'Jain temples of the south are often called basadis. A tall free-standing pillar, the manastambha, usually stands before the entrance.',
   jainHall: 'Jain temples of this region are typically plain outside, with a pillared hall before the sanctum. The image in the sanctum is not shown in this model: its doors are drawn closed.',
-  jainTank: 'Water for washing before worship is usually kept close to a temple. Here it is drawn as a small stepped tank, level with the ground, so the steps rise round it.'
+  jainPorch: 'Jain temples of this region are typically plain outside. A large one has a pillared hall before the sanctum, a small one often only a porch. The image in the sanctum is not shown in this model: its doors are drawn closed.',
+  jainTank: 'Water for washing before worship is usually kept close to a temple. Here it is drawn as a small stepped tank, level with the ground, so the steps rise round it.',
+  jainPond: 'Water for washing before worship is usually kept close to a temple. Here it is drawn as a small round pond with a flat stone on its bank.'
 };
 
 // trees in two bands round a site (the near ones give depth, the far ones close the view), with bushes, grass and flowers between
@@ -432,20 +456,20 @@ function treeRow(g, x0, z0, x1, z1, n, s = 1.1) {
   const tall = g.set.trees.filter(t => t !== 'bush'); if (!tall.length) return;
   for (let i = 0; i < n; i++) { const f = n > 1 ? i / (n - 1) : .5; g.plant(tall[i % tall.length], x0 + (x1 - x0) * f + g.rg(-1.2, 1.2), z0 + (z1 - z0) * f + g.rg(-1.2, 1.2), s * g.rg(.85, 1.2)); }
 }
-// the open sea behind a temple that stands within a short walk of the real shore
-const nearSea = g => g.set.coast && g.set.seaKm != null && g.set.seaKm <= .8;
+// open water behind a temple only where the real shore is at its door (about 300 m): further off, the land the engine draws shows it
+const nearSea = g => g.set.coast && g.set.seaKm != null && g.set.seaKm <= .3;
 
 // st0: the colours to build with where they are not the style's own (the Jain halls of Kerala are of granite)
 function dravida(k, p, g, st0) {
-  const st = st0 || g.style, s = g.size, jain = g.variant === 'jain', state = p.st || '', TN = /Tamil|Puducherry/.test(state), KA = /Karnataka/.test(state), sd = g.chance(.5) ? 1 : -1;
-  const look = jain ? 'stone' : g.pick(TN ? ['painted', 'painted', 'painted', 'ochre', 'white', 'stone'] : KA ? ['white', 'stone', 'stone', 'ochre', 'painted'] : ['white', 'white', 'ochre', 'painted', 'stone']);
-  const q = { b: frame(k), st, sd, jain, shiva: isShiva(g), look, pal: { stone: st.stone, dark: NIGHT, ...FINISH[look](st.stone) }, striped: !jain && g.chance(TN ? .75 : .3), T: s < .14 ? 0 : s < .3 ? 1 : s < .6 ? 2 : 3 };
+  const st = st0 || g.style, s = g.size, jain = g.variant === 'jain', quiet = isQuiet(g), state = p.st || '', TN = /Tamil|Puducherry/.test(state), KA = /Karnataka/.test(state), sd = g.chance(.5) ? 1 : -1;
+  const paint = jain ? 'stone' : g.pick(TN ? ['painted', 'painted', 'painted', 'ochre', 'white', 'stone'] : KA ? ['white', 'stone', 'stone', 'ochre', 'painted'] : ['white', 'white', 'ochre', 'painted', 'stone']), look = quiet ? 'stone' : paint;
+  const bands = !jain && g.chance(TN ? .75 : .3), q = { b: frame(k, { quiet, stone: lt(st.stone, .1) }), st, sd, jain, quiet, shiva: isShiva(g), look, pal: { stone: st.stone, dark: NIGHT, ...FINISH[look](st.stone) }, striped: bands && !quiet, T: s < .14 ? 0 : s < .3 ? 1 : s < .6 ? 2 : 3 };
   const r = (q.T < 2 ? dravidaSmall : dravidaBig)(k, p, g, q); q.b.done(); return r;
 }
 
 // a village shrine (T 0) or a small temple with one gate (T 1)
 function dravidaSmall(k, p, g, q) {
-  const { b, sd, pal, striped, shiva, jain, T, st } = q, set = g.set, C = st.stone, u = T ? (g.size - .14) / .16 : g.size / .14;
+  const { b, sd, pal, striped, shiva, jain, quiet, T, st } = q, set = g.set, C = st.stone, u = T ? (g.size - .14) / .16 : g.size / .14;
   const R = T ? 64 + 6 * u : 55, W = T ? 30 + 6 * u : 19 + 3 * u, D = T ? 39 + 6 * u : 26 + 3 * u, z1 = T ? 12 : 8, z0 = z1 - D, x1 = W / 2, wh = T ? 2.5 + .5 * u : 1.5, wt = T ? .6 : .5;
   const wc = striped ? st.trim : jain || g.chance(.5) ? C : st.plaster, sand = mix(set.ground, '#cbb48c', .62), side = sd > 0 ? 'E' : 'W';
   // the shrine on its plinth: the foot of its steps lies 8.8 m (13.3 m) inside the gate
@@ -463,12 +487,14 @@ function dravidaSmall(k, p, g, q) {
   const lake = !T && g.chance(.5), tw = T ? 11 : 8, td = T ? 13 : 10, n = T ? 3 : 2, zt = T ? z1 - 16 : z1 - 13, xt = sd * (x1 + (T ? 13.6 : lake ? 14 : 11.4)), lr = 7 + 1.5 * u; let tk = null;
   if (lake) { g.lake(xt, zt, lr, { shore: 2, reeds: 9, lilies: 6 }); plat(b, xt - sd * (lr + 1.7), zt + 2.5, 2.6, 3.6, 0, .3, C); }
   else tk = tank(g, b, xt, zt, tw, td, C, { n, sh: T ? .3 : .25, rim: T ? 1.6 : 1.3, ups: T ? (sd > 0 ? 'WS' : 'ES') : '', pavilion: T && u > .4 ? .7 : 0, dome: pal.caps[0], lilies: 5 });
-  // the wall of the compound and its gate
-  const gt = !T ? (g.chance(.5) ? 'lamps' : 'posts') : jain || g.chance(.2) ? 'flat' : 'tower', gw = T ? 7.6 + 1.4 * u : 3.2, GH = !T ? 2.5 : gt === 'flat' ? 5.2 + u : 8.6 + 3.6 * u, gaps = [['S', 0, gw]];
+  // the wall of the compound and its gate: posts at a village shrine; at a small temple a gate tower, or an open porch of four pillars
+  // (always at a Jain temple), through and over which the court shows
+  const gt = !T ? (g.chance(.5) ? 'lamps' : 'posts') : jain || g.chance(.2) ? 'porch' : 'tower', porch = gt === 'porch', gw = !T ? 3.2 : porch ? 4.9 : 7.6 + 1.4 * u, gaps = [['S', 0, gw]]; let GH = !T ? 2.5 : 8.6 + 3.6 * u;
   if (T) gaps.push([side, zt, 3]);
   compound(b, -x1, x1, z0, z1, wh, wt, wc, { gaps, stripe: striped ? [RED, st.trim] : null, cap: striped ? RED : lt(C, .14), foot: striped ? 0 : .3 });
   if (!T) gatePosts(b.at(0, z1), gw, 2.5, striped ? st.trim : wc, { lamp: gt === 'lamps', cap: pal.caps[0] });
-  else { gopuram(b.at(0, z1), gw, 4.4 + .4 * u, GH, gt === 'flat' ? 0 : u < .35 ? 1 : u < .8 ? 2 : 3, pal); k.light(0, 3, z1, '#ffc27a', 16, 9); gatePosts(b.at(sd * x1, zt, 1), 2.5, wh + .5, striped ? st.trim : wc, { cap: pal.caps[0] }); }
+  else { if (porch) GH = porchGate(b.at(0, z1), gw - .7, 2.6, wh + .9, C, pal, { crest: !jain }); else gopuram(b.at(0, z1), gw, 4.4 + .4 * u, GH, u < .35 ? 1 : u < .8 ? 2 : 3, pal);
+    k.light(0, 3, z1, '#ffc27a', 16, 9); gatePosts(b.at(sd * x1, zt, 1), 2.5, wh + .5, striped ? st.trim : wc, { cap: pal.caps[0] }); }
   // inside the wall
   if (T) {
     g.pave(0, (z0 + z1) / 2, W - wt, D - wt);
@@ -494,27 +520,28 @@ function dravidaSmall(k, p, g, q) {
   grove(g, T ? 22 : 15, R, out, T ? 1.1 : .9); g.birds(4);
   if (['hills', 'mountain'].includes(set.biome)) g.rocks(6, 30, R + 10);
   if (nearSea(g)) g.sea(z0 - 17);
-  // the four stops
+  // the four stops. Before a porch the visitor starts further back and beside the way, where the court shows over the wall
   const gateTop = T ? GH * .5 : top * .46, sx4 = lake ? xt + sd * (lr + 2.6) : xt + sd * (tk.A - .65), sz4 = lake ? zt + 1 : zt + tk.E - .65;
-  return { R, ground: set.ground, label: jain ? 'Jain temple' : 'South Indian temple',
-    ...g.stops([T ? g.at(0, z1 + GH * .95 + 3, 0, z1, gateTop) : g.at(sd * 6.6, z1 + 5.6, -sd * .8, zc + 2, top * .42), g.at(-sd * (T ? 6.5 : 4.6), z1 - (T ? 3.4 : 2.2), sd * .6, zc, top * .46), g.at(0, zc + sh.zr + Math.min(sh.hd + .55, 6.2), 0, zc + sh.zd, sh.y + 1.55), g.at(sx4, sz4, 0, zc, top * .5)],
-      g.at(0, T ? z1 + GH * 1.35 + 4 : z1 + 6.8, 0, T ? z1 : zc, gateTop)),
+  const start = !T ? g.at(0, z1 + 6.8, 0, zc, gateTop) : !porch ? g.at(0, z1 + GH * 1.35 + 4, 0, z1, gateTop) : g.animal('elephant') ? g.at(0, z1 + 17, 0, z1 - 6.5, top * .5) : g.at(sd * 9.5, z1 + 20, 0, zc, top * .5);
+  return { R, ground: set.ground, label: jain ? 'Jain temple' : 'South Indian temple', ...(quiet ? { people: 3 } : {}),
+    ...g.stops([T ? g.at(0, z1 + GH * .95 + 3, 0, z1, gateTop) : g.at(sd * 6.6, z1 + 5.6, -sd * .8, zc + 2, top * .42), g.at(-sd * (T ? 6.5 : 4.6), z1 - (T ? 3.4 : 2.2), sd * .6, zc, top * .46), g.at(0, zc + sh.zr + Math.min(sh.hd + .55, 6.2), 0, zc + sh.zd, sh.y + 1.55), g.at(sx4, sz4, 0, zc, top * .5)], start),
     see: g.tell([T ? (gt === 'tower' ? 'The gateway tower' : 'The gateway') : 'Before the shrine',
       jain ? ['The courtyard', TXT.jainGate] : T ? ['The courtyard', (gt === 'tower' ? TXT.tower + ' ' : '') + TXT.line + (shiva ? TXT.bull : '')] : ['The courtyard', TXT.small + (striped ? TXT.bands : '')],
-      jain ? ['The pillared hall', TXT.jainHall] : [T ? 'The pillared hall' : 'The porch', TXT.hall + (shiva ? TXT.linga : TXT.shut)],
-      [lake ? 'The pond' : 'The tank', jain ? TXT.jainTank : lake ? TXT.pond : TXT.tank]]) };
+      jain ? (T ? ['The pillared hall', TXT.jainHall] : ['The porch', TXT.jainPorch]) : [T ? 'The pillared hall' : 'The porch', TXT.hall + (T ? (gt === 'tower' ? TXT.vimana : '') : TXT.porch) + (shiva ? TXT.linga : TXT.shut)],
+      [lake ? 'The pond' : 'The tank', jain ? (lake ? TXT.jainPond : TXT.jainTank) : lake ? TXT.pond : TXT.tank]]) };
 }
 
 // a temple in one walled enclosure with a tall gateway tower (T 2), or a great temple of two enclosures (T 3)
 function dravidaBig(k, p, g, q) {
-  const { b, sd, pal, striped, shiva, jain, T, st } = q, set = g.set, C = st.stone, big = T === 3, u = big ? (g.size - .6) / .4 : (g.size - .3) / .3;
+  const { b, sd, pal, striped, shiva, jain, quiet, T, st } = q, set = g.set, C = st.stone, big = T === 3, u = big ? (g.size - .6) / .4 : (g.size - .3) / .3;
   const R = big ? 110 + 6 * u : 84 + 6 * u, W = big ? 50 + 6 * u : 46 + 6 * u, D = big ? 61 + 6 * u : 56 + 6 * u, z1 = big ? 10 : 24, z0 = z1 - D, x1 = W / 2, wh = big ? 4 : 3.6 + .5 * u, wt = .8;
   const OW = 90 + 10 * u, OD = 108 + 8 * u, oz1 = z1 + 32 + 2 * u, oz0 = oz1 - OD, ox1 = OW / 2, zg = big ? oz1 : z1;   // the outer enclosure of a great temple; zg: the outermost gate
   const band = striped ? [RED, st.trim] : null, wc = striped ? st.trim : C, wo = { stripe: band, cap: striped ? RED : lt(C, .14), foot: striped ? 0 : .4 }, side = sd > 0 ? 'E' : 'W';
-  // the gateway towers
-  const GH = big ? 26 + 8 * u : 17 + 6 * u, gw = jain ? 9.5 + u : big ? 16 + 3 * u : 12 + 2.5 * u, gd = jain ? 6 : big ? 10 + 1.5 * u : 7.4 + 1.2 * u, gn = jain ? 0 : big ? 7 + Math.round(2 * u) : 3 + Math.round(2 * u), GT = jain ? (big ? 8.5 : 7) + u : GH, iw = jain ? 8.5 : 10.5 + u;
-  gopuram(b.at(0, zg), gw, gd, GT, gn, pal); k.light(0, 4, zg, '#ffc27a', 22, 14);
-  if (big) gopuram(b.at(0, z1), iw, 6.6, jain ? 6 : 15 + 3 * u, jain ? 0 : 3 + (u > .5 ? 1 : 0), pal);
+  // the gateway towers; a Jain temple has open porches of four pillars instead, through and over which its court shows
+  const GH = big ? 26 + 8 * u : 17 + 6 * u, gw = jain ? 6.3 : big ? 16 + 3 * u : 12 + 2.5 * u, gd = jain ? 6 : big ? 10 + 1.5 * u : 7.4 + 1.2 * u, gn = big ? 7 + Math.round(2 * u) : 3 + Math.round(2 * u), iw = jain ? 5.7 : 10.5 + u; let GT = GH;
+  if (jain) { GT = porchGate(b.at(0, zg), gw - .7, 3.4, (big ? 5 : wh) + 1.3, C, pal, { r: .32 }); if (big) porchGate(b.at(0, z1), iw - .7, 3, wh + 1.1, C, pal, { r: .28 }); }
+  else { gopuram(b.at(0, zg), gw, gd, GT, gn, pal); if (big) gopuram(b.at(0, z1), iw, 6.6, 15 + 3 * u, 3 + (u > .5 ? 1 : 0), pal); }
+  k.light(0, 4, zg, '#ffc27a', 22, 14);
   // the shrine: the foot of its steps lies 15.6 m inside the inner face (zi) of the gate tower
   const cw = big ? 7.6 + .8 * u : 6.6 + .8 * u, nz = big ? 6 : 4 + Math.round(u), ph = big ? 1.2 : 1, run = Math.max(1, Math.round(ph / .19)) * .32, zi = z1 - (big ? 3.3 : gd / 2), zc = zi - 15.6 - (cw / 2 + 1.3 + (nz - 1) * 3 + 1.2 + .11 + run);
   const sh = shrine(b.at(0, zc), g, { cw, nx: 6, nz, sx: 3, sz: 3, hh: big ? 4.8 : 4.2, ph, amb: 2.4, n: big || u > .5 ? 3 : 2, Hs: big ? 9 + 3 * u : 6.5 + 2.5 * u, pal, shiva, jain, side: 1, pave: st.pave, gold: big && u > .6 && !jain && g.chance(.5), dw: 1.8, dh: 3, pr: .26, sw: 5 }), zs = zc + sh.zs, top = sh.top;
@@ -570,22 +597,24 @@ function dravidaBig(k, p, g, q) {
   // the four stops: the gateway, then (great temple) the tank court, the flagstaff court and the hall; or the court, the hall and the tank
   const s1 = g.at(0, zg + GT * 1.05 + 4, 0, zg, GT * .48), court = g.at(-sd * 3.4, zi - 2.3, sd * .8, zc, top * .46), inHall = g.at(0, zc + sh.zr + Math.min(sh.hd + .55, 6.2), 0, zc + sh.zd, sh.y + 1.7);
   const rim = big ? g.at(xt - sd * (tk.A - .8), zt + tk.E - .8, xt + sd * 3, zt - 5, 2) : g.at(xt + sd * (tk.A - .8), zt + tk.E - .8, 0, zc, top * .5);
-  const tower = jain ? TXT.jainGate : TXT.tower, line = jain ? TXT.jainGate : TXT.line + (shiva ? TXT.bull : ''), hallT = jain ? TXT.jainHall : TXT.hall + (shiva ? TXT.linga : TXT.shut), tankT = jain ? TXT.jainTank : TXT.tank;
-  return { R, ground: set.ground, label: jain ? 'Jain temple' : 'South Indian temple',
-    ...g.stops(big ? [s1, rim, court, inHall] : [s1, court, inHall, rim], g.at(0, Math.min(R - 9, zg + GT * 1.5 + 5), 0, zg, GT * .48)),
+  const line = jain ? TXT.jainGate : TXT.line + (shiva ? TXT.bull : ''), hallT = jain ? TXT.jainHall : TXT.hall + TXT.vimana + (shiva ? TXT.linga : TXT.shut), tankT = jain ? TXT.jainTank : TXT.tank;
+  // before the porch of a Jain temple the visitor starts far down the way in, where the tall pillar and the shrine show over the wall
+  return { R, ground: set.ground, label: jain ? 'Jain temple' : 'South Indian temple', ...(quiet ? { people: 4 } : {}),
+    ...g.stops(big ? [s1, rim, court, inHall] : [s1, court, inHall, rim], jain ? g.at(0, Math.min(R - 9, zg + 28), 0, zi - 6.6, 5.5) : g.at(0, Math.min(R - 9, zg + GT * 1.5 + 5), 0, zg, GT * .48)),
     see: g.tell(big ? [jain ? 'The gateway' : 'The great gateway', ['The tank court', (jain ? '' : TXT.tower + ' ') + 'Great temples of the south typically grew outwards, one walled court round another, and the outer court often holds the tank and a hall of many pillars.'], ['The inner court', line], ['The pillared hall', hallT]]
       : [jain ? 'The gateway' : 'The gateway tower', ['The courtyard', (jain ? '' : TXT.tower + ' ') + line], ['The pillared hall', hallT], ['The tank', tankT]]) };
 }
 
 // ---------- Kerala ----------
-const GRANITE = '#99948a', COPPER = '#6d9683', MURAL = '#b0583a';
+const GRANITE = '#99948a', COPPER = '#6d9683', BAND = '#b0583a';
 const KTX = {
   court: 'A temple of Kerala is typically low and wide rather than tall, under steep roofs of tile or copper sheet that throw off the monsoon rain. Before its entrance there usually stand a tall flagstaff sheathed in metal and a brass lamp tower of many tiers, and the outer wall of the cloister often carries rows of small oil lamps on a wooden frame.',
   inner: 'The shrine, the sreekovil, is usually round or square and stands free in an open court inside a cloister called the nalambalam. Its doors are drawn closed in this model.',
   mandapa: ' A small open pavilion typically stands before its steps.',
   bull: ' In a temple of Shiva a stone bull typically sits facing the shrine.',
-  small: 'A small temple of Kerala usually keeps the same low forms as a large one: a shrine with a steep tiled roof on a stone base, a stone lamp post and an altar stone before it, and a low wall round the compound, often of laterite.',
-  shrine: 'The shrine, the sreekovil, is usually square or round, with a porch under its own little gable. Its doors are drawn closed in this model.',
+  small: 'A small temple of Kerala usually keeps the same low forms as a large one: a shrine under a steep roof of tile or copper sheet on a stone base, a lamp of stone or brass and an altar stone before it, and a low wall round the compound, often of laterite.',
+  shrine: 'The shrine, the sreekovil, is usually square or round, often with a porch under its own little gable. Its doors are drawn closed in this model.',
+  shrine0: 'The shrine, the sreekovil, is usually square or round, and at a small temple a few stone steps often lead straight up to its door. Its doors are drawn closed in this model.',
   pond: 'A bathing pond with stone steps usually lies beside a temple in Kerala, often with a small tiled shed on its bank. Water is drawn level with the ground in this model, so the steps rise round it instead of going down.',
   pond0: 'A bathing pond usually lies beside a temple in Kerala, often with stone steps down to the water and a small tiled shed on its bank.',
   grove: ' A clump of old trees is often left standing beside such a temple as a sacred grove.'
@@ -594,7 +623,7 @@ const KTX = {
 // The shrine of a Kerala temple in its own frame, door towards +z: a round or square cell (half-width r) on a stone base under a
 // steep roof. o: { round, r, base, hw, stone, wall, roof, wood, tiers, porch }. Returns { top, zs: foot of the steps, base }.
 function sreekovil(b, o) {
-  const { r, base, hw, stone, wall, roof, wood } = o, round = !!o.round, S = b.S, W = b.W, n = 16, yt = base + hw, ov = .85, m = 1.05, re = r + ov, ye = yt - ov * m, ld = o.porch ? 2.7 : 1.1, lw = o.porch ? 3.3 : 2.6;
+  const { r, base, hw, stone, wall, roof, wood } = o, MURAL = b.o.quiet ? dk(wall, .08) : BAND, round = !!o.round, S = b.S, W = b.W, n = 16, yt = base + hw, ov = .85, m = 1.05, re = r + ov, ye = yt - ov * m, ld = o.porch ? 2.7 : 1.1, lw = o.porch ? 3.3 : 2.6;
   if (round) { lathe(W, 0, 0, 0, [[r + .5, 0], [r + .5, base * .45], [r + .3, base * .45], [r + .3, base], [0, base]], n, stone); lathe(S, 0, 0, 0, [[r, base, wall], [r, base + hw * .56, MURAL], [r, base + hw * .68, wall], [r, yt - .24, wood], [r, yt]], n, wall); }
   else { W.box(0, 0, 0, 2 * r + 1, base * .45, 2 * r + 1, stone).box(0, 0, 0, 2 * r + .6, base, 2 * r + .6, stone); S.box(0, base, 0, 2 * r, hw, 2 * r, wall).box(0, base + hw * .56, 0, 2 * r + .04, hw * .12, 2 * r + .04, MURAL).box(0, yt - .24, 0, 2 * r + .1, .24, 2 * r + .1, wood); }
   b.block(0, 0, 2 * r + .6, 2 * r + .6, 0, yt);
@@ -631,7 +660,7 @@ function lampWall(b, x0, x1, hw, wood, lit) {
   const n = Math.max(1, Math.round((x1 - x0) / 2.3)), xm = (x0 + x1) / 2;
   for (let i = 0; i <= n; i++) b.S.box(x0 + i * (x1 - x0) / n, .45, .42, .09, hw - 1.05, .09, wood);
   for (let j = 0; j < 5; j++) { const yy = .8 + j * .36; b.S.box(xm, yy, .42, x1 - x0, .06, .1, wood);
-    if (lit) for (let u = x0 + .3; u < x1 - .2; u += .46) { b.G.quad([u - .07, yy + .06, .48], [u + .07, yy + .06, .48], [u + .07, yy + .11, .48], [u - .07, yy + .11, .48], BRASS); b.F.quad([u - .035, yy + .12, .48], [u + .035, yy + .12, .48], [u, yy + .25, .48], [u, yy + .25, .48], FLAME); } }
+    if (lit && !b.o.quiet) for (let u = x0 + .3; u < x1 - .2; u += .46) { b.G.quad([u - .07, yy + .06, .48], [u + .07, yy + .06, .48], [u + .07, yy + .11, .48], [u - .07, yy + .11, .48], BRASS); b.F.quad([u - .035, yy + .12, .48], [u + .035, yy + .12, .48], [u, yy + .25, .48], [u, yy + .25, .48], FLAME); } }
 }
 // The cloister of a Kerala temple in its own frame (its middle is the origin, its doorway looks towards +z): four wings under one
 // tiled roof round an open court, with the lamp frame on the outside. o: { W, D, dp, dpf: depth of the side and front wings, hw,
@@ -662,13 +691,25 @@ function nalambalam(b, o) {
   if (o.porch) { for (const s of [-1, 1]) for (const z of [E + .9, E + 3.5]) pillar(b, s * 2.2, 0, z, hh, .14, wood, 1); for (const s of [-1, 1]) S.box(s * 2.2, hh, E + 2, .2, .25, 3.6, wood); S.box(0, hh, E + 3.5, 4.6, .25, .2, wood); gable(b, 0, hw + .05, E + 1.9, 4.9, 3.9, 1.55, roof, { lz: true, ov: .55, wall: wood }); }
   return { xi, zi0, zi1 };
 }
+// The small gate of a Kerala compound in its own frame (the way through runs along z): four timber posts on stone feet carry a tiled
+// roof over the way, hipped, or with o.front a gable whose timber end looks to the front. Returns its height.
+function gateRoof(b, ow, h, o) {
+  const { roof, wood, stone } = o, dz = 1.8, S = b.S, w = ow + .8, x = ow / 2 + .3;
+  for (const s of [-1, 1]) for (const f of [-1, 1]) { b.W.box(s * x, 0, f * dz / 2, .56, .5, .56, stone); S.box(s * x, .5, f * dz / 2, .3, h - .5, .3, wood); b.block(s * x, f * dz / 2, .56, .56, 0, h); }
+  for (const f of [-1, 1]) S.box(0, h, f * dz / 2, w + .3, .2, .22, wood); for (const s of [-1, 1]) S.box(s * x, h, 0, .22, .2, dz + .5, wood);
+  return o.front ? gable(b, 0, h + .2, 0, w, dz + .5, w * .3, roof, { lz: true, ov: .55, wall: wood, n: 3 }) : kroof(b, 0, h + .2, 0, w, dz + .5, (dz + .5) * .5, roof, { ov: .6, n: 3 });
+}
 // The gatehouse of a Kerala temple in its own frame (the way through runs along z): two rooms either side of the passage under a
-// tiled roof; with o.upper a second storey of timber stands on them under the main roof. Returns its height.
+// tiled roof, hipped with a small gable at each end of the ridge; with o.front the roof is plain and a porch stands before the
+// passage, the timber end of its gable towards the visitor; with o.upper a second storey of timber stands on the rooms under the
+// main roof. Returns its height.
 function padippura(b, w, d, h, o) {
   const ow = o.ow || 3, pw = (w - ow) / 2, { wall, roof, wood, stone } = o, S = b.S;
   for (const s of [-1, 1]) { const cx = s * (ow + pw) / 2; b.W.box(cx, 0, 0, pw, h, d, wall).box(cx, 0, 0, pw + .2, .45, d + .2, stone); b.block(cx, 0, pw, d, 0, h); S.box(s * (ow / 2 - .06), 0, -d * .12, .12, h - .55, d * .5, wood);
     for (const f of [-1, 1]) S.box(cx, 1.15, f * (d / 2 + .03), Math.min(1.1, pw * .5), 1.05, .06, lt(wood, .14)).box(cx, 1.15, f * (d / 2 + .05), .07, 1.05, .04, dk(wood, .2)).box(cx, 1.05, f * (d / 2 + .05), Math.min(1.3, pw * .6), .1, .1, wood); }
   S.box(0, h - .55, 0, ow, .55, d * .8, wood);
+  if (o.front) { const pz = d / 2 + 1.75, px = ow / 2 + .5; for (const s of [-1, 1]) { pillar(b, s * px, 0, pz, h - .3, .13, wood, 1); S.box(s * px, h - .3, d / 2 + .9, .2, .25, 1.9, wood); } S.box(0, h - .3, pz, 2 * px + .5, .25, .2, wood);
+    gable(b, 0, h - .05, d / 4 + 1.25, 2 * px + .5, d / 2 + 1.5, 1.35, roof, { lz: true, ov: .5, wall: wood, n: 3 }); return kroof(b, 0, h, 0, w, d, Math.min(w, d) / 2 * .85, roof, { ov: .8, n: 3 }); }
   if (!o.upper) return kroof(b, 0, h, 0, w, d, Math.min(w, d) / 2 * .85, roof, { ov: .8, n: 3, gablet: 1, wood });
   const uw = w - 2.2, ud = d - 1.3, y = h + .3; kroof(b, 0, h, 0, w, d, 1, roof, { ov: .8, n: 2 }); S.box(0, y, 0, uw, o.upper, ud, wood);
   for (const f of [-1, 1]) for (let i = 0, n = Math.round(uw / .9); i < n; i++) S.box(-uw / 2 + (i + .5) * uw / n, y + .7, f * (ud / 2 + .02), uw / n * .5, o.upper - 1, .04, lt(wood, .3));
@@ -676,6 +717,7 @@ function padippura(b, w, d, h, o) {
 }
 // the flagstaff of a Kerala temple: a tall mast sheathed in metal on a stone foot, ringed and capped
 function kodimaram(b, x, z, h, stone) {
+  if (b.o.quiet) return lampPillar(b, x, z, 4.6, stone);
   b.W.box(x, 0, z, 1.6, .45, 1.6, stone); b.S.box(x, .45, z, 1.25, .3, 1.25, lt(stone, .1)); b.block(x, z, 1.6, 1.6, 0, 3);
   const P = [[.5, .75], [.56, .95], [.4, 1.25], [.22, 1.4]]; for (let y = 2.2; y < h - 1.4; y += 1.1) P.push([.17 - .07 * y / h, y], [.24 - .07 * y / h, y + .04], [.24 - .07 * y / h, y + .12], [.17 - .07 * y / h, y + .16]);
   P.push([.1, h - 1.1], [.3, h - 1], [.3, h - .88], [.08, h - .8]); lathe(b.G, x, 0, z, P, 10, GOLD); kalasha(b, x, h - .82, z, .7);
@@ -688,29 +730,36 @@ function pondShed(b, x, z, y, c, roof, lz) {
 
 function kerala(k, p, g) {
   if (g.variant === 'jain') return dravida(k, p, g, { ...g.style, stone: '#a39d90', trim: '#efe6d2', plaster: '#efe6d2', pave: '#b5ad9d' });   // the few Jain temples here are drawn as plain halls of granite
-  const st = g.style, sd = g.chance(.5) ? 1 : -1, b = frame(k);
-  const q = { b, sd, shiva: isShiva(g), wallC: g.chance(.55) ? st.stone : st.plaster, roofC: st.roof, wood: st.trim };
+  const st = g.style, sd = g.chance(.5) ? 1 : -1, quiet = isQuiet(g), b = frame(k, { quiet, stone: GRANITE }), bare = g.chance(.55);
+  const q = { b, sd, quiet, shiva: isShiva(g), wallC: bare || quiet ? st.stone : st.plaster, plaster: quiet ? lt(st.stone, .1) : st.plaster, roofC: st.roof, wood: st.trim };
   const r = (g.size < .15 ? keralaSmall : keralaRing)(k, p, g, q); b.done(); return r;
 }
 
-// a small temple: one shrine with its porch in a walled yard
+// a small temple: one shrine in a walled yard. What varies from one to the next: the plan of the shrine and whether it has a porch,
+// its roof of tile or copper, the lamp before it (a stone lamp tower, a small one of brass, a plain stone lamp pillar), the gate (two
+// posts, or a small tiled roof on four posts), the water beside it, and where the visitor first stands.
 function keralaSmall(k, p, g, q) {
-  const { b, sd, shiva, wallC, roofC, wood } = q, st = g.style, set = g.set, C = st.stone, u = g.size / .15, R = 55, W = 20 + 3 * u, D = 24 + 3 * u, z1 = 8, z0 = z1 - D, x1 = W / 2, sand = mix(set.ground, '#c9ae86', .6);
-  const round = g.chance(.4), r = 2.4 + .3 * u, zc = z1 - 8.6 - (r + 3.98), sk = sreekovil(b.at(0, zc), { round, r, base: .7, hw: 2.9, stone: GRANITE, wall: st.plaster, roof: roofC, wood, porch: 1 }), zs = zc + sk.zs, top = sk.top;
-  k.light(0, 2.6, zc + r + 1.6, '#ffb868', 18, 9);
-  lampTower(b, 0, z1 - 2.5, 2.7, 5, { c: GRANITE, s0: .13, s1: .08, p0: .42, p1: .16, lamps: 5, base: .45, bw: 1.2 }); balipitha(b, 0, z1 - 4.3, GRANITE, .8);
+  const { b, sd, shiva, quiet, wallC, plaster, roofC, wood } = q, st = g.style, set = g.set, C = st.stone, u = g.size / .15, R = 55, W = 20 + 3 * u, D = 24 + 3 * u, z1 = 8, z0 = z1 - D, x1 = W / 2, sand = mix(set.ground, '#c9ae86', .6);
+  const round = g.chance(.4), porch = g.chance(round ? .35 : .65), copper = g.chance(.18) && !quiet, lamp = quiet ? 'pillar' : g.pick(['tower', 'tower', 'brass', 'pillar']), gate = g.pick(['posts', 'lamps', 'roof', 'front']), roofed = gate === 'roof' || gate === 'front';
+  const r = 2.4 + .3 * u, zc = z1 - 8.6 - (r + (porch ? 3.98 : 2.38)), sk = sreekovil(b.at(0, zc), { round, r, base: .7, hw: 2.9, stone: GRANITE, wall: plaster, roof: copper ? COPPER : roofC, wood, porch }), zs = zc + sk.zs, top = sk.top;
+  k.light(0, 2.6, zc + r + (porch ? 1.6 : 1), '#ffb868', 18, 9);
+  if (lamp === 'tower') lampTower(b, 0, z1 - 2.5, 2.7, 5, { c: GRANITE, s0: .13, s1: .08, p0: .42, p1: .16, lamps: 5, base: .45, bw: 1.2 });
+  else if (lamp === 'brass') lampTower(b, 0, z1 - 2.5, 2.1, 5, { c: BRASS, gold: 1, stone: GRANITE, s0: .07, s1: .04, p0: .44, p1: .12, lamps: 5, base: .5, bw: 1.1 });
+  else lampPillar(b, 0, z1 - 2.5, 3.3, GRANITE);
+  balipitha(b, 0, z1 - 4.3, GRANITE, .8);
   if (shiva) nandiStone(b, 0, z1 - 6.1, .28, GRANITE);
   compound(b, -x1, x1, z0, z1, 1.3, .5, wallC, { gaps: [['S', 0, 3.2]], cap: roofC, foot: .25, footC: GRANITE });
-  gatePosts(b.at(0, z1), 3.2, 2.1, wallC, { cap: roofC, lamp: g.chance(.5) });
-  g.patch(0, (z0 + z1) / 2, W - .5, D - .5, sand, 'ground').pave(0, zc + .6, 2 * r + 5.4, 2 * r + 7.4);
-  kshrine(b.at(-sd * (x1 - 2.8), z0 + 3.4), 1.8, 1.7, st.plaster, roofC, GRANITE); well(b, sd * (x1 - 2.9), zc + 5.2, GRANITE);
+  if (roofed) gateRoof(b.at(0, z1), 3.2, 2.5, { roof: roofC, wood, stone: GRANITE, front: gate === 'front' }); else gatePosts(b.at(0, z1), 3.2, 2.1, wallC, { cap: roofC, lamp: gate === 'lamps' });
+  g.patch(0, (z0 + z1) / 2, W - .5, D - .5, sand, 'ground').pave(0, (zs + zc - r - 2.78) / 2, 2 * r + 5.4, zs - zc + r + 3.42);
+  kshrine(b.at(-sd * (x1 - 2.8), z0 + 3.4), 1.8, 1.7, plaster, roofC, GRANITE); well(b, sd * (x1 - 2.9), zc + 5.2, GRANITE);
   // the pond beside the yard, and its shed
   const lake = g.chance(.4), zt = z1 - 12.5, xt = sd * (x1 + (lake ? 13.5 : 10.8)), lr = 7 + u; let tk = null;
   if (lake) { g.lake(xt, zt, lr, { shore: 2, reeds: 10, lilies: 6 }); plat(b, xt - sd * (lr + 1.6), zt + 2.5, 2.6, 3.6, 0, .3, C); }
   else { tk = tank(g, b, xt, zt, 8.5, 10.5, C, { n: 2, sh: .25, rim: 1.4, ups: '', lilies: 5 }); pondShed(b, xt, zt + tk.E - .78, tk.H, wood, roofC, 0); }
-  // before the gate
+  // before the gate: a stall only where the temple draws enough visitors to keep one
+  const sells = g.size >= .1 && !quiet;
   g.patch(0, z1 + 8.5, 22, 16.4, sand, 'ground').path([[0, R - 3], [0, z1 + .4]], 3.2).path([[0, z1 + .4], [0, zs + .1]], 3.6);
-  kolam(b, 0, z1 + 1.7, .8, .125); stall(b.at(-sd * 5.4, z1 + 4.6, sd > 0 ? 1 : 3), g.pick(AWNING));
+  if (sells) stall(b.at(-sd * 5.4, z1 + 4.6, sd > 0 ? 1 : 3), g.pick(AWNING));
   shadeTree(g, b, -sd * 11.2, z1 + 8.6, GRANITE, 1.5); seat(b, sd * 3.5, z1 + 10.6, GRANITE, 1); lampPost(b, -sd * 6.5, z1 + 1.4); lampPost(b, sd * 2.7, z1 + 11.5);
   const E = tk ? tk.E : lr + 2; g.path([[sd * 1.4, z1 + 7.4], [xt - sd * 1.5, z1 + 7.4], [xt - sd * 1.5, zt + E + .3]], 2.2);
   // palms behind, and a clump of old trees left as a grove
@@ -719,35 +768,44 @@ function keralaSmall(k, p, g, q) {
   if (tall.length) for (const [px, pz] of [[sd * (x1 - 1.9), z0 + 2.2], [sd * (x1 - 1.7), z0 + 8], [-sd * (x1 - 1.8), z1 - 3.4]]) g.plant(tall[0], px, pz, g.rg(1.05, 1.3));   // palms in the yard
   belt(g, -x1, x1, z0, z1, 3, 12, 26, out); grove(g, 15, R, out, 1); g.birds(4); if (nearSea(g)) g.sea(z0 - 17);
   const sx4 = lake ? xt + sd * (lr + 2.6) : xt + sd * (tk.A - .6), sz4 = lake ? zt + 1 : zt + tk.E - .6;
-  return { R, ground: set.ground, label: 'Kerala temple',
-    ...g.stops([g.at(sd * 6.6, z1 + 5.6, -sd * .8, zc + 2, top * .42), g.at(-sd * 4.6, z1 - 2.2, sd * .6, zc, top * .46), g.at(0, zs + .9, 0, zc, 2.4), g.at(sx4, sz4, 0, zc, top * .5)], g.at(0, z1 + 5.6, 0, zc, top * .46)),
-    see: g.tell(['Before the shrine', ['The yard', KTX.small], ['The shrine', KTX.shrine + (shiva ? KTX.bull : '')], ['The pond', (lake ? KTX.pond0 : KTX.pond) + KTX.grove]]) };
+  // where the visitor first stands: on the way in, near the gate or further back, or beside the way, where the shrine shows clear of
+  // the gate over the low wall (always so before a roofed gate, and on the side away from a stall)
+  const view = roofed ? 'side' : g.pick(['near', 'far', 'side']), ss = sells || g.chance(.5) ? sd : -sd;
+  const start = view === 'near' ? g.at(0, z1 + 5.6, 0, zc, top * .46) : view === 'far' ? g.at(0, z1 + 12.5, 0, zc, top * .46) : g.at(ss * g.rg(7, 8), z1 + g.rg(12.5, 13.5), 0, zc, top * .46);
+  return { R, ground: set.ground, label: 'Kerala temple', ...(quiet ? { people: 3 } : {}),
+    ...g.stops([g.at(sd * 6.6, z1 + 5.6, -sd * .8, zc + 2, top * .42), g.at(-sd * 4.6, z1 - 2.2, sd * .6, zc, top * .46), g.at(0, zs + .9, 0, zc, 2.4), g.at(sx4, sz4, 0, zc, top * .5)], start),
+    see: g.tell(['Before the shrine', ['The yard', KTX.small], ['The shrine', (porch ? KTX.shrine : KTX.shrine0) + (shiva ? KTX.bull : '')], ['The pond', (lake ? KTX.pond0 : KTX.pond) + KTX.grove]]) };
 }
 
 // a temple with its cloister: the shrine stands in the court inside, flagstaff and lamp tower before the door, the pond outside
 function keralaRing(k, p, g, q) {
-  const { b, sd, shiva, wallC, roofC, wood } = q, st = g.style, set = g.set, C = st.stone, s = g.size, T = s < .3 ? 0 : s < .6 ? 1 : 2, u = T === 0 ? (s - .15) / .15 : T === 1 ? (s - .3) / .3 : Math.min(1, (s - .6) / .4);
+  const { b, sd, shiva, quiet, wallC, plaster, roofC, wood } = q, st = g.style, set = g.set, C = st.stone, s = g.size, T = s < .3 ? 0 : s < .6 ? 1 : 2, u = T === 0 ? (s - .15) / .15 : T === 1 ? (s - .3) / .3 : Math.min(1, (s - .6) / .4);
   const W = [17, 22, 27][T] + 2 * u, D = [20, 27, 33][T] + 2 * u, dp = [3.2, 3.6, 4][T], dpf = [4.2, 5, 5.6][T], hw = 2.9 + .1 * T, A = W / 2, E = D / 2, FG = [15.5, 21, 31][T] + u, z1 = [15, 20, 28][T], zf = z1 - FG, zr = zf - E, z0 = zr - E - [7.5, 9, 11][T], x1 = A + [8.5, 11, 14][T] + u, R = [58, 70, 88][T] + 4 * u;
   const sand = mix(set.ground, '#c9ae86', .6), side = sd > 0 ? 'E' : 'W', copper = T === 2 || (T === 1 && g.chance(.4)), round = g.chance(T === 2 ? .7 : .5);
   // the cloister and what stands in its court
-  nalambalam(b.at(0, zr), { W, D, dp, dpf, hw, wall: st.plaster, roof: roofC, stone: GRANITE, wood, porch: T > 0 });
-  const r = [2.3, 2.8, 3.4][T] + .2 * u, zc = zr + [-1.8, -4.4, -5.5][T], sk = sreekovil(b.at(0, zc), { round, r, base: .7 + .1 * T, hw: 2.9, stone: GRANITE, wall: st.plaster, roof: copper ? COPPER : roofC, wood, tiers: T === 2 ? 2 : 1 });
+  nalambalam(b.at(0, zr), { W, D, dp, dpf, hw, wall: plaster, roof: roofC, stone: GRANITE, wood, porch: T > 0 });
+  const r = [2.3, 2.8, 3.4][T] + .2 * u, zc = zr + [-1.8, -4.4, -5.5][T], sk = sreekovil(b.at(0, zc), { round, r, base: .7 + .1 * T, hw: 2.9, stone: GRANITE, wall: plaster, roof: copper ? COPPER : roofC, wood, tiers: T === 2 ? 2 : 1 });
   const zm = zr + [0, 4.2, 4.9][T], mw = [0, 3.6, 4.4][T]; if (T) { const my = kmandapam(b.at(0, zm), mw, 2.5, GRANITE, roofC, wood); if (shiva) { nandi(k, 0, my, zm, .26); b.block(0, zm, .8, 1.3, my, my + 1.4); } } else if (shiva) nandiStone(b, 0, zc + sk.zs + 1.1, .24, GRANITE);
   k.light(0, 2.8, zc + r + 2, '#ffb868', 20, 10); k.light(0, 2.6, zf + 1.5, '#ffc27a', 18, 9);
   // in line before the door: the altar stone, the flagstaff and the lamp tower of brass
   balipitha(b, 0, zf + (T ? 5.5 : 2.7), GRANITE, T ? 1.2 : 1); kodimaram(b, 0, zf + (T ? 8.9 : 5.7), 9.5 + 2 * T + 2 * u, GRANITE);
   lampTower(b, 0, zf + (T ? 12.7 : 9.1), 3.5 + .6 * T, 7 + T, { c: BRASS, gold: 1, stone: GRANITE, s0: .1, s1: .05, p0: .62 + .08 * T, p1: .14, lamps: 6, base: .5 });
   if (T === 2) { const az = zf + 21.2; hall(b, 0, az, 2, 4, 7.2, 3.2, 0, 5.4, .3, GRANITE, { tile: roofC, pitch: .26, gablet: 1, ov: 1.1, pc: st.plaster, kind: 2 }); }
-  // the wall of the compound, its gatehouse and the side gate to the pond
-  const gw = [7, 8.5, 10.5][T], gd = [3.6, 4.2, 5][T], wh = 1.7 + .3 * T, tw = [10, 12, 15][T] + 2 * u, td = [13, 16, 20][T] + 2 * u, zt = zr + 2, xt = sd * (x1 + 4.4 + tw / 2 + 2.8);
+  // the wall of the compound, its gatehouse and the side gate to the pond. The gatehouse varies: its roof hipped with small gables at
+  // the ridge, or plain with a gabled porch before the passage, or (larger temples) over an upper storey of timber; at some of the
+  // smaller temples the gate is only a tiled roof on four posts
+  const form = T === 2 ? 'upper' : g.pick(T ? ['hip', 'hip', 'front', 'front', 'upper', 'upper'] : ['hip', 'hip', 'front', 'front', 'posts', 'posts']);
+  const gw = form === 'posts' ? 3.4 : [7, 8.5, 10.5][T], gd = [3.6, 4.2, 5][T], wh = 1.7 + .3 * T, tw = [10, 12, 15][T] + 2 * u, td = [13, 16, 20][T] + 2 * u, zt = zr + 2, xt = sd * (x1 + 4.4 + tw / 2 + 2.8);
   const tk = tank(g, b, xt, zt, tw, td, C, { n: 3, rim: 1.8, ups: sd > 0 ? 'WS' : 'ES', lilies: 6 }); pondShed(b, xt - sd * (tk.A - .9), zt, tk.H, wood, roofC, 1);
   compound(b, -x1, x1, z0, z1, wh, .55, wallC, { gaps: [['S', 0, gw], [side, zt, 3]], cap: roofC, foot: .3, footC: GRANITE });
-  const GH = padippura(b.at(0, z1), gw, gd, 3 + .2 * T, { wall: st.plaster, roof: roofC, wood, stone: GRANITE, upper: T === 2 ? 2.3 : 0 }); k.light(0, 2.6, z1, '#ffc27a', 14, 8);
+  const GH = form === 'posts' ? gateRoof(b.at(0, z1), gw, 2.7, { roof: roofC, wood, stone: GRANITE, front: g.chance(.5) })
+    : padippura(b.at(0, z1), gw, gd, 3 + .2 * T, { wall: plaster, roof: roofC, wood, stone: GRANITE, upper: form === 'upper' ? (T === 2 ? 2.3 : 2.1) : 0, front: form === 'front' });
+  k.light(0, 2.6, z1, '#ffc27a', 14, 8);
   gatePosts(b.at(sd * x1, zt, 1), 2.5, wh + .4, wallC, { cap: roofC });
   g.patch(0, (z0 + z1) / 2, 2 * x1 - .6, z1 - z0 - .6, sand, 'ground').pave(0, zr, W + 5.6, D + 5.6).path([[0, R - 3], [0, zf + E * 0 + .2]], 3.6);
   g.path([[sd * (A + 2.8), zt], [xt - sd * (tk.A + 1.6), zt]], 2.6).path([[sd * 2, z1 + 5.5], [xt, z1 + 5.5], [xt, zt + tk.E + 1.6]], 2.6);
   // lesser shrines, and in a great temple the theatre hall and the dining hall
-  kshrine(b.at(-sd * (x1 - 3.6), z0 + 4.2), 2.2, 2, st.plaster, roofC, GRANITE); if (T) kshrine(b.at(sd * (x1 - 3.6), z0 + 4.2), 2.2, 2, st.plaster, roofC, GRANITE);
+  kshrine(b.at(-sd * (x1 - 3.6), z0 + 4.2), 2.2, 2, plaster, roofC, GRANITE); if (T) kshrine(b.at(sd * (x1 - 3.6), z0 + 4.2), 2.2, 2, plaster, roofC, GRANITE);
   well(b, sd * (x1 - 3.4), z1 - 4.2, GRANITE);
   if (T === 2) {
     const kx = -sd * (x1 - 7.6), kz = z1 - 10; b.W.box(kx, 0, kz, 9.4, .7, 12.4, GRANITE); b.S.box(kx, .7, kz, 9, 2.9, 12, wood); b.block(kx, kz, 9.4, 12.4, 0, 4);
@@ -756,7 +814,7 @@ function keralaRing(k, p, g, q) {
   }
   if (T && g.animal('elephant')) { k.scatter('elephant', [[-sd * 7, 0, zf + 9, 1, sd * 1.57]]); k.block(-sd * 7, zf + 9, 4.6, 2.4, 0, 3); g.keep(-sd * 7, zf + 9, 3.4); }
   // before the gate
-  g.patch(0, z1 + 9, 24, 17, sand, 'ground'); kolam(b, 0, z1 + gd / 2 + 1.6, 1, .125);
+  g.patch(0, z1 + 9, 24, 17, sand, 'ground');
   for (let i = 0; i <= T; i++) stall(b.at(-sd * 6.4, z1 + 5 + i * 4.4, sd > 0 ? 1 : 3), g.pick(AWNING));
   shadeTree(g, b, -sd * 13.5, z1 + 10.5, GRANITE, 1.6); seat(b, sd * 3.6, z1 + 11, GRANITE, 1); lampPost(b, -sd * (gw / 2 + 1.8), z1 + 2.4); lampPost(b, sd * (T === 2 ? 8 : 3), z1 + (T === 2 ? 9 : 14));
   const out = (x, z) => !(Math.abs(x) < x1 + 2.5 && z > z0 - 2.5 && z < z1 + 2) && !(Math.abs(x) < 13 && z >= z1 && z < z1 + 18);
@@ -764,11 +822,13 @@ function keralaRing(k, p, g, q) {
   const tall = set.trees.filter(t => t !== 'bush'), inOk = (x, z) => !(x * sd > 0 && Math.abs(z - zt) < 3.4) && !(T === 2 && x * sd > 0 && z < z0 + 10) && !(z < z0 + 8 && Math.abs(Math.abs(x) - (x1 - 3.6)) < 3.2);
   if (tall.length) for (const sx of [-1, 1]) for (let i = 0, n = 3 + T; i < n; i++) { const x = sx * (A + (x1 - A) * .62) + g.rg(-1, 1), z = z0 + 5 + (zf - 7 - z0) * i / (n - 1) + g.rg(-1, 1), sc = g.rg(1.05, 1.35); if (inOk(x, z)) g.plant(tall[(i + (sx > 0 ? 1 : 0)) % tall.length], x, z, sc); }   // palms inside the compound
   belt(g, -x1, x1, z0, z1, 3.5, 13, 30 + 8 * T, out); grove(g, Math.hypot(x1, z0) * .62, R, out, 1.1 + .2 * T); g.birds(5); if (nearSea(g)) g.sea(z0 - 18);
-  // the four stops: the gatehouse, the outer court, the court of the shrine, the pond
-  const s3 = g.at(-sd * (A - dp - 1), zr + E - dpf - 1.2, 0, zc, sk.top * .5);
-  return { R, ground: set.ground, label: 'Kerala temple',
-    ...g.stops([g.at(0, z1 + GH + 4, 0, z1, GH * .5), T === 2 ? g.at(sd * (A * .55 + 5), z1 - 4, -sd * 2, zf + 6, 3.2) : g.at(-sd * (A * .55 + 2), z1 - 3.4, sd * 1.5, zf, 2.8), s3, g.at(xt + sd * (tk.A - .8), zt + tk.E - .8, 0, zr, 3.5)], g.at(0, z1 + GH * 1.5 + 5, 0, z1, GH * .5)),
-    see: g.tell(['The gatehouse', ['The outer court', KTX.court], ['The shrine', KTX.inner + (T ? KTX.mandapa : '') + (shiva ? KTX.bull : '')], ['The pond', KTX.pond]]) };
+  // the four stops: the gatehouse, the outer court, the court of the shrine, the pond. At some of the smaller temples the visitor
+  // first stands beside the way and further back, where the flagstaff and the roofs of cloister and shrine show over the wall
+  const s3 = g.at(-sd * (A - dp - 1), zr + E - dpf - 1.2, 0, zc, sk.top * .5), aside = T < 2 && g.chance(.55);
+  const start = aside ? g.at(sd * g.rg(10, 11.5), z1 + g.rg(14, 16), 0, zf + 3, 4.2) : g.at(0, z1 + GH * 1.5 + 5, 0, z1, GH * .5);
+  return { R, ground: set.ground, label: 'Kerala temple', ...(quiet ? { people: 4 } : {}),
+    ...g.stops([g.at(0, z1 + GH + 4, 0, z1, GH * .5), T === 2 ? g.at(sd * (A * .55 + 5), z1 - 4, -sd * 2, zf + 6, 3.2) : g.at(-sd * (A * .55 + 2), z1 - 3.4, sd * 1.5, zf, 2.8), s3, g.at(xt + sd * (tk.A - .8), zt + tk.E - .8, 0, zr, 3.5)], start),
+    see: g.tell([form === 'posts' ? 'The gate' : 'The gatehouse', ['The outer court', KTX.court], ['The shrine', KTX.inner + (T ? KTX.mandapa : '') + (shiva ? KTX.bull : '')], ['The pond', KTX.pond]]) };
 }
 
 // ---------- the Deccan: Maharashtra and Goa ----------
@@ -778,11 +838,10 @@ const DTX = {
   drum: ' The room over the gate is often a drum house, where drums and pipes were played at set hours of the day.',
   tulsi: ' A basil plant in a raised stone planter often stands before the hall.',
   hall: 'Worshippers usually gather in a pillared hall that is open on three sides. The sanctum lies beyond it under the tower, which is typically a stepped or ribbed spire, often plastered and whitewashed.',
-  tank: 'A stepped tank of cut stone usually lies beside a temple of the Deccan. Water is drawn level with the ground in this model, so the steps rise round it instead of going down.',
+  tank: 'A stepped tank of cut stone often lies beside a temple of the Deccan. Water is drawn level with the ground in this model, so the steps rise round it instead of going down.',
   goaCourt: 'Temples of Goa typically look unlike those of the rest of India: plastered walls, tiled roofs, and in the courtyard a tall lamp tower of many storeys, the deepastambha, usually painted white. A basil plant in a raised planter typically stands before the entrance.',
   goaHall: 'The hall of a Goan temple usually has a pitched roof of tiles, and the sanctum beyond it typically carries an eight-sided tower under a dome.',
-  goaTank: 'A large tank with steps usually lies beside a temple of Goa, often ringed with coconut palms. Water is drawn level with the ground in this model, so the steps rise round it instead of going down.',
-  jainCourt: 'Jain temples of the Deccan usually follow the building customs of their region. A tall free-standing pillar, the manastambha, often stands before the entrance.'
+  goaTank: 'A large tank with steps usually lies beside a temple of Goa, often ringed with coconut palms. Water is drawn level with the ground in this model, so the steps rise round it instead of going down.'
 };
 
 // The tower over a sanctum of the Deccan, set on the cornice of its cell at height y (w: the side of the cell). kind 'stepped': a
@@ -835,11 +894,13 @@ function deccanGate(b, w, d, hb, o) {
   return y + uh + 1.36;
 }
 
+// (The Jain temples of Maharashtra and Goa are not built here: their rows go to the builder 'temple:jain' of another pack.)
 function deccan(k, p, g) {
-  const st = g.style, set = g.set, s = g.size, goa = /Goa/.test(p.st || ''), jain = g.variant === 'jain', shiva = isShiva(g), sd = g.chance(.5) ? 1 : -1, b = frame(k), big = s >= .3, u = big ? Math.min(1, (s - .3) / .7) : s / .3;
-  const white = goa ? '#f3eee1' : st.plaster, red = '#a8452f', C = goa ? white : st.stone, TC = goa ? LATERITE : C, roofC = st.roof, side = sd > 0 ? 'E' : 'W', sand = mix(set.ground, '#c2ad8c', .6);
-  const kind = goa ? 'goa' : g.pick(['ribbed', 'ribbed', 'stepped']), tc = kind === 'stepped' ? C : white, tc2 = kind === 'stepped' ? lt(C, .12) : goa ? red : mix(white, st.accent, .28);
-  const tiled = goa || (kind === 'ribbed' && g.chance(.45)), wantTulsi = !jain && (goa || g.chance(.6)), pal = { stone: C, c: lt(C, .06), c2: lt(C, .14), caps: [lt(C, .1)], dark: NIGHT };
+  const st = g.style, set = g.set, s = g.size, goa = /Goa/.test(p.st || ''), quiet = isQuiet(g), shiva = isShiva(g), sd = g.chance(.5) ? 1 : -1, big = s >= .3, u = big ? Math.min(1, (s - .3) / .7) : s / .3;
+  const white = goa ? '#f3eee1' : st.plaster, red = '#a8452f', C = goa ? white : st.stone, TC = goa ? LATERITE : C, roofC = st.roof, side = sd > 0 ? 'E' : 'W', sand = mix(set.ground, '#c2ad8c', .6), b = frame(k, { quiet, stone: lt(st.stone, .1) });
+  // a quiet sight keeps to bare stone: a stepped tower, a flat stone roof over the hall, no basil planter
+  const drawn = goa ? 'goa' : g.pick(['ribbed', 'ribbed', 'stepped']), kind = quiet && !goa ? 'stepped' : drawn, tc = kind === 'stepped' ? C : white, tc2 = kind === 'stepped' ? lt(C, .12) : goa ? red : mix(white, st.accent, .28);
+  const tiles = goa || (drawn === 'ribbed' && g.chance(.45)), tiled = tiles && (goa || !quiet), wantTulsi = (goa || g.chance(.6)) && !quiet, pal = { stone: C, c: lt(C, .06), c2: lt(C, .14), caps: [lt(C, .1)], dark: NIGHT };
   const R = big ? 76 + 14 * u : 56 + 6 * u, W = big ? 38 + 10 * u : 24 + 6 * u, D = big ? 52 + 10 * u : 33 + 6 * u, z1 = big ? 22 : 10, z0 = z1 - D, x1 = W / 2, wh = goa ? (big ? 2.4 : 1.6) : big ? 3.2 + .8 * u : u < .5 ? 1.5 : 2.4, wt = big ? .8 : .55;
   // the gate: two posts, an arched gateway, or the gateway with the drum house over it
   const gt = big ? 'drum' : u < .5 ? 'posts' : 'arch', gw = big ? 9 + 2 * u : gt === 'arch' ? 6 : 3.4, gd = big ? 5 : 2.6;
@@ -849,20 +910,16 @@ function deccan(k, p, g) {
   // the hall and the sanctum under its tower
   const cw = big ? 6 + .8 * u : 4.4 + .6 * u, nx = big || u >= .5 ? 4 : 2, nz = big ? 3 + Math.round(u) : 2, sx = big ? 3 : nx === 4 ? 2.6 : 3.2, sz = big ? 3 : 2.8, ph = big ? 1 : .7, Hs = big ? 9 + 4 * u : u < .5 ? 6 + 2 * u : 7.5 + 2 * u, run = Math.max(1, Math.round(ph / .19)) * .32;
   const zc = zi - (big ? 17 : 8.6) - (cw / 2 + 1.3 + (nz - 1) * sz + 1.2 + .11 + run);
-  const sh = shrine(b.at(0, zc), g, { cw, nx, nz, sx, sz, hh: big ? 4 : 3.2, ph, amb: big ? 2 : 1.2, pal, shiva, jain, side: big, pave: big ? st.pave : 0, dw: big ? 1.7 : 1.5, dh: big ? 2.8 : 2.4, pr: big ? .26 : .2, sw: big ? 5 : 0, kind: tiled ? (goa ? 2 : 1) : 2,
+  const sh = shrine(b.at(0, zc), g, { cw, nx, nz, sx, sz, hh: big ? 4 : 3.2, ph, amb: big ? 2 : 1.2, pal, shiva, side: big, pave: big ? st.pave : 0, dw: big ? 1.7 : 1.5, dh: big ? 2.8 : 2.4, pr: big ? .26 : .2, sw: big ? 5 : 0, kind: tiled ? (goa ? 2 : 1) : 2,
     hall: tiled ? { tile: roofC, pc: goa ? white : WOOD, pitch: .3, gablet: 1, rc: goa ? white : WOOD } : { parc: lt(C, .05) },
     tower: (bb, y, w2, hc, oo) => deccanTower(bb, cella(bb, y, w2, hc, C, oo), w2, Hs, kind, tc, tc2, { roof: roofC }) }), zs = zc + sh.zs, top = sh.top;
   // what stands in the court before it: lamp towers, the basil planter, and for a temple of Shiva the bull
-  if (jain) manastambha(b, 0, zi - (big ? 12 : 5.6), big ? 9 + 2 * u : 6.5, C);
-  else {
-    const dh2 = big ? 7.5 + 2.5 * u : 4.6 + 1.6 * u;
-    const lx = sh.hw / 2 + (goa ? 2.7 : 2.1), lz = zs + (big ? 2.2 : -1.4);   // the lamp towers stand either side of the way up to the hall
-    if (goa) lampTower(b, sd * lx, lz, big ? 9 + 3 * u : 6 + u, big ? 6 : 5, { c: white, c2: red, stone: white, s0: big ? 1 : .8, s1: big ? .6 : .5, p0: .16, p1: .12, niche: 1, lamps: 0, base: .8, bw: big ? 2.8 : 2.3, dome: 1 });
-    else for (const s of big ? [-1, 1] : [sd]) lampTower(b, s * lx, lz, dh2, Math.round(dh2 / .62), { c: C, stone: C, s0: big ? .55 : .42, s1: big ? .26 : .2, p0: .3, p1: .2, lamps: big ? 6 : 5, base: .7, bw: big ? 2 : 1.6, dome: 1 });
-    if (wantTulsi) tulsi(b, 0, zi - (big ? 8.2 : 3.8), goa ? white : C, goa ? 1.3 : 1, goa ? red : 0);
-    if (shiva) big ? nandiCanopy(b.at(0, zi - 12.6), 1, C, { c: lt(C, .06), caps: [lt(C, .14)] }) : nandiStone(b, 0, zi - 6.4, .3, C);
-    else kolam(b, 0, zs + 1.4, big ? 1.1 : .8, .125);
-  }
+  const dh2 = big ? 7.5 + 2.5 * u : 4.6 + 1.6 * u, lx = sh.hw / 2 + (goa ? 2.7 : 2.1), lz = zs + (big ? 2.2 : -1.4);   // the lamp towers stand either side of the way up to the hall
+  if (goa) lampTower(b, sd * lx, lz, big ? 9 + 3 * u : 6 + u, big ? 6 : 5, { c: white, c2: red, stone: white, s0: big ? 1 : .8, s1: big ? .6 : .5, p0: .16, p1: .12, niche: 1, lamps: 0, base: .8, bw: big ? 2.8 : 2.3, dome: 1 });
+  else for (const s of big ? [-1, 1] : [sd]) lampTower(b, s * lx, lz, dh2, Math.round(dh2 / .62), { c: C, stone: C, s0: big ? .55 : .42, s1: big ? .26 : .2, p0: .3, p1: .2, lamps: big ? 6 : 5, base: .7, bw: big ? 2 : 1.6, dome: 1 });
+  if (wantTulsi) tulsi(b, 0, zi - (big ? 8.2 : 3.8), goa ? white : C, goa ? 1.3 : 1, goa ? red : 0);
+  if (shiva) big ? nandiCanopy(b.at(0, zi - 12.6), 1, C, { c: lt(C, .06), caps: [lt(C, .14)] }) : nandiStone(b, 0, zi - 6.4, .3, C);
+  else kolam(b, 0, zs + 1.4, big ? 1.1 : .8, .125);
   // the wall, and the cells along it in a large temple
   const tw = big ? 13 + 4 * u + (goa ? 3 : 0) : 8.5, td = big ? 16 + 4 * u : 10.5, zt = big ? z1 - 16 : z1 - 14, xt = sd * (x1 + (big ? 4.6 + tw / 2 + 2.8 : 11.6));
   const tk = tank(g, b, xt, zt, tw, td, TC, big ? { n: 3, rim: 1.8, ups: sd > 0 ? 'WS' : 'ES', pavilion: !goa && u > .4 ? .9 : 0, lilies: 6 } : { n: 2, sh: .25, rim: 1.4, ups: '', lilies: 5 });
@@ -891,12 +948,12 @@ function deccan(k, p, g) {
   belt(g, -x1, x1, z0, z1, 4, 13, big ? 22 : 14, out); grove(g, big ? 34 : 16, R, out, big ? 1.4 : .9); g.birds(5); if (['hills', 'mountain'].includes(set.biome)) g.rocks(7, big ? 46 : 28, R + 10); if (nearSea(g)) g.sea(z0 - 18);
   // the four stops
   const posts = gt === 'posts', s1 = posts ? g.at(sd * 6.8, z1 + 5.8, -sd * .8, zc + 2, top * .42) : g.at(0, z1 + GH * 1.05 + 3.5, 0, z1, GH * .5);
-  const s2 = jain ? g.at(-sd * (big ? 8.5 : 6), zi - (big ? 2.2 : 1.8), sd * (big ? 2 : .7), zc, top * .46) : g.at(-sd * (big ? 6.8 : 4.8), zi - (big ? 2.4 : 2.2), sd * .7, zc, top * .46), s3 = g.at(0, zc + sh.zr + Math.min(sh.hd + .55, 6.2), 0, zc + sh.zd, sh.y + (big ? 1.7 : 1.55));
+  const s2 = g.at(-sd * (big ? 6.8 : 4.8), zi - (big ? 2.4 : 2.2), sd * .7, zc, top * .46), s3 = g.at(0, zc + sh.zr + Math.min(sh.hd + .55, 6.2), 0, zc + sh.zd, sh.y + (big ? 1.7 : 1.55));
   const s4 = big ? g.at(xt + sd * (tk.A - .8), zt + tk.E - .8, 0, zc, top * .5) : g.at(xt + sd * (tk.A - .6), zt + tk.E - .6, 0, zc, top * .5);
   const start = posts ? g.at(0, z1 + 6.2, 0, zc, top * .46) : big ? g.at(0, Math.min(R - 8, z1 + GH * 1.5 + 5), 0, z1, GH * .5) : g.at(0, z1 + 14, 0, zc, top * .42);
-  const hallT = (jain ? TXT.jainHall : (goa ? DTX.goaHall : DTX.hall) + (shiva ? TXT.linga : TXT.shut)), courtT = jain ? DTX.jainCourt : goa ? DTX.goaCourt : DTX.court + (big ? DTX.drum : '') + (wantTulsi ? DTX.tulsi : '') + (shiva ? TXT.bull : '');
+  const hallT = (goa ? DTX.goaHall : DTX.hall) + (shiva ? TXT.linga : TXT.shut), courtT = goa ? DTX.goaCourt : DTX.court + (big ? DTX.drum : '') + (wantTulsi ? DTX.tulsi : '') + (shiva ? TXT.bull : '');
   b.done();
-  return { R, ground: set.ground, label: jain ? 'Jain temple' : goa ? 'Goan temple' : 'Deccan temple', ...g.stops([s1, s2, s3, s4], start),
+  return { R, ground: set.ground, label: goa ? 'Goan temple' : 'Deccan temple', ...(quiet ? { people: big ? 4 : 3 } : {}), ...g.stops([s1, s2, s3, s4], start),
     see: g.tell([posts ? 'Before the temple' : 'The gate', ['The courtyard', goa && shiva ? courtT + TXT.bull : courtT], ['The hall', hallT], ['The tank', goa ? DTX.goaTank : DTX.tank]]) };
 }
 

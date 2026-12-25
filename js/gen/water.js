@@ -1,8 +1,11 @@
 // Pack of archetype builders: water and waterside places. See js/gen/README.md.
 // Waterfalls, dams, ghats and river banks, springs, beaches, islands, lighthouses and bridges. Every scene is a typical place of its
 // kind and region, never a likeness: nothing here carries a name, a date or any writing, boards are blank and no flag of a state or a
-// party flies. The only animals are birds. The sea is drawn only where the land data has a coast, a river only where the kind of
-// place lies on one, and still water goes through g.pond and g.lake.
+// party flies. The only animals are birds. The engine's sea is drawn only where the land data has open water at sea level within
+// three kilometres, a river only where the kind of place lies on one, and still water goes through g.pond and g.lake.
+// What a scene SAYS about its water, its faith or its kind comes from the row's own name or the opening of its description (says()
+// below), never from a word further on in the text, which may be a passing mention, and never from the land data alone: that data
+// cannot tell the sea from a lagoon or a tidal creek, so only a beach or a lighthouse by its own words is told of "the sea".
 import { T, PI, TAU, Y, mix, dk, lt, grows } from './common.js';
 
 const VIEW = 'The hills, plain or water beyond the site follow the real land around this place at coarse detail: one height every 600 metres.';
@@ -12,6 +15,7 @@ const VIEW = 'The hills, plain or water beyond the site follow the real land aro
 // are true of both. They never say that loading failed (the engine says so itself when it did) and never use its trigger words.
 const realLand = p => !!(p && p.dem) && p.dem.some(h => h !== p.dem[0]);
 const landLine = p => realLand(p) ? VIEW : 'Beyond the site the country is drawn level.';
+const says = (g, ...w) => g.named(...w) || g.opens(...w);   // the row's own words: its name, or the first words of its description
 const SNOW = '#eef3f6', WOOD = '#7a5a3c', IRON = '#3a4043', FOAM = '#eef5f4';
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
 const sst = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };   // smooth step from a to b (a may be the larger)
@@ -235,12 +239,14 @@ function fallScene(k, p, g, o = {}) {
   });
   for (const c of CX) B.sheet(2, 5, (i, j) => { const z = zc(c) - j * (D(c) + 12) / 5, x = c + (i - 1) * Wf * .46 * (1 - j * .05) + Math.sin(j * 1.3 + Q[3]) * j * .25; return [x, capY(c, z) + .33, z, j ? mix('#4f8f96', '#2e6a72', j / 5) : FOAM]; });   // the river arriving on top
   chain(k, Array.from({ length: Math.ceil((2 * R + 12) / 1.2) + 1 }, (_, i) => { const x = -R - 6 + i * 1.2; return [x, footZ(x) - .9]; }), 2.2);
-  // the falling water: the lowest fall is the moving sheet of the engine (it brings the spray), the upper steps of a cascade are drawn still
+  // the falling water: a plunge is the moving sheet of the engine, which brings its spray. That spray rises some thirteen metres whatever the height
+  // of the fall and is not dimmed at night, so on the low steps of a cascade it stood several times higher than the water fell: those steps are all
+  // drawn still. The empty list stays, so that the engine still gives the scene the sound of falling water.
   (k.falls ||= []); for (const c of CX) for (let i = 0; i < tiers; i++) {
-    const yt = i ? (H - .5) * (1 - i / tiers) + .12 : H - .28, yb = i === tiers - 1 ? -.3 : (H - .5) * (1 - (i + 1) / tiers) + .04, zl = Z0 + .3 + i * 4.6;
-    if (i === tiers - 1) { k.falls.push([c, yt, yb, zl + .05 - 4.6, Wf / 1.3, 0]); continue; }
-    B.sheet(10, 3, (a, b) => [c + (a / 10 - .5) * Wf * (1 + b * .03), lerp(yt, yb, b / 3), zl + b / 3 * 3.2, mix('#86b9c2', '#f6fbfb', clamp(.3 + .7 * hash2(a, b, s0) + b * .08, 0, 1))], true);
-    B.quad([c - Wf * .53, yb + .03, zl + 4.75], [c + Wf * .53, yb + .03, zl + 4.75], [c + Wf * .53, yb + .03, zl + 3.1], [c - Wf * .53, yb + .03, zl + 3.1], '#7fb3bd');
+    const last = i === tiers - 1, yt = i ? (H - .5) * (1 - i / tiers) + .12 : H - .28, yb = last ? -.3 : (H - .5) * (1 - (i + 1) / tiers) + .04, zl = Z0 + .3 + i * 4.6;
+    if (last && !gentle) { k.falls.push([c, yt, yb, zl + .05 - 4.6, Wf / 1.3, 0]); continue; }
+    B.sheet(10, 3, (a, b) => [c + (a / 10 - .5) * Wf * (1 + b * .03), lerp(yt, yb, b / 3), zl + b / 3 * 3.2, mix('#86b9c2', '#f6fbfb', clamp(.3 + .7 * hash2(a, b, s0 + i) + b * .08, 0, 1))], true);
+    if (!last) B.quad([c - Wf * .53, yb + .03, zl + 4.75], [c + Wf * .53, yb + .03, zl + 4.75], [c + Wf * .53, yb + .03, zl + 3.1], [c - Wf * .53, yb + .03, zl + 3.1], '#7fb3bd');
   }
 
   // ---- the arrival terrace, the steps down, the platform by the pool, the footbridge and the lookout ----
@@ -300,17 +306,24 @@ function fallScene(k, p, g, o = {}) {
 ARCH.waterfall = (k, p, g) => fallScene(k, p, g);
 
 // ---------------------------------------------------------------------------------------------------------------------------------
-// BEACH. The sea lies where the land data puts it (the engine turns -z to the real sea); a sight called a beach that has no sea
-// within three kilometres is a river beach. The line of trees follows the region: coconut palms in the south, on the west coast and
-// on the islands, casuarina (the conifer model, made slender) on the east coast, mangrove in the deltas, thorn scrub on the dry coasts.
+// BEACH. Open water lies where the land data puts it (the engine turns -z to it). A sight with none within three kilometres gets a
+// strip of water and is told so; it is a river beach only when its own words speak of a river. The words name the sea only for a
+// sight that is a beach by its own name or opening: this builder is also the default of its kind and then stays with "the water".
+// The line of trees follows the region: coconut palms in the south, on the west coast and on the islands, casuarina (the conifer
+// model, made slender) on the east coast, mangrove in the deltas, thorn scrub on the dry coasts. The shacks stand in a row, loosely
+// along the trees, or (on some small beaches) not at all.
 const BOATC = ['#2f6f8c', '#c7452f', '#e0b030', '#3f8c58', '#f1ead8', '#274a66'];
 function beachScene(k, p, g, o = {}) {
   const st = g.style, set = g.set, U = tools(k, g), { B, W, Rk, Gd, Tw } = U, sd = g.chance(.5) ? 1 : -1, Q = Array.from({ length: 6 }, () => g.r() * TAU);
   const sea = !!set.coast, real = realLand(p), big = g.size > .6, R = Math.round(84 + g.size * 14), wz = -22, sand = set.shore, wl = -1.6;
+  const river = !sea && says(g, 'river', 'rivers', 'nadi', 'sangam'), seaW = sea && !o.shoals && says(g, 'beach', 'beaches', 'chowpatty', 'chowpaty', 'seashore', 'sea shore', 'seaside') && !g.named('lake', 'river', 'nadi', 'sangam', 'reservoir', 'dam', 'lagoon', 'backwater', 'backwaters');
+  const lay = o.shoals ? 'row' : g.size < .3 && g.chance(.4) ? 'quiet' : g.chance(.5) ? 'row' : 'loose', chair = sea && !o.shoals && lay !== 'quiet';
   const kutch = set.dry || (p.lat > 21.9 && p.lon < 71.2), isle = p.lon > 91.5 || (p.lon < 74.2 && p.lat < 13), east = sea && !isle && !kutch && p.lon > 77.6 && (set.seaDir == null || (set.seaDir > 15 && set.seaDir < 205));
-  const mang = sea && !kutch && (g.has('mangrove', 'mangroves', 'sundarbans', 'sundarban') || (p.lon > 88 && p.lat < 22.4 && p.lat > 21.3));
+  const mang = sea && !kutch && (says(g, 'mangrove', 'mangroves', 'sundarbans', 'sundarban') || (p.lon > 88 && p.lat < 22.4 && p.lat > 21.3));
   const zv = x => (big ? 12 : 14) + 3.5 * Math.sin(x * .045 + Q[0]) + 2 * Math.sin(x * .11 + Q[1]), x0 = -sd * 2, zp = 22.5, z0 = (big ? zp : zv(x0)) + 15, RR = R * 1.035, zm = x => Math.sqrt(Math.max(0, RR * RR - x * x));
-  sea ? g.sea(wz, { sand }) : g.river(wz, 90, { bank: sand, colour: '#6f8f7a' });
+  // the first view: from the edge of the dry sand, at an angle to the water, so that the shore runs away across the picture
+  const start = g.at(-sd * 9, wz + 7.4, sd * 34, wz - 13, .7); U.keep(start[0], start[1], 3.5);
+  sea ? g.sea(wz, { sand }) : g.river(wz, river ? 90 : 140, { bank: sand, colour: river ? '#6f8f7a' : '#4f8388' });
   // the sand, darker where the water has just been, and the breaking surf
   Gd.sheet(56, 3, (i, j) => { const x = -RR + i / 56 * 2 * RR, m = zm(x), z = clamp([wz, wz + 3, wz + 5, zv(x)][j], -m, m); return [x, Y.lawn, z, j < 2 ? dk(sand, .13) : j === 3 ? mix(sand, set.ground, .3) : sand]; }, true);
   // surf: a sheet of foam running up the wet shelf, and two lines of low breakers. Both reach well below the water, so they sit right wherever the engine's surface is drawn
@@ -324,10 +337,10 @@ function beachScene(k, p, g, o = {}) {
   if (east && !o.shoals) { const x = sd * 6, z = wz + 6.5; for (let i = 0; i < 4; i++) B.rod([x + i * .42 - .6, .24, z - 2.4 + (i % 2) * .3], [x + i * .42 - .6, .3, z + 2.5], .2, '#8a6a48', 7, .15, 1); k.block(x, z, 1.9, 5, 0, .6); U.keep(x, z, 2.6); }   // a raft of lashed logs
   for (let i = 0; i < 3; i++) { const s = 1.7 + g.r() * .6; U.inst('boat', (g.r() - .5) * 110, wl + .2 * s, wz - 18 - g.r() * (sea ? 34 : 50), s, g.r() * 6); }
   // thatched shacks along the line of trees, sunshades for a crowded beach, the lifeguard's chair
-  const ns = o.shoals ? 1 : 2 + Math.round(g.size * 3);
-  for (let i = 0; i < ns; i++) { const x = -sd * (9 + i * 8.2), z = zv(x) - 2.4; U.hut(x, 0, z, 4.8, 3.6, 2.3, PI + (g.r() - .5) * .3, { open: 1, counter: '#9b7450', wall: '#c9b383', roof: i % 2 ? '#a98f55' : '#b89b5e', post: '#b59a5a', rise: 1.5, over: .8 }); }
+  const ns = lay === 'quiet' ? 0 : o.shoals ? 1 : 2 + Math.round(g.size * 3), loose = lay === 'loose';
+  for (let i = 0; i < ns; i++) { const x = loose ? (i % 2 ? sd : -sd) * (19 + Math.floor(i / 2) * 14 + g.r() * 6) : -sd * (9 + i * 8.2), z = zv(x) - 2.4 - (loose ? g.r() * 2.2 : 0); U.hut(x, 0, z, 4.8, 3.6, 2.3, PI + (g.r() - .5) * (loose ? .8 : .3), { open: 1, counter: '#9b7450', wall: '#c9b383', roof: i % 2 ? '#a98f55' : '#b89b5e', post: '#b59a5a', rise: 1.5, over: .8 }); }
   if (g.size > .4 && !o.shoals) for (let i = 0; i < Math.round(g.size * 7); i++) { const x = -sd * (6 + g.r() * 40) + (i % 2) * sd * 30, z = wz + 9 + g.r() * (zv(x) - wz - 16); if (!U.clear(x, z, 2.2)) continue; const c = g.pick(['#e9e2d0', '#d8442f', '#2f6f8c', '#e0b030']); U.parasol(x, 0, z, 1.5, c); for (const s of [-1, 1]) B.box(x + s * .8, .22, z + .5, .6, .08, 1.8, '#f1ead8', .1 * s); }
-  if (sea && !o.shoals) { const x = sd * 3.5, z = wz + 9; for (const a of [-1, 1]) for (const b of [-1, 1]) { B.rod([x + a * .85, 0, z + b * .85], [x + a * .5, 2.3, z + b * .5], .06, '#e9e2d0', 5); B.post(x + a * .55, 2.38, z + b * .55, .03, 1.5, '#e9e2d0', .03, 4); }
+  if (chair) { const x = sd * 3.5, z = wz + 9; for (const a of [-1, 1]) for (const b of [-1, 1]) { B.rod([x + a * .85, 0, z + b * .85], [x + a * .5, 2.3, z + b * .5], .06, '#e9e2d0', 5); B.post(x + a * .55, 2.38, z + b * .55, .03, 1.5, '#e9e2d0', .03, 4); }
     B.box(x, 2.3, z, 1.25, .08, 1.25, '#e9e2d0').box(x, 2.38, z + .58, 1.25, .7, .06, '#c7392f'); for (let i = 1; i < 5; i++) B.rod([x - .62, i * .46, z + .62 + (5 - i) * .07], [x + .62, i * .46, z + .62 + (5 - i) * .07], .03, '#e9e2d0', 4);
     Tw.quad([x - .8, 3.9, z + .8], [x, 3.9, z + .8], [x, 4.02, z - .8], [x - .8, 4.02, z - .8], '#c7392f').quad([x, 3.9, z + .8], [x + .8, 3.9, z + .8], [x + .8, 4.02, z - .8], [x, 4.02, z - .8], '#e8c23a'); k.block(x, z, 1.8, 1.8, 0, 3); U.keep(x, z, 2); }
   // the way in: a track through the trees, or the promenade of a town beach with its lamps, benches and stalls
@@ -344,11 +357,12 @@ function beachScene(k, p, g, o = {}) {
   if (mang) U.sow(16, ['mangrove'], () => { const s = g.r() < .5 ? -1 : 1; return [s * (R * .5 + g.r() * R * .55), wz + 1 + g.r() * 9]; }, () => -.25, (x, z) => Math.abs(x - sd * R * .8) > 26 || !(set.relief > 40 || set.slope > .02));
   g.birds(sea ? 9 : 5, { z: wz - 14, y: 9 }); U.flush();
   const zb = zv(-sd * 12), stops = [g.at(x0 + sd * .6, (big ? zp - 3.2 : zv(x0) + .5), sd * 10, wz - 40, 1.1), g.at(sd * 1.5, wz + 1.3, -sd * 52, wz - 5, .6), o.shoals ? g.at(-sd * 11, wz + 1.5, sd * 6, wz - 75, -1.2) : g.at(sd * 8, wz + 13.5, sd * 26, wz - 2, .9), g.at(-sd * 13, zb - 7.5, sd * 64, wz + 1, 1.4)];
-  const line = !real ? 'The trees behind a beach usually begin where the highest water stops.' : !sea ? 'Along a river the trees and fields of the bank usually begin where the yearly flood stops.' : kutch ? 'On the dry coasts of Kutch and the desert there is usually little behind the sand but thorn scrub and tufts of grass.' : mang ? 'In the deltas mangroves typically edge the shore, standing on arched roots in the mud between the tides.' : east ? 'On the east coast belts of casuarina are often planted behind the beach to hold the sand and to break the wind of cyclones; they are drawn here with the conifer model of this map.' : 'Coconut palms usually line the sandy shores of the west coast, the far south and the islands.';
-  return { R, ground: set.ground, noTrees: kutch ? 1 : undefined, label: o.label || (sea || !real ? undefined : 'river beach'), ...g.stops(stops, g.at(x0, z0, x0 + sd * 6, wz - 30, 1.2)), see: g.tell(['The way down to the sand',
-    [sea ? 'The edge of the sea' : real ? 'The edge of the river' : 'The edge of the water', !real ? 'Sand at the edge of the water is usually laid down and reshaped by the water itself: by the surf on a sea coast, and by the falling flood along a river.' : sea ? 'The surf on the open coasts of India is usually heaviest during the monsoon, when currents are strong and bathing is often unsafe. On a popular beach a lifeguard\'s chair like this one typically marks the stretch that is watched.' : 'A river beach is usually a bank of sand that the falling river leaves bare after the rains: it is typically widest in the dry months and often goes under the flood during the monsoon.'],
-    o.shoals ? ['The shoals', 'Chains of shoals and sandbanks like the one drawn out in the water here typically form where currents drop sand over a shallow ridge of rock or reef. They are usually awash at high tide and shift from year to year.'] : ['The fishing boats', sea ? 'Fishing boats are typically launched through the surf before dawn and hauled up above the high-water mark when they return, as here. Open wooden boats with pointed ends are usual, and nets are often spread on the sand or on racks to dry.' : real ? 'Country boats like these typically ferry people across the river and are drawn up on the sand when they are not in use.' : 'Open wooden boats like these are typically drawn up on the sand when they are not in use.'],
-    ['The line of trees', `${line} Thatched shacks of palm leaf and bamboo are typically put up afresh each season. ${!real ? 'The model does not know where the water lies at this spot and draws a strip of it in front' : sea ? 'The sea lies on the side where the land data puts it' : 'The land data shows no sea within three kilometres, so a river is drawn'}; the shape of the beach itself is typical, not surveyed.`]]) };
+  const line = river ? 'Along a river the trees and fields of the bank usually begin where the yearly flood stops.' : !sea ? 'The trees behind a beach usually begin where the highest water stops.' : kutch ? 'On the dry coasts of Kutch and the desert there is usually little behind the sand but thorn scrub and tufts of grass.' : mang ? 'In the deltas mangroves typically edge the shore, standing on arched roots in the mud between the tides.' : east ? 'On the east coast belts of casuarina are often planted behind the beach to hold the sand and to break the wind of cyclones; they are drawn here with the conifer model of this map.' : 'Coconut palms usually line the sandy shores of the west coast, the far south and the islands.';
+  const where = sea ? (seaW ? 'The sea lies on the side where the land data puts it' : 'The land data shows open water at sea level within three kilometres of this spot, and the water is drawn on that side') : river ? 'The words of this sight speak of a river, so a river is drawn' : !real ? 'The model does not know where the water lies at this spot and draws a strip of it in front' : 'The land data shows no sea within three kilometres of this spot, so only a strip of water is drawn in front';
+  return { R, ground: set.ground, noTrees: kutch ? 1 : undefined, label: o.label || (river ? 'river beach' : undefined), ...g.stops(stops, start), see: g.tell(['The way down to the sand',
+    [seaW ? 'The edge of the sea' : river ? 'The edge of the river' : 'The edge of the water', seaW ? `The surf on the open coasts of India is usually heaviest during the monsoon, when currents are strong and bathing is often unsafe.${chair ? ' On a popular beach a lifeguard\'s chair like this one typically marks the stretch that is watched.' : ' A quiet beach like the one drawn here usually has no lifeguard at all.'}` : river ? 'A river beach is usually a bank of sand that the falling river leaves bare after the rains: it is typically widest in the dry months and often goes under the flood during the monsoon.' : 'Sand at the edge of the water is usually laid down and reshaped by the water itself: by the surf on a sea coast, and by the falling flood along a river.'],
+    o.shoals ? ['The shoals', 'Chains of shoals and sandbanks like the one drawn out in the water here typically form where currents drop sand over a shallow ridge of rock or reef. They are usually awash at high tide and shift from year to year.'] : ['The fishing boats', seaW ? 'Fishing boats are typically launched through the surf before dawn and hauled up above the high-water mark when they return, as here. Open wooden boats with pointed ends are usual, and nets are often spread on the sand or on racks to dry.' : river ? 'Country boats like these typically ferry people across the river and are drawn up on the sand when they are not in use.' : 'Open wooden boats like these are typically drawn up on the sand when they are not in use.'],
+    ['The line of trees', `${line} ${lay === 'quiet' ? 'Many beaches away from the towns have nothing built on them, like the one drawn here.' : 'Thatched shacks of palm leaf and bamboo are typically put up afresh each season.'} ${where}; the shape of the beach itself is typical, not surveyed.`]]) };
 }
 ARCH.beach = (k, p, g) => beachScene(k, p, g);
 
