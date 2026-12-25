@@ -31,11 +31,18 @@ function compile(src, out) {
   const few = letters < 8;        // "{0} and {1}" joins two short things: it must not take a whole paragraph that has an "and" in it
   // a hole at either end, right beside another hole, or stuck between a word and its full stop ("of rain{3}.") may be empty
   let re = '^'; lits.forEach((l, i) => { re += esc(l); if (i < lits.length - 1) re += num ? '([\\d.,:]+)' : l === '' || lits[i + 1] === '' || /[A-Za-z0-9)]$/.test(l) && /^[.,;:!?)]/.test(lits[i + 1]) ? (few ? '(' + SHORT + '{0,60}?)' : '([\\s\\S]*?)') : few ? '(' + SHORT + '{1,60}?)' : '([\\s\\S]+?)'; });
-  return { re: new RegExp(re + '$'), order, out, probe: lits.reduce((a, b) => b.length > a.length ? b : a, ''), w: letters };
+  return { re: new RegExp(re + '$'), late: order.length > 1 ? new RegExp(re.replace(/\+\?\)/g, '+)').replace(/\*\?\)/g, '*)') + '$') : null, order, out, probe: lits.reduce((a, b) => b.length > a.length ? b : a, ''), w: letters };
 }
 // Returns [text, whole]: whole says that every part of it was found (a name or a number in a hole counts as found)
+// Somebody else's words (a local sight's own name and description, from Wikivoyage or Wikidata) stay exactly as written, also where the
+// page puts them inside a text of its own ("From Wikivoyage: ..."): only what stands around them is looked up. Such a text never counts
+// as whole, so the spoken guide reads it in English.
+const KEEP = new Set();
+export function keep(...texts) { KEEP.clear(); for (const t of texts) if (typeof t === 'string' && t.trim().length >= 12) KEEP.add(t.trim()); cache.clear(); }
 function look(s) {
-  const hit = cache.get(s); if (hit) return hit; MISS = []; const r = find(s, 0); if (!r[1]) { if (r[0] === s || !MISS.length) note(s); else for (const m of new Set(MISS)) note(m); }
+  const hit = cache.get(s); if (hit) return hit;
+  for (const k of KEEP) { const i = s.indexOf(k); if (i < 0) continue; MISS = []; const a = s.slice(0, i), b = s.slice(i + k.length), r = [(a.trim() ? look2(a, 1)[0] : a) + k + (b.trim() ? look2(b, 1)[0] : b), false]; cache.set(s, r); return r; }
+  MISS = []; const r = find(s, 0); if (!r[1]) { if (r[0] === s || !MISS.length) note(s); else for (const m of new Set(MISS)) note(m); }
   if (cache.size > 8000) cache.clear(); cache.set(s, r); return r;
 }
 // An exact text or a text with holes; null where neither fits
@@ -43,8 +50,9 @@ function look(s) {
 function direct(s, depth) { return exact(s, depth) || (/^[A-Za-z][a-z]/.test(s) ? exact((/^[A-Z]/.test(s) ? s[0].toLowerCase() : s[0].toUpperCase()) + s.slice(1), depth) : null); }
 function exact(s, depth) {
   const x = T.get(s); if (x) return [x, true];
-  for (const p of P) { if (!s.includes(p.probe)) continue; const m = p.re.exec(s); if (!m) continue; let whole = true;
-    const o = p.out.replace(/\{(\d+)\}/g, (_, i) => { const k = p.order.indexOf(+i); if (k < 0) return ''; const v = m[k + 1]; if (depth >= 3) return v; const r = look2(v, depth + 1); if (!r[1] && !nameLike(v)) { whole = false; MISS.push(v.trim()); } return r[0]; });
+  for (const p of P) { if (!s.includes(p.probe)) continue; let m = p.re.exec(s); if (!m) continue; let whole, o;
+    const fill = () => { whole = true; o = p.out.replace(/\{(\d+)\}/g, (_, i) => { const k = p.order.indexOf(+i); if (k < 0) return ''; const v = m[k + 1]; if (depth >= 3) return v; const r = look2(v, depth + 1); if (!r[1] && !nameLike(v)) { whole = false; MISS.push(v.trim()); } return r[0]; }); };
+    fill(); if (!whole && p.late && depth < 3) { const first = [o, MISS.length], m2 = p.late.exec(s); if (m2 && m2.slice(1).join('\u0001') !== m.slice(1).join('\u0001')) { const at = MISS.length; m = m2; fill(); if (!whole) { MISS.length = at; o = first[0]; } } }
     return [o, whole]; }
   return null;
 }
@@ -65,7 +73,10 @@ const WAYS = [
   (s, d) => { const m = /^([·,;:—–-]\s+)(\S[\s\S]*)$/.exec(s); if (!m) return; const r = part(m[2], d); if (r[2]) return [(r[1] ? mark(m[1]) : m[1]) + r[0], r[1]]; },   // a part that begins with its separator: "· Karnataka"
   (s, d) => { const m = /^\(([^()]+)\)([.!?:;…,]*)$/.exec(s); if (!m) return; const r = part(m[1], d); if (r[2]) return ['(' + r[0] + ')' + (r[1] ? mark(m[2]) : m[2]), r[1]]; },   // all of it in brackets: "(official site)."
   (s, d) => { const par = /^([\s\S]*[^\s(])(\s*)\(([^()]+)\)([.!?:;…,]*)$/.exec(s); if (!par) return; const a = part(par[1], d), b = part(par[3], d); if (a[2] || b[2]) return [a[0] + par[2] + '(' + b[0] + ')' + par[4], a[1] && b[1]]; },   // "Agra Airport (AGR)", "A warm jacket (Taj Mahal; Agra Fort)."
-  ...[' · ', '; ', ', ', ': '].map(sep => (s, d) => { const parts = s.split(sep); if (parts.length < 2) return; let n = 0, all = true; const o = parts.map(q => { const r = part(q, d); if (r[2]) n++; if (!r[1]) all = false; return r[0]; }); if (n) return [o.join(all ? mark(sep) : sep), all]; }),   // the items of a list
+  ...[' · ', '; ', ', ', ': '].map(sep => (s, d) => { const parts = s.split(sep), N = parts.length; if (N < 2) return; let n = 0, all = true; const o = [];
+    for (let i = 0; i < N;) { let hit = null, j = Math.min(N, i + 4); for (; j > i + 1; j--) { if (i === 0 && j === N) continue; hit = direct(parts.slice(i, j).join(sep).trim(), d); if (hit && hit[1]) break; hit = null; }
+      if (hit) { o.push(hit[0]); n++; i = j; } else { const r = part(parts[i], d); o.push(r[0]); if (r[2]) n++; if (!r[1]) all = false; i++; } }
+    if (n) return [o.join(all ? mark(sep) : sep), all]; }),   // the items of a list
   s => { const words = s.split(/([A-Za-z]+)/); if (words.length <= 13 && words.every((w, i) => i % 2 === 0 || G.has(w))) { const o = words.map((w, i) => i % 2 ? G.get(w) : w).join(''); return [s.includes('..') ? o : o.replace(/\.\.(?!\.)/g, '.'), true]; } }   /* a unit that is written with a full stop of its own, before the sentence's full stop */,   // a date, a range of months, "9 am to 5 pm"
 ];
 function find(s, depth) {
@@ -142,4 +153,4 @@ export function mount(sels, store) { const L = offered(); sels = sels.filter(Boo
   onChange(c => { for (const x of sels) x.value = c; }); }
 // What the visitor's device asks for first, if it is one of the eleven
 export const wanted = () => { const b = String(navigator.language || '').toLowerCase().split('-')[0]; return LANGS.some(l => l[0] === b) ? b : 'en'; };
-if (typeof window !== 'undefined') window.I18N = { get lang() { return lang; }, get name() { return NAMES[lang]; }, set, tr, say, models, offered, fix: el => { if (lang !== 'en' && el) walk(el); } /* translate this element now, before it is measured */, get missing() { return [...missing].sort((a, b) => b[1] - a[1]); }, LANGS };
+if (typeof window !== 'undefined') window.I18N = { keep, get lang() { return lang; }, get name() { return NAMES[lang]; }, set, tr, say, models, offered, fix: el => { if (lang !== 'en' && el) walk(el); } /* translate this element now, before it is measured */, get missing() { return [...missing].sort((a, b) => b[1] - a[1]); }, LANGS };

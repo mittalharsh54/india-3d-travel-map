@@ -111,7 +111,7 @@ const decode = s => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;
 for (const [part, files] of Object.entries(PARTS)) for (const f of files) { if (!fs.existsSync(path.join(ROOT, f))) continue; try { f.endsWith('.html') ? html(part, f) : code(part, f); } catch (e) { console.error(`${f}: ${e.message}`); process.exitCode = 1; } }
 for (const w of GLOSS) if (!seen.has('KG' + w) && !seen.has('K' + w)) { const e = { en: w, kind: 'KG', from: ['dates and units'] }; seen.set('KG' + w, e); out.ui.set('KG' + w, e); }
 // clock times that the code writes into a longer text ("About 300 people here at 9:00 am"): the word order of "at" differs by language, so they are texts of their own
-for (const w of ['at {0} am', 'at {0} pm', 'at noon', 'at midnight', '{0} lakh', '{0} crore']) if (!seen.has('KP' + w) && !seen.has('K' + w)) { const e = { en: w, kind: /\{/.test(w) ? 'KP' : 'K', from: ['dates and units'] }; seen.set(e.kind + w, e); out.ui.set(e.kind + w, e); }
+for (const w of ['at {0} am', 'at {0} pm', 'at noon', 'at midnight', '{0} lakh', '{0} crore', '{0} season', 'From Wikivoyage:', 'From Wikidata:', 'From Wikivoyage or Wikidata:']) if (!seen.has('KP' + w) && !seen.has('K' + w)) { const e = { en: w, kind: /\{/.test(w) ? 'KP' : 'K', from: ['dates and units'] }; seen.set(e.kind + w, e); out.ui.set(e.kind + w, e); }
 // The sentences of the typical models come in every combination the code can join ("A. B." and "A. C." and "A."), which would have
 // each sentence translated many times over. The page looks a paragraph up sentence by sentence (js/i18n.js), so here every paragraph
 // is cut into its sentences and each sentence is kept once, in the order in which the paragraphs hold them.
