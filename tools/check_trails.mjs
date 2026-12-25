@@ -60,7 +60,7 @@ const near = (s, id, tol = .6) => { const q = s.by[id]; return Math.hypot(s.at[0
 
 // ---- the whole of it at one size ----
 async function tours(o, what) {
-  const p = await page(o), ph = !!o.touch, short = ph && o.h <= 700, NOTE = 'Eight sites on the UNESCO World Heritage list.';
+  const p = await page(o), ph = !!o.touch, short = ph && o.h < 900 /* a phone at half shows the bar as one row (css/trails.css): the note is said in the toast, and Previous and the trip button are in the bar when the sheet is tall */, NOTE = 'Eight sites on the UNESCO World Heritage list.';
   try {
     const by = await p.T(() => Object.fromEntries(Object.entries(window.APP.map.by).map(([k, v]) => [k, [v.x, v.z]]))), see = async () => ({ ...(await p.see()), by });
     if (ph) ok(await p.sheetTo('half'), 'the sheet is lifted to half, as a visitor would');
@@ -70,7 +70,7 @@ async function tours(o, what) {
       return { n: R ? R.querySelectorAll('.trcard').length : 0, cards: R ? [...R.querySelectorAll('.trcard')].map(b => [b.querySelector('b')?.textContent, b.querySelector('span')?.textContent, !!b.querySelector('img'), b.getBoundingClientRect().height]) : [], head: document.getElementById('trailsh')?.textContent, note: document.getElementById('trailnote')?.textContent,
         sideways: !!R && R.scrollWidth > R.clientWidth + 40 && getComputedStyle(R).overflowX !== 'visible', top: S.top, bottom: S.bottom, eTop: E.top, eBottom: Math.min(E.bottom, innerHeight), scrolled: document.getElementById('explore').scrollTop, pic: !!c0 && c0.querySelector('img').dataset.ok === '1', lucky: document.getElementById('lucky').getBoundingClientRect().bottom, listTop: L ? L.top : null, tours: window.TRAILS.state().tours }; });
     ok(row.n === 10, 'the row shows ten tours', row.n);
-    ok(row.head === 'Themed tours' && row.note === 'Our pick of places to start with, not a ranking.', 'it is headed "Themed tours" and the quiet line stands under it', [row.head, row.note]);
+    ok(row.head === 'Themed tours' && row.note === 'Our own pick, not a ranking.', 'it is headed "Themed tours" and the quiet line stands beside it', [row.head, row.note]);
     ok(row.cards.every((c, k) => c[0] === WANT[k]?.[0] && c[1] === `${row.tours[k].ids.length} places` && c[2]), 'each card has a picture, its title and its number of places, in the order of the brief', row.cards.map(c => `${c[0]}: ${c[1]}`).join(' | '));
     ok(WANT.every(([, s], k) => !s || row.tours[k].ids.join(' ') === s) && row.tours.every(t => t.ids.every(d => BY[d])), 'the nine typed tours hold exactly the listed stops, and every stop is a place of js/places.js');
     { const kid = row.tours[9].ids, top = Math.max(...Object.values(KIDS).map(k => k[0])); ok(kid.length === 8 && new Set(kid).size === 8 && kid.every(d => KIDS[d][0] === top && !KIDS[d][2]), '"Good with children" is eight places with the top rating of js/kids.js and no caution for toddlers', kid.join(' ')); }
@@ -92,13 +92,14 @@ async function tours(o, what) {
     ok(s.card === 'Taj Mahal' && s.name === 'Taj Mahal' && s.title === 'World Heritage wonders' && s.sel === 'taj' && !s.list, 'stop 1 is the Taj Mahal: its card is open and it is the place selected on the map', [s.card, s.name, s.sel]);
     { const c = await p.T(() => ['stepin', 'addtrip', 'cardback', 'saveit', 'kidsbox', 'wxbox', 'whenbox', 'costbox'].filter(d => !document.querySelector('#card #' + d)));
       ok(!c.length, 'it is the ordinary card: Step inside, Add to trip, Save, the guide for visiting with children, the weather, opening hours and costs are there', c.length ? 'missing: ' + c.join(' ') : undefined); }
-    ok(short ? !s.note && s.said === NOTE : s.note === NOTE, short ? 'a short phone has no room for the one-line note in the bar at half: it is said in the toast' : 'the first stop shows the one-line note of the tour in the bar', [s.note, s.said]);
+    ok(short ? !s.note && s.said === NOTE : s.note === NOTE, short ? 'a phone has no room for the one-line note in the bar at half: it is said in the toast' : 'the first stop shows the one-line note of the tour in the bar', [s.note, s.said]);
     ok(s.live === '1 of 8: Taj Mahal' && await p.T(() => document.getElementById('trsay').getAttribute('aria-live') === 'polite'), 'the stop is announced politely as "1 of 8: Taj Mahal"', s.live);
-    ok(s.prevOff && /^Next stop: Qutub Minar/.test(s.next) && s.play === 'Play the tour' && s.add === 'Add all to my trip' && s.focus === 'trailbar', 'Previous is off at the first stop, Next names the next stop, Play and "Add all to my trip" are there, and the focus is on the bar', [s.next, s.play, s.add, s.focus]);
+    ok(s.prevOff && /^Next stop: Qutub Minar/.test(s.next) && s.play === 'Play the tour' && (short ? s.add === null : s.add === 'Add all to my trip') && s.focus === 'trailbar', short ? 'Previous is off at the first stop, Next names the next stop, Play is there, and the focus is on the bar' : 'Previous is off at the first stop, Next names the next stop, Play and "Add all to my trip" are there, and the focus is on the bar', [s.next, s.play, s.add, s.focus]);
     ok(s.fly || near(s, 'taj'), 'the map is on its way to the stop', { flying: s.fly });
     ok(await p.until(() => !window.APP.map.fly, null, 60000) && near(await see(), 'taj'), 'and it comes to rest over the Taj Mahal');
     if (ph) ok(s.sheet === 'half', 'on a phone the tour starts with the sheet at half', s.sheet);
-    { const f = await p.fit('trailbar'); ok(f.n === 5 && !f.small.length && !f.tiny.length && !f.nameless.length && !f.out.length && !f.wide && !f.cut.length && f.addLines === 1, 'the bar: five buttons of at least 44 px, each with a name, text of at least 13 px, nothing cut off or cut short, "Add all to my trip" on one line', f); }
+    { const f = await p.fit('trailbar'); if (short) ok(f.n === 3 && !f.small.length && !f.tiny.length && !f.nameless.length && !f.out.length && !f.wide && !f.cut.length, 'the bar at half is one row: Play, Next and Close of at least 44 px, each with a name, text of at least 13 px, nothing cut off or cut short', f);
+      else ok(f.n === 5 && !f.small.length && !f.tiny.length && !f.nameless.length && !f.out.length && !f.wide && !f.cut.length && f.addLines === 1, 'the bar: five buttons of at least 44 px, each with a name, text of at least 13 px, nothing cut off or cut short, "Add all to my trip" on one line', f); }
 
     // -- Next twice --
     await p.press('#trnext'); await count(p, '2 of 8'); await p.press('#trnext'); ok(await count(p, '3 of 8'), 'Next twice gives 3 of 8'); s = await see();
@@ -129,6 +130,7 @@ async function tours(o, what) {
     // -- Add all to my trip --
     s = await see(); const here = s.st.id, t0 = s.trip; await p.press('#addtrip'); await p.until(() => document.getElementById('addtrip')?.getAttribute('aria-pressed') === 'true', null, 4000); s = await see();
     ok(s.trip === t0 + 1, 'the card\'s own "Add to trip" puts this stop in the trip', s.trip);
+    if (short) { ok(await p.sheetTo('tall'), 'with the sheet tall the bar offers "Add all to my trip"'); await p.wait(400); }
     await p.press('#tradd'); await p.until(n => +document.getElementById('tripcount').textContent === n, t0 + 8, 5000); s = await see();
     ok(s.trip === t0 + 8, '"Add all to my trip" raises the trip count by the seven stops that were not in it', `${t0 + 1} -> ${s.trip}`);
     ok(s.toast === '7 places added to your trip. 1 was already in it.', 'and says how many were added', s.toast);
@@ -136,11 +138,12 @@ async function tours(o, what) {
     ok(s.add === 'All in my trip' && await p.T(() => document.getElementById('addtrip').getAttribute('aria-pressed') === 'true' && /In your trip/.test(document.getElementById('addtrip').textContent)), 'the button then reads "All in my trip", and the card still says "In your trip"', s.add);
     await p.wait(300); await p.press('#tradd'); await p.wait(500); s = await see();
     ok(s.trip === t0 + 8 && /already in your trip/.test(s.toast), 'a second press adds none and says so', [s.trip, s.toast]);
+    if (short) { await p.sheetTo('half'); await p.wait(400); }
 
     // -- the last stop --
     for (let k = s.st.stop; k < 7; k++) { await p.press('#trnext'); await count(p, `${k + 2} of 8`); } s = await see();
-    ok(s.count === '8 of 8' && s.card === 'Sun Temple, Konark' && s.play === null && s.nextText === 'Start again' && /^All in my trip|^Add all to my trip/.test(s.add || ''), 'the last stop offers "Start again" and the trip button, and no Play', [s.count, s.nextText, s.add, s.note]);
-    { const f = await p.fit('trailbar'); ok(!f.small.length && !f.tiny.length && !f.out.length && !f.wide && !f.cut.length && f.addLines === 1, 'the bar of the last stop fits, with nothing cut short and the trip button on one line', f); }
+    ok(s.count === '8 of 8' && s.card === 'Sun Temple, Konark' && s.play === null && s.nextText === 'Start again' && (short ? s.add === null : /^All in my trip|^Add all to my trip/.test(s.add || '')), short ? 'the last stop offers "Start again", and no Play' : 'the last stop offers "Start again" and the trip button, and no Play', [s.count, s.nextText, s.add, s.note]);
+    { const f = await p.fit('trailbar'); ok(!f.small.length && !f.tiny.length && !f.out.length && !f.wide && !f.cut.length && (short || f.addLines === 1), short ? 'the bar of the last stop fits, with nothing cut short' : 'the bar of the last stop fits, with nothing cut short and the trip button on one line', f); }
     await p.press('#trnext'); ok(await count(p, '1 of 8') && (await see()).card === 'Taj Mahal', '"Start again" goes back to stop 1');
 
     // -- on a phone: the sheet at peek and tall --
@@ -162,7 +165,7 @@ async function tours(o, what) {
     await p.press('#trclose'); await p.wait(300); s = await see(); ok(!s.bar && s.st.tour === null && s.card && !s.list && s.focus === 'card', 'Close ends the tour: the bar goes, the place card stays and has the focus', [s.bar, s.card, s.focus]);
     await p.wait(STOP + 500); ok((await see()).card === s.card, 'nothing moves afterwards');
     await p.press('#cardback'); await p.until(() => !document.getElementById('finder').hidden, null, 4000); if (ph) await p.sheetTo('half');
-    await p.press('.trcard[data-tour=rajasthan]'); ok(await count(p, '1 of 7'), 'another tour starts from the row: "Forts and palaces of Rajasthan", 1 of 7'); s = await see(); ok(s.card === 'Amber Fort' && !s.note && s.add === 'Add all to my trip', 'with its first stop, no note, and a fresh "Add all to my trip"', [s.card, s.note, s.add]);
+    await p.press('.trcard[data-tour=rajasthan]'); ok(await count(p, '1 of 7'), 'another tour starts from the row: "Forts and palaces of Rajasthan", 1 of 7'); s = await see(); ok(s.card === 'Amber Fort' && !s.note && await p.T(() => document.getElementById('tradd').getAttribute('aria-label')) === 'Add all to my trip', 'with its first stop, no note, and a fresh "Add all to my trip"', [s.card, s.note, s.add]);
     await p.press('#trplay'); await p.wait(200); await p.pg.keyboard.press('Escape'); await p.wait(400); s = await see();
     ok(!s.bar && s.st.tour === null && !s.st.playing && s.card === 'Amber Fort', 'Escape ends the tour, playing or not, and leaves the card', [s.bar, s.card]);
     await p.pg.keyboard.press('Escape'); await p.wait(400); s = await see(); ok(s.card === null && s.list, 'a second Escape closes the card as always');

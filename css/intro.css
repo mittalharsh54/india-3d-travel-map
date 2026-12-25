@@ -3,7 +3,9 @@
 
 /* ---- the map ---- */
 /* --mx: the middle of the part of the page that the panel leaves free */
-:root{--mx:calc(50% + 197px)}
+/* --pw: how far the panel reaches in from the left edge. What stands on the map (time bar, hint, buttons) is placed from these two, so every layout below only has to set --pw. */
+:root{--pw:394px;--mx:calc(50% + var(--pw)/2)}
+#timebar{left:calc(var(--pw) + 14px)}#stopfollow,#areabtn,#load{left:var(--mx)}
 #stage{cursor:grab}body.in #stage{cursor:auto}
 /* a soft darkening towards the corners gives the relief depth; by day it is hardly there, at night it frames the lights */
 #stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 74% at var(--mx) 48%,#0000 60%,#0b2a3320 100%)}
@@ -17,7 +19,7 @@ body.opening .lab{transition-duration:.6s}
 #sub{min-height:4.05em}
 
 /* ---- one line on how to use the map ---- */
-#maphint{position:fixed;left:var(--mx);bottom:84px;z-index:2;translate:-50% 8px;width:max-content;max-width:min(100vw - 24px,470px);padding:9px 17px;border-radius:22px;background:var(--ink);color:var(--panel);font-size:15px;font-weight:500;line-height:1.3;text-align:center;box-shadow:var(--sh);pointer-events:none;opacity:0;transition:opacity .35s ease,translate .35s ease}
+#maphint{position:fixed;left:var(--mx);bottom:84px;z-index:2;translate:-50% 8px;width:max-content;max-width:min(100vw - var(--pw) - 156px,470px);padding:9px 17px;border-radius:22px;background:var(--ink);color:var(--panel);font-size:15px;font-weight:500;line-height:1.3;text-align:center;box-shadow:var(--sh);pointer-events:none;opacity:0;transition:opacity .35s ease,translate .35s ease}
 #maphint.on{opacity:1;translate:-50% 0}
 body.night #maphint{box-shadow:0 0 0 1px #ffffff2e,var(--sh)}
 /* the button for the local sights of an area takes the same spot when zoomed in, and matters more */
@@ -40,17 +42,88 @@ body.night #maphint{box-shadow:0 0 0 1px #ffffff2e,var(--sh)}
 #stname b{font-weight:600}#stname span{font-size:13px;opacity:.85}#stname span:empty{display:none}
 body.in #maphint,body.in #preview,body.in #stname,body.in #legbtn{visibility:hidden}
 
-/* ---- legend ---- */
-#legbtn{display:none}
-#dotnote{display:flex;align-items:center;gap:8px;margin-top:3px;font-size:13.5px;line-height:1.3;color:var(--mut)}
-#dotnote i{flex:none;width:6px;height:6px;margin-right:17px;border-radius:50%;background:#dd5a21;box-shadow:8.5px 0 #f39a05,17px 0 #2475e0}
-body.night #dotnote i{background:#f0a030;box-shadow:8.5px 0 #f0a030,17px 0 #f0a030}
+/* ---- the key: a button that says the crowds are estimates, and the box it opens ---- */
+/* On a wide screen the box is open when the page opens and folds into the button by itself (js/intro.js); everywhere else it opens from the button. */
+#legbtn{position:fixed;right:14px;top:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 15px 0 12px;border-radius:22px;background:var(--panel);color:var(--ink);font-size:14.5px;font-weight:600;white-space:nowrap;box-shadow:var(--sh)}
+#legbtn .kd{display:inline-flex;padding-left:4px}#legbtn .kd i{width:12px;height:12px;margin-left:-4px;border-radius:50%;border:1.5px solid var(--panel);background:#f7bcd2}#legbtn .kd i:nth-child(2){background:#cf2468}#legbtn .kd i:nth-child(3){background:#7a0c3f}
+#legbtn:hover{color:var(--acc)}#legbtn[aria-expanded=true]{background:var(--ink);color:var(--panel)}#legbtn[aria-expanded=true] .kd i{border-color:var(--ink)}
+#legend{display:none}
+#legend.open{display:block;right:14px;top:66px;z-index:4;max-width:min(100vw - var(--pw) - 28px,350px);max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);overflow:auto;padding:11px 14px 6px}
+#legend.open>span{display:block}#legend.open #levels{margin:4px 0 6px}
+#dotnote{margin-top:3px;font-size:13.5px;line-height:1.3;color:var(--mut)}
+#kinds{display:grid;grid-template-columns:1fr 1fr;gap:1px 12px;margin:5px 0 2px;font-size:13.5px;line-height:1.3}#kinds li{display:flex;align-items:center;gap:7px}#kinds i{flex:none;width:9px;height:9px;border-radius:50%}
+body.night #kinds{display:none}   /* at night every dot is the same warm light */
+#how{display:inline-flex;align-items:center}
 
-@media(max-width:1080px){:root{--mx:calc(50% + 177px)}}
+/* ---- the time bar: three quiet controls of one kind. "Live" is the resting state; the button only turns crimson when it is the way back to now. ---- */
+#play{border-radius:12px;background:var(--soft);color:var(--ink)}#play:hover{background:var(--line)}
+#datebtn{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--ink);overflow:hidden;cursor:pointer}
+#datebtn:hover{background:var(--line)}#datebtn svg{width:21px;height:21px}#datebtn:focus-within{outline:3px solid var(--acc);outline-offset:2px}#datebtn.flash{box-shadow:0 0 0 3px var(--acc)}
+/* the date field itself lies over the calendar button, unseen: a press opens the browser's own date picker at every width */
+#date{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:pointer}
+#date::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;cursor:pointer}
+#now{display:inline-flex;align-items:center;gap:7px;border-radius:12px;white-space:nowrap}#now span{display:none}
+#now[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}#now[aria-pressed=true] .lv{display:inline}
+#now[aria-pressed=true]::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+#now[aria-pressed=false]{background:var(--acc);color:var(--on)}#now[aria-pressed=false] .bk{display:inline}#now[aria-pressed=false]:hover{background:var(--acc2)}
+@media(max-width:1080px){#timelabel .pfx{display:none}#now[aria-pressed=false] .bk{display:none}#now[aria-pressed=false] .nw{display:inline}}
+/* fingers: the slider and the link in the key are a finger high wherever the screen is touched */
+@media(pointer:coarse){#hour{height:44px;margin:-14px 0 -6px}#timelabel{position:relative;pointer-events:none}#how{min-height:44px}}
+
+/* ---- the map: the selected name stands on a plate; a closed place that shows its name only says so ---- */
+.lab.sel{padding:3px 10px 4px;border-radius:10px;background:#fffffff0;box-shadow:0 1px 6px #0b2a3338;text-shadow:none}
+body.night .lab.sel{background:#0b2a33f0;box-shadow:0 0 0 1px #ffffff2e}
+.lab.bare b::after{content:" · closed";font-weight:500}
+body.night .lab span{font-weight:600}
+/* local sights: a dot that stands for several close together carries their number; the open sight is named on a plate */
+.lm.clu i{display:grid;place-items:center;width:26px;height:26px;border:2px solid #fff;background:var(--acc);color:#fff;font:700 13px/1 var(--body);font-style:normal;box-shadow:0 1px 4px #0006}
+.lm.cur span{display:block;max-width:200px;padding:3px 10px;border-radius:10px;background:#fff;box-shadow:0 1px 6px #0b2a3350;text-shadow:none;translate:calc(-50% + var(--dx,0px))}
+.lm.cur.pa span{bottom:27px}.lm.cur.pb span{top:27px}body.night .lm.cur span{background:#0b2a33}
+#areabtn{max-width:calc(100vw - var(--pw) - 150px)}#areabtn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#zhome span{display:none}
+
+/* ---- the panel: search row, kinds of place, list ---- */
+.srow{position:sticky;top:0;z-index:2;grid-template-columns:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:auto;margin:0 calc(-1*var(--px,20px)) 2px;padding:0 var(--px,20px) 8px;background:var(--panel)}
+#lucky{position:relative;width:44px;padding:0;justify-content:center}#lucky span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#tourbtn{display:none;min-height:44px;padding:0 12px 0 10px;gap:6px;background:var(--tint);color:var(--acc2);font-size:14.5px;font-weight:600;white-space:nowrap}#tourbtn svg{width:19px;height:19px}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin:0 -2px 0 4px;border-radius:50%;cursor:pointer;background:var(--soft) linear-gradient(45deg,transparent 45%,var(--mut) 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,var(--mut) 45% 55%,transparent 55%);background-size:10px 10px;background-position:center;background-repeat:no-repeat}
+/* while the search field holds text, the results start right under it */
+#finder:has(#q:not(:placeholder-shown)) :is(#hello,#chiprow),#finder.typing :is(#hello,#chiprow){display:none}
+#panel.scrolled header{position:relative;z-index:2;box-shadow:0 1px 0 var(--line),0 8px 12px -10px #0b2a3340}
+#count{margin:4px 0 6px}
+/* nothing to list */
+#none{display:grid;justify-items:center;gap:5px;padding:24px 8px 18px;text-align:center}#none[hidden]{display:none}#none svg{width:40px;height:40px;color:var(--mut);stroke-width:1.5}#none b{font-size:17px;font-weight:700}#none p{max-width:32ch;font-size:16px;line-height:1.35}#none .btn{min-height:44px;margin-top:8px;padding:0 18px}
+.lnk{display:inline-flex;align-items:center;min-height:44px;color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+/* one row for every list: a 56 px column for the picture or the kind of sight, then the words; "Step inside" is one small quiet button under them */
+#list button:first-child{grid-template-columns:56px minmax(0,1fr)}#list .th{width:56px;height:42px;border-radius:8px}
+#list b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#list .tag.no{padding-left:0;background:none;color:var(--cauink);white-space:nowrap}
+.near.local button:first-child{grid-template-columns:56px minmax(0,1fr)}.near.local .lk{justify-self:center}
+#list li,.near.local li{grid-template-columns:minmax(0,1fr);align-content:start}
+#list li>button:first-child:has(+.rin),.near.local li>button:first-child:has(+.rin){min-height:0;padding-bottom:5px}
+#list .rin,.near.local .rin{position:relative;justify-self:start;display:inline-flex;grid-template-columns:none;align-items:center;gap:5px;width:auto;min-height:0;height:32px;margin:0 0 9px 60px;padding:0 12px 0 8px;border:0;border-radius:16px;background:var(--tint);color:var(--acc2);font-size:13.5px;font-weight:600;white-space:nowrap}
+#list .rin::after,.near.local .rin::after{content:"";position:absolute;inset:-7px -4px}   /* 32 px to look at, 46 to press */
+#list .rin span,.near.local .rin span{display:inline;font-size:13.5px;line-height:1}#list .rin svg,.near.local .rin svg{width:17px;height:17px}
+#list .rin:hover,.near.local .rin:hover{background:var(--acc);color:var(--on)}#list .rin:hover svg,.near.local .rin:hover svg{color:inherit}
+
+@media(max-width:999px){:root{--pw:354px}}
+/* The panel beside the map on a screen that is not tall, or not wide: the introduction gives its room to the list (the three steps stand in one quiet line instead), and the kinds of place are one row. */
+@media(min-width:901px) and (max-height:899px),(min-width:901px) and (max-width:1080px),(min-width:761px) and (max-width:900px) and (orientation:landscape),(min-width:561px) and (max-height:520px){
+#sub{display:none}
+#hello:not([hidden]){display:flex;flex-wrap:wrap;gap:0 7px;margin:0 0 9px;color:var(--mut);font-size:13.5px;font-weight:500}#hello li+li::before{content:"›";margin-right:7px}
+.tiles{grid-template-columns:repeat(8,1fr);gap:4px}.tiles button{min-height:44px;padding:0}.tiles button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.tiles button{position:relative}
+}
+@media(pointer:coarse) and (min-width:901px) and (max-height:899px),(pointer:coarse) and (min-width:901px) and (max-width:1080px),(pointer:coarse) and (min-width:761px) and (max-width:900px) and (orientation:landscape),(pointer:coarse) and (min-width:561px) and (max-height:520px){
+/* under a finger the kinds keep their words and their size, in a row that is swiped */
+.tiles{display:flex;gap:8px;overflow-x:auto;margin:0 calc(-1*var(--px,20px)) 10px;padding:0 var(--px,20px);scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}.tiles::-webkit-scrollbar{display:none}
+.tiles button{flex:none;width:76px;min-height:58px;padding:8px 2px 7px}.tiles button span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+}
 
 /* ---- phone and small tablet: the map is the hero ---- */
-@media(max-width:760px){
-:root{--mx:50%}
+@media(max-width:560px),(max-width:760px) and (min-height:521px),(max-width:900px) and (orientation:portrait){   /* the sheet layout: SHEETQ in js/dom.js */
+:root{--pw:0px;--mx:50%}
+#timebar{left:10px}#stopfollow,#areabtn,#load{left:50%}
+#maphint{max-width:calc(100vw - 24px)}#areabtn{max-width:calc(100vw - 24px)}#legend.open{max-width:calc(100vw - 20px)}
 #stage::after{background:radial-gradient(ellipse 100% 62% at 50% 44%,#0000 62%,#0b2a3320 100%)}
 body.night #stage::after{background:radial-gradient(ellipse 100% 62% at 50% 44%,#0000 40%,#020a12a8 100%)}
 /* The sheet has three heights, set by js/intro.js: peek (handle, tabs, search), half and tall. Until the script runs it is at peek. */
@@ -69,25 +142,64 @@ body.night #stage::after{background:radial-gradient(ellipse 100% 62% at 50% 44%,
 /* the time bar stays at the top, a little slimmer; the legend folds into a button under it */
 #timebar{padding:4px 6px}
 #hour{height:44px;margin:-16px 0 -4px}#timelabel{position:relative;pointer-events:none}   /* a full-size touch target inside the same bar */
-#legbtn{display:grid;place-items:center;position:fixed;left:10px;top:70px;width:44px;height:44px;border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:var(--sh)}
-#legbtn[aria-expanded=true]{background:var(--ink);color:var(--panel)}
-#legend{display:none}
-#legend.open{display:block;left:62px;right:auto;top:70px;z-index:4;max-width:calc(100vw - 128px);padding:10px 13px 6px;font-size:14px}
-#legend.open>span{display:block}#legend.open #how{display:inline-block;min-height:44px}
-#legend.open #levels{margin:3px 0 4px}
-#ctl{top:70px}#room{top:122px}#toast{top:124px}
-#maphint{bottom:calc(var(--sheet,160px) + 14px);font-size:14.5px;transition:opacity .35s ease,translate .35s ease,bottom .34s cubic-bezier(.2,.8,.2,1)}
-body[data-sheet=tall] #maphint{visibility:hidden}
-#stopfollow{bottom:min(var(--sheet,46dvh) + 14px,100dvh - 190px);transition:bottom .34s cubic-bezier(.2,.8,.2,1)}
-#areabtn{bottom:min(var(--sheet,50dvh) + 12px,100dvh - 190px);transition:bottom .34s cubic-bezier(.2,.8,.2,1)}
+/* The key and "All India" stand just above the sheet, where a thumb reaches them, and move with it; the button for the local sights of the area stands over them. With the sheet tall the map is out of sight, and so are they. */
+#legbtn{right:auto;left:10px;top:auto;bottom:calc(var(--sheet,160px) + 12px);transition:bottom .34s cubic-bezier(.2,.8,.2,1)}
+#legend.open{left:10px;right:auto;top:auto;bottom:calc(var(--sheet,160px) + 64px);max-height:calc(100vh - var(--sheet,160px) - 140px);max-height:calc(100dvh - var(--sheet,160px) - 140px);padding:10px 13px 6px;font-size:14px}
+#legend.open #how{display:inline-flex;min-height:44px}
+#ctl{top:auto;right:10px;bottom:calc(var(--sheet,160px) + 12px);transition:bottom .34s cubic-bezier(.2,.8,.2,1)}
+#ctl #zhome{display:inline-flex;align-items:center;gap:6px;width:auto;height:44px;padding:0 14px 0 11px;font-size:14.5px;font-weight:600;white-space:nowrap}#zhome span{display:inline}
+#room{top:122px}#toast{top:124px}
+#maphint{top:74px;bottom:auto;font-size:14.5px}
+body[data-sheet=tall] :is(#maphint,#legbtn,#legend,#ctl,#areabtn){visibility:hidden}
+#areabtn{bottom:min(var(--sheet,50dvh) + 66px,100dvh - 136px);transition:bottom .34s cubic-bezier(.2,.8,.2,1)}
+/* the three steps: one quiet line, until the first place has been opened or searched for */
+#hello:not([hidden]){justify-content:flex-start;gap:0 7px;margin:0 0 8px;padding:0;border-radius:0;background:none;color:var(--mut)}#hello li{gap:7px;font-size:13.5px;font-weight:500}#hello li::before{content:none}#hello li+li::before{content:"›";display:inline;width:auto;height:auto;background:none;color:inherit;font-size:13.5px;font-weight:500}
+/* with the sheet at rest the row of tours is out of sight: its button stands beside the search field */
+body[data-sheet=peek] #tourbtn{display:inline-flex}
+#explore,#plan{padding-bottom:calc(24px + env(safe-area-inset-bottom) + var(--kb,0px))}   /* --kb: the height of the keyboard on the screen (js/intro.js) */
 }
+/* a mouse in the sheet layout (a slim pane): the zoom buttons stay, and "All India" is a third button of their size */
+@media(hover:hover) and (pointer:fine) and (max-width:560px),(hover:hover) and (pointer:fine) and (max-width:760px) and (min-height:521px),(hover:hover) and (pointer:fine) and (max-width:900px) and (orientation:portrait){
+#ctl button:nth-child(-n+2){display:grid}#ctl button+button{border-top:1px solid var(--line)}
+#ctl #zhome{display:grid;width:48px;height:46px;padding:0}#zhome span{display:none}
+#grip{cursor:pointer}
+}
+/* the sheet on a phone, and the low panel of a phone on its side: the kinds of place, Filters and the order of the list are one row of chips that is swiped */
+@media(max-width:560px),(max-height:520px) and (min-width:561px){
+#chiprow{display:flex;gap:8px;overflow-x:auto;margin:0 calc(-1*var(--px,16px)) 8px;padding:0 var(--px,16px) 2px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}#chiprow::-webkit-scrollbar{display:none}
+#chiprow .tiles,#chiprow .frow{display:contents}
+#chiprow #fbtn{order:-2;flex:none;border-radius:22px}#chiprow .frow>div{order:-1;flex:none}#chiprow #sort{width:auto;min-width:0;height:44px;margin:0;border-radius:22px}
+#chiprow .tiles button{flex:none;display:inline-flex;align-items:center;gap:6px;width:auto;min-height:44px;padding:0 14px 0 10px;border-radius:22px;font-size:14px}#chiprow .tiles svg{width:19px;height:19px}#chiprow .tiles button span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+#hello:not([hidden]){display:none}
+}
+@media(max-width:560px) and (min-width:341px){body[data-sheet=half] #hello:not([hidden]),body[data-sheet=tall] #hello:not([hidden]){display:flex}}
+/* a wider sheet (a slim pane, an upright tablet): the eight kinds fit in one row, the list runs in two columns and a card does not stretch */
+@media(min-width:561px) and (max-width:760px) and (min-height:521px),(min-width:561px) and (max-width:900px) and (orientation:portrait){
+.tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;overflow:visible;margin:0 0 10px;padding:0}.tiles button{width:auto}
+#lucky{width:auto;padding:0 13px}#lucky span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+}
+@media(min-width:600px) and (max-width:760px) and (min-height:521px),(min-width:600px) and (max-width:900px) and (orientation:portrait){
+#list,#lmore .near.local{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px;align-items:stretch}#list li+li{border-top:0}#list li{border-bottom:1px solid var(--line)}
+#card{max-width:660px;margin-inline:auto}
+}
+/* a short phone with a card open and the sheet at half: the strip of map that is left holds the place itself, so the button for the list of the area waits until the sheet is lowered */
+@media(max-width:560px) and (max-height:699px){body[data-sheet=half]:has(#explore:not([hidden]) #card:not([hidden])) #areabtn{display:none}}
+@media(max-width:360px){body[data-sheet=peek] #lucky{display:none}#tourbtn{padding:0 10px 0 8px;font-size:14px}}
+/* a phone on its side, or a low window: the panel stands at the left edge from top to bottom, and the map keeps the rest with the time bar along its foot */
+@media(max-height:520px) and (min-width:561px){
+:root{--pw:min(46vw,340px)}
+#panel{left:0;top:0;bottom:0;width:min(46vw,340px);border-radius:0 16px 16px 0}
+#panel header{padding:8px 14px 0}#panel header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#panel #tabs{margin-top:0}
+#explore,#plan{padding:10px 14px 18px}#explore{--px:14px;--pt:10px}
+#timebar{left:calc(var(--pw) + 8px);right:8px;bottom:8px;padding:5px 7px;gap:7px}
+#hour{height:44px;margin:-16px 0 -4px}#timelabel{position:relative;pointer-events:none}
+#legbtn{right:8px;top:8px}#legend.open{right:8px;top:58px;max-width:calc(100vw - var(--pw) - 16px);max-height:calc(100vh - 136px);max-height:calc(100dvh - 136px)}
+#ctl{right:8px;bottom:76px}
+#maphint{bottom:76px;max-width:calc(100vw - var(--pw) - 130px);font-size:14px}
+#areabtn{bottom:76px;max-width:calc(100vw - var(--pw) - 130px)}#stopfollow{bottom:76px}
+}
+@media(max-height:520px) and (min-width:561px) and (pointer:coarse){#ctl button:nth-child(-n+2){display:none}#ctl button+button{border-top:0}}   /* fingers pinch: only "Show all of India" stays */
 /* at 360 px the words in the search field were cut off at the end */
-@media(max-width:380px){#lucky{padding:0 10px;gap:6px}#q{padding:0 9px}}
+@media(max-width:380px){#q{padding:0 9px}}
 @media(max-width:380px){#timelabel{font-size:13px}}
-/* a phone held sideways, or a low window: the legend box is hidden, so its button is shown here too (it is the only way to the colour key and to "What is real and what is estimated") */
-@media(max-height:520px) and (min-width:761px){
-#legbtn{display:grid;place-items:center;position:fixed;right:14px;top:14px;width:44px;height:44px;border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:var(--sh)}
-#legbtn[aria-expanded=true]{background:var(--ink);color:var(--panel)}
-#legend.open{display:block;right:68px;top:14px;z-index:4;max-width:calc(100vw - 440px)}
-#legend.open #how{min-height:44px}
-}
+@media(max-width:340px){#timelabel .dow{display:none}#now{padding:0 11px}}   /* the narrowest phones: the time and the date fit whole without the day of the week */

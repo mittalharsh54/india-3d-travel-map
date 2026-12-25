@@ -138,15 +138,20 @@ function quit() { const W = walk(); mode = 'free'; leg = null; dwell = null; gen
 function recap(W) { const s = W?.stop != null && P?.see[W.stop]; if (s) caption(s[0], s[1]); else if (P) caption(P.gen ? P.see[0][1] : P.d); }
 function finish() {
   const W = walk(); mode = 'end'; leg = null; dwell = null; gen++; if (W) W.tour = false; more = api.another?.() || null; $('wmore').hidden = !more; if (more) put($('wmore'), h('b', null, `Step inside ${more.n}`), h('span', null, more.sub));
+  $('wprog').textContent = news ? news[1] : ''; news = null;   // a first visit is counted here, in the line above the last words, and not over the countdown
+  // The last picture of the tour is the widest view the place has, its opening view or one of its stops, and not the wall the last stop may stand at.
+  // It comes through the engine's fade. The last stop stays the last one reached, so "Next" still leads to the first stop.
+  if (W?.on && W.s?.start && W.s.stops?.length) { const wide = s => Math.hypot(s[2] - s[0], s[4] - s[1]), last = W.stop != null ? W.s.stops[W.stop] : null, best = [W.s.start, ...W.s.stops].reduce((a, s) => wide(s) > wide(a) ? s : a), g = gen;
+    if (!last || wide(last) < .7 * wide(best)) W.ui.fade(() => { if (g === gen && mode === 'end' && W.on) W.place(...best); }); }
   caption('End of the guided tour', P.gen ? `Those were the ${P.see.length} stops of this typical model. Walk on by yourself, or go somewhere else.` : `Those were the ${P.see.length} stops of ${P.n}. Walk on by yourself, or go somewhere else.`); paint();
 }
 
 // ---- what the bar shows ----
 function caption(b, t) { api.say(b, t); fit(); }
 // A long caption (the description of a local sight) folds to a few lines, with "More" to read it all.
-function fit() { const E = $('wtext'), s = E.lastElementChild; E.classList.remove('open', 'long'); if (s && (s.scrollHeight > s.clientHeight + 2 || E.scrollHeight > E.clientHeight + 2)) E.classList.add('long'); $('wmoreb').firstChild.textContent = 'More'; $('wmoreb').setAttribute('aria-expanded', 'false'); }
+function fit() { const E = $('wtext'), s = E.lastElementChild; E.classList.remove('open', 'long'); if (s) { const h0 = E.offsetHeight; E.classList.add('all'); /* measured: the words as folded against the words in full (css/tour.css), which holds however the browser folds them */ const h1 = E.offsetHeight; E.classList.remove('all'); if (h1 > h0 + 2) E.classList.add('long'); } $('wmoreb').firstChild.textContent = 'More'; $('wmoreb').setAttribute('aria-expanded', 'false'); }
 function paint() {
-  const W = walk(), on = touring(), held = mode === 'paused', A = document.activeElement, had = !!A && $('wbot').contains(A); $('wbot').dataset.mode = mode; $('wtour').textContent = on ? 'Stop the tour' : 'Guided tour';
+  const W = walk(), on = touring(), held = mode === 'paused', A = document.activeElement, had = !!A && $('wbot').contains(A), was = $('wbot').dataset.mode; $('wbot').dataset.mode = mode; if (was !== mode && !$('wtext').classList.contains('open')) fit(); /* on the narrowest phones the words fold to one line or two by the mode (css/tour.css), so "More" is worked out again */ const slim = innerWidth < 350; $('wtour').textContent = on ? (slim ? 'Stop' : 'Stop the tour') : (slim ? 'Tour' : 'Guided tour'); $('wtour').setAttribute('aria-label', on ? 'Stop the tour' : 'Guided tour');   /* on the narrowest phones the short word keeps the button on the row of the other controls */
   [...$('wstops').children].forEach((b, j) => b.setAttribute('aria-pressed', String(W?.stop === j)));
   const n = nextOf(W); $('wnextt').textContent = P?.see?.[n] ? `Next: ${P.see[n][0]}` : 'Next stop';
   if (on) { $('wprog').textContent = `${held ? 'Guided tour paused' : 'Guided tour'}, stop ${ti + 1} of ${P.see.length}`;
@@ -158,16 +163,23 @@ function bars() { const S = $('wseg').children; for (let j = 0; j < S.length; j+
 const hush = () => { $('whint').classList.remove('on'); hintEnd = 0; };
 // how to walk, said once in a session
 function hint() {
-  if (told || cd || mode !== 'free' || !api.inside()) return; told = true; try { sessionStorage.setItem('india3d.walkhint', '1'); } catch { }
-  $('whint').textContent = coarse() ? 'Drag to look around. Use the stick or tap the ground to walk.' : 'W A S D or arrows to walk, drag to look, 1 to 4 for the stops, Esc for the map'; $('whint').className = 'on'; hintEnd = now() + (O.hint ?? 9) * 1000;
+  if (cd || mode !== 'free' || !api.inside()) return; if (told) return void tell(); told = true; try { sessionStorage.setItem('india3d.walkhint', '1'); } catch { }
+  $('whint').textContent = coarse() ? 'Drag to look around. Use the joystick or tap the ground to walk.' : 'Click the ground to walk there, drag to look. Keys: W A S D or arrows, 1 to 4 for the stops.'; $('whint').className = 'on'; hintEnd = now() + (O.hint ?? 9) * 1000;
 }
+// A first visit to a headline place is counted in words, but never over the countdown or the hint: it waits (news) until the visitor walks alone
+// and the hint has gone, and is then said in the same chip; a guided tour that runs to its end says it in its last panel instead (finish()).
+let news = null;
+const tell = () => { if (!news || cd || mode !== 'free' || !api.inside()) return; $('whint').textContent = news[0]; $('whint').className = 'on'; hintEnd = now() + 7000; news = null; };
+export function first(n, k, all) { news = [`First time inside ${n}. You have stepped inside ${k} of ${all} places.`, `You have now stepped inside ${k} of ${all} places.`]; if (!hintEnd) tell(); }
 function counting(s) { put($('whint'), h('span', null, 'Guided tour starts in '), h('b', null, String(s)), h('span', null, coarse() ? ' … touch to walk yourself' : ' … click or press a key to walk yourself')); $('whint').className = 'on cd'; }
 function uncount() { if (!cd) return; cd = null; hush(); hint(); }
 
 // ---- Options ----
+// The panel starts under the top bar, however many lines that has (--t in css/tour.css); worked out when it opens and when the window changes.
+const under = () => $('wopt').style.setProperty('--t', Math.round(Math.max($('wsub').getBoundingClientRect().bottom, $('woptb').getBoundingClientRect().bottom) + 8) + 'px');
 function opt(v) {
-  const E = $('wopt'), B = $('woptb'), was = E.classList.contains('open'); if (v === was) return; E.classList.toggle('open', v); E.inert = !v; B.setAttribute('aria-expanded', String(v));
-  if (v) { E.style.setProperty('--t', Math.round(Math.max($('wsub').getBoundingClientRect().bottom, $('woptb').getBoundingClientRect().bottom) + 8) + 'px'); $('woptx').focus({ preventScroll: true }); } else if (E.contains(document.activeElement)) B.focus({ preventScroll: true });   // the close button, not the month list: there, the letters used for walking would pick a month
+  const E = $('wopt'), B = $('woptb'), was = E.classList.contains('open'); if (v === was) return; E.classList.toggle('open', v); E.inert = !v; B.setAttribute('aria-expanded', String(v)); $('walk').classList.toggle('opts', v);   /* where the panel is a sheet or a side column it takes the place of the bottom bar (css/tour.css) */
+  if (v) { under(); $('woptx').focus({ preventScroll: true }); } else if (E.contains(document.activeElement)) B.focus({ preventScroll: true });   // the close button, not the month list: there, the letters used for walking would pick a month
 }
 export const esc = () => $('wopt').classList.contains('open') ? (opt(false), true) : false;   // Escape closes the panel first, and leaves only when it is closed
 
@@ -210,18 +222,18 @@ export function init(a) {
   $('wmonth').addEventListener('change', () => { leg = null; gen++; if (mode === 'tour') pause(); ways = new Map(); });   // the scene is built again for the month
   $('wpano').addEventListener('click', () => { uncount(); if (mode === 'tour') pause(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { uncount(); if (mode === 'tour') pause(); } });
-  addEventListener('resize', () => { if (api.inside()) { paint(); if (!$('wtext').classList.contains('open')) fit(); } });
+  addEventListener('resize', () => { if (api.inside()) { paint(); if (!$('wtext').classList.contains('open')) fit(); if ($('wopt').classList.contains('open')) under(); } });
   const J = $('joy'), rest = () => { clearTimeout(J._t); J._t = setTimeout(() => J.classList.remove('used'), 1800); };   // the stick is faint until it is used
   J.addEventListener('pointerdown', () => { clearTimeout(J._t); J.classList.add('used'); }); J.addEventListener('pointerup', rest); J.addEventListener('pointercancel', rest);
 }
 // the scene of place p is on screen; at: the stop the visitor asked for, if any
 export function entered(p, at) {
-  const W = walk(); P = p; mode = 'free'; leg = jumping = dwell = cd = null; ti = 0; frac = 0; gen++; ways = new Map(); more = null; if (W) { W.tour = false; if (at != null) W.stop = at; } hush(); opt(false);
+  const W = walk(); P = p; mode = 'free'; leg = jumping = dwell = cd = news = null; ti = 0; frac = 0; gen++; ways = new Map(); more = null; if (W) { W.tour = false; if (at != null) W.stop = at; } hush(); opt(false);
   put($('wstops'), p.see.map(([t], i) => h('button', { type: 'button', 'aria-pressed': 'false', 'aria-label': `Stop ${i + 1}: ${t}`, title: t, on: { click: () => walk()?.goStop(i) } }, String(i + 1))));
   paint(); last = now(); setTimeout(fit, 0);   // the first words are put in by js/app.js right after this
   if (at == null && auto()) { cd = { t0: 0, n: 0, s: -1 }; if (W) ahead(W, 0); } else hint();
 }
-export function left() { mode = 'free'; leg = jumping = dwell = cd = null; gen++; ways = new Map(); P = null; hush(); opt(false); }
+export function left() { mode = 'free'; leg = jumping = dwell = cd = news = null; gen++; ways = new Map(); P = null; hush(); opt(false); }
 // the engine has put the visitor at stop i: a stop button, a number key, or the tour's own fade
 export function stop(i) {
   const W = walk(), j = jumping;
@@ -240,5 +252,5 @@ export function tick(t = now()) {
   if (mode === 'tour') { W.tour = true; W.tt = 0; W.ti = ti; bars(); }   // while its tour flag is up the engine turns the view slowly; its own nine-second timer is held at zero, because the clock here decides when to move on
   else if (mode === 'end' && moving(W)) quit();
   if (!leg && !jumping && mode !== 'tour') unstick(W, t);
-  if (hintEnd && t > hintEnd) hush();
+  if (hintEnd && t > hintEnd) { hush(); tell(); }
 }

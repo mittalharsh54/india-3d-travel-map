@@ -14,3 +14,111 @@
 .srcs li{font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
 .srcs span{color:var(--mut)}
 #tripwhy{margin:2px 0 10px}
+.aif textarea{max-height:40dvh}#aibox .note,#askbox .note{overflow-wrap:anywhere}
+.ans{overflow-wrap:anywhere}
+/* The question: two lines, so a whole question is in view on a phone. Each source: a row as high as a finger, all of it the link. */
+.askf textarea{flex:1;min-width:0;height:auto;min-height:62px;max-height:30dvh;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:8px 11px;font:inherit;font-size:16px;line-height:1.4;color:inherit;resize:none;field-sizing:content}
+.askf .btn{align-self:stretch}
+.askf,.aif,#plan{position:relative}   /* the unseen labels of the fields (.sr) stay inside the list that scrolls: left to the panel, they made the panel itself 2,000 px high inside, and a jump to a field could push the tabs out of it */
+.srcs{gap:8px}
+.srcs li{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:44px}
+.srcs li a::after{content:'';position:absolute;inset:0}
+
+/* ---- Trip planner. Its base rules are in css/app.css; this file is read before tour.css and intro.css, so every rule here starts at #plan. ---- */
+/* Add a place: a list that looks like the main button. It leads an empty trip in crimson and stays above the stops, tinted. */
+#plan .addw{position:relative;margin:0 0 10px;color:var(--acc2)}
+#plan .addw svg{position:absolute;left:14px;top:13px;width:22px;height:22px;pointer-events:none}
+#plan .addw::after{content:'';position:absolute;right:19px;top:18px;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;pointer-events:none}
+#plan .addw select{appearance:none;-webkit-appearance:none;width:100%;height:48px;margin:0;border:0;border-radius:12px;background:var(--tint);color:inherit;font-weight:600;font-size:16px;padding:0 44px;text-align:center;text-align-last:center;cursor:pointer}
+#plan .addw select:hover{box-shadow:inset 0 0 0 2px var(--acc)}
+#plan .addw.pri{color:var(--on)}#plan .addw.pri select{background:var(--acc)}#plan .addw.pri select:hover{background:var(--acc2);box-shadow:none}
+#plan .addw option,#plan .addw optgroup{color:var(--ink);background:var(--panel);font-weight:400;text-align:left}
+#plan .addn{margin:-4px 0 10px;text-align:center}
+/* A stop is one row: number, name, Step inside, and one handle that opens Up, Down and Remove under the row. */
+#plan .stops li{grid-template-columns:28px minmax(0,1fr) auto 44px;gap:0 8px;padding:4px 0;min-height:58px}
+#plan .stops li>button:nth-child(2){min-height:50px;overflow-wrap:anywhere}
+#plan .stops li>.rin{min-height:50px;height:50px;padding:2px;gap:1px}
+#plan .stops li>.rin svg{width:18px;height:18px}
+#plan .stops li>.rin span{line-height:1.05}
+#plan .stops .more{width:44px;height:44px;border-radius:12px;color:var(--ink)}
+#plan .stops .more svg{width:22px;height:22px}
+#plan .stops .more[aria-expanded=true]{background:var(--soft);color:var(--ink)}
+#plan .stops .mv{grid-column:1/-1;display:flex;gap:8px;padding:2px 0 8px}
+#plan .stops .mv .btn{min-height:44px;padding:0 13px 0 9px;gap:4px;font-size:15px;border-radius:10px}
+#plan .stops .mv .btn:last-child{margin-left:auto;background:none;border:1px solid var(--line);color:var(--acc2)}
+#plan .stops .mv .btn:last-child:hover{border-color:var(--acc);background:var(--tint)}
+#plan .stops .mv .btn:disabled{opacity:.4;cursor:default;background:var(--soft)}
+#plan .stops .mv svg{width:18px;height:18px}
+#plan .acts.go{margin:8px 0 0}
+#plan .acts.go .btn{flex:1 1 auto;padding:0 12px;white-space:nowrap}
+#plan .quiet{display:block;margin:8px 0 8px auto;min-height:44px;padding:0 2px;color:var(--mut);font-size:14.5px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+#plan .quiet:hover{color:var(--acc)}
+/* Start, date, travellers and pace on one line; Change opens the fields under it. */
+#plan .tset{border-top:0;margin:0}
+#plan .tset>summary{min-height:46px;gap:10px;padding:6px 12px;border-radius:11px;background:var(--soft);font-weight:500;font-size:15px;line-height:1.3;list-style:none}
+#plan .tset>summary::-webkit-details-marker{display:none}
+#plan .tset>summary::after{display:none}
+#plan .tset>summary i{margin-left:auto;font-style:normal;font-weight:600;color:var(--acc);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#plan .tset>summary i span+span,#plan .tset[open]>summary i span:first-child{display:none}
+#plan .tset[open]>summary i span+span{display:inline}
+#plan .tset[open]>summary{margin-bottom:10px}
+#plan .tset[open]{padding-bottom:6px;border-bottom:1px solid var(--line)}
+#plan #fromnote{margin:-4px 0 12px}
+#plan .check small{display:block;color:var(--mut);font-size:13.5px;line-height:1.3;font-weight:400}
+#plan .tset .check{padding:4px 0}
+/* The start date reads "Sat 9 Jan 2027" on a button. The date field itself lies over it, unseen, and opens the browser's own picker. */
+#plan .fld>.dbtn{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;height:44px;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 9px 0 11px;font-size:16px;font-weight:400;white-space:nowrap}
+#plan .dbtn svg{width:20px;height:20px;color:var(--mut)}
+#plan .dbtn input{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;opacity:0;cursor:pointer}
+#plan .dbtn:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+#plan .dbtn.raw>span,#plan .dbtn.raw>svg{visibility:hidden}#plan .dbtn.raw input{opacity:1;border-radius:10px}
+@media(max-width:380px){#plan .dbtn svg{display:none}}
+/* The totals are estimates: "≈" as on the place cards. Under them, what the colours of the route and the numbers on the map mean. */
+#plan .sum{grid-template-columns:minmax(0,.62fr) minmax(0,1fr) minmax(0,1.3fr);margin:10px 0 8px}
+#plan .sum b{font-size:clamp(19px,5.6vw,23px)}
+#plan .key{display:flex;flex-wrap:wrap;align-items:center;gap:3px 12px;margin:0 0 4px;font-size:14px;line-height:1.3;color:var(--mut)}
+#plan .key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#plan .key i{width:28px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--k,#d4145a) 0 7px,#fff 7px 11px);box-shadow:0 0 0 1px #0b2a3338}   /* as the legs are drawn on the map: dashes of the colour on a white line, in the light and the dark scheme alike */
+#plan .key .k-train i{--k:#5b2a86}#plan .key .k-flight i{--k:#0b4f6c}#plan .key .k-boat i{--k:#0e7490}
+#plan .key .kn b{box-sizing:border-box;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:#0b2a33;color:#fff;box-shadow:0 0 0 1px #0b2a3338;display:grid;place-items:center;font-size:13px;line-height:1;font-weight:700}
+#plan #mapday{margin:0 0 8px;font-size:14px}
+/* The day plan: arrivals say "about", the way to travel is a chip with its icon, and a long day on the road is flagged under its leg. */
+#plan .day li{grid-template-columns:70px minmax(0,1fr)}
+#plan .day time small{display:block;font-size:13px;line-height:1.15}
+#plan .day li .chip{position:relative;display:inline-flex;align-items:center;max-width:100%;margin-top:6px;color:var(--ink)}
+#plan .day li .chip svg{position:absolute;left:12px;width:18px;height:18px;color:var(--acc);pointer-events:none}
+#plan .day li .chip::after{content:'';position:absolute;right:15px;top:17px;width:7px;height:7px;border:solid var(--mut);border-width:0 2px 2px 0;rotate:45deg;pointer-events:none}
+#plan .day li .chip select{appearance:none;-webkit-appearance:none;width:auto;max-width:100%;height:44px;margin:0;padding:0 34px 0 38px;border-radius:22px;background:var(--panel);font-size:16px;font-weight:500;cursor:pointer}
+#plan .day li .chip select:hover{border-color:var(--acc)}
+#plan .day li .warn{margin:8px 0 2px;font-size:14.5px;line-height:1.35;color:var(--ink)}
+#plan .day .at{padding-left:78px}
+/* Ready routes: each card says how long it is, and a pill says what a press does. */
+#plan .pre button{grid-template-columns:72px minmax(0,1fr) auto;gap:2px 12px;align-items:start;padding:10px 12px}
+#plan .pre .th{grid-row:1/4;grid-column:1}
+#plan .pre b{grid-column:2;align-self:center;line-height:1.25}
+#plan .pre i{grid-column:3;grid-row:1;font-style:normal;font-weight:600;font-size:14.5px;line-height:1.3;color:var(--acc2);background:var(--tint);border-radius:18px;padding:5px 12px;white-space:nowrap}
+#plan .pre button:hover i{background:var(--acc);color:var(--on)}
+#plan .pre span{grid-column:2/-1;align-self:start}
+#plan .pre span.m{color:var(--ink);font-weight:500}
+/* Budget: amounts in ordinary figures, so the rupee sign sits the same way against every one of them. */
+#plan .bud td:last-child{font-variant-numeric:normal;white-space:nowrap;padding-left:10px}
+/* Take it with you: equal soft buttons, each with its icon. */
+#plan .acts.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:8px 0 10px}
+#plan .acts.exp .btn{flex-direction:column;gap:5px;min-height:78px;padding:10px 6px;font-size:14.5px;line-height:1.2;text-align:center}
+#plan .acts.exp .btn svg{width:22px;height:22px;color:var(--acc)}
+.sos a{color:inherit}
+/* A message that can be taken back: "Taj Mahal removed", Undo. */
+#toast:has(button){display:flex;align-items:center;gap:4px 12px;padding:4px 8px 4px 18px}
+#toast.on button{pointer-events:auto}   /* only Undo takes a press: the rest of the message lets it through to what lies under it */
+#toast button{min-height:44px;min-width:60px;padding:0 10px;border-radius:8px;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* The trip on the map (js/map.js marks()): a number on every stop, one badge for stops that stand together, a flag on the city the trip starts from. They are not controls: a press goes through to the map. */
+#labels .rn{position:absolute;left:0;top:0;box-sizing:border-box;min-width:24px;height:24px;padding:0 5px;border:2px solid #fff;border-radius:12px;background:#0b2a33;color:#fff;font:700 13px/20px var(--body);text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 1px 5px #0b2a3380;opacity:0;visibility:hidden;transition:opacity .18s}
+#labels .rn.on{opacity:1;visibility:visible}
+#labels .lab.nm span{display:none}   /* a stop's name only: where stops share one name, and on a small map */
+#labels .rn.st{background:#a50f4b;padding:0 8px}
+/* On a phone "Stop following" takes the place of the time bar while the map follows the route, so it lies on no place name. */
+@media(max-width:560px),(max-width:760px) and (min-height:521px),(max-width:900px) and (orientation:portrait){   /* the sheet layout (SHEETQ in js/dom.js) */
+#plan{padding-bottom:calc(24px + env(safe-area-inset-bottom) + var(--kb,0px))}   /* --kb: the height of the keyboard (js/intro.js), so the last field can be scrolled above the keys */
+body:has(#stopfollow:not([hidden])) #timebar{visibility:hidden}
+body #stopfollow{left:10px;right:10px;top:10px;bottom:auto;translate:none;height:52px;border-radius:var(--r);transition:none}
+}

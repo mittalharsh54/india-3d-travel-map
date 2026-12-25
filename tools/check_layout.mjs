@@ -1,5 +1,5 @@
 // Checks the layout of the page at nine screen sizes, from a large monitor to the smallest phone, in a headless browser.
-// It drives the page into 22 states (the map, the place cards, the walk-through, the trip planner), measures each one with
+// It drives the page into 24 states (the map, the place cards, the walk-through, the trip planner, the two boxes that ask Claude), measures each one with
 // one function that runs in the page (MEASURE below) and reports what breaks a rule: a control that cannot be reached or
 // pressed, text that is cut or too small, a 3D view that the panels leave too little of, a page that does not follow a turn
 // of the screen. It changes nothing on the page and fixes nothing.
@@ -48,7 +48,9 @@ const SIZES = [
   ['tabp', 768, 1024, true, 'a tablet held upright'], ['tabl', 1024, 768, true, 'a tablet on its side'],
   ['phone', 390, 780, true, 'a phone'], ['small', 360, 640, true, 'a small phone'], ['tiny', 320, 568, true, 'the smallest phone to support'],
   ['land', 740, 360, true, 'a phone on its side'],
-].map(([name, w, h, touch, what]) => ({ name, w, h, touch, what }));
+  // two more, measured only when named with --sizes: the band between the breakpoints at 560 and 760 px, and a mid-sized window
+  ['slim', 580, 760, false, 'a slim pane, between the phone layout and the pane', true], ['mid', 900, 700, false, 'a mid-sized window', true],
+].map(([name, w, h, touch, what, extra]) => ({ name, w, h, touch, what, extra: !!extra }));
 const AREAS = ['map', 'cards', 'walk', 'trip'];
 // Layers whose children are pinned to the 3D map and move with it. A name or a dot at the edge of the screen comes into view
 // when the map is dragged, and two dots come apart when it is zoomed, so for rules 2, 3, 4 and 6 such a layer counts as an
@@ -462,6 +464,19 @@ const fourStops = async S => {
   await S.T(() => { if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); });
 };
 
+// The two boxes that ask Claude ("Ask the guide" on a place card, "Or describe the trip you want" in the planner) exist only where the page runs as a
+// Claude artifact. For their two states the page is loaded once more, with a stand-in for that bridge and an empty trip: the stand-in answers from this
+// script, at once, and nothing leaves the machine. They are the last states of their area, so no other state is measured with the stand-in.
+const BRIDGE = `(() => { const A = 'The Taj Mahal is open from about 30 minutes before sunrise to 30 minutes before sunset, and it is closed every Friday except for prayers at the mosque in the afternoon. The ticket windows at the east and west gates shut 45 minutes before sunset. On five nights around each full moon there is night viewing in eight slots of 30 minutes, which has to be booked a day ahead. I could not confirm whether today is a special closing day: check with the Archaeological Survey of India before you set out.';
+  const S = async (q, o) => { if (o && o.onText) o.onText({ text: A.slice(0, 90) }); await new Promise(r => setTimeout(r, 250)); return { text: A, sources: [{ url: 'https://asi.nic.in/', title: 'Archaeological Survey of India: ticketed monuments and their hours' }, { url: 'https://www.tajmahal.gov.in/', title: 'Taj Mahal, official site: timings, tickets and night viewing' }] }; };
+  S.json = () => new Promise(() => { }); S.limits = async () => ({ webSearch: true }); window.claude = { use: async k => k === 'sample' ? S : null }; })();`;
+const withBridge = async S => {
+  if (S.bridge) return; S.step('loading the page again with a stand-in for Claude');
+  await S.T(() => { try { localStorage.removeItem('india3d.trip'); } catch { } }); await S.pg.addInitScript(BRIDGE); await S.pg.reload({ waitUntil: 'commit', timeout: Math.round(60000 * busy()) });
+  await S.until(() => window.APP && (!document.getElementById('load') || document.getElementById('load').hidden), null, 180000, 'the page to start again');
+  await S.T(() => Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 6000))])); S.bridge = true;
+};
+
 const STATES = [
   // ---- map ----
   { name: 'home', area: 'map', view: true, what: 'opening skipped, settled', go: async S => { await toList(S); await S.sheet('peek'); if (!await S.T(() => window.APP.map.atHome)) await S.T(() => { window.APP.map.home(0); }); await S.soft(() => /local sights/.test(document.getElementById('sub').textContent), null, 20000); } },
@@ -532,6 +547,17 @@ const STATES = [
   { name: 'trip-empty', area: 'trip', what: 'the trip planner with nothing in it', go: async S => { await planTab(S); if (await S.T(() => !!document.querySelector('#stops li'))) throw new Error('the trip is not empty any more on this page'); await S.sheet('half'); await S.T(() => document.getElementById('plan').scrollTo({ top: 0, behavior: 'instant' })); } },
   { name: 'trip', area: 'trip', what: 'four places added (Taj Mahal, Amber Fort, Udaipur, Varanasi), the route on the map', go: async S => { await fourStops(S); await S.sheet('half'); await S.T(() => document.getElementById('plan').scrollTo({ top: 0, behavior: 'instant' })); await S.soft(() => !window.APP.map.fly, null, 20000); } },
   { name: 'trip-plan', area: 'trip', what: 'the plan it writes, scrolled to its middle (a bottom sheet lifted as far as it goes, as for reading)', go: async S => { await fourStops(S); await S.sheet('tall'); await S.T(() => { const P = document.getElementById('plan'); P.scrollTo({ top: (P.scrollHeight - P.clientHeight) / 2, behavior: 'instant' }); }); } },
+  // ---- the boxes that ask Claude (see withBridge above) ----
+  { name: 'ask-trip', area: 'trip', what: '"Or describe the trip you want" in the empty planner, its field pressed and a sentence typed (the page loaded with a stand-in for Claude)', go: async S => {
+    await withBridge(S); await planTab(S); await S.until(() => { const b = document.getElementById('aibox'); return !!b && !b.hidden; }, null, 15000, 'the box "Or describe the trip you want"');
+    await S.T(() => { const P = document.getElementById('plan'), a = document.getElementById('aibox'); P.scrollTo({ top: P.scrollTop + a.getBoundingClientRect().top - P.getBoundingClientRect().top - 8, behavior: 'instant' }); }); await S.press('#aiq'); await S.pg.fill('#aiq', 'Six days in Kerala in January with a toddler, not too much driving'); await S.wait(900); await S.settle(4000);
+  } },
+  { name: 'ask-guide', area: 'trip', what: '"Ask the guide" on the card of the Taj Mahal, a question typed, asked and answered with two sources (stand-in for Claude)', go: async S => {
+    await withBridge(S); await tajCard(S); await S.until(() => { const b = document.getElementById('askbox'); return !!b && !b.hidden; }, null, 15000, 'the box "Ask the guide"');
+    await S.T(() => { const b = document.getElementById('askbox'); b.open = true; const P = document.getElementById('explore'); P.scrollTo({ top: P.scrollTop + b.getBoundingClientRect().top - P.getBoundingClientRect().top - 8, behavior: 'instant' }); }); await S.press('#askq'); await S.pg.fill('#askq', 'Is it open today, and what are the hours?'); await S.press('#askbox .askf .btn');
+    await S.until(() => { const a = document.querySelector('#askbox .ans'); return !!a && a.textContent.length > 200 && !a.classList.contains('wait') && document.querySelectorAll('#askbox .srcs li').length === 2; }, null, 15000, 'the answer and its sources');
+    await S.T(() => { if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); }); await S.wait(600); await S.settle(4000);
+  } },
 ];
 
 // =====================================================================================================================
@@ -541,7 +567,7 @@ const bad = (L, K) => L.filter(x => !K.includes(x));
 if (onlySizes && bad(onlySizes, SIZES.map(s => s.name)).length) stop(`unknown size: ${bad(onlySizes, SIZES.map(s => s.name)).join(', ')}. Sizes: ${SIZES.map(s => s.name).join(' ')}`);
 if (onlyStates && bad(onlyStates, [...STATES.map(s => s.name), 'resize']).length) stop(`unknown state: ${bad(onlyStates, [...STATES.map(s => s.name), 'resize']).join(', ')}. States: ${STATES.map(s => s.name).join(' ')} resize`);
 if (onlyArea && !AREAS.includes(onlyArea)) stop(`unknown area: ${onlyArea}. Areas: ${AREAS.join(' ')}`);
-const sizes = SIZES.filter(s => !onlySizes || onlySizes.includes(s.name)), states = STATES.filter(s => (!onlyStates || onlyStates.includes(s.name)) && (!onlyArea || s.area === onlyArea));
+const sizes = SIZES.filter(s => onlySizes ? onlySizes.includes(s.name) : !s.extra), states = STATES.filter(s => (!onlyStates || onlyStates.includes(s.name)) && (!onlyArea || s.area === onlyArea));
 const doResize = onlyStates ? onlyStates.includes('resize') : true;
 fs.mkdirSync(out, { recursive: true });
 

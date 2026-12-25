@@ -9,10 +9,10 @@
 import { PLACES } from './places.js';
 import { KIDS } from './kids.js';
 import { sheet } from './intro.js';
-import { $, h, icon, reduced, km, ICON, thumb } from './dom.js';
+import { $, h, icon, reduced, km, ICON, thumb, sheetMode } from './dom.js';
 
 const O = (typeof window !== 'undefined' && window.TRAILS) || {}, WAIT = Math.max(.05, O.wait ?? 9) * 1000, SETTLE = Math.max(0, O.settle ?? 6) * 1000, TICK = Math.min(200, Math.max(40, WAIT / 4));
-const BY = Object.fromEntries(PLACES.map(p => [p.id, p])), phone = () => innerWidth <= 760, now = () => performance.now();
+const BY = Object.fromEntries(PLACES.map(p => [p.id, p])), phone = sheetMode, now = () => performance.now();
 
 // ---- the tours ----
 // "Good with children" is not typed in. It is worked out from the map's own rating (js/kids.js) when the page loads: the rating
@@ -127,8 +127,13 @@ export function mount(a) {
   // A finger swipes the row and the keyboard walks through its cards. A mouse gets two small round buttons beside the heading (css/trails.css shows them to a mouse only).
   const nav = (d, t) => h('button', { type: 'button', class: 'trnav', 'data-to': d, tabindex: -1, 'aria-label': t, title: t, on: { click: () => row.scrollBy({ left: d * 250, behavior: reduced() ? 'auto' : 'smooth' }) } }, icon(d < 0 ? ICON.left : ICON.right));
   const back = nav(-1, 'Earlier tours'), on = nav(1, 'More tours'), ends = () => { back.disabled = row.scrollLeft < 4; on.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 4; };
-  const sec = h('section', { id: 'trails', 'aria-labelledby': 'trailsh' }, h('div', { id: 'trailtop' }, h('h2', { id: 'trailsh' }, 'Themed tours'), h('span', { id: 'trailnav' }, back, on)), row, h('p', { id: 'trailnote' }, 'Our pick of places to start with, not a ranking.'));
+  const sec = h('section', { id: 'trails', 'aria-labelledby': 'trailsh' }, h('div', { id: 'trailtop' }, h('h2', { id: 'trailsh' }, 'Themed tours'), h('span', { id: 'trailnav' }, back, on)), row); sec.firstChild.firstChild.after(h('p', { id: 'trailnote' }, 'Our own pick, not a ranking.'));   /* the note stands beside the heading, in quiet type */
   const at = F.querySelector('.srow'); at ? at.after(sec) : F.prepend(sec);   // right under the search field and "Surprise me"
+  // With the sheet of a phone at rest the row is out of sight: one button beside the search field says that there are tours, lifts the sheet and goes to the first of them (css/trails.css shows it only there).
+  const tb = h('button', { type: 'button', id: 'tourbtn', class: 'btn', 'aria-label': `Themed tours: ${TOURS.length} ready-made tours of India`, on: { click: () => { sheet.set('half'); $('explore').scrollTop = 0; setTimeout(() => row.querySelector('.trcard')?.focus({ preventScroll: true }), 360); } } }, icon('M6 19a2 2 0 100-4 2 2 0 000 4zM18 9a2 2 0 100-4 2 2 0 000 4zM8 17h7a3 3 0 000-6H9a3 3 0 010-6h7'), h('span', null, 'Themed tours'));
+  $('lucky')?.before(tb);
+  // a mouse wheel turned over the row moves it sideways (the panel scrolls up and down from everywhere else)
+  row.addEventListener('wheel', e => { if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || row.scrollWidth <= row.clientWidth + 4) return; const d = e.deltaY, end = d > 0 ? row.scrollLeft >= row.scrollWidth - row.clientWidth - 2 : row.scrollLeft <= 0; if (end) return; e.preventDefault(); row.scrollLeft += d; }, { passive: false });
   row.addEventListener('scroll', ends, { passive: true }); ends(); if (typeof ResizeObserver === 'function') new ResizeObserver(ends).observe(row); else addEventListener('resize', ends);   // also when the list comes back after a card
   bar = h('div', { id: 'trailbar', role: 'group', 'aria-label': 'Themed tour', tabindex: -1, hidden: true },
     h('i', { id: 'trprog', 'aria-hidden': 'true' }, h('u')),

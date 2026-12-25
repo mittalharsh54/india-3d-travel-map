@@ -14,8 +14,8 @@ export const sheet = (() => {
   const P = $('panel'), G = $('grip'), subs = [], ORDER = ['peek', 'half', 'tall']; let st = 'peek', drag = null, live = 0, dir = 1, swallow = false, sab = 0;
   const card = () => !$('card').hidden && !$('explore').hidden;
   const inset = () => { const i = h('i', { style: 'position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden' }); document.body.append(i); sab = i.offsetHeight || 0; i.remove(); };
-  // tall leaves the time bar and 8 px under it; an upright tablet rests higher, so that its wide sheet shows the row of tours as well
-  const H = s => s === 'tall' ? Math.max(200, innerHeight - 74) : s === 'half' ? Math.max(200, Math.round(innerHeight * .5)) : (innerWidth >= 600 && innerHeight >= 900 ? Math.round(innerHeight * .3) : 160) + sab;
+  // tall leaves the time bar and 8 px under it; peek is the handle, the tabs and the search row on every screen, so nothing is cut by the foot of the screen
+  const H = s => s === 'tall' ? Math.max(200, innerHeight - 74) : s === 'half' ? Math.max(200, Math.round(innerHeight * .5)) : 160 + sab;
   const emit = () => { for (const f of subs) try { f(!!drag?.moved); } catch (e) { console.error(e); } };
   function apply() {
     const ph = phone(); P.classList.toggle('up', ph && st !== 'peek'); P.classList.toggle('tall', ph && st === 'tall'); G.setAttribute('aria-expanded', st !== 'peek');
@@ -39,7 +39,9 @@ export const sheet = (() => {
   $('tabs').addEventListener('click', () => { if (phone() && st === 'peek') set('half'); });
   P.addEventListener('focusin', e => { if (phone() && st === 'peek' && e.target.matches?.('input:not([type=checkbox]),textarea,select')) set(matchMedia('(pointer:coarse)').matches ? 'tall' : 'half' /* a mouse brings no keyboard on the screen: the map stays in view */); });
   // with a mouse: the wheel over the resting sheet opens it, and at the top of an open list lowers it again (one step for one turn of the wheel)
-  let wt = 0; P.addEventListener('wheel', e => { if (!phone() || e.ctrlKey || Math.abs(e.deltaY) < 4) return; const now = performance.now(), sc = e.target.closest?.('#explore, #plan'); if (now - wt < 420) return;
+  /* a row that scrolls sideways (the kinds of place) moves under the wheel until it is at its end; only then does the wheel go on to the list */
+  for (const id of ['chiprow', 'cats']) $(id)?.addEventListener('wheel', e => { const r = e.currentTarget; if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || r.scrollWidth <= r.clientWidth + 4 || getComputedStyle(r).overflowX === 'visible') return; const d = e.deltaY; if (d > 0 ? r.scrollLeft >= r.scrollWidth - r.clientWidth - 2 : r.scrollLeft <= 0) return; e.preventDefault(); r.scrollLeft += d; }, { passive: false });
+  let wt = 0; P.addEventListener('wheel', e => { if (!phone() || e.defaultPrevented || e.ctrlKey || Math.abs(e.deltaY) < 4) return; const now = performance.now(), sc = e.target.closest?.('#explore, #plan'); if (now - wt < 420) return;
     if (st === 'peek' && e.deltaY > 0) { wt = now; set('half'); } else if (st === 'half' && e.deltaY < 0 && !card() && (!sc || sc.scrollTop <= 0)) { wt = now; set('peek'); } }, { passive: true });
   // a hairline under the tabs while the list or the plan is scrolled, so that what runs under them is not simply cut
   for (const id of ['explore', 'plan']) $(id)?.addEventListener('scroll', e => P.classList.toggle('scrolled', e.target.scrollTop > 2), { passive: true });

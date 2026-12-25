@@ -38,7 +38,8 @@ const askPrompt = (p, q, web) => [
 
 // place: { n, st, lat, lon, kind, d, hours, fee, kids }
 export function askBox(p) {
-  const q = h('input', { type: 'text', id: 'askq', maxlength: 200, placeholder: 'Opening hours, tickets, getting there…', autocomplete: 'off', enterkeyhint: 'send' });
+  // a field of two lines, so that a whole question is in view on a phone; Enter sends it, as in a field of one line
+  const q = h('textarea', { id: 'askq', rows: 2, maxlength: 200, placeholder: 'Opening hours, tickets, getting there…', autocomplete: 'off', enterkeyhint: 'send', on: { keydown: e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(); } } } });
   const go = h('button', { type: 'submit', class: 'btn pri' }, 'Ask');
   const out = h('p', { class: 'ans', 'aria-live': 'polite' }), src = h('ul', { class: 'srcs' });
   const note = h('p', { class: 'note' }, 'Your question goes to Claude and may be used for a web search, so leave out personal details. The answer can be wrong: check its sources before you rely on it.');

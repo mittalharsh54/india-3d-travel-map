@@ -1,6 +1,10 @@
 // Small DOM helpers shared by the page modules.
 import { SHEET } from './thumbs.js';
 export const $ = id => document.getElementById(id);
+// The layout with the bottom sheet: narrow screens, and upright screens up to 900 px wide. A phone on its side keeps the panel beside the map.
+// The same words stand in the @media blocks of css/app.css, css/intro.css and css/trails.css.
+export const SHEETQ = '(max-width:560px),(max-width:760px) and (min-height:521px),(max-width:900px) and (orientation:portrait)';
+export const sheetMode = () => matchMedia(SHEETQ).matches;
 export const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const SVG = new Set(['svg', 'path', 'rect', 'line', 'text', 'circle', 'g', 'title']);
