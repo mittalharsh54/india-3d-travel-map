@@ -15,7 +15,7 @@ export const sheet = (() => {
   const card = () => !$('card').hidden && !$('explore').hidden;
   const inset = () => { const i = h('i', { style: 'position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden' }); document.body.append(i); sab = i.offsetHeight || 0; i.remove(); };
   // tall leaves the time bar and 8 px under it; peek is the handle, the tabs and the search row on every screen, so nothing is cut by the foot of the screen
-  const H = s => s === 'tall' ? Math.max(200, innerHeight - 74) : s === 'half' ? Math.max(200, Math.round(innerHeight * .5)) : 160 + sab;
+  const H = s => s === 'tall' ? Math.max(200, innerHeight - 74) : s === 'half' ? Math.max(200, Math.round(innerHeight * (card() && innerHeight > 640 ? .57 : .5) /* a place's card gets a little more than a list */)) : 160 + sab;
   const emit = () => { for (const f of subs) try { f(!!drag?.moved); } catch (e) { console.error(e); } };
   function apply() {
     const ph = phone(); P.classList.toggle('up', ph && st !== 'peek'); P.classList.toggle('tall', ph && st === 'tall'); G.setAttribute('aria-expanded', st !== 'peek');
@@ -49,6 +49,7 @@ export const sheet = (() => {
   // the keyboard of a phone covers the foot of the page without resizing it: the lists get that much room at their end, so the last rows can be scrolled above the keys
   const VV = window.visualViewport; if (VV) { const kb = () => { const k = Math.max(0, Math.round(innerHeight - VV.height - VV.offsetTop)); root.style.setProperty('--kb', (k > 80 ? k : 0) + 'px'); }; VV.addEventListener('resize', kb); kb(); }
   // a place card that opens, or changes to another place, lifts a sheet that is at peek
+  new MutationObserver(() => { if (phone() && st === 'half') { apply(); emit(); } }).observe($('card'), { attributes: true, attributeFilter: ['hidden'] });   // half is a little higher under a card
   new MutationObserver(m => { if (phone() && st === 'peek' && card() && m.some(r => r.type === 'attributes' || r.addedNodes.length > 2)) set('half'); }).observe($('card'), { attributes: true, attributeFilter: ['hidden'], childList: true });
   addEventListener('resize', () => { inset(); P.classList.add('drag'); apply(); void P.offsetHeight; P.classList.remove('drag'); });
   inset(); apply();
@@ -126,7 +127,7 @@ export function opening(map, o = {}) {
   return map.intro({ plain: !!o.plain || window.INTRO === 'off', short: !first, force: window.INTRO === 'force' }).then(whole => {
     store.set('intro', 1);
     // one line on how to move, worded for the input in use; it goes with the first input and does not come back in this session
-    const tell = () => { EV.forEach(k => removeEventListener(k, cut, opt)); if (touched || session.get('hint') || !map.on) return done(); session.set('hint'); say(map.coarse ? 'Drag to move, pinch to zoom, tap a place' : 'Drag to move, scroll to zoom, click a place', first ? 20000 : 9000); EV.forEach(k => addEventListener(k, quiet, opt)); };
+    const tell = () => { EV.forEach(k => removeEventListener(k, cut, opt)); if (touched || session.get('hint') || !map.on) return done(); session.set('hint'); say(map.coarse ? 'Drag to move, pinch to zoom, tap a place' : 'Drag to move, scroll to zoom, click a place', innerHeight <= 520 ? 6000 : first ? 20000 : 9000); EV.forEach(k => addEventListener(k, quiet, opt)); };
     setTimeout(() => { if (document.hidden) document.addEventListener('visibilitychange', tell, { once: true }); else tell(); }, whole ? 150 : 600);   // a page that was opened in a background tab keeps the hint until it is looked at
     return whole;
   });

@@ -84,7 +84,7 @@ body.night .lab span{font-weight:600}
 #zhome span{display:none}
 
 /* ---- the panel: search row, kinds of place, list ---- */
-.srow{position:sticky;top:0;z-index:2;grid-template-columns:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:auto;margin:0 calc(-1*var(--px,20px)) 2px;padding:0 var(--px,20px) 8px;background:var(--panel)}
+.srow{position:sticky;top:0;z-index:2;box-shadow:0 -14px 0 var(--panel);grid-template-columns:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:auto;margin:0 calc(-1*var(--px,20px)) 2px;padding:0 var(--px,20px) 8px;background:var(--panel)}
 #lucky{position:relative;width:44px;padding:0;justify-content:center}#lucky span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #tourbtn{display:none;min-height:44px;padding:0 12px 0 10px;gap:6px;background:var(--tint);color:var(--acc2);font-size:14.5px;font-weight:600;white-space:nowrap}#tourbtn svg{width:19px;height:19px}
 #q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin:0 -2px 0 4px;border-radius:50%;cursor:pointer;background:var(--soft) linear-gradient(45deg,transparent 45%,var(--mut) 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,var(--mut) 45% 55%,transparent 55%);background-size:10px 10px;background-position:center;background-repeat:no-repeat}
@@ -112,7 +112,7 @@ body.night .lab span{font-weight:600}
 @media(min-width:901px) and (max-height:899px),(min-width:901px) and (max-width:1080px),(min-width:761px) and (max-width:900px) and (orientation:landscape),(min-width:561px) and (max-height:520px){
 #sub{display:none}
 #hello:not([hidden]){display:flex;flex-wrap:wrap;gap:0 7px;margin:0 0 9px;color:var(--mut);font-size:13.5px;font-weight:500}#hello li+li::before{content:"›";margin-right:7px}
-.tiles{grid-template-columns:repeat(8,1fr);gap:4px}.tiles button{min-height:44px;padding:0}.tiles button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.tiles button{position:relative}
+.tiles{gap:5px;margin-bottom:8px}.tiles button{min-height:50px;gap:1px;padding:5px 2px 4px;font-size:12.5px;line-height:1.15}.tiles svg{width:20px;height:20px}
 }
 @media(pointer:coarse) and (min-width:901px) and (max-height:899px),(pointer:coarse) and (min-width:901px) and (max-width:1080px),(pointer:coarse) and (min-width:761px) and (max-width:900px) and (orientation:landscape),(pointer:coarse) and (min-width:561px) and (max-height:520px){
 /* under a finger the kinds keep their words and their size, in a row that is swiped */
@@ -196,7 +196,10 @@ body[data-sheet=peek] #tourbtn{display:inline-flex}
 #hour{height:44px;margin:-16px 0 -4px}#timelabel{position:relative;pointer-events:none}
 #legbtn{right:8px;top:8px}#legend.open{right:8px;top:58px;max-width:calc(100vw - var(--pw) - 16px);max-height:calc(100vh - 136px);max-height:calc(100dvh - 136px)}
 #ctl{right:8px;bottom:76px}
-#maphint{bottom:76px;max-width:calc(100vw - var(--pw) - 130px);font-size:14px}
+#maphint{bottom:76px;max-width:calc(100vw - var(--pw) - 124px);padding:7px 13px;font-size:13px}
+/* a card is open on a low screen: the tabs give their row to it (its own Back button leads to the list), and the bar of a themed tour is one row */
+#panel:has(#explore:not([hidden]) #card:not([hidden])) header{display:none}
+#panel #explore #trailbar{flex-wrap:nowrap;padding-top:3px;padding-bottom:4px}#trailbar :is(#tradd,#trnote,#trprev){display:none}#panel #trailbar #trhead{order:0;flex:1 1 0}
 #areabtn{bottom:76px;max-width:calc(100vw - var(--pw) - 130px)}#stopfollow{bottom:76px}
 }
 @media(max-height:520px) and (min-width:561px) and (pointer:coarse){#ctl button:nth-child(-n+2){display:none}#ctl button+button{border-top:0}}   /* fingers pinch: only "Show all of India" stays */
@@ -204,3 +207,11 @@ body[data-sheet=peek] #tourbtn{display:inline-flex}
 @media(max-width:380px){#q{padding:0 9px}}
 @media(max-width:380px){#timelabel{font-size:13px}}
 @media(max-width:340px){#timelabel .dow{display:none}#now{padding:0 11px}}   /* the narrowest phones: the time and the date fit whole without the day of the week */
+/* the link that ends a cut description is a finger high */
+#card p.desc>a{display:inline-flex;align-items:center;min-height:44px;margin:-2px 0 0;position:relative;z-index:1}
+/* the trip in one line above its stops; a press goes to the plan */
+.glance{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;width:100%;min-height:44px;margin:0 0 9px;padding:7px 14px;border-radius:12px;background:var(--soft);text-align:left;font-size:15px;line-height:1.3}.glance b{font-weight:700}.glance span{color:var(--acc2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#tripsum{scroll-margin-top:10px}
+/* beside an open card the planner's tab stands alone and is called My trip, so that it is not taken for "add this place" */
+.tp2{display:none}#panel:has(#explore:not([hidden]) #card:not([hidden])) #tab-plan .tp1{display:var(--tp1,inline)}#panel:has(#explore:not([hidden]) #card:not([hidden])) #tab-plan .tp2{display:var(--tp2,none)}
+@media(max-width:560px),(max-width:760px) and (min-height:521px),(max-width:900px) and (orientation:portrait){#panel{--tp1:none;--tp2:inline}}
