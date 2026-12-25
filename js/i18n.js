@@ -27,8 +27,9 @@ function compile(src, out) {
   const parts = src.split(/\{(\d+)\}/), lits = parts.filter((_, i) => i % 2 === 0), order = parts.filter((_, i) => i % 2 === 1).map(Number), letters = lits.join('').replace(/[^A-Za-z]/g, '').length;
   if (!letters) return null;   // "{0}, {1}" would fit anything
   const num = letters < 3;        // "{0} of {1}" would fit nearly anything too: it is used for numbers only ("2 of 3")
+  const few = letters < 8;        // "{0} and {1}" joins two short things: it must not take a whole paragraph that has an "and" in it
   // a hole at either end, right beside another hole, or stuck between a word and its full stop ("of rain{3}.") may be empty
-  let re = '^'; lits.forEach((l, i) => { re += esc(l); if (i < lits.length - 1) re += num ? '([\\d.,:]+)' : l === '' || lits[i + 1] === '' || /[A-Za-z0-9)]$/.test(l) && /^[.,;:!?)]/.test(lits[i + 1]) ? '([\\s\\S]*?)' : '([\\s\\S]+?)'; });
+  let re = '^'; lits.forEach((l, i) => { re += esc(l); if (i < lits.length - 1) re += num ? '([\\d.,:]+)' : l === '' || lits[i + 1] === '' || /[A-Za-z0-9)]$/.test(l) && /^[.,;:!?)]/.test(lits[i + 1]) ? (few ? '([^.!?;:\\n]{0,60}?)' : '([\\s\\S]*?)') : few ? '([^.!?;:\\n]{1,60}?)' : '([\\s\\S]+?)'; });
   return { re: new RegExp(re + '$'), order, out, probe: lits.reduce((a, b) => b.length > a.length ? b : a, ''), w: letters };
 }
 // Returns [text, whole]: whole says that every part of it was found (a name or a number in a hole counts as found)
@@ -66,10 +67,10 @@ const WAYS = [
   s => { const words = s.split(/([A-Za-z]+)/); if (words.length <= 13 && words.every((w, i) => i % 2 === 0 || G.has(w))) return [words.map((w, i) => i % 2 ? G.get(w) : w).join(''), true]; },   // a date, a range of months, "9 am to 5 pm"
 ];
 function find(s, depth) {
-  const d = direct(s, depth); if (d) return d;
-  if (!/[A-Za-z]/.test(s)) return [s, true];   // a number, a symbol, or text that is not English
-  if (depth >= 4) return [s, false];
-  let best = null, bestMiss = null;
+  const m0 = MISS.length, d = direct(s, depth); if (d && d[1]) return d;
+  if (!d && !/[A-Za-z]/.test(s)) return [s, true];   // a number, a symbol, or text that is not English
+  if (depth >= 4) return d || [s, false];
+  let best = d, bestMiss = d ? MISS.splice(m0) : null;   // a text with holes that fitted, but with a hole left in English: kept in case no other way accounts for all of the text
   for (const way of WAYS) { const mark = MISS.length, r = way(s, depth + 1); if (r && r[1]) return r; const miss = MISS.splice(mark); if (r && !best) { best = r; bestMiss = miss; } }
   if (best) { MISS.push(...bestMiss); return best; }
   return [s, false];

@@ -2,7 +2,7 @@
 // and of the Himalaya. See js/gen/README.md. Every scene is a typical temple of its region, never a likeness of the sight: no writing, no
 // image of a deity, and the doors of every sanctum are shut unless the sight's own name (or the opening words of its description, when the name
 // names no other deity) has a word for Shiva: then a plain linga stands in a lamp-lit recess.
-import { T, PI, TAU, dk, lt, mix, grows } from './common.js';
+import { T, PI, TAU, dk, lt, mix, grows, clean } from './common.js';
 
 const SHIVA = ['shiva', 'shiv', 'siva', 'sivan', 'mahadev', 'mahadeva', 'mahadeo', 'shankar', 'jyotirlinga', 'jyotirling', 'lingam', 'linga', 'shivling', 'shivalaya'];
 const OTHER_GODS = ['vishnu', 'krishna', 'rama', 'ram', 'hanuman', 'ganesh', 'ganesha', 'ganapati', 'durga', 'kali', 'lakshmi', 'laxmi', 'devi', 'mata', 'murugan', 'narasimha', 'jagannath', 'balaji', 'venkateswara', 'surya', 'saraswati', 'parvati', 'amman', 'bhagavathi', 'ayyappa', 'radha', 'gopal', 'govinda', 'narayan', 'narayana', 'sun'];
@@ -12,6 +12,30 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 // A linga and a bull are shown only where the sight's NAME has a word for Shiva, or where the name names no other deity and the description opens
 // with one: a passing mention further on in the text ("west of the Shiva temple") is not enough.
 const shiva = g => g.named(...SHIVA) || (!g.named(...OTHER_GODS) && g.opens(...SHIVA));
+// a taller platform for a temple whose name, or the opening of its description, puts it on a hill
+const onHill = g => g.set.slope > .09 || g.named(...HILL) || g.opens(...HILL);
+// Palms beside a tank or a pond: on the coast, in the wet north-east and on the low plains of Bengal and Odisha, never in the hills.
+const palmy = set => set.alt < 700 && (set.flora === 'palm' || set.flora === 'lush' || (set.flora === 'broad' && set.alt < 250 && set.biome !== 'hills' && set.biome !== 'mountain'));
+const bankTrees = (g, n, at) => { const kind = palmy(g.set) ? 'palm' : g.set.trees[0]; if (kind) for (let i = 0; i < (kind === 'palm' ? n : Math.ceil(n / 2)); i++) { const [x, z] = at(kind === 'palm' ? i : i * 2); g.plant(kind, x, z, kind === 'palm' ? .85 + (i % 3) * .11 : .8 + (i % 2) * .15); } };
+// Does the sight's own NAME, or the opening of its description, say that it is a ruin? 1: a ruin, a mound or the site of a temple, and the scene is
+// drawn as one. 2: a temple that stands beside ruins ("temple and ruins"): the temple is drawn whole and the note owns up to the rest. 0: neither;
+// a word further on in the text is left to the engine, which adds its own sentence to the note. "Rebuilt from a ruined temple" is a whole building.
+const RUIN_N = /\b(?:ruins?|ruined|remains|remnants|mounds?|temple site|collapsed)\b/, RUIN_O = /\b(?:ruins?|ruined|remains of|remnants of|collapsed|excavated)\b/, STANDS = /\b(?:temples?|mandir|mandirs|shrines?|deul)\b/, MENDED = /\b(?:rebuilt|restored|renovated|reconstructed|reconstruction|renovation|rebuilding)\b/;
+function ruinOf(g) {
+  const look = (t, re) => { const P = t.split(/[,;&(]|\band\b|\bwith\b/i).map(clean).filter(Boolean); return !P.some(q => re.test(q)) || MENDED.test(clean(t)) ? 0 : P.some(q => !re.test(q) && STANDS.test(q)) ? 2 : 1; };
+  return look(g.row.name || '', RUIN_N) || look((g.row.desc || '').split(/\s+/).slice(0, 8).join(' '), RUIN_O);
+}
+// Is one of these words, further on in the description, said of this temple itself? "built in the at-chala style", "a stone temple": yes.
+// "approached by a dochala porch", "the earlier navaratna temple has been abandoned", "near the wooden bridge": no.
+const TIE = /^(?:style|styled|type|temple|temples|shrine|structure|architecture|design|form|roofed|mandir)$/, NOT_THIS = /^(?:earlier|former|formerly|older|old|original|previous|another|adjacent|adjoining|nearby|neighbouring|neighboring|other)$/, PART = /^(?:porch|verandah|veranda|entrance|gate|gateway|pavilion|mandapa|platform)$/;
+function tied(g, ws) {
+  const DS = clean(g.row.desc), re = new RegExp('\\b(?:' + ws.map(clean).join('|') + ')\\b', 'g'); let m;
+  while ((m = re.exec(DS))) { const af = DS.slice(m.index + m[0].length).trim().split(' ').slice(0, 3), bf = DS.slice(0, m.index).trim().split(' ').slice(-3); if (!PART.test(af[0] || '') && af.some(w => TIE.test(w)) && !bf.some(w => NOT_THIS.test(w))) return true; }
+  return false;
+}
+// the first of several lists of words that the sight's name has, else the opening of its description, else its later text where tied to the temple
+const worded = (g, lists) => { for (const test of [w => g.named(...w), w => g.opens(...w), w => tied(g, w)]) for (const [f, w] of lists) if (test(w)) return f; return ''; };
+const BESIDE_RUINS = 'Its name or description also speaks of ruins beside the temple. The model does not show them.';
 
 // ---- a private mesh builder: any number of boxes, posts, quads, lofts and smooth lathes as ONE kit call ----
 // (parts() of common.js has boxes, posts and quads with a given normal; curved towers and roofs need worked-out and smooth normals.)
@@ -194,6 +218,15 @@ function treeSeat(M, k, g, x, z, r, c, kind = g.set.trees[0], s = 1.25) {
   M.post(x, 0, z, r, .5, c, r, 14); M.post(x, .5, z, r * 1.06, .1, lt(c, .14), r * 1.06, 14); k.block(x, z, r * 1.8, r * 1.8, 0, .6); g.keep(x, z, r + 2.6);
   if (kind && kind !== 'bush' && grows(kind, g.set)) k.scatter(kind, [[x, .55, z, kind === 'palm' ? 1 : s, 2]]);
 }
+// Beside a small temple that has no tank or pond in this model: an old tree on a broad round platform, with two small lamps at its foot.
+function villageTree(Q, k, g, x, z, c, earth) {
+  const kind = g.set.flora === 'dry' ? 'dry' : grows('tree', g.set) ? 'tree' : g.set.trees[0]; g.disc(x, z, 4.7, g.white(earth, .85), 'ground'); treeSeat(Q.W, k, g, x, z, 2.5, c, kind, 1.7);
+  for (const a of [.9, 2.5]) standLamp(Q, x + Math.cos(a) * 2.05, .6, z + Math.sin(a) * 2.05, .45);
+}
+// The view of that tree. The walk-through takes away any tree that stands within 6.5 m of a viewpoint or close to the line of its view (13 m ahead),
+// so the visitor stands 12 m off and looks past the tree towards the temple: the tree fills one side of the picture.
+const treeStop = (g, x, z, sd) => g.at(x + sd * 5.5, z + 11, x - sd * 13, z - 4.5, 3.2);
+const TREE_TEXT = 'Beside a village temple there is often an old tree on a round platform of stone or brick, where people sit in the shade and talk. Such a tree is often held sacred in its own right, and small lamps are often lit at its foot. ';
 // a village well: round kerb, two posts and a beam with a pulley wheel
 function well(M, k, g, x, z, c) {
   M.post(x, 0, z, 1.25, .2, dk(c, .1), 1.25, 14); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; M.box(x + Math.cos(a) * .95, .2, z + Math.sin(a) * .95, .46, .62, .2, i % 2 ? c : lt(c, .1), PI / 2 - a); }
@@ -249,6 +282,85 @@ function approach(zc, H, sd, turn, far, add, cx, gz, m = 4.5, back) {
 }
 
 // =====================================================================================================================================
+// A ruined temple, for sights whose own name or opening words say that they are ruins, a mound or the site of a temple (ruinOf): the
+// platform, the stump of the sanctum, a door frame or an arch left standing, pillar stumps, fallen blocks and a grassed-over mound.
+// Nothing is whole and nothing is new: no bench, lamp, stall or flag, no image, and the notice board is blank. kind: the key's region.
+// =====================================================================================================================================
+function ruined(k, p, g, kind) {
+  const st = g.style, set = g.set, s = g.size, sd = g.chance(.5) ? 1 : -1, look = g.ri(0, 2), Q = meshes(), Ms = Q.S, Mw = Q.W, E = mesh(), grass = [];
+  const brick = kind === 'bengal' || kind === 'assam', moundy = g.named('mound', 'mounds', 'temple site') || g.opens('mound', 'temple site', 'excavated');
+  const C = brick ? mix(st.stone, ['#9a5038', '#a85a3c', '#8c4a36'][look], .7) : kind === 'jain' ? ['#d6d1c3', '#cbc5b6', '#d9d0bc'][look] : kind === 'himalaya' ? [mix(st.stone, '#8d8a84', .5), '#a09886', '#85827c'][look]
+    : kind === 'maru' ? [mix(st.stone, '#e0c896', .5), st.stone, mix(st.stone, '#c99a66', .5)][look] : [mix(st.stone, '#a8755a', .5), mix(st.stone, '#c7a37c', .45), mix('#8a5038', st.trim, .3)][look];
+  const L = lt(C, .12), D = dk(C, .22), WX = mix(C, '#6f7455', .3), earth = g.white(mix(set.ground, '#9a8660', .5), .85), turf = g.white(mix(set.grass, set.ground, .45), .9);
+  const W = (4.6 + 2.6 * s) * g.rg(.9, 1.12), a = W / 2, far = brick ? 1 : kind === 'kalinga' || kind === 'himalaya' ? 1.14 : 1.2, py = .6 + .3 * s + g.rg(0, .25), run = py * 1.55, Hd = brick ? 3.6 + s : 4.4 + 2 * s, pw = W * far + 3.4 + s, cz = -5 - 2 * s, zf = cz + a * far, z0 = zf + Hd + .7, zB = cz - a * far - 1.3, R = Math.round(58 + 10 * s);
+  const hs = (moundy ? 1 + .5 * s : 2.8 + 1.6 * s) + g.rg(0, 1), dw = 1.15 + .3 * s, dh = 2.05 + .3 * s, pzc = (z0 + zB) / 2, pdz = z0 - zB;
+  // the platform: its mouldings, a broken corner, and steps that are still whole
+  Mw.box(0, 0, pzc, pw, py, pdz, D); Ms.box(0, 0, pzc, pw + .34, .2, pdz + .34, C); Ms.box(-sd * .5, py - .16, pzc + .4, pw - .74, .14, pdz - .54, L); k.block(0, pzc, pw, pdz, 0, py); k.floor(0, pzc, pw, pdz, py); Ms.box(0, py + .012, (zf + z0) / 2, pw - .5, .03, z0 - zf - .3, dk(C, .1));
+  for (let i = 0; i < 5; i++) Ms.box(sd * (pw / 2 + .25 + g.rg(0, .9)), -.08, z0 - .4 - i * .75 + g.rg(-.2, .2), g.rg(.5, 1), g.rg(.25, py * .8), g.rg(.5, .9), i % 2 ? C : WX, g.rg(0, 3));
+  g.steps(0, z0 + run, 3 + s, 0, py, 'S', L);
+  // a wall of brick broken down in steps: hts are its heights along its length
+  const stepped = (len, hts) => { const us = []; for (let i = 0; i < hts.length; i++) us.push(-len / 2 + len * i / hts.length + 1e-4, -len / 2 + len * (i + 1) / hts.length - 1e-4); return [us, u => hts[clamp(Math.floor((u + len / 2) / len * hts.length), 0, hts.length - 1)]]; };
+  const sx2 = -sd * (pw / 2 + 3.3), sz2 = zf + 1.6;   // a second, smaller shrine beside the first: only its foot is left
+  if (brick) {
+    // of a brick temple: the square cell with walls broken down in steps, and one arch of the front still standing
+    const t = .7, n = 6, hi = 3.3 + s + g.rg(0, .7), lo = moundy ? .5 : 1, hF = [lo, 1.8, hi, hi + .15, 2.4, lo * .8].map(v => py + (moundy ? Math.min(v, hs + 1.7) : v));
+    const ow = Math.min(1.5, W * .3), arch = archLine(py + 1.35, ow * .5, ow / 2, .45, kind === 'bengal' ? 3 : 0, .11), [uF, tF] = stepped(W, hF), usF = [...uF, ...span(-ow / 2, ow / 2, 12), -ow / 2 - 1e-4, ow / 2 + 1e-4].sort((x, y) => x - y);
+    slab(Mw, 0, zf, 0, usF, u => Math.abs(u) <= ow / 2 ? arch(u) : py, tF, t, C, dk(C, .2));
+    const hBk = Array.from({ length: n }, (_, i) => py + Math.max(lo, (hi - .4) * (1 - i / n * .75) * g.rg(.8, 1.1))), [uB, tB] = stepped(W, sd > 0 ? hBk : hBk.slice().reverse()); slab(Mw, 0, cz - a, PI, uB, () => py, tB, t, C, dk(C, .2));
+    for (const f of [-1, 1]) { const hS = Array.from({ length: n }, (_, i) => py + Math.max(lo * .6, (f === sd ? hi - .6 : 1.9) * (.45 + .55 * (f > 0 ? i : n - 1 - i) / (n - 1)) * g.rg(.8, 1.1))), [uS, tS] = stepped(W - .02, hS); slab(Mw, f * a, cz, f * PI / 2, uS, () => py, tS, t, C, dk(C, .2)); k.block(f * (a - t / 2), cz, t, W, py, py + 8); }
+    k.block(0, zf - t / 2, W, t, py, py + 8); k.block(0, cz - a + t / 2, W, t, py, py + 8); Ms.box(0, py + .02, cz, W - t * 2, .1, W - t * 2, dk(earth, .08)); for (let i = 0; i < 7; i++) Ms.box(g.rg(-1, 1) * (a - 1.1), py + .08, cz + g.rg(-1, 1) * (a - 1.1), g.rg(.3, .7), g.rg(.15, .4), g.rg(.3, .6), i % 2 ? C : D, g.rg(0, 3));
+    if (kind === 'bengal' && !moundy) for (const e of [-1, 1]) plaques(Ms, 0, zf, 0, e > 0 ? ow / 2 + .25 : -a + .3, e > 0 ? a - .3 : -ow / 2 - .25, () => py + .55, .34, dk(C, .14));
+    for (const e of [-1, 1]) { Ms.box(e * (ow / 2 + .3), py, zf + .04, .5, .26, .1, L); Ms.box(e * (ow / 2 + .3), py + 1.2, zf + .04, .5, .14, .1, L); }
+    Mw.box(sx2, 0, sz2, 3, .3, 3, D); for (const [bx, bz, bw, bd] of [[0, -1.1, 2.6, .5], [-1.05, .1, .5, 2], [1.05, .1, .5, 2]]) Mw.box(sx2 + bx, .3, sz2 + bz, bw, g.rg(.5, 1.4), bd, C); k.block(sx2, sz2, 3, 3, 0, 1.2);
+  } else {
+    // of a stone temple: the foot of the tower with its base mouldings, broken off unevenly; the frame of the door; the stumps of the pillars of the hall
+    const pb = .8, prof = [[0, 1.1], [pb * .3, 1.1], [pb * .3, 1.07], [pb * .55, 1.07], [pb * .55, 1.03], [pb * .8, 1.045], [pb * .8, 1], [hs, 1]], RING = kind === 'kalinga' || kind === 'himalaya' ? PANCHA : MARU;
+    loft(Mw, 0, py, cz, RING, prof.map(([h, q]) => [h, q * a]), j => [L, D, C, D, L, D, C][j], dk(C, .5));
+    for (let i = 0; i < 9; i++) { const u = i % 3 - 1, v = ((i / 3) | 0) - 1; if (!u && !v) continue; Mw.box(u * a * .65, py + hs, cz + v * a * .65, a * .68, Math.max(.15, (.95 - v * .7 + u * sd * .55) * g.rg(.55, 1.15) * (moundy ? .45 : 1)), a * .68, i % 2 ? C : WX); }
+    k.block(0, cz, W * far, W * far, py, py + 10);
+    Ms.box(0, py, zf + .03, dw, Math.min(dh, hs - .1), .06, DARK); for (const e of [-1, 1]) Ms.box(e * (dw / 2 + .17), py, zf + .2, .34, dh + .1, .36, L); Ms.box(0, py + dh + .1, zf + .2, dw + 1.1, .34, .42, L); Ms.box(0, py, zf + .32, dw + .9, .12, .5, D); k.block(0, zf + .2, dw + .7, .4, py, py + 3);
+    const hm = 2.5 + .5 * s, full = g.ri(0, 2), ex = Math.max(dw / 2 + .9, a * .8);
+    for (let j = 0; j < 3; j++) for (const e of [-1, 1]) { const px = e * ex, pz = zf + 1.3 + j * (Hd - 1.6) / 2;
+      if (j === full) pillar(Ms, k, px, py, pz, .2 + .04 * s, hm, C, { c2: L, turn: 0 }); else { const h = g.rg(.25, 1.5); Ms.box(px, py, pz, .62, .2, .62, L); Ms.box(px, py + .2, pz, .46, Math.min(h, .5), .46, C); if (h > .5) Ms.post(px, py + .7, pz, .2, h - .5, C, .19, 8, PI / 8); k.block(px, pz, .6, .6, py, py + .7 + h); } }
+    Ms.box(0, py + hm, zf + 1.3 + full * (Hd - 1.6) / 2, ex * 2 + .9, .3, .5, L);
+    const h2 = g.rg(1, 1.9); Mw.box(sx2, 0, sz2, 2.9, .34, 2.9, D); loft(Mw, sx2, .34, sz2, TRIRATHA, [[0, 1.12], [.2, 1.12], [.2, 1.05], [.4, 1.05], [.4, 1], [h2, 1]], j => [L, D, C, D, C][j], dk(C, .5)); for (const [bx, bz] of [[-.5, -.5], [.5, -.5], [-.5 * sd, .5]]) Mw.box(sx2 + bx, .34 + h2, sz2 + bz, .9, g.rg(.2, .9), .9, bx > 0 ? WX : C); k.block(sx2, sz2, 2.9, 2.9, 0, 3);
+  }
+  // fallen pieces: blocks lying at all angles, a pillar on its side, and (of a stone temple) the ribbed disc that crowned the tower
+  const fx = sd * (pw / 2 + 2.6), fz = zf - .5;
+  for (let i = 0, n = 13 + Math.round(s * 8); i < n; i++) { const q = g.rg(0, TAU), d = g.rg(.6, 4.2), x = fx + Math.cos(q) * d * .8, z = fz + Math.sin(q) * d * 1.5, w = g.rg(.4, 1.15), h = g.rg(.22, .62), dd = g.rg(.35, .8); if (Math.abs(x) < pw / 2 + .5 + w * .6) continue; Ms.box(x, -.06, z, w, h, dd, [C, WX, D, L][i % 4], g.rg(0, 3)); if (h > .45) k.block(x, z, .7, .7, 0, h); }
+  if (!brick) { amalaka(Ms, fx + sd * .6, -.1, fz + 2.2, .8 + .25 * s, .5 + .1 * s, WX, 12); k.block(fx + sd * .6, fz + 2.2, 1.4, 1.4, 0, .5); Ms.box(fx - sd * .2, 0, fz - 2.3, 2.3, .36, .36, C, .5 * sd); Ms.box(fx - sd * .2 + Math.cos(.5 * sd) * 1.3, 0, fz - 2.3 - Math.sin(.5 * sd) * 1.3, .56, .5, .56, L, .5 * sd); k.block(fx - sd * .2, fz - 2.3, 2, 1.2, 0, .4); }
+  g.keep(fx, fz, 5.5);
+  // pieces that were picked up are often set out in a row on a low platform
+  const rx = sd * (pw / 2 + 7.6), rz = zf - 2; Mw.box(rx, 0, rz, 1.4, .3, 6.6, D); k.block(rx, rz, 1.4, 6.6, 0, .9); g.keep(rx, rz, 3.6);
+  for (let i = 0; i < 6; i++) { const z = rz - 2.7 + i * 1.08; if (!brick && i === 2) amalaka(Ms, rx, .3, z, .42, .3, C, 10); else Ms.box(rx + g.rg(-.1, .1), .3, z, g.rg(.5, .9), g.rg(.25, .7), g.rg(.4, .7), [C, L, WX][i % 3], g.rg(-.2, .2)); }
+  // the mound: what is left where the rest has fallen in. Round a 'mound' or 'temple site' it lies over the back of the building itself.
+  const mr = moundy ? a * far + 5 + s : 5.2 + 2 * s, mh = moundy ? py + hs + .7 : 1.5 + .5 * s, mx = moundy ? sd * 1.2 : -sd * (pw / 2 + mr * .8 + .5), mz = moundy ? cz - a - 1.6 : zB - 1 + g.rg(-1, 1), msx = 1.15, msz = .9;
+  const mAt = (x, z) => mh * (1 - ((x - mx) / msx) ** 2 / (mr * mr) - ((z - mz) / msz) ** 2 / (mr * mr));
+  E.lathe(mx, -.02, mz, Array.from({ length: 8 }, (_, i) => { const d = mr * (1 - i / 7); return [Math.max(.01, d), mh * (1 - (d / mr) ** 2)]; }), 18, turf, msx, msz); k.block(mx, mz, mr * msx * 1.45, mr * msz * 1.45, 0, mh);
+  for (let i = 0; i < 16; i++) { const q = g.rg(0, TAU), d = mr * Math.sqrt(g.r()) * .9, x = mx + Math.cos(q) * d * msx, z = mz + Math.sin(q) * d * msz, y = mAt(x, z); if (Math.abs(x) < pw / 2 + .4 && z > zB - .4 && z < z0) continue;
+    if (i % 4 === 0) Ms.box(x, y - .12, z, g.rg(.4, .9), g.rg(.25, .45), g.rg(.3, .6), i % 8 ? C : WX, g.rg(0, 3)); else if (i % 4 === 1 && grows('bush', set)) Q.bushes.push([x, y - .05, z, g.rg(.6, 1), g.rg(0, 6)]); else grass.push([x, y - .02, z, g.rg(.9, 1.6), g.rg(0, 6)]); }
+  for (let i = 0; i < 7; i++) grass.push([g.rg(-1, 1) * (pw / 2 - .5), py, zf + g.rg(.3, Hd), g.rg(.7, 1.2), g.rg(0, 6)]);
+  flush(k, Q); E.add(k, 'ground'); k.scatter('grass', grass);
+  // a low railing round the protected ground, with a gap where the path comes in; a blank board beside it
+  const xa = -sd * (pw / 2 + 16.5 + 2.5 * s), xb = sd * (pw / 2 + 11.5 + s), zFen = z0 + run + 5.6 + 2 * s, zFb = zB - 11.5 - 2 * s, gx = -sd * (5.6 + s), RAIL = '#4f5b50';
+  g.fence(xa, zFb, xb, zFb, 1, RAIL).fence(xa, zFb, xa, zFen, 1, RAIL).fence(xb, zFb, xb, zFen, 1, RAIL).fence(xa, zFen, gx - sd * 1.7, zFen, 1, RAIL).fence(gx + sd * 1.7, zFen, xb, zFen, 1, RAIL);
+  const sx = gx * .8, sz = zFen - 2.4, jz = z0 + run + 2.6; g.path([[gx - sd * 2.5, zFen + 10], [gx, zFen + .4], [sx, sz], [gx * .3, jz + .7], [0, jz], [0, z0 + run + .3]], 2.2).board(gx - sd * 3.1, zFen - 1.3, sd * .5);
+  g.keep(sx * .45 + sd * .5, (sz + cz) / 2, 3.6).plant(set.trees[0] || 'bush', sd * (pw / 2 + 1.6), zB - 1.4, 1.15).plant(set.trees[1] || 'bush', xa + sd * 3, zFen - 4, .95).plant(set.trees[0] || 'bush', xb - sd * 2.5, zFb + 4, 1.1);
+  g.trees(5, 9, 15, { z: zB - 6 }).trees(26 + Math.round(s * 8), pw / 2 + 14, R - 2).scatter('bush', 20, 5, 26).scatter(['grass', 'grass', 'flower'], 40, 2.5, 22).rocks(set.biome === 'plain' || set.biome === 'coast' || set.biome === 'wet' ? 0 : 6, 16, R - 6).birds(4, { z: cz, y: 14 });
+  const far4 = moundy ? g.at(-sd * (a * far + 8.5), cz - a + 1, mx, mz, 1.3) : g.at(mx - sd * (mr * msx + 2.6), mz - 2.6, sd * 1, cz, 1.4);
+  return {
+    R, ground: set.ground, label: kind === 'jain' ? 'ruined Jain temple' : 'ruined temple', ruin: 1, people: Math.round(3 + 7 * s),
+    ...g.stops([g.at(sd * .4, z0 + run + 3.4, 0, cz, 2.2), [0, z0 - (brick ? .9 : 1.5), 0, py + 1.5, cz], g.at(fx + sd * 3.6, fz + 5.2, fx - sd * 1.2, fz - .5, .3), far4], g.at(sx, sz, sd * 1.2, cz + 2, 2.3)),
+    see: g.tell(['The approach',
+      ['The platform', brick ? 'What is left of an old brick temple is often its platform and the lower part of its walls: the roof usually falls first. The plan can often still be read on the ground: a small square room for the sanctum, with a porch before it. An arch or a corner of a wall often stands longest. No image is shown in this model.'
+        : 'What is left of an old stone temple is often its platform and the lowest courses of its walls: the roof and the tower usually fall first. The plan can often still be read on the ground: a small square room for the sanctum, with a hall or a porch on pillars before it. The stone frame of a door often outlasts the walls around it. No image is shown in this model.'],
+      ['The fallen pieces', brick ? 'A brick temple leaves fewer large pieces than a stone one: mostly heaps of broken brick, which people often carried off to build with. Carved bricks and small terracotta panels usually turn up in such heaps, and pieces that are picked up are often set out in a row. The pieces in this model are plain: the map does not know what the real ones show.'
+        : 'Carved blocks often lie where they fell, and the ribbed stone disc that crowned the tower is often found on the ground beside it. Over the centuries many stones were usually carried off to build with, and pieces that are picked up are often set out in a row. The blocks in this model are plain: the map does not know what is carved on the real ones.'],
+      ['The mound', 'Where a temple has fallen in altogether, what remains is often a low mound of earth, brick and stone, grown over with grass. Such a mound often still holds the lower part of the building, which is usually seen again only when it is dug out with care. The mound is drawn here as a plain round hump; a real one has a shape of its own.']])
+  };
+}
+
+// =====================================================================================================================================
 // Odisha (Kalinga): the tall tower with a curved outline (rekha deul) over the sanctum, a hall with a roof of stone eaves (pidha deul)
 // in front of it, a low laterite wall, a pillar in the court and a tank beside it.
 // =====================================================================================================================================
@@ -269,16 +381,21 @@ function rekhaDeul(Q, x, y, z, a, hb, hg, c, o = {}) {
   return o.bare ? y + hb + hg : crown(Ms, Q.G, x, y + hb + hg, z, a * top * 1.1, c, { c2: L, pot: .6 });
 }
 function kalinga(k, p, g) {
-  const st = g.style, set = g.set, s = g.size, sd = g.chance(.5) ? 1 : -1, look = g.ri(0, 3), fc = g.ri(0, 2), Sv = shiva(g), hilly = set.slope > .09 || g.has(...HILL), Q = meshes(), Ms = Q.S, Mw = Q.W;
+  const rn = ruinOf(g); if (rn === 1) return ruined(k, p, g, 'kalinga');
+  const st = g.style, set = g.set, s = g.size, sd = g.chance(.5) ? 1 : -1, look = g.ri(0, 3), fc = g.ri(0, 2), Sv = shiva(g), hilly = onHill(g), Q = meshes(), Ms = Q.S, Mw = Q.W;
+  // No two village temples are alike: the proportions vary a little at every size, and the least-known sights (most of the list) differ in what stands
+  // round them: with or without a wall, a pillar, a tank; none, one or two small shrines.
+  const few = s < .3, vW = g.rg(.9, 1.13), vH = g.rg(.88, 1.14), vP = g.rg(.8, 1.5), nMini = s > .7 ? 4 : s > .45 ? 2 : few ? g.ri(0, 2) : 1, walled = !few || g.chance(.7), tanked = !few || g.chance(.67), pillared = !few || g.chance(.7);
   // the stone: bare sandstone in two shades, or lime-washed; the wall of the court is dark laterite
   const C = look === 0 ? mix(st.plaster, '#f1e6d2', .5) : look === 1 ? mix(st.stone, '#a8755a', .5) : mix(st.stone, '#c7a37c', .45), L = lt(C, .14), D = dk(C, .2), LAT = mix('#8a5038', st.trim, .3), PV = st.pave, earth = mix(set.ground, '#b08e62', .55);
   // sizes: the tower is W wide; the hall in front of it a little wider and about half as high; the best-known temples have a pillared hall before that
-  const W = 4 + 5.4 * s, a = W / 2, py = hilly ? 1.6 + Math.min(2.2, set.slope * 7) : .5 + .5 * s, t = .6 + .2 * s, Wj = W * 1.3 + .6, hj = Wj * .46 + .9, deep = 1.5, dw = 1.62 + .6 * s, dh = 2.3 + .5 * s, nat = s > .66, Wn = nat ? Wj * .84 : 0, hn = 3.3 + s;
-  const z0 = 2 + 12 * s, zf = z0 - (nat ? Wn + 2.6 : 1.7 + s), hz = zf - Wj / 2, zb = zf - Wj, zi = zb + t, cz = zi - deep - a * 1.254 - .05, hb = W * .92, hg = W * 1.6, pw = Wj + 2.6 + s * 2, zpb = cz - a * 1.254 - 1.2 - s;
+  const W = (4 + 5.4 * s) * vW, a = W / 2, py = hilly ? 1.6 + Math.min(2.2, set.slope * 7) : (.5 + .5 * s) * vP, t = .6 + .2 * s, Wj = W * 1.3 + .6, hj = Wj * .46 + .9, deep = 1.5, dw = 1.62 + .6 * s, dh = 2.3 + .5 * s, nat = s > .66, Wn = nat ? Wj * .84 : 0, hn = 3.3 + s;
+  const z0 = 2 + 12 * s, zf = z0 - (nat ? Wn + 2.6 : 1.7 + s), hz = zf - Wj / 2, zb = zf - Wj, zi = zb + t, cz = zi - deep - a * 1.254 - .05, hb = W * .92, hg = W * 1.6 * vH, pw = Wj + 2.6 + s * 2, zpb = cz - a * 1.254 - 1.2 - s;
   const run = py * 1.55, gz = z0 + run + 7 + 5 * s, Cw = pw + 10 + 8 * s, cx = Cw / 2, Cz0 = zpb - 4 - 3 * s, wh = 1.1 + s * .3, gw = 2.8 + s * 1.2, zc = (gz + z0 + run) / 2, R = Math.round(56 + 28 * s);
   // the court, its low wall and the gate piers
   g.pave(0, (Cz0 + gz) / 2, Cw - .6, gz - Cz0 - .6, PV).patch(0, gz + 5.5, 15 + 9 * s, 10 + 4 * s, earth, 'ground');
-  compound(Mw, k, 0, (Cz0 + gz) / 2, Cw, gz - Cz0, wh, .7, LAT, gw + 2.1); gatePiers(Q, k, 0, gz, gw, 2.3 + s * 1.2, LAT, { c2: L });
+  if (walled) { compound(Mw, k, 0, (Cz0 + gz) / 2, Cw, gz - Cz0, wh, .7, LAT, gw + 2.1); gatePiers(Q, k, 0, gz, gw, 2.3 + s * 1.2, LAT, { c2: L }); }
+  else for (const e of [-1, 1]) for (const [bx, bz] of [[cx - .3, gz - .3], [cx - .3, Cz0 + .3], [gw / 2 + 1.2, gz - .3]]) { Mw.box(e * bx, 0, bz, .46, .7, .46, LAT); Ms.box(e * bx, .7, bz, .56, .1, .56, L); k.block(e * bx, bz, .46, .46, 0, .8); }   // an open court: only boundary stones
   // the plinth both buildings stand on
   Mw.box(0, 0, (z0 + zpb) / 2, pw, py, z0 - zpb, D); Ms.box(0, py - .16, (z0 + zpb) / 2, pw + .3, .14, z0 - zpb + .3, L); Ms.box(0, 0, (z0 + zpb) / 2, pw + .36, .22, z0 - zpb + .36, C); k.block(0, (z0 + zpb) / 2, pw, z0 - zpb, 0, py); k.floor(0, (z0 + zpb) / 2, pw, z0 - zpb, py);
   g.steps(0, z0 + run, Math.min(pw - 1, dw + 2.6 + s * 2), 0, py, 'S', L);
@@ -305,15 +422,16 @@ function kalinga(k, p, g) {
   const top = rekhaDeul(Q, 0, py, cz, a, hb, hg, C, { n: 5 + Math.round(s * 4), amla: s > .2 }); k.block(0, cz, W * 1.14, W * 1.14, py, py + 30);
   k.flag(.12, top - .1, cz, 1.5 + s * 1.3, .8 + s * .6, [st.accent, '#e3b23a', '#d9482f'][fc]); Ms.post(0, top - .2, cz, .04, 1.2 + s * 1.2, '#d9dcdd', .03, 5);
   // in the court: the pillar on the axis, a tulsi pedestal, a tree on a round seat, small shrines of the same form, the bull of a Shiva temple
-  stambha(Ms, k, 0, 0, zc + .8, 3.4 + s * 5, C, .2 + s * .12); tulsi(Q, k, g, -sd * (cx - 3.4), z0 + 1.5, C); if (Sv) bull(Ms, k, 0, 0, zc - 1.9 - s, .62 + s * .3, dk(C, .35));
-  treeSeat(Mw, k, g, sd * (cx - 3.6), gz - 3.8, 1.5, LAT);
+  if (pillared) stambha(Ms, k, 0, 0, zc + .8, 3.4 + s * 5, C, .2 + s * .12); tulsi(Q, k, g, -sd * (cx - 3.4), z0 + 1.5, C); if (Sv) bull(Ms, k, 0, 0, zc - 1.9 - s, .62 + s * .3, dk(C, .35));
+  if (tanked) treeSeat(Mw, k, g, sd * (cx - 3.6), gz - 3.8, 1.5, LAT);
   const mini = (mx, mz, ma) => { Mw.box(mx, 0, mz, ma * 2.5 + .6, .4, ma * 2.5 + .6, D); rekhaDeul(Q, mx, .4, mz, ma, ma * 1.7, ma * 2.9, C, { n: 4, ring: TRIRATHA, front: 0, plain: 1 }); doors(Ms, mx, .4, mz + ma * 1.09, ma * .7, ma * 1.15, L, 0, { plain: 1 }); k.block(mx, mz, ma * 2.5 + .6, ma * 2.5 + .6, 0, 12); };
-  if (s > .1) mini(-sd * (cx - 3.2), cz + 1, .95 + s * .5); if (s > .45) mini(sd * (cx - 3.2), hz, 1 + s * .5); if (s > .7) { mini(-sd * (cx - 3.2), hz + 2, 1.15); mini(-sd * (cx - 3.6), Cz0 + 3.6, 1.05); }
-  g.bench(-sd * (cx - 1.3), zc, sd * PI / 2).bench(sd * (cx - 1.3), z0 - 3, -sd * PI / 2).lampPost(-gw / 2 - 5.2, gz + .9, 4.2, { light: 1 }).lampPost(gw / 2 + 5.2, gz + .9);
-  // the tank beside the court, with steps down to the water and palms on its far bank
-  const tw = 13 + 14 * s, td = 15 + 16 * s, tx = sd * (cx + 5.5 + tw / 2 + 2.6), tz = Math.min(hz + 1, gz - td / 2 - 3); tank(Q, k, g, tx, tz, tw, td, { c: LAT, n: 2, h: .5, tw: 2.2, lilies: 8 + Math.round(s * 10) });
+  if (nMini > 0) mini(-sd * (cx - 3.2), cz + 1, .95 + s * .5); if (nMini > 1) mini(few ? -sd * (cx - 3.2) : sd * (cx - 3.2), few ? cz + 3.7 : hz, 1 + s * .5);   // at the small end both stand on one side, so that the way round the tower stays open if (nMini > 3) { mini(-sd * (cx - 3.2), hz + 2, 1.15); mini(-sd * (cx - 3.6), Cz0 + 3.6, 1.05); }
+  g.bench(-sd * (cx - 1.3), zc, sd * PI / 2).bench(sd * (cx - 1.3), z0 - 3, -sd * PI / 2).lampPost(sd * (gw / 2 + 5.2), gz + .9, 4.2, { light: 1 }).lampPost(walled ? -sd * (gw / 2 + 5.2) : -sd * (cx - .3), walled ? gz + .9 : Cz0 + 2.4);   // with no wall the second lamp stands at the back of the court, out of the first view
+  // the tank beside the court, with steps down to the water and, where they grow, palms on its far bank
+  const tw = 13 + 14 * s, td = 15 + 16 * s, tx = tanked ? sd * (cx + 5.5 + tw / 2 + 2.6) : sd * (cx + 9.5), tz = tanked ? Math.min(hz + 1, gz - td / 2 - 3) : hz + 1;
+  if (tanked) tank(Q, k, g, tx, tz, tw, td, { c: LAT, n: 2, h: .5, tw: 2.2, lilies: 8 + Math.round(s * 10) }); else villageTree(Q, k, g, tx, tz, LAT, earth);
   if (s > .4) { const iw = 3.4; Mw.box(tx, -.3, tz, iw, .8, iw, LAT); for (const e of [-1, 1]) for (const f of [-1, 1]) Ms.post(tx + e * 1.3, .5, tz + f * 1.3, .14, 1.9, C, .12, 8); Ms.box(tx, 2.4, tz, iw + .2, .2, iw + .2, L); const [iy] = pidha(Ms, tx, 2.6, tz, iw + .5, iw + .5, 3, .3, .44, C, L); kalasha(Q.G, tx, iy, tz, .5); }
-  for (let i = 0; i < 5; i++) g.plant('palm', tx + sd * (tw / 2 + 5 + (i % 2) * 2.2), tz - td / 2 + 1.5 + i * td / 4.4, .85 + (i % 3) * .12);
+  if (tanked) bankTrees(g, 5, i => [tx + sd * (tw / 2 + 5 + (i % 2) * 2.2), tz - td / 2 + 1.5 + i * td / 4.4]);
   // the way in: a path along the axis, a side path to the tank, and the path the visitor comes by, which gives the view of both buildings side by side
   const H = top, [sx, sz] = threeQuarter(0, (hz + cz) / 2, H, -sd, .5, 1.48, 5), jz = gz + 3.2, dl = Math.hypot(sx, sz - jz);
   g.path([[sx + sx / dl * 9, sz + (sz - jz) / dl * 9], [0, jz], [0, gz + .4]], 2.6 + s * 1.2).path([[0, jz], [0, gz + 10 + 6 * s]], 2.4 + s).path([[sd * (gw / 2 + 1), gz + 2.6], [sd * (cx + 2.8), gz + 2.6], [sd * (cx + 2.8), tz + 2]], 2.2);
@@ -322,11 +440,12 @@ function kalinga(k, p, g) {
   flush(k, Q);
   g.trees(sea ? 0 : 10 + Math.round(s * 8), 5, 24 + 10 * s, { z: Cz0 - 12 - 6 * s }).trees(20 + Math.round(s * 14), cx + 5, R - 2).scatter('bush', 12, cx + 2, R - 4).scatter(['grass', 'flower'], 18, cx + 1, R - 6).birds(5, { z: cz, y: top + 6 });
   return {
-    R, ground: set.ground, label: 'Odisha temple',
-    ...g.stops([g.at(-sd * 1.3, gz + 5.2, 0, hz, H * .36), g.at(sd * (cx - 1.9), Cz0 + 2.2, 0, cz, H * .5), [0, hz + Wj * .16, 0, py + 1.5, zi], g.at(tx + sd * (tw / 2 + 1.5), tz + td * .2, 0, cz, H * .34)], g.at(sx, sz, sd * (1 + s * 2), (hz + cz) / 2 + 2, H * .4)),
-    see: g.tell(['The gate', ['The tower', 'The tower over the sanctum of an Odisha temple is called the deul. It usually rises straight to the height of the wall and then curves in towards the top, with upright ribs down each face. A ribbed stone disc and a pot usually crown it. In a real temple the niches in its walls often hold carved figures; they are left empty here.'],
+    R, ground: set.ground, label: 'Odisha temple', note: [g.named('jogini', 'joginis', 'yogini', 'yoginis', 'chausathi', 'chausath', 'chaunsath', 'chausatti') ? 'Its name speaks of a temple of the sixty-four yoginis. Such temples are usually round and open to the sky: this map has no model of them yet, so the usual temple of Odisha is shown.' : '', rn === 2 ? BESIDE_RUINS : ''].filter(Boolean).join(' ') || null,
+    ...g.stops([g.at(-sd * 1.3, gz + 5.2, 0, hz, H * .36), g.at(sd * (cx - 1.9), Cz0 + 2.2, 0, cz, H * .5), [0, hz + Wj * .16, 0, py + 1.5, zi], tanked ? g.at(tx + sd * (tw / 2 + 1.5), tz + td * .2, 0, cz, H * .34) : treeStop(g, tx, tz, sd)], g.at(sx, sz, sd * (1 + s * 2), (hz + cz) / 2 + 2, H * .4)),
+    see: g.tell([walled ? 'The gate' : 'The court', ['The tower', 'The tower over the sanctum of an Odisha temple is called the deul. It usually rises straight to the height of the wall and then curves in towards the top, with upright ribs down each face. A ribbed stone disc and a pot usually crown it. In a real temple the niches in its walls often hold carved figures; they are left empty here.'],
       ['The hall', 'In front of the tower there is usually a hall for worshippers, the jagamohana, under a roof of stone eaves that step in to a point. Inside it is often plain and dim, while the carving is kept for the outer walls. ' + (Sv ? 'A temple of Shiva usually has a linga in the sanctum, and a stone bull that faces it from outside.' : 'The doors of the sanctum are shut in this model: the map does not know what stands behind the real ones.')],
-      ['The tank', 'Old temples in Odisha often have a tank close by, with steps down to the water for bathing before worship. It is drawn here as a plain rectangle; a real tank has a shape of its own.']])
+      tanked ? ['The tank', 'Old temples in Odisha often have a tank close by, with steps down to the water for bathing before worship. It is drawn here as a plain rectangle; a real tank has a shape of its own.']
+        : ['The tree', TREE_TEXT + 'Many temples of Odisha also have a tank close by; this model has none.']])
   };
 }
 
@@ -394,21 +513,27 @@ function shrinelet(Q, k, x, y, z, w, h, c, ry = 0, o = {}) {
   doors(Q.S, dx, y + .22, dz, w * .42, h * .74, L, ry, { plain: 1 }); k.block(x, z, w + .3, w + .3, y, y + h + 3); return spirelet(Q, x, y + .38 + h, z, w * .46, w * (o.sp || 1.25), c, { M: o.M, lite: o.lite });
 }
 function western(k, p, g, jain) {
-  const st = g.style, set = g.set, s = g.size, sd = g.chance(.5) ? 1 : -1, look = g.ri(0, 3), fc = g.ri(0, 2), Sv = !jain && shiva(g), south = jain && ['dravida', 'kerala'].includes(st.key), Q = meshes(), Ms = Q.S;
-  // the stone: honey or pale sandstone, sometimes white marble; a Jain temple is always white marble
-  const marble = jain || look === 0, C = marble ? '#efece4' : look === 1 ? mix(st.stone, '#e8d3a4', .55) : look === 2 ? st.stone : mix(st.stone, '#c99a66', .5), L = lt(C, .14), D = dk(C, marble ? .1 : .2), PV = marble ? '#dcd6c8' : st.pave, WALL = marble ? mix('#e6dfd0', st.stone, .4) : mix(C, st.trim, .25), earth = mix(set.ground, '#bfa074', .5);
+  const rn = ruinOf(g); if (rn === 1) return ruined(k, p, g, jain ? 'jain' : 'maru');
+  const st = g.style, set = g.set, s = g.size, sd = g.chance(.5) ? 1 : -1, look = g.ri(0, 3), fc = g.ri(0, 2), Sv = !jain && shiva(g), Q = meshes(), Ms = Q.S;
+  // No two village temples are alike: the proportions vary a little at every size, and the least-known sights (most of the list) differ in what stands
+  // round them: a hall or only a porch, with or without an arch, a wall, a tank; none, one or two small shrines (a Jain temple: two to six).
+  const few = s < .3, vW = g.rg(.9, 1.13), vH = g.rg(.88, 1.14), vM = few ? g.rg(.74, 1.08) : 1, turn = g.rg(.44, .58), nMini = s > .7 ? 4 : s > .45 ? 2 : few ? g.ri(0, 2) : 1, nJ = g.ri(2, 6), ringed = s > .4;
+  const walled = jain || !few || g.chance(.7), arched = jain || !few || g.chance(.55), tanked = !few || g.chance(jain ? .5 : .67);
+  // the stone: honey or pale sandstone, sometimes white marble; a Jain temple is always white marble, here and there with a creamy cast
+  const marble = jain || look === 0, C = marble ? ['#efece4', '#f2eddf', '#ebe8de', '#f3f0e8'][jain ? look : 0] : look === 1 ? mix(st.stone, '#e8d3a4', .55) : look === 2 ? st.stone : mix(st.stone, '#c99a66', .5), L = lt(C, .14), D = dk(C, marble ? .1 : .2), PV = marble ? '#dcd6c8' : st.pave, WALL = marble ? mix('#e6dfd0', st.stone, .4) : mix(C, st.trim, .25), earth = mix(set.ground, '#bfa074', .5);
   if (marble) Q.W = Q.S; const Mw = Q.W, Mb = marble ? mesh() : Mw;   // Mb: the walls round the court and the tank, always of coursed stone
   // sizes: the tower is W wide; the open hall before it Wm square on pillars hm high; both on a platform py high
-  const W = 3.4 + 4.4 * s, a = W / 2, Wm = 4.4 + 4.6 * s, hm = 2.7 + 1.1 * s, py = .9 + .7 * s, run = py * 1.55, deep = 1.5, t = .5, dw = 1.2 + .6 * s, dh = 2 + .6 * s, np = Wm >= 6.4 ? 4 : 2, pr = .2 + .06 * s, e = Wm / 2 - .45;
-  const z0 = 2 + 11 * s, zf = z0 - 1.3 - s * .5, hz = zf - Wm / 2, zb = zf - Wm, zi = zb + .02, cz = zi - deep - a * 1.344 - .05, hb = W * .8, hg = W * 1.7, pw = Math.max(Wm, a * 2.69) + 2.6 + s * 2, zpb = cz - a * 1.344 - 1.2 - s * .6;
+  const W = (3.4 + 4.4 * s) * vW, a = W / 2, Wm = (4.4 + 4.6 * s) * vM, hm = 2.7 + 1.1 * s, py = .9 + .7 * s, run = py * 1.55, deep = 1.5, t = .5, dw = 1.2 + .6 * s, dh = 2 + .6 * s, np = Wm >= 6.4 ? 4 : 2, pr = .2 + .06 * s, e = Wm / 2 - .45;
+  const z0 = 2 + 11 * s, zf = z0 - 1.3 - s * .5, hz = zf - Wm / 2, zb = zf - Wm, zi = zb + .02, cz = zi - deep - a * 1.344 - .05, hb = W * .8, hg = W * 1.7 * vH, pw = Math.max(Wm, a * 2.69) + 2.6 + s * 2, zpb = cz - a * 1.344 - 1.2 - s * .6;
   const gz = z0 + run + 7.5 + 5 * s + (Sv ? 2 : 0), dv = jain ? 1.7 + s * .9 : 0, Cw = pw + (jain ? 7 + 6 * s : 10 + 8 * s) + dv * 2, cx = Cw / 2, Cz0 = zpb - 4 - 3 * s - dv, wh = 1 + s * .3, gw = 2.8 + s * 1.2, zc = (gz + z0 + run) / 2, R = Math.round(56 + 28 * s);
   // the court, its low wall and the gate piers
   g.pave(0, (Cz0 + gz) / 2, Cw - .6, gz - Cz0 - .6, PV).patch(0, gz + 5.5, 15 + 9 * s, 10 + 4 * s, earth, 'ground');
-  compound(Mb, k, 0, (Cz0 + gz) / 2, Cw, gz - Cz0, wh, .6, WALL, gw + 2.1); for (const f of [-1, 1]) { const px = f * (gw / 2 + .52), ph = 2 + s * .9; Mb.box(px, 0, gz, 1.04, ph, 1.04, WALL); Ms.box(px, 0, gz, 1.24, .26, 1.24, L); Ms.box(px, ph, gz, 1.3, .16, 1.3, L); Ms.lathe(px, ph + .16, gz, [[.5, 0], [.52, .1], [.44, .3], [.26, .46], [.04, .52]], 10, C); kalasha(Q.G, px, ph + .66, gz, .3); k.block(px, gz, 1.04, 1.04, 0, ph + 1); }
+  if (walled) compound(Mb, k, 0, (Cz0 + gz) / 2, Cw, gz - Cz0, wh, .6, WALL, gw + 2.1); else for (const f of [-1, 1]) for (const bz of [gz - .3, Cz0 + .3]) { Mb.box(f * (cx - .3), 0, bz, .46, .7, .46, WALL); Ms.box(f * (cx - .3), .7, bz, .56, .1, .56, L); k.block(f * (cx - .3), bz, .46, .46, 0, .8); }   // an open court: only boundary stones
+  if (walled) for (const f of [-1, 1]) { const px = f * (gw / 2 + .52), ph = 2 + s * .9; Mb.box(px, 0, gz, 1.04, ph, 1.04, WALL); Ms.box(px, 0, gz, 1.24, .26, 1.24, L); Ms.box(px, ph, gz, 1.3, .16, 1.3, L); Ms.lathe(px, ph + .16, gz, [[.5, 0], [.52, .1], [.44, .3], [.26, .46], [.04, .52]], 10, C); kalasha(Q.G, px, ph + .66, gz, .3); k.block(px, gz, 1.04, 1.04, 0, ph + 1); }
   // the platform, its steps and the arch at their foot
   Mw.box(0, 0, (z0 + zpb) / 2, pw, py, z0 - zpb, D); Ms.box(0, py - .16, (z0 + zpb) / 2, pw + .3, .14, z0 - zpb + .3, L); Ms.box(0, 0, (z0 + zpb) / 2, pw + .36, .22, z0 - zpb + .36, C); Ms.box(0, py * .5, (z0 + zpb) / 2, pw + .14, .12, z0 - zpb + .14, L);
   k.block(0, (z0 + zpb) / 2, pw, z0 - zpb, 0, py); k.floor(0, (z0 + zpb) / 2, pw, z0 - zpb, py); g.steps(0, z0 + run, Math.min(pw - 1, 3.4 + s * 3), 0, py, 'S', L);
-  const tg = 2.5 + s * 1.5, th = 3.2 + s * 2, tz0 = z0 + run + 1.5 + s; torana(Q, k, 0, 0, tz0, tg, th, C);
+  const tg = 2.5 + s * 1.5, th = 3.2 + s * 2, tz0 = z0 + run + 1.5 + s; if (arched) torana(Q, k, 0, 0, tz0, tg, th, C);
   // the open hall: pillars round the edge, low seats between them at the sides, deep eaves
   const yb = py + hm, P = [], at = i => np > 2 ? [-e, -e * .42, e * .42, e][i] : i ? e : -e; for (let i = 0; i < np; i++) for (let j = 0; j < np; j++) if (i === 0 || j === 0 || i === np - 1 || j === np - 1) P.push([at(i), hz + at(j)]);   // the middle bay is the widest: the way in
   for (const [px, pz] of P) pillar(Ms, k, px, py, pz, pr, hm, C, { c2: L });
@@ -423,45 +548,53 @@ function western(k, p, g, jain) {
   const top = sekhari(Q, 0, py, cz, a, hb, hg, C, { M: Mw, n: 5 + Math.round(s * 3), tiers: s > .7 ? 3 : s > .33 ? 2 : 1 }); k.block(0, cz, W * 1.25, W * 1.25, py, py + 34);
   if (!jain) { k.flag(.12, top + .5 + s, cz, 1.6 + s * 1.4, .8 + s * .5, [st.accent, '#e9b53a', '#f0efe9'][fc]); Ms.post(0, top - .3, cz, .04, 2 + s * 2, '#d9dcdd', .03, 5); }
   // in the court
-  const mini = (mx, mz, w, ry) => shrinelet(Q, k, mx, 0, mz, w, w * 1.15, C, ry, { M: Mw, lite: jain, sp: jain ? 1.05 : 1.25 });
+  const mini = (mx, mz, w, ry) => shrinelet(Q, k, mx, 0, mz, w, w * 1.15, C, ry, { M: Mw, lite: jain, sp: jain ? 1.05 : 1.25 }), jz0 = z0 - .6;
+  const mh = 5 + s * 6, mz = gz + 6.5 + s * 2;
   if (jain) {
     // the tall pillar before a Jain temple, with an empty kiosk on top; and the row of small shrines round the court, every door shut
-    const mh = 5 + s * 6, mz = gz + 6.5 + s * 2, mt = stambha(Ms, k, 0, 0, mz, mh, C, .24 + s * .12); chhatri(Q, 0, mt - .5, mz, .9 + s * .4, .8 + s * .3, C); g.disc(0, mz, 2.6 + s, PV);
+    const mt = stambha(Ms, k, 0, 0, mz, mh, C, .24 + s * .12); chhatri(Q, 0, mt - .5, mz, .9 + s * .4, .8 + s * .3, C); g.disc(0, mz, 2.6 + s, PV);
     const w = 1.25 + s * .95, gap = w + .9, zA = z0 + run - .5, zB = Cz0 + dv + 1.2, nS = Math.max(2, Math.floor((zA - zB) / gap)), nB = Math.max(2, Math.floor((Cw - dv * 2 - 3) / gap));
-    for (const f of [-1, 1]) { Mw.box(f * (cx - dv / 2 - .4), 0, (zA + zB) / 2, dv, .3, zA - zB + w + .6, D); for (let i = 0; i <= nS; i++) mini(f * (cx - dv / 2 - .45), zA - (zA - zB) * i / nS, w, -f * PI / 2); }
-    Mw.box(0, 0, Cz0 + dv / 2 + .4, Cw - 1.4, .3, dv, D); for (let i = 1; i < nB; i++) mini(-cx + dv + 1.5 + (Cw - dv * 2 - 3) * i / nB, Cz0 + dv / 2 + .45, w, 0);
+    if (ringed) { for (const f of [-1, 1]) { Mw.box(f * (cx - dv / 2 - .4), 0, (zA + zB) / 2, dv, .3, zA - zB + w + .6, D); for (let i = 0; i <= nS; i++) mini(f * (cx - dv / 2 - .45), zA - (zA - zB) * i / nS, w, -f * PI / 2); }
+      Mw.box(0, 0, Cz0 + dv / 2 + .4, Cw - 1.4, .3, dv, D); for (let i = 1; i < nB; i++) mini(-cx + dv + 1.5 + (Cw - dv * 2 - 3) * i / nB, Cz0 + dv / 2 + .45, w, 0); }
+    else for (let i = 0; i < nJ; i++) { const f = i % 2 ? sd : -sd, j = i >> 1, w2 = w * 1.2; mini(f * (cx - dv / 2 - .45), jz0 - j * (w2 + 1.5), w2, -f * PI / 2); }   // a village temple: a few shrines beside the hall, the first on the side the visitor comes from
   } else {
-    tulsi(Q, k, g, -sd * (cx - 3.4), z0 + 1.5, C); if (Sv) bull(Ms, k, 0, 0, gz - 2.4 - s * .3, .6 + s * .3, dk(C, .3)); treeSeat(Mb, k, g, sd * (cx - 3.6), gz - 3.8, 1.5, WALL);
-    if (s > .12) mini(-sd * (cx - 3), cz + 1, 1.5 + s * .7, sd * PI / 2); if (s > .45) mini(sd * (cx - 3), hz, 1.6 + s * .7, -sd * PI / 2); if (s > .7) { mini(-sd * (cx - 3), hz + 3, 1.8, sd * PI / 2); mini(sd * (cx - 3), cz - 2, 1.8, -sd * PI / 2); }
+    tulsi(Q, k, g, -sd * (cx - 3.4), z0 + 1.5, C); if (Sv) bull(Ms, k, 0, 0, gz - 2.4 - s * .3, .6 + s * .3, dk(C, .3)); if (tanked) treeSeat(Mb, k, g, sd * (cx - 3.6), gz - 3.8, 1.5, WALL);
+    if (nMini > 0) mini(-sd * (cx - 3), cz + 1, 1.5 + s * .7, sd * PI / 2); if (nMini > 1) mini(sd * (cx - 3), hz, 1.6 + s * .7, -sd * PI / 2); if (nMini > 3) { mini(-sd * (cx - 3), hz + 3, 1.8, sd * PI / 2); mini(sd * (cx - 3), cz - 2, 1.8, -sd * PI / 2); }
   }
   g.bench(-sd * (cx - 1.3 - dv), zc + 1, sd * PI / 2).bench(sd * (cx - 1.3 - dv), zc - 2, -sd * PI / 2).lampPost(-gw / 2 - 2.6, gz + 1.4, 4.2, { light: 1 }).lampPost(gw / 2 + 2.6, gz + 1.4);
   // the stepped tank beside the court, with a domed kiosk on each corner of its rim
-  const nk2 = 3 + Math.round(s * 2), kh = nk2 * .28, kw = 9 + 9 * s, kr = (nk2 - 1) * .4 + 1.9, krun = kh * 1.55, tx = sd * (cx + 4.5 + kw / 2 + kr), tz = gz - 1 - krun - kr - kw / 2;
-  tank(Q, k, g, tx, tz, kw, kw, { M: Mb, c: marble ? WALL : C, n: nk2, h: kh, tr: .4, tw: 1.9, out: 'S', sw: 3.6, lilies: set.dry ? 0 : 6 + Math.round(s * 8), pave: PV });
+  const nk2 = 3 + Math.round(s * 2), kh = nk2 * .28, kw = 9 + 9 * s, kr = (nk2 - 1) * .4 + 1.9, krun = kh * 1.55, tx = tanked ? sd * (cx + 4.5 + kw / 2 + kr) : sd * (cx + 9.5), tz = tanked ? gz - 1 - krun - kr - kw / 2 : gz - 6;
+  if (tanked) tank(Q, k, g, tx, tz, kw, kw, { M: Mb, c: marble ? WALL : C, n: nk2, h: kh, tr: .4, tw: 1.9, out: 'S', sw: 3.6, lilies: set.dry ? 0 : 6 + Math.round(s * 8), pave: PV }); else villageTree(Q, k, g, tx, tz, WALL, earth);
   if (s > .25) for (const f of [-1, 1]) for (const h of [-1, 1]) chhatri(Q, tx + f * (kw / 2 + kr - .95), kh, tz + h * (kw / 2 + kr - .95), 1.5, 1.7, C);
   // the way in: the path the visitor comes by gives the view of hall and spire side by side; a second path leads to the tank
-  const H = top, [sx, sz] = threeQuarter(0, (hz + cz) / 2, H, -sd, .5, jain ? 1.6 : 1.45, 5), jz = gz + 3.2, dl = Math.hypot(sx, sz - jz);
-  g.path([[sx + sx / dl * 9, sz + (sz - jz) / dl * 9], [0, jz], [0, gz + .4]], 2.6 + s * 1.2).path([[0, jz], [0, gz + 10 + 6 * s]], 2.4 + s).path([[sd * (gw / 2 + 1), gz + 2.6], [tx, gz + 2.6], [tx, gz - .6]], 2.2);
-  if (jain) { if (s > .3) g.bench(sd * 4.6, gz + 5, -sd * PI / 2); } else if (s > .5) for (let i = 0; i < (s > .8 ? 4 : 3); i++) stall(Q, k, g, sd * (5.4 + s * 2), gz + 7 + i * 3.4, -sd, i); else well(Mb, k, g, -sd * (gw / 2 + 7), gz + 9, WALL);
+  // The visitor starts well clear of the wall of the court (approach), so that its top does not fill the foot of the first view.
+  const H = top, jz = gz + 3.2, [sx, sz, pts] = approach((hz + cz) / 2, H, -sd, turn, jain ? 1.6 : 1.45, 5, cx, gz, 7), z1 = jain ? Math.min(mz + 1.5 * (mh + 2), R - 9) : 0;
+  g.path(pts, 2.6 + s * 1.2).path([[0, jz], [0, jain ? z1 + 3 : gz + 10 + 6 * s]], 2.4 + s).path(tanked ? [[sd * (gw / 2 + 1), gz + 2.6], [tx, gz + 2.6], [tx, gz - .6]] : [[sd * (gw / 2 + 1), gz + 2.6], [tx - sd * 3.4, gz + 2.6], [tx - sd * 3.4, tz + 1]], 2.2);
+  if (jain) { if (s > .3) g.bench(sd * 4.6, gz + 5, -sd * PI / 2); } else if (s > .5) for (let i = 0; i < (s > .8 ? 4 : 3); i++) stall(Q, k, g, sd * (5.4 + s * 2), gz + 7 + i * 3.4, -sd, i); else well(Mb, k, g, sd * (gw / 2 + 5.5), gz + 7.5, WALL);
   const sea = set.coast && set.seaKm <= .7; if (sea) g.sea(Cz0 - 18 - 6 * s);
   flush(k, Q); if (marble) Mb.add(k, 'wall');
   g.trees(sea ? 0 : 9 + Math.round(s * 8), 5, 24 + 10 * s, { z: Cz0 - 12 - 6 * s }).trees(18 + Math.round(s * 14), cx + 5, R - 2).scatter('bush', 14, cx + 2, R - 4).scatter(set.dry ? ['grass'] : ['grass', 'flower'], 18, cx + 1, R - 6).birds(5, { z: cz, y: top + 6 });
   if (set.dry) g.rocks(6, cx + 8, R - 6);
-  const ky = tx + sd * (kw / 2 + (nk2 - 1) * .4 + .95), stop4 = jain ? g.at(sd * (cx - dv - 2.2), zc - .5, -sd * (cx - dv), Cz0 + dv + 4, 2.2) : g.at(ky, tz + kw * .22, 0, cz, H * .36);
+  const ky = tx + sd * (kw / 2 + (nk2 - 1) * .4 + .95), stop4 = jain ? ringed ? g.at(sd * (cx - dv - 2.2), zc - .5, -sd * (cx - dv), Cz0 + dv + 4, 2.2) : g.at(-sd * (pw / 2 + 1.4), z0 + run + 2.4, -sd * (cx - dv / 2 - .45), jz0 - ((nJ - 1) >> 1) * 1.3, 1.9)
+    : tanked ? g.at(ky, tz + kw * .22, 0, cz, H * .36) : treeStop(g, tx, tz, sd);
+  const caves = jain && (g.named(...CAVES) || g.opens(...CAVES) || new RegExp('\\b(?:' + CAVES.map(clean).join('|') + ')\\b').test(clean((g.row.desc || '').split(/\.\s/)[0])));
   const hall = Sv ? 'A temple of Shiva usually has a linga in the sanctum, and a stone bull that faces it from outside.' : 'The doors of the sanctum are shut in this model: the map does not know what stands behind the real ones.';
   return {
-    R, ground: set.ground, label: jain ? 'Jain temple' : 'temple of western India', note: south ? 'This map has no separate model yet of the Jain temples of the south, which are usually built of granite: the white marble form of western India is shown.' : null,
-    ...g.stops([jain ? g.at(-sd * 2.4, gz + 11 + s * 3, 0, hz, H * .38) : g.at(-sd * 1.2, tz0 + 4.3 + s * 2, 0, hz, H * .36), [0, hz + Wm * .34, 0, py + 1.9, zi], g.at(sd * (cx - 1.9 - dv), Cz0 + 2.2 + dv, 0, cz, H * .5), stop4], g.at(sx, sz, sd * (1 + s * 2), (hz + cz) / 2 + 2, H * .4)),
+    R, ground: set.ground, label: jain ? 'Jain temple' : 'temple of western India',
+    note: [jain && st.key !== 'maru' ? 'This map has no separate model yet of the Jain temples of this region: the form usual in western India is shown.' : '', caves ? 'Its name or description speaks of caves or of rooms cut into rock. The model does not show that: it shows a temple that was built.' : '', rn === 2 ? BESIDE_RUINS : ''].filter(Boolean).join(' ') || null,
+    ...g.stops([jain ? g.at(-sd * (2.8 + s), z1, 0, mz, (mh + 2) * .47) : g.at(-sd * 1.2, tz0 + 4.3 + s * 2, 0, hz, H * .36), [0, hz + Wm * .34, 0, py + 1.9, zi], g.at(sd * (cx - 1.9 - dv), Cz0 + 2.2 + dv, 0, cz, H * .5), stop4], g.at(sx, sz, sd * (1 + s * 2), (hz + cz) / 2 + 2, H * .4)),
     see: g.tell(jain ? ['The pillar',
-      ['The hall', 'A Jain temple of this kind is usually built of white marble and kept very clean. An open hall on carved pillars usually stands before the sanctum, and its ceiling is often cut as rings of stone that step in to a hanging centre. The doors of the sanctum are shut in this model, and no image is shown anywhere.'],
+      ['The hall', 'In western India a Jain temple is usually built of white marble and kept very clean. An open hall on carved pillars usually stands before the sanctum, and its ceiling is often cut as rings of stone that step in to a hanging centre. The doors of the sanctum are shut in this model, and no image is shown anywhere.'],
       ['The spire', 'The spire over the sanctum usually curves to a ribbed stone disc and a pot, and smaller copies of it often lean against it on every side. The walls below are usually stepped in plan. In a real temple they are covered with carving, which this model leaves out.'],
-      ['The small shrines', 'A row of small shrines often runs round the court of a Jain temple, each under its own spire. A tall free-standing pillar, the manastambha, usually stands on the way in.']]
-    : ['The arch',
+      ['The small shrines', 'Small shrines often stand in the court of a Jain temple, each under its own spire; round the largest temples they run in a row on every side. A tall free-standing pillar, the manastambha, usually stands on the way in.']]
+    : [arched ? 'The arch' : 'The court',
       ['The hall', 'In Gujarat and Rajasthan an open hall on carved pillars usually stands before the sanctum, under a low pyramid of small bell shapes. Its ceiling is often cut as rings of stone that step in to a hanging centre. A free-standing arch on two pillars, a torana, often marks the way in. ' + hall],
       ['The spire', 'The spire over the sanctum usually curves to a ribbed stone disc and a pot, and smaller copies of it often lean against it on every side, so that the whole looks like a cluster of peaks. The walls below are usually stepped in plan. In a real temple they are covered with carving, which this model leaves out.'],
-      ['The tank', 'In this dry country a square tank with steps on all four sides, a kund, often lies close to a temple to hold the rain. Small domed kiosks often stand at its corners. It is drawn here as a plain square; a real tank has a shape of its own.']])
+      tanked ? ['The tank', 'In the dry country of western India a square tank with steps on all four sides, a kund, often lies close to a temple to hold the rain. Small domed kiosks often stand at its corners. It is drawn here as a plain square; a real tank has a shape of its own.']
+        : ['The tree', TREE_TEXT + 'Many temples of western India also have a stepped tank close by; this model has none.']])
   };
 }
+const CAVES = ['cave', 'caves', 'gumpha', 'gumphas', 'gufa', 'rock cut', 'rockcut'];
 const maru = (k, p, g) => western(k, p, g, false), jain = (k, p, g) => western(k, p, g, true);
 
 // =====================================================================================================================================
@@ -502,16 +635,24 @@ function chalaShrine(Q, k, x, y, z, W, C, RC, L, ry = 0) {
   const r1 = chalaOn(Q.D, x, yW, z, hw, dW, .22, W * .5, 1.6, RC, .5, dk(RC, .08), L), h2 = r1.hw + .03, yb = r1.top - r1.droop - .12, yW2 = r1.top + W * .16; bowWalls(M, x, yb, z, h2, yW2, h2 * .12, .1, C, { n: 2 });
   const r2 = chalaOn(Q.D, x, yW2, z, h2, h2 * .12, .14, h2 * 1.2, 1.6, RC, 0, dk(RC, .08), L); k.block(x, z, W, W, y, y + W * 2); return kalasha(Q.G, x, r2.top - .04, z, W * .12, GOLD, 1);
 }
+// The words for each roof form. Temples of thirteen, seventeen or twenty-five pinnacles are drawn in the largest pinnacled form this pack has, the
+// nine-pinnacled one. "Bangla" alone names no form, and a temple called do-chala or ek-bangla is a single hut, not the twin jor-bangla.
+const BENGAL_FORMS = [['nava', ['navaratna', 'nabaratna', 'nava ratna', 'naba ratna', 'nine pinnacled', 'nine pinnacles', 'nine pinnacle', 'nine spires', 'nine spired', '9 pinnacled', '13 pinnacled', 'thirteen pinnacled', '17 pinnacled', 'seventeen pinnacled', '25 pinnacled', 'twenty five pinnacled', 'panchabimsati ratna', 'panchavimsati ratna', 'trayodasa ratna', 'saptadasa ratna']],
+  ['pancha', ['pancharatna', 'pancha ratna', 'panch ratna', 'panchratna', 'five pinnacled', 'five pinnacles', 'five pinnacle', '5 pinnacled', 'five spired']], ['eka', ['ek ratna', 'eka ratna', 'ekaratna', 'ekratna', 'single pinnacle', 'single pinnacled', 'one pinnacle', 'one pinnacled']],
+  ['at', ['at chala', 'aat chala', 'atchala', 'aatchala', 'eight sloped', 'eight roofed']], ['char', ['char chala', 'charchala', 'four sloped']], ['jor', ['jor bangla', 'jorbangla', 'jora bangla', 'jorebangla']],
+  ['do', ['do chala', 'dochala', 'ek bangla', 'ekbangla', 'char bangla']], ['deul', ['deul', 'rekha deul']]];
 function bengal(k, p, g) {
+  const rn = ruinOf(g); if (rn === 1) return ruined(k, p, g, 'bengal');
   const st = g.style, set = g.set, s = g.size, sd = g.chance(.5) ? 1 : -1, look = g.ri(0, 5), pick = g.ri(0, 5), Sv = shiva(g), Q = meshes(), Ms = Q.S, Mw = Q.W;
+  // No two village temples are alike: the size and the plinth vary a little, and the least-known sights (most of the list) have two to four small
+  // shrines beside them and, two times in three, a pond.
+  const few = s < .3, vW = g.rg(.9, 1.14), vP = g.rg(.85, 1.6), nRow = g.ri(2, 4), ponded = !few || g.chance(.67), turn = g.rg(.44, .58);
   // the form: from the row's own words where they name it, else by fame and by chance
-  const form = g.has('navaratna', 'nabaratna', 'nava ratna', 'naba ratna', 'nine pinnacled', 'nine pinnacles', 'nine pinnacle', 'nine spires') ? 'nava' : g.has('pancharatna', 'pancha ratna', 'panch ratna', 'panchratna', 'five pinnacled', 'five pinnacles', 'five pinnacle') ? 'pancha'
-    : g.has('ek ratna', 'eka ratna', 'ekaratna', 'ekratna', 'single pinnacle', 'single pinnacled', 'one pinnacle') ? 'eka' : g.has('at chala', 'aat chala', 'atchala', 'eight sloped', 'eight roofed') ? 'at' : g.has('char chala', 'charchala', 'four sloped') ? 'char'
-    : g.has('jor bangla', 'jorbangla', 'do chala', 'dochala', 'bangla') ? 'jor' : g.has('deul', 'rekha') ? 'deul' : s >= .8 ? ['nava', 'nava', 'nava', 'pancha', 'pancha', 'at'][pick] : s >= .45 ? ['pancha', 'at', 'jor', 'eka', 'at', 'pancha'][pick] : ['at', 'at', 'char', 'eka', 'at', 'jor'][pick];
+  const form = worded(g, BENGAL_FORMS) || (s >= .8 ? ['nava', 'nava', 'nava', 'pancha', 'pancha', 'at'][pick] : s >= .45 ? ['pancha', 'at', 'jor', 'eka', 'at', 'pancha'][pick] : ['at', 'at', 'char', 'eka', 'do', 'jor'][pick]), hut = form === 'jor' || form === 'do';
   // brick, bare or lime-washed
   const C = look < 3 ? mix(st.stone, ['#a94f35', '#bd6240', '#9c4a34'][look], .6) : look === 3 ? '#e9dcc2' : look === 4 ? '#dcae5c' : mix(st.stone, '#b45a3c', .5), wash = look === 3 || look === 4, L = wash ? mix(st.trim, '#a04a32', .5) : st.plaster, D = dk(C, .22), RC = wash ? mix(C, '#8a6a52', .45) : mix(C, '#6b5146', .4), PV = mix(st.pave, '#b9805e', .35), earth = mix(set.ground, '#a88a62', .5), PL = dk(C, .14);
-  const ratnaT = form === 'nava' || form === 'pancha' || form === 'eka', W = form === 'deul' ? 4.6 + 4 * s : ratnaT ? 6.4 + 4.6 * s : form === 'jor' ? 6.2 + 3.4 * s : 5.2 + 3.6 * s, hw = W / 2, py = .5 + .4 * s, run = py * 1.55, t = .5, pd = 1.5 + s * .5, dw = 1.1 + .5 * s, dh = 2 + .4 * s;
-  const cz = -3 + 4 * s, Dz = form === 'jor' ? W * .84 : W, zF = cz + Dz / 2, zBk = cz - Dz / 2, z0 = zF + 1.3, zG = z0 + run + 8 + 4 * s, zB = zBk - 5 - 2 * s, Cw = W + 13 + 6 * s, cx = Cw / 2, R = Math.round(56 + 26 * s);
+  const ratnaT = form === 'nava' || form === 'pancha' || form === 'eka', W = (form === 'deul' ? 4.6 + 4 * s : ratnaT ? 6.4 + 4.6 * s : hut ? 6.2 + 3.4 * s : 5.2 + 3.6 * s) * vW, hw = W / 2, py = (.5 + .4 * s) * vP, run = py * 1.55, t = .5, pd = 1.5 + s * .5, dw = 1.1 + .5 * s, dh = 2 + .4 * s;
+  const cz = -3 + 4 * s, Dz = form === 'jor' ? W * .84 : form === 'do' ? W * .7 : W, zF = cz + Dz / 2, zBk = cz - Dz / 2, z0 = zF + 1.3, zG = z0 + run + 8 + 4 * s, zB = zBk - 5 - 2 * s, Cw = W + 13 + 6 * s, cx = Cw / 2, R = Math.round(56 + 26 * s);
   g.pave(0, (zG + zB) / 2, Cw, zG - zB, PV).patch(0, zG + 4, 13 + 8 * s, 8, earth, 'ground');
   // the plinth and its steps
   const pw = W + 2.4, pdz = z0 - zBk + 1.2, pzc = (z0 + zBk - 1.2) / 2; Mw.box(0, 0, pzc, pw, py, pdz, D); Ms.box(0, py - .14, pzc, pw + .24, .12, pdz + .24, L); k.block(0, pzc, pw, pdz, 0, py); k.floor(0, pzc, pw, pdz, py); g.steps(0, z0 + run, Math.min(pw - 1, W * .62), 0, py, 'S', L);
@@ -522,7 +663,7 @@ function bengal(k, p, g) {
     const f = archLine(py + dh + .28, dw * .42, dw / 2 + .2, .5, 3, .12); slab(Ms, 0, pz + pp + .1, 0, span(-dw / 2 - .2, dw / 2 + .2, 12), u => f(u), u => f(u) + .16, .1, L); k.block(0, cz + pp / 2, W * 1.1, W * 1.1 + pp, py, py + 30);
   } else {
     // the body: walls with a bowed top, three arches to the porch in front, corner strips and rows of plaques
-    const jor = form === 'jor', hd = Dz / 2, hwall = ratnaT ? W * .56 + .9 : jor ? W * .4 + .7 : W * .6 + .6, yW = py + hwall, dW = jor ? 0 : W * (ratnaT ? .045 : .07), dJ = W * .07, topS = u => yW - (jor ? dJ : dW) * (u / hw) * (u / hw), topE = jor ? () => yW - dJ : v => yW - dW * (v / hd) * (v / hd);
+    const jor = hut, hd = Dz / 2, hwall = ratnaT ? W * .56 + .9 : jor ? W * .4 + .7 : W * .6 + .6, yW = py + hwall, dW = jor ? 0 : W * (ratnaT ? .045 : .07), dJ = W * .07, topS = u => yW - (jor ? dJ : dW) * (u / hw) * (u / hw), topE = jor ? () => yW - dJ : v => yW - dW * (v / hd) * (v / hd);
     const open = W >= 6.6, ow = open ? (W - 2.5) / 3 : Math.max(1.5, W * .3), bw = open ? ow : (W - ow - 2.3) / 2, cs = [-(ow / 2 + .55 + bw / 2), 0, ow / 2 + .55 + bw / 2], ws = [bw, ow, bw], hs = py + hwall * .36, us = [-hw];
     for (let i = 0; i < 3; i++) { us.push(cs[i] - ws[i] / 2 - 1e-4); for (let j = 0; j <= 12; j++) us.push(cs[i] - ws[i] / 2 + ws[i] * j / 12); us.push(cs[i] + ws[i] / 2 + 1e-4); } us.push(hw);
     const arch = cs.map((c, i) => archLine(hs, ws[i] * .52, ws[i] / 2, .45, 3, .11)), bot = u => { for (let i = 0; i < 3; i++) if (Math.abs(u - cs[i]) <= ws[i] / 2) return arch[i](u - cs[i]); return py; }, aT = hs + Math.max(ow, bw) * .52;
@@ -537,10 +678,12 @@ function bengal(k, p, g) {
     const zs = zF - t - pd; hc = Math.min(yW - dW - .5, aT + .5) - py; Ms.quad([-hw + t, py + hc, zs], [hw - t, py + hc, zs], [hw - t, py + hc, zF - t], [-hw + t, py + hc, zF - t], dk(C, .3)); Ms.box(0, py + .012, (zs + zF) / 2, W - t * 2, .03, pd + t, dk(PV, .1));
     sanctum(Q, k, 0, py, zs, W - t * 2, hc, t, dw, dh, wash ? C : lt(C, .06), Sv, 1.4); k.light(0, py + hc - .5, zs + pd * .6, '#ffd09a', 14, W + 4); standLamp(Q, -dw * .9 - .2, py, zs + .4); standLamp(Q, dw * .9 + .2, py, zs + .4); if (Sv) k.light(0, py + dh * .8, zs - .5, '#ffb050', 7, 5);
     if (jor) {
-      // two hut-shaped halls side by side, the front one the porch, with a small turret between their ridges
-      const hd2 = hd / 2, Hr = hd2 * .82, v0 = hd2 / (hd2 + .3), yE = yW - Hr * (1 - Math.pow(v0, 1.7)), dR = dJ * ((hw + .35) / hw) ** 2;
-      for (const f of [-1, 1]) { doChala(Q.D, 0, yE, cz + f * hd2, hw + .35, hd2 + .3, Hr, dR, 1.7, RC, dk(RC, .1), L); for (const e of [-1, 1]) slab(Ms, e * hw, cz + f * hd2, e * PI / 2, span(-hd2, hd2, 10), () => yW - dJ - .3, v => yE + Hr * (1 - Math.pow(Math.abs(v / (hd2 + .3)), 1.7)) - dJ - .03, t, C); }
-      Ms.box(0, yW - .2, cz, W * .34, Hr + .4, W * .34, C); top = ratna(Q, 0, yE + Hr - dR * .05 + .1, cz, W * .3, W * .42, C, RC, L);
+      // two hut-shaped halls side by side, the front one the porch, with a small turret between their ridges (jor-bangla); or a single such hall
+      // (do-chala), with three small pots along its ridge
+      const one = form === 'do', hd2 = one ? hd : hd / 2, Hr = hd2 * (one ? .72 : .82), v0 = hd2 / (hd2 + .3), yE = yW - Hr * (1 - Math.pow(v0, 1.7)), dR = dJ * ((hw + .35) / hw) ** 2;
+      for (const f of one ? [0] : [-1, 1]) { doChala(Q.D, 0, yE, cz + f * hd2, hw + .35, hd2 + .3, Hr, dR, 1.7, RC, dk(RC, .1), L); for (const e of [-1, 1]) slab(Ms, e * hw, cz + f * hd2, e * PI / 2, span(-hd2, hd2, 10), () => yW - dJ - .3, v => yE + Hr * (1 - Math.pow(Math.abs(v / (hd2 + .3)), 1.7)) - dJ - .03, t, C); }
+      if (one) { top = kalasha(Q.G, 0, yE + Hr - .06, cz, W * .1); for (const e of [-1, 1]) kalasha(Q.G, e * hw * .62, yE + Hr - dR * .36 - .06, cz, W * .065, GOLD, 1); }
+      else { Ms.box(0, yW - .2, cz, W * .34, Hr + .4, W * .34, C); top = ratna(Q, 0, yE + Hr - dR * .05 + .1, cz, W * .3, W * .42, C, RC, L); }
     } else if (ratnaT) {
       // a low curved roof, and the pinnacles: one in the middle, four at the corners, and in the largest four more on an upper storey
       const r0 = chalaOn(Q.D, 0, yW, cz, hw, dW, .3, W * .1, 1.5, RC, 0, dk(RC, .08), L), yR = yW - dW - .1, cw = W * .19, ch = W * .44, co = hw - cw * .72;
@@ -560,27 +703,29 @@ function bengal(k, p, g) {
   if (s > .5) { const mx = -sd * (cx - 3.4), mz = zB + 3.6, mw = 3 + s; Mw.box(mx, 0, mz, mw + .8, 1.1, mw + .8, D); Ms.box(mx, 1.1, mz, mw + 1, .12, mw + 1, L); for (const e of [-1, 1]) for (const f of [-1, 1]) Ms.box(mx + e * (mw / 2 - .25), 1.22, mz + f * (mw / 2 - .25), .5, 2.2, .5, C);
     for (const [ry, sx, sz] of [[0, 0, 1], [PI / 2, 1, 0], [PI, 0, -1], [-PI / 2, -1, 0]]) { const hwa = mw / 2 - .5, f = archLine(1.22 + 1.5, .6, hwa, .45, 3, .12); slab(Ms, mx + sx * (mw / 2 - .05), mz + sz * (mw / 2 - .05), ry, span(-hwa, hwa, 12), f, () => 3.42 + .3, .4, C); }
     const r = chalaOn(Q.D, mx, 3.72, mz, mw / 2, mw * .05, .3, mw * .16, 1.5, RC, 0, RC, L); ratna(Q, mx, 3.6, mz, mw * .34, mw * .6, C, RC, L); k.block(mx, mz, mw + .8, mw + .8, 0, 6); }
-  g.bench(-sd * (cx - 1.2), cz + 2, sd * PI / 2).bench(-sd * 2.8, zG - 1, PI).lampPost(sd * (hw + 3), zG + 1.2, 4.2, { light: 1 }).lampPost(-sd * (cx - .8), zB + .8);
+  g.bench(-sd * (cx - 1.2), cz + 2, sd * PI / 2).bench(-sd * (cx - 1.2), cz + 6.2, sd * PI / 2).lampPost(sd * (hw + 3), zG + 1.2, 4.2, { light: 1 }).lampPost(-sd * (cx - .8), zB + .8);
   // the row of small matching shrines beside the court, and the pond behind them
-  const n = 2 + Math.round(s * 4), sw = 2.5 + s * .5, gap = sw + .9, rx = sd * (cx + sw / 2 + .2), rz0 = zG - 3 - sw / 2, rl = (n - 1) * gap + sw + 1; Mw.box(rx, 0, rz0 - (n - 1) * gap / 2, sw + 1.4, .4, rl, D); g.pave(rx, rz0 - (n - 1) * gap / 2, sw + 2.2, rl + .8, PV); k.block(rx, rz0 - (n - 1) * gap / 2, sw + 1.4, rl, 0, .4);
+  const n = few ? nRow : 2 + Math.round(s * 4), sw = 2.5 + s * .5, gap = sw + .9, rx = sd * (cx + sw / 2 + .2), rz0 = zG - 3 - sw / 2, rl = (n - 1) * gap + sw + 1; Mw.box(rx, 0, rz0 - (n - 1) * gap / 2, sw + 1.4, .4, rl, D); g.pave(rx, rz0 - (n - 1) * gap / 2, sw + 2.2, rl + .8, PV); k.block(rx, rz0 - (n - 1) * gap / 2, sw + 1.4, rl, 0, .4);
   for (let i = 0; i < n; i++) chalaShrine(Q, k, rx, .4, rz0 - i * gap, sw, C, RC, L, -sd * PI / 2);
-  const lr = 9 + 6 * s, lx = sd * (cx + sw + 2.4 + lr + 3), lz = rz0 - (n - 1) * gap / 2 - 1; g.lake(lx, lz, lr, { shore: 2.4, reeds: 16, lilies: 9 + Math.round(s * 8) });
-  for (let i = 0; i < 6; i++) { const a = (i - 2.5) * .42; g.plant('palm', lx + sd * Math.cos(a) * (lr + 3.6), lz + Math.sin(a) * (lr + 3.6), .85 + (i % 3) * .1); }
+  const lr = 9 + 6 * s, lx = ponded ? sd * (cx + sw + 2.4 + lr + 3) : sd * (cx + sw + 10.5), lz = rz0 - (n - 1) * gap / 2 - 1;
+  if (ponded) { g.lake(lx, lz, lr, { shore: 2.4, reeds: 16, lilies: 9 + Math.round(s * 8) }); bankTrees(g, 6, i => { const a = (i - 2.5) * .42; return [lx + sd * Math.cos(a) * (lr + 3.6), lz + Math.sin(a) * (lr + 3.6)]; }); }
+  else villageTree(Q, k, g, lx, lz, wash ? C : D, earth);
   // the way in
-  const H = top, [sx, sz] = threeQuarter(0, cz, H, -sd, .5, form === 'deul' ? 1.2 : 1.5, 5), dl = Math.hypot(sx, sz - zG);
+  const H = top, [sx, sz] = threeQuarter(0, cz, H, -sd, turn, form === 'deul' ? 1.2 : 1.5, 5), dl = Math.hypot(sx, sz - zG);
   g.path([[sx + sx / dl * 9, sz + (sz - zG) / dl * 9], [0, zG + .5], [0, z0 + run + .2]], 2.6 + s).path([[sd * (hw + 1.5), zG - 2.4], [rx - sd * (sw / 2 + 1.6), zG - 2.4], [rx - sd * (sw / 2 + 1.6), rz0 - (n - 1) * gap - 1]], 2);
   if (s > .5) for (let i = 0; i < 3; i++) stall(Q, k, g, sd * (5 + s * 2), zG + 4 + i * 3.4, -sd, i + 1);
   const sea = set.coast && set.seaKm <= .7; if (sea) g.sea(zB - 22 - 6 * s);
   flush(k, Q);
-  g.trees(sea ? 0 : 10 + Math.round(s * 8), 5, 24 + 8 * s, { z: zB - 13 - 5 * s }).trees(18 + Math.round(s * 12), cx + 6, R - 2).scatter('bush', 16, cx + 2, R - 4).scatter(['grass', 'flower'], 18, cx + 1, R - 6).scatter('bush', 8, lr + 2.6, lr + 6, { x: lx, z: lz }).birds(5, { z: cz, y: top + 6 });
-  const names = { at: 'With a second, smaller roof of the same shape on top, the form is called at-chala, the eight-roofed.', char: 'A single roof of four such curved faces is called char-chala.', jor: 'Two such hut-shaped halls joined side by side are called jor-bangla.', deul: 'Some old temples of Bengal are tall brick towers with a curved outline instead, called deul, as this one is drawn.' };
+  g.trees(sea ? 0 : 10 + Math.round(s * 8), 5, 24 + 8 * s, { z: zB - 13 - 5 * s }).trees(18 + Math.round(s * 12), cx + 6, R - 2).scatter('bush', 16, cx + 2, R - 4).scatter(['grass', 'flower'], 18, cx + 1, R - 6).scatter('bush', ponded ? 8 : 0, lr + 2.6, lr + 6, { x: lx, z: lz }).birds(5, { z: cz, y: top + 6 });
+  const names = { at: 'With a second, smaller roof of the same shape on top, the form is called at-chala, the eight-roofed.', char: 'A single roof of four such curved faces is called char-chala.', jor: 'Two such hut-shaped halls joined side by side are called jor-bangla.', do: 'A single hall under one such roof of two curved faces, as drawn here, is called do-chala or ek-bangla.', deul: 'Some old temples of Bengal are tall brick towers with a curved outline instead, called deul, as this one is drawn.' };
   const what = names[form] || 'Another form, drawn here, is a square block with a curved cornice, crowned by one, five or nine pinnacles called ratnas.', shut = Sv && form !== 'deul' ? 'A temple of Shiva usually has a linga in the sanctum.' : 'The doors of the sanctum are shut in this model: the map does not know what stands behind the real ones.';
   return {
-    R, ground: set.ground, label: 'Bengal temple',
-    ...g.stops([g.at(-sd * 1, z0 + run + 5.5 + s * 3, 0, cz, H * .42), n > 3 ? g.at(rx - sd * (sw / 2 + 3.4), rz0 + 1.2, rx - sd * .5, rz0 - (n - 1) * gap, 2.6) : g.at(rx - sd * (sw / 2 + 5.4), rz0 + 3.4, rx, rz0 - (n - 1) * gap * .6, 2.4), form === 'deul' ? g.at(sd * (hw + 4.5), zF + 3.5, 0, cz, H * .5) : [0, z0 + run + 1, 0, py + 1.9, zF - t - pd], g.at(lx + sd * (lr + 1.3), lz + lr * .25, 0, cz, H * .4)], g.at(sx, sz, sd * (1 + s), cz + 1, H * .42)),
+    R, ground: set.ground, label: 'Bengal temple', note: rn === 2 ? BESIDE_RUINS : null,
+    ...g.stops([g.at(-sd * 1, z0 + run + 5.5 + s * 3, 0, cz, H * .42), n > 3 ? g.at(rx - sd * (sw / 2 + 3.4), rz0 + 1.2, rx - sd * .5, rz0 - (n - 1) * gap, 2.6) : g.at(rx - sd * (sw / 2 + 5.4), rz0 + 3.4, rx, rz0 - (n - 1) * gap * .6, 2.4), form === 'deul' ? g.at(sd * (hw + 4.5), zF + 3.5, 0, cz, H * .5) : [0, z0 + run + 1, 0, py + 1.9, zF - t - pd], ponded ? g.at(lx + sd * (lr + 1.3), lz + lr * .25, 0, cz, H * .4) : treeStop(g, lx, lz, sd)], g.at(sx, sz, sd * (1 + s), cz + 1, H * .42)),
     see: g.tell(['The front', ['The small shrines', 'Beside a larger temple in Bengal there is often a row of small matching shrines, each under its own curved roof. They are often shrines of Shiva. Their doors are shut in this model.'],
       [form === 'deul' ? 'The tower' : 'The porch', 'A Bengal temple is usually built of brick, because the delta has little stone, and its walls are often faced with rows of small terracotta panels. The front often opens through three arches into a narrow porch before the sanctum. The usual roof copies the bamboo and thatch hut of the village, with eaves that droop towards the corners. ' + what + ' ' + shut],
-      ['The pond', 'Temples in Bengal often stand beside a pond with steps down to the water. Coconut palms and bananas usually grow on its banks. The pond is drawn here as a plain round sheet of water; a real one has a shape of its own.']])
+      ponded ? ['The pond', 'Temples in Bengal often stand beside a pond with steps down to the water. Coconut palms and bananas usually grow on its banks. The pond is drawn here as a plain round sheet of water; a real one has a shape of its own.']
+        : ['The tree', TREE_TEXT + 'Many temples of Bengal also stand beside a pond; this model has none.']])
   };
 }
 
@@ -600,11 +745,13 @@ function beehive(Q, x, y, z, r, hb, hd, C, o = {}) {
   return crown(Q.S, Q.G, x, y + hb + tm * hd, z, r * sc(tm) * 1.07, C, { c2: L, pot: o.pot || .7 });
 }
 function assam(k, p, g) {
-  const st = g.style, set = g.set, s = g.size, sd = g.chance(.5) ? 1 : -1, look = g.ri(0, 3), rc = g.ri(0, 2), Sv = shiva(g), hilly = set.slope > .09 || g.has(...HILL), Q = meshes(), Ms = Q.S, Mw = Q.W;
+  const rn = ruinOf(g); if (rn === 1) return ruined(k, p, g, 'assam');
+  const st = g.style, set = g.set, s = g.size, sd = g.chance(.5) ? 1 : -1, look = g.ri(0, 3), rc = g.ri(0, 2), Sv = shiva(g), hilly = onHill(g), Q = meshes(), Ms = Q.S, Mw = Q.W;
   const nam = g.named('namghar', 'bornamghar', 'namghor', 'satra', 'sattra', 'xatra') || g.opens('namghar', 'satra', 'sattra'), linga = Sv && !nam;
+  const few = s < .3, vW = g.rg(.9, 1.14), vH = g.rg(.88, 1.15), vL = g.rg(.88, 1.14), ponded = !few || g.chance(.67);   // small temples differ a little in their proportions, and one in three has no pond
   // brick under plaster: whitewash, a warm pink, pale ochre, or old bare brick; the roof of the hall thatch-coloured, red or grey
   const C = [mix(st.plaster, '#f4efe2', .5), '#e8cfc0', '#e7d6a6', mix('#b27863', st.stone, .3)][look], L = look === 3 ? st.plaster : mix(st.roof, '#8e3f33', .5), D = dk(C, .2), RC = [st.roof, '#b39a62', '#868c90'][rc], PV = st.pave, earth = mix(set.ground, '#a98b63', .5), WALL = mix(C, st.stone, .5);
-  const r = 2.4 + 2.1 * s, Wh = nam ? 7 + 3 * s : 5 + 2.6 * s, Lh = nam ? 13 + 8 * s : 7.5 + 6 * s, hh = 2.8 + .6 * s, t = .45, py = hilly ? 1.4 + Math.min(2, set.slope * 6) : .5 + .4 * s, run = py * 1.55, dw = 1.7 + .4 * s, dh = 2.2 + .3 * s, wm = Wh * .56, hb = hh + .6 + s * 1.2, hd = r * 2.5;
+  const r = (2.4 + 2.1 * s) * vW, Wh = nam ? 7 + 3 * s : 5 + 2.6 * s, Lh = (nam ? 13 + 8 * s : 7.5 + 6 * s) * vL, hh = 2.8 + .6 * s, t = .45, py = hilly ? 1.4 + Math.min(2, set.slope * 6) : .5 + .4 * s, run = py * 1.55, dw = 1.7 + .4 * s, dh = 2.2 + .3 * s, wm = Wh * .56, hb = hh + .6 + s * 1.2, hd = r * 2.5 * vH;
   const z0 = 6 + 9 * s, zf = z0 - 1.4, hz = zf - Lh / 2, zb = zf - Lh, zi = zb + t, cz = nam ? zb - wm / 2 + .2 : zi - 1.5 - r * 1.14 - .05, back = nam ? cz - wm / 2 : cz - r * 1.14, zpb = back - 1.2, pw = Math.max(Wh, nam ? wm : r * 2.3) + 2.8;
   const gz = z0 + run + (nam ? 5 + 2 * s : 7 + 4 * s), Cw = pw + (nam ? 7 + 3 * s : 10 + 6 * s), cx = Cw / 2, Cz0 = zpb - 4 - 2 * s, gw = 2.8 + s, R = Math.round(58 + 26 * s);
   // the court, its low wall, and the gate under a small curved roof
@@ -620,7 +767,9 @@ function assam(k, p, g) {
     slab(Ms, 0, hz + f * Lh / 2, f > 0 ? 0 : PI, span(-Wh / 2, Wh / 2, 10), () => py + hh - .02, v => yE + Hr * (1 - Math.pow(Math.abs(v / hdr), pp)) - dr * uW * uW - .03, t * .7, C);
     Ms.box(f * (Wh / 2 + .03), py, hz, .1, .34, Lh + .1, L); Ms.box(f * (Wh / 2 + .03), py + hh - .2, hz, .12, .2, Lh + .1, L);
     for (let i = 0, nw = Math.max(2, Math.floor(Lh / 2.7)); i < nw; i++) { const wz = hz - Lh / 2 + (i + .5) * Lh / nw, wx = f * (Wh / 2 + .02); Ms.box(wx, py + 1, wz, .08, 1.25, .9, DARK); Ms.box(wx + f * .02, py + .88, wz, .14, .12, 1.2, L); Ms.box(wx + f * .02, py + 2.25, wz, .14, .12, 1.2, L); Ms.box(wx + f * .03, py + 1, wz, .06, 1.25, .07, L);
-      const ix = f * (Wh / 2 - t - .015); Q.F.box(ix, py + 1.02, wz, .03, 1.2, .86, '#d5e3ea'); Ms.box(ix - f * .02, py + 1, wz, .05, 1.25, .07, DARK); Ms.box(ix - f * .05, py + .9, wz, .14, .1, 1.12, L); }   // seen from inside: daylight in the window
+      // seen from inside: an opening with upright bars in a wooden frame, the green of the trees below and the sky above
+      const ix = f * (Wh / 2 - t - .015); Q.F.box(ix, py + 1.02, wz, .03, .46, .86, g.white('#86a777', .7)); Q.F.box(ix, py + 1.48, wz, .03, .74, .86, '#cfe3f0');
+      for (let b = -1.5; b < 2; b++) Ms.box(ix - f * .035, py + 1, wz + b * .19, .035, 1.25, .035, DARK); Ms.box(ix - f * .04, py + .9, wz, .16, .12, 1.14, WOOD); Ms.box(ix - f * .04, py + 2.2, wz, .12, .1, 1.1, WOOD); for (const e of [-1, 1]) Ms.box(ix - f * .04, py + 1, wz + e * .48, .12, 1.22, .1, WOOD); }
     Ms.box(f * (dw / 2 + .16), py, zf + .05, .32, dh + .1, .14, L); }
   const fa = archLine(py + dh + .1, dw * .34, dw / 2 + .32, .3); slab(Ms, 0, zf + .1, 0, span(-dw / 2 - .32, dw / 2 + .32, 12), fa, u => fa(u) + .2, .12, L);
   if (nam) for (let i = 1, np = Math.max(2, Math.round(Lh / 4)); i < np; i++) for (const f of [-1, 1]) { Ms.post(f * Wh * .26, py, zf - Lh * i / np, .13, hh - .12, lt(C, .08), .12, 8); k.block(f * Wh * .26, zf - Lh * i / np, .3, .3, py, py + hh); }
@@ -641,23 +790,25 @@ function assam(k, p, g) {
   tulsi(Q, k, g, -sd * (pw / 2 + 2.2), z0 + run + 1.2, C); if (linga) bull(Ms, k, 0, 0, z0 + run + 2.8 + s, .55 + s * .25, '#77736d'); treeSeat(Mw, k, g, sd * (cx - 3.4), gz - 3.6, 1.4, WALL);
   g.bench(-sd * (cx - 1.2), side === null ? hz : side + (side + 5 < gz ? 3.4 : -3.4), sd * PI / 2).bench(sd * (cx - 1.2), hz - 3, -sd * PI / 2).lampPost(sd * (gw / 2 + 2.8), gz + 1.4, 4.2, { light: 1 }).lampPost(-sd * (gw / 2 + 2.2), gz + 9 + 3 * s);
   // the pond, with palms on its far bank
-  const lr = 10 + 7 * s, lx = sd * (cx + 5 + lr + 2.4), lz = (hz + cz) / 2; g.lake(lx, lz, lr, { shore: 2.4, reeds: 16, lilies: 8 + Math.round(s * 8) });
-  for (let i = 0; i < 6; i++) { const a = (i - 2.5) * .42; g.plant('palm', lx + sd * Math.cos(a) * (lr + 3.6), lz + Math.sin(a) * (lr + 3.6), .85 + (i % 3) * .1); }
+  const lr = 10 + 7 * s, lx = ponded ? sd * (cx + 5 + lr + 2.4) : sd * (cx + 9.5), lz = (hz + cz) / 2;
+  if (ponded) { g.lake(lx, lz, lr, { shore: 2.4, reeds: 16, lilies: 8 + Math.round(s * 8) }); bankTrees(g, 6, i => { const a = (i - 2.5) * .42; return [lx + sd * Math.cos(a) * (lr + 3.6), lz + Math.sin(a) * (lr + 3.6)]; }); }
+  else villageTree(Q, k, g, lx, lz, WALL, earth);
   // the way in
   g.keep(sx * .62, zc + (sz - zc) * .62, 6).path(pts, 2.6 + s).path([[0, side === null ? jz : gz + .4], [0, gz + 13 + 5 * s]], 2.4 + s).path([[sd * (gw / 2 + 1), gz + 2.6], [sd * (cx + 2.6), gz + 2.6], [sd * (cx + 2.6), lz + 2]], 2.2);
   if (s > .55) for (let i = 0; i < 3; i++) stall(Q, k, g, sd * (5.2 + s * 2), gz + 6.5 + i * 3.4, -sd, i + 2);
   flush(k, Q);
-  g.trees(10 + Math.round(s * 8), 5, 24 + 8 * s, { z: Cz0 - 13 - 5 * s }).trees(28 + Math.round(s * 14), cx + 5, R - 2).scatter('bush', 22, cx + 2, R - 4).scatter(['grass', 'flower'], 18, cx + 1, R - 6).scatter('bush', 8, lr + 2.6, lr + 6, { x: lx, z: lz }).birds(5, { z: cz, y: top + 6 });
+  g.trees(10 + Math.round(s * 8), 5, 24 + 8 * s, { z: Cz0 - 13 - 5 * s }).trees(28 + Math.round(s * 14), cx + 5, R - 2).scatter('bush', 22, cx + 2, R - 4).scatter(['grass', 'flower'], 18, cx + 1, R - 6).scatter('bush', ponded ? 8 : 0, lr + 2.6, lr + 6, { x: lx, z: lz }).birds(5, { z: cz, y: top + 6 });
   const shut = linga ? 'A temple of Shiva usually has a linga in the sanctum, and a stone bull that faces it from outside.' : 'The doors of the sanctum are shut in this model: the map does not know what stands behind the real ones.';
   return {
-    R, ground: set.ground, label: nam ? 'prayer hall of Assam' : 'temple of Assam', note: p.st && p.st !== 'Assam' ? 'This map has no separate model yet of the temples of this state: the form usual in Assam is shown.' : null,
-    ...g.stops([g.at(-sd, gz + 9 + s * 2, 0, hz, H * .36), g.at(sd * (cx - 1.8), Cz0 + 2, 0, cz, nam ? 3.4 : H * .5), [0, hz + Lh * .22, 0, py + 1.5, zi], g.at(lx + sd * (lr + 1.3), lz + lr * .25, 0, (hz + cz) / 2, H * .36)], g.at(sx, sz, sd * (1 + s), (hz + cz) / 2 + 1.5, H * .4)),
+    R, ground: set.ground, label: nam ? 'prayer hall of Assam' : 'temple of Assam', note: [p.st && p.st !== 'Assam' ? 'This map has no separate model yet of the temples of this state: the form usual in Assam is shown.' : '', rn === 2 ? BESIDE_RUINS : ''].filter(Boolean).join(' ') || null,
+    ...g.stops([g.at(-sd, gz + 9 + s * 2, 0, hz, H * .36), g.at(sd * (cx - 1.8), Cz0 + 2, 0, cz, nam ? 3.4 : H * .5), [0, hz + Lh * .22, 0, py + 1.5, zi], ponded ? g.at(lx + sd * (lr + 1.3), lz + lr * .25, 0, (hz + cz) / 2, H * .36) : treeStop(g, lx, lz, sd)], g.at(sx, sz, sd * (1 + s), (hz + cz) / 2 + 1.5, H * .4)),
     see: g.tell(['The gate',
       nam ? ['The small room', 'At the far end of a namghar there is usually a small room, the manikut, where the holy book is kept under a roof of its own. Its door is shut in this model.']
         : ['The dome', 'In Assam the shrine is often roofed with a tall dome shaped like a beehive, usually many-sided and ribbed, built of brick and plaster. It usually ends in a ribbed disc and a pot, which on the best-known temples is often gilded.'],
       ['The hall', nam ? 'A namghar is the prayer hall of a Vaishnava village in Assam: one long hall under a single big roof, where people usually sit on the floor to sing and pray. As a rule no image is worshipped in it.'
         : 'In front of the shrine there is usually a long, low hall whose roof is curved like a village hut of bamboo and thatch, with the ridge highest in the middle. ' + shut],
-      ['The pond', 'Large ponds were often dug beside the temples and prayer halls of Assam, and betel palms and bananas usually grow round them. The pond is drawn here as a plain round sheet of water; a real one has a shape of its own.']])
+      ponded ? ['The pond', 'Large ponds were often dug beside the temples and prayer halls of Assam, and betel palms and bananas usually grow round them. The pond is drawn here as a plain round sheet of water; a real one has a shape of its own.']
+        : ['The tree', TREE_TEXT + 'Many temples and prayer halls of Assam also have a large pond close by; this model has none.']])
   };
 }
 
@@ -675,8 +826,8 @@ function canopy(Q, x, y, z, r, RC, RC2, TB) {
   loft(Q.D, x, y, z, SQUARE, [[0, e], [h * .34, e * .58], [h * .7, e * .28], [h, e * .06]], j => j % 2 ? RC2 : RC); return kalasha(Q.G, x, y + h - .1, z, r * .5);
 }
 // The timber temple round (x, cz) on a platform py high: a cella of stone and timber, a covered walk on carved posts, one to three steep roofs. Returns the height of the tip.
-function timberTemple(Q, k, x, py, cz, s, C, TB, RC, RC2, open, dw, dh) {
-  const Ms = Q.S, Mw = Q.W, a = 1.8 + 1.1 * s, vd = 1.4 + .5 * s, t = .4, tiers = s > .7 ? 3 : s > .22 ? 2 : 1, e0 = a + vd + .55, yv = py + 2.4 + .2 * s, vp = a + vd - .15, L = mix(TB, '#a8845c', .5), TF = mix(TB, '#84603f', .5);
+function timberTemple(Q, k, x, py, cz, s, C, TB, RC, RC2, open, dw, dh, tiers) {
+  const Ms = Q.S, Mw = Q.W, a = 1.8 + 1.1 * s, vd = 1.4 + .5 * s, t = .4, e0 = a + vd + .55, yv = py + 2.4 + .2 * s, vp = a + vd - .15, L = mix(TB, '#a8845c', .5), TF = mix(TB, '#84603f', .5);
   const a2 = a * .72, e1 = tiers > 1 ? a2 + .1 : 0, h1 = tiers > 1 ? (e0 - e1) * .9 : e0 * 1.02, hw = yv - py + h1 * pentT((e0 - a) / (e0 - e1)) - .05;
   // the cella: side and back walls of stone with beams of timber laid between the courses, the front all of carved wood
   sanctum(Q, k, x, py, cz + a, a * 2, hw, t, dw, dh, TF, open, 1.5); shell(Mw, x - a, x + a, py, py + hw, cz - a, cz + a - t, C); Mw.quad([x + a, py, cz - a], [x - a, py, cz - a], [x - a, py + hw, cz - a], [x + a, py + hw, cz - a], C); k.block(x, cz - t / 2, a * 2, a * 2 - t, py, py + 30);
@@ -695,17 +846,23 @@ function timberTemple(Q, k, x, py, cz, s, C, TB, RC, RC2, open, dw, dh) {
     if (tiers > 2) { const sh3 = 1 + .3 * s, yb3 = y - .1, e30 = a3 + .75, h3 = e30 * 1.2, y3 = yb3 + sh3 - .2; Ms.box(x, yb3, cz, a3 * 2, sh3, a3 * 2, TB); Ms.box(x, yb3 + sh3 * .3, cz, a3 * 2 + .07, sh3 * .36, a3 * 2 + .07, L); pent(Q.D, x, y3, cz, e30, 0, h3, RC, RC2); loft(Ms, x, y3 - .12, cz, SQUARE, [[0, e30], [.14, e30]], TB); y = y3 + h3; } }
   return kalasha(Q.G, x, y - .12, cz, .5 + .35 * s);
 }
+const HILL_FORMS = [['timber', ['wooden', 'timber', 'pagoda']], ['stone', ['stone', 'rock cut', 'rockcut', 'monolithic', 'shikhara', 'shikara', 'sikhara', 'shikhar', 'sikhar', 'nagara']]];
 function himalaya(k, p, g) {
+  const rn = ruinOf(g); if (rn === 1) return ruined(k, p, g, 'himalaya');
   const st = g.style, set = g.set, s = g.size, sd = g.chance(.5) ? 1 : -1, look = g.ri(0, 2), pick = g.ri(0, 9), rc = g.ri(0, 1), fc = g.ri(0, 2), Sv = shiva(g), Q = meshes(), Ms = Q.S, Mw = Q.W;
-  // which of the two: timber where the forest is near (most often in Himachal Pradesh), stone above the tree line; the row's own words decide where they name the material
-  const high = set.flora === 'none' || set.flora === 'scrub' || set.alt > 3300, timber = !high && (g.has('wooden', 'timber', 'pagoda') || (!g.has('shikhara', 'sikhara', 'shikhar', 'nagara') && pick < (p.st === 'Himachal Pradesh' ? 6 : 2)));
+  // Which of the two? The sight's own words decide first: its name, then the opening of its description, then a word tied to the temple further on.
+  // Without such words the timber temple is drawn only in the conifer forests of Himachal Pradesh (more often) and Uttarakhand, and the stone tower
+  // everywhere else: above the tree line, in the broadleaf foothills, in the plains at their foot, in Jammu and in the Kashmir valley.
+  const high = set.flora === 'none' || set.flora === 'scrub' || set.alt > 3300, said = worded(g, HILL_FORMS), cano = set.alt >= 900;
+  const few = s < .3, vW = g.rg(.92, 1.15), vH = g.rg(.9, 1.14), nRow = g.ri(1, 3), two = g.chance(.4);   // small temples differ a little: proportions, one roof or two, one to three small shrines
+  const timber = said ? said === 'timber' : !high && set.flora === 'conifer' && pick < (p.st === 'Himachal Pradesh' ? 6 : p.st === 'Uttarakhand' ? 2 : 0);
   const C = [mix(st.stone, '#8d8a84', .5), '#a09886', '#7f7d7a'][look], L = lt(C, .13), D = dk(C, .2), TB = mix(st.trim, '#5b3f2a', .55), R0 = rc ? mix(st.roof, '#5c6166', .5) : '#6d5642', RC = g.white(R0, .8), RC2 = g.white(lt(R0, .1), .7), P0 = mix(st.pave, '#9a968e', .4), PV = g.white(P0, .72), WC = dk(C, .12), earth = mix(set.ground, '#8f8676', .45);
   const py = .45 + .35 * s, run = py * 1.55, z0 = 3 + 6 * s, dw = 1 + .5 * s, dh = 1.95 + .3 * s, t = .45;
   let top, cz, zi, zF, pw, zpb, hz = 0, hall = false, Wm = 0;
-  if (timber) { const a = 1.8 + 1.1 * s, vd = 1.4 + .5 * s; pw = (a + vd + .25) * 2; cz = z0 - pw / 2; zpb = z0 - pw; zi = zF = cz + a; top = timberTemple(Q, k, 0, py, cz, s, C, TB, RC, RC2, Sv, dw, dh); }
+  if (timber) { const a = 1.8 + 1.1 * s, vd = 1.4 + .5 * s; pw = (a + vd + .25) * 2; cz = z0 - pw / 2; zpb = z0 - pw; zi = zF = cz + a; top = timberTemple(Q, k, 0, py, cz, s, C, TB, RC, RC2, Sv, dw, dh, s > .7 ? 3 : s > .22 || two ? 2 : 1); }
   else {
     // the stone temple: a porch on two pillars under a gable of slates, in the larger ones a hall under a roof of stone slabs, and the tower over the sanctum
-    const W = 2.8 + 4 * s, a = W / 2, far = s > .4 ? 1.254 : 1.2, pd = 1.5 + .7 * s, vw = dw + 1.5, ph = dh + .6, yE = py + ph, m = .8, yR = yE + m * vw / 2, ex = vw / 2 + .5, zP = z0 - .4, hm = ph + m * vw / 2 + .35;
+    const W = (2.8 + 4 * s) * vW, a = W / 2, far = s > .4 ? 1.254 : 1.2, pd = 1.5 + .7 * s, vw = dw + 1.5, ph = dh + .6, yE = py + ph, m = .8, yR = yE + m * vw / 2, ex = vw / 2 + .5, zP = z0 - .4, hm = ph + m * vw / 2 + .35;
     hall = s > .5; Wm = W * 1.15 + 1.4; zF = z0 - .9 - pd; hz = zF - Wm / 2; const zb = hall ? zF - Wm : zF; zi = hall ? zb + t : zF; cz = zi - 1.5 - a * far - .05; zpb = cz - a * far - 1.1; pw = Math.max(W * far, hall ? Wm : vw) + 2.6;
     for (const e of [-1, 1]) { pillar(Ms, k, e * (vw / 2 - .24), py, zF + pd - .3, .17, ph - .3, C, { c2: L }); Ms.box(e * (vw / 2 - .24), yE - .3, zF + pd / 2 - .15, .3, .3, pd - .3, L); }
     Ms.box(0, yE - .3, zF + pd - .3, vw + .2, .3, .34, L); const zA = hall ? zF : cz + a * .9; for (const e of [-1, 1]) Q.D.quad([e * ex, yE - m * .5, zP], [e * ex, yE - m * .5, zA], [0, yR, zA], [0, yR, zP], e > 0 ? RC : RC2);
@@ -716,8 +873,9 @@ function himalaya(k, p, g) {
       for (const e of [-1, 1]) { Ms.box(e * (Wm / 2 + .03), py + 1.2, hz, .08, 1.1, .5, DARK); Ms.box(e * (Wm / 2 + .05), py + 1.06, hz, .14, .14, .8, L); Ms.box(e * (Wm / 2 + .05), py + 2.3, hz, .14, .14, .8, L); }
       k.light(0, py + hm - .8, hz, '#ffc98a', 20, Wm + 5); standLamp(Q, -dw * .95, py, zi + .5); standLamp(Q, dw * .95, py, zi + .5);
     } else { sanctum(Q, k, 0, py, zi, vw, ph, t, dw, dh, C, Sv, 1.5); shell(Mw, -vw / 2, vw / 2, py, yE, cz, zi - t, C); k.block(0, (cz + zi - t) / 2, vw, zi - t - cz, py, py + ph); }
-    const yT = rekhaDeul(Q, 0, py, cz, a, W * .95, W * 1.7, C, { n: 5 + Math.round(s * 2), ring: s > .4 ? PANCHA : TRIRATHA, front: 0, bare: 1, plain: s < .3, top: .56 }), rA = a * .56 * 1.1;
-    Ms.post(0, yT, cz, rA * .62, rA * .3, D, rA * .62, 12); top = canopy(Q, 0, amalaka(Ms, 0, yT + rA * .3, cz, rA, rA * .52, L, 14), cz, rA, RC, RC2, TB); k.block(0, cz, W * far, W * far, py, py + 40);
+    const yT = rekhaDeul(Q, 0, py, cz, a, W * .95, W * 1.7 * vH, C, { n: 5 + Math.round(s * 2), ring: s > .4 ? PANCHA : TRIRATHA, front: 0, bare: 1, plain: s < .3, top: .56 }), rA = a * .56 * 1.1;
+    // in the hills a wooden canopy stands over the ribbed disc; at their foot, where little snow falls, the plain disc and pot of the plains
+    if (cano) { Ms.post(0, yT, cz, rA * .62, rA * .3, D, rA * .62, 12); top = canopy(Q, 0, amalaka(Ms, 0, yT + rA * .3, cz, rA, rA * .52, L, 14), cz, rA, RC, RC2, TB); } else top = crown(Ms, Q.G, 0, yT, cz, rA, C, { c2: L, pot: .62 }); k.block(0, cz, W * far, W * far, py, py + 40);
   }
   if (Sv) k.light(0, py + dh * .8, zi - .5, '#ffb050', 7, 5);
   // the court of rough stone, its low wall, and the gate: two piers and a beam hung with bells, open to the sky
@@ -728,7 +886,7 @@ function himalaya(k, p, g) {
   // the platform and its steps
   Mw.box(0, 0, (z0 + zpb) / 2, pw, py, z0 - zpb, D); Ms.box(0, py - .14, (z0 + zpb) / 2, pw + .24, .12, z0 - zpb + .24, L); k.block(0, (z0 + zpb) / 2, pw, z0 - zpb, 0, py); k.floor(0, (z0 + zpb) / 2, pw, z0 - zpb, py); g.steps(0, z0 + run, Math.min(pw - 1, dw + 2.2 + s * 2), 0, py, 'S', L);
   // small shrines of stone in a row beside it, their shut doors towards the main temple
-  const ma = .72 + .3 * s, xm = pw / 2 + 2.2 + ma * 1.3, zs = Cz0 + 2.4 + ma * 1.3, sp = ma * 2.6 + 1.3, nm = Math.max(2, Math.min((timber ? 2 : 2) + Math.round(s * (timber ? 2 : 4)), Math.floor((gz - 8.5 - zs) / sp) + 1)), zl = zs + (nm - 1) * sp;
+  const ma = .72 + .3 * s, xm = pw / 2 + 2.2 + ma * 1.3, zs = Cz0 + 2.4 + ma * 1.3, sp = ma * 2.6 + 1.3, nm = Math.max(1, Math.min((few ? nRow : 2) + Math.round(s * (timber ? 2 : 4)), Math.floor((gz - 8.5 - zs) / sp) + 1)), zl = zs + (nm - 1) * sp;
   for (let i = 0; i < nm; i++) { const q = ma * (1 + .14 * ((i * 2 + 1) % 3 - 1)), mx = sd * xm, mz = zs + i * sp; Mw.box(mx, 0, mz, q * 2.5 + .5, .35, q * 2.5 + .5, D); rekhaDeul(Q, mx, .35, mz, q, q * 1.7, q * 2.9, C, { n: 4, ring: TRIRATHA, front: 1, plain: 1, door: -sd * PI / 2 });
     doors(Ms, mx - sd * q * 1.11, .35, mz, q * .7, q * 1.15, L, -sd * PI / 2, { plain: 1 }); k.block(mx, mz, q * 2.5 + .5, q * 2.5 + .5, 0, 12); }
   // in the court: a pennant on a pole, the bull of a Shiva temple, a tree on a round seat where trees grow, benches
@@ -737,18 +895,19 @@ function himalaya(k, p, g) {
   if (set.trees[0] && grows(set.trees[0], set)) treeSeat(Mw, k, g, sd * (cx - 2.7), gz - 2.9, 1.3, WC);
   g.bench(-sd * (cx - 1.2), (z0 + gz) / 2, sd * PI / 2).bench(-sd * (cx - 1.2), cz, sd * PI / 2).lampPost(sd * (gw / 2 + 2.6), gz + 1.4, 4.2, { light: 1 }).lampPost(-sd * (gw / 2 + 2), gz + 8.5 + 3 * s);
   // the way in
-  const H = top, zc = timber ? cz : (zF + cz) / 2, jz = gz + 3.2, [sx, sz, pts] = approach(zc, H, -sd, timber ? .6 : .52, timber ? 1.35 : 1.45, 4.6, cx, gz, timber ? 3.2 : 4.5);
+  const H = top, zc = timber ? cz : (zF + cz) / 2, jz = gz + 3.2, [sx, sz, pts] = approach(zc, H, -sd, timber ? .6 : .52, timber ? 1.35 : 1.45, 4.6, cx, gz, timber ? 7 : 6);
   g.keep(sx * .62, zc + (sz - zc) * .62, 6).path(pts, 2.4 + s).path([[0, jz], [0, gz + 10 + 5 * s]], 2.2 + s);
   if (s > .6) for (let i = 0; i < 3; i++) stall(Q, k, g, sd * (5 + s * 2), gz + 6.5 + i * 3.4, -sd, i + 1);
   flush(k, Q);
   g.trees(12 + Math.round(s * 8), 6, 26 + 8 * s, { z: Cz0 - 13 - 5 * s }).trees(22 + Math.round(s * 12), cx + 5, R - 2).scatter('bush', 12, cx + 2, R - 4).scatter(['grass', 'flower'], 16, cx + 1, R - 6).rocks(7 + Math.round(s * 4), cx + 5, R - 5).birds(4, { z: cz, y: top + 7 });
   const shut = Sv ? 'A temple of Shiva usually has a linga in the sanctum, and a stone bull that faces it from outside.' : 'The doors of the sanctum are shut in this model: the map does not know what stands behind the real ones.';
   return {
-    R, ground: set.ground, label: 'Himalayan temple', note: /kashmir/i.test(p.st || '') && p.lat > 33.4 ? 'This map has no separate model yet of the old stone temples of Kashmir: a temple of the kind usual in the hills further east is shown.' : null,
+    R, ground: set.ground, label: 'Himalayan temple', note: [/kashmir/i.test(p.st || '') && p.lat > 33.4 ? 'This map has no separate model yet of the old stone temples of Kashmir: a temple of the kind usual in the hills further east is shown.' : '', rn === 2 ? BESIDE_RUINS : ''].filter(Boolean).join(' ') || null,
     ...g.stops([g.at(-sd * 1.1, gz + 6.5 + s * 2, 0, zF, H * .36), g.at(-sd * (cx - 1.8), Cz0 + 2, 0, cz, H * .5), hall ? [0, hz + Wm * .16, 0, py + 1.5, zi] : [-sd * .3, z0 + run + (timber ? 2.2 : 1.1), 0, py + (timber ? 1.8 : 2), zi], g.at(sd * (xm - 2.3), Math.min(zl + 7 + 2 * s, gz - 2.2), sd * (xm - 1.1), (zs + zl) / 2, 2.6)], g.at(sx, sz, sd * (.6 + s), zc + 1, H * .42)),
     see: g.tell(['The gate',
-      timber ? ['The roofs', 'In much of the western Himalaya temples are built of deodar wood and stone, often with beams of timber laid between the courses of the walls. The roofs are steep so that snow slides off: they are usually covered with slates or wooden shingles and often rise in two or three tiers, each smaller than the one below.']
-        : ['The spire', 'The stone temples of the hills usually keep the curved spire of the north Indian plains, built of the grey stone of the valley. Above the ribbed disc near the top there is often a square wooden canopy with a roof of planks or slates, which keeps snow and rain off the stonework.'],
+      timber ? ['The roofs', 'In much of the western Himalaya temples are built of deodar wood and stone, often with beams of timber laid between the courses of the walls. The roofs are steep, to shed rain and, where it falls, snow: they are usually covered with slates or wooden shingles and often rise in two or three tiers, each smaller than the one below.']
+        : ['The spire', cano ? 'The stone temples of the hills usually keep the curved spire of the north Indian plains, built of the grey stone of the valley. Above the ribbed disc near the top there is often a square wooden canopy with a roof of planks or slates, which keeps snow and rain off the stonework.'
+          : 'The stone temples of the hills, and of the plains at their foot, usually keep the curved spire of north India, crowned by a ribbed disc and a pot. Higher up, where snow falls, a square wooden canopy with a roof of planks or slates often sits over the disc to keep the weather off the stonework.'],
       timber ? ['The verandah', 'A covered walk usually runs round the shrine under the lowest roof. Its wooden posts and the frame of the door are often richly carved, and small wooden pendants often hang in a row along the eaves. ' + shut]
         : hall ? ['The hall', 'The larger stone temples of the hills often have a hall in front of the sanctum, usually under a roof of stone slabs that steps in like a pyramid. Bells are often hung at the entrance, and worshippers usually ring one as they go in. ' + shut]
           : ['The porch', 'The sanctum of a hill temple is usually a small, dark room, entered through a porch on two pillars. Bells are often hung at the entrance, and worshippers usually ring one as they go in. ' + shut],

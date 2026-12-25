@@ -509,7 +509,7 @@ function dravidaSmall(k, p, g, q) {
   g.patch(0, z1 + 9, 23, 17.4, sand, 'ground').path([[0, R - 3], [0, z1 + .4]], T ? 4 : 3.2).path([[0, z1 + .4], [0, zs + .1]], 4.4);
   for (let i = 0; i < (T ? 2 : u > .5 ? 2 : 1); i++) stall(b.at(-sd * (T ? 6.4 : 5.4), zf + 1.4 + i * 4.4, sd > 0 ? 1 : 3), g.pick(AWNING));
   shadeTree(g, b, -sd * (T ? 13.5 : 11.4), z1 + (T ? 12 : 9), C, T ? 1.6 : 1.45); seat(b, sd * 3.5, z1 + (T ? 11.6 : 10.6), C, 1);
-  lampPost(b, -sd * (gw / 2 + 1.9), z1 + 2.2); lampPost(b, sd * (T ? 5.4 : 2.7), z1 + (T ? 10 : 11.5));
+  lampPost(b, -sd * (gw / 2 + 1.9), z1 + 2.2); porch ? lampPost(b, sd * (gw / 2 + 1.9), z1 + 2.2) : lampPost(b, sd * (T ? 5.4 : 2.7), z1 + (T ? 10 : 11.5));   // before a porch both lamps flank the gate, clear of the first view
   if (T && g.animal('elephant')) { k.scatter('elephant', [[sd * 8.5, 0, z1 + 12.5, 1, -sd * 1.57]]); k.block(sd * 8.5, z1 + 12.5, 4.6, 2.4, 0, 3); g.keep(sd * 8.5, z1 + 12.5, 3.4); }
   // the path to the water
   const E = tk ? tk.E : lr + 2, A = tk ? tk.A : lr + 2;
@@ -522,7 +522,7 @@ function dravidaSmall(k, p, g, q) {
   if (nearSea(g)) g.sea(z0 - 17);
   // the four stops. Before a porch the visitor starts further back and beside the way, where the court shows over the wall
   const gateTop = T ? GH * .5 : top * .46, sx4 = lake ? xt + sd * (lr + 2.6) : xt + sd * (tk.A - .65), sz4 = lake ? zt + 1 : zt + tk.E - .65;
-  const start = !T ? g.at(0, z1 + 6.8, 0, zc, gateTop) : !porch ? g.at(0, z1 + GH * 1.35 + 4, 0, z1, gateTop) : g.animal('elephant') ? g.at(0, z1 + 17, 0, z1 - 6.5, top * .5) : g.at(sd * 9.5, z1 + 20, 0, zc, top * .5);
+  const start = !T ? g.at(0, z1 + 6.8, 0, zc, gateTop) : !porch ? g.at(0, z1 + GH * 1.35 + 4, 0, z1, gateTop) : g.animal('elephant') ? g.at(0, z1 + 17, 0, z1 - 6.5, top * .5) : g.at(sd * 9, z1 + 16, 0, zc, top * .5);
   return { R, ground: set.ground, label: jain ? 'Jain temple' : 'South Indian temple', ...(quiet ? { people: 3 } : {}),
     ...g.stops([T ? g.at(0, z1 + GH * .95 + 3, 0, z1, gateTop) : g.at(sd * 6.6, z1 + 5.6, -sd * .8, zc + 2, top * .42), g.at(-sd * (T ? 6.5 : 4.6), z1 - (T ? 3.4 : 2.2), sd * .6, zc, top * .46), g.at(0, zc + sh.zr + Math.min(sh.hd + .55, 6.2), 0, zc + sh.zd, sh.y + 1.55), g.at(sx4, sz4, 0, zc, top * .5)], start),
     see: g.tell([T ? (gt === 'tower' ? 'The gateway tower' : 'The gateway') : 'Before the shrine',
@@ -586,7 +586,8 @@ function dravidaBig(k, p, g, q) {
   // the way in: stalls, lamps and a big tree before the gate
   const sand = mix(set.ground, '#cbb48c', .62), ns = big ? 4 : u > .5 ? 3 : 2;
   g.patch(0, zg + 15, 30, 29, sand, 'ground').path([[0, R - 3], [0, zs + .1]], 5);
-  for (const s of [-1, 1]) { for (let i = 0; i < ns; i++) stall(b.at(s * 6.6, zg + 11.5 + i * 4.6, s > 0 ? 3 : 1), g.pick(AWNING)); lampPost(b, s * (gw / 2 + 2.2), zg + gd / 2 + 1.6); lampPost(b, s * 3.6, zg + 12 + ns * 4.6); }
+  // (before a Jain temple of one enclosure the stalls stand on one side only: the first view is from the other side)
+  for (const s of [-1, 1]) { for (let i = 0; i < ns; i++) if (!jain || big || s === -sd) stall(b.at(s * 6.6, zg + 11.5 + i * 4.6, s > 0 ? 3 : 1), g.pick(AWNING)); lampPost(b, s * (gw / 2 + 2.2), zg + gd / 2 + 1.6); lampPost(b, s * 3.6, zg + 12 + ns * 4.6); }
   shadeTree(g, b, -sd * 15.5, zg + 9.5, C, 1.7); seat(b, -sd * 11.6, zg + 5.4, C); seat(b, sd * 9, zg + 3.6, C);
   if (g.animal('elephant')) { k.scatter('elephant', [[sd * 12.5, 0, zg + 16, 1, -sd * 1.57]]); k.block(sd * 12.5, zg + 16, 4.6, 2.4, 0, 3); g.keep(sd * 12.5, zg + 16, 3.4); }
   const ex = big ? ox1 : x1, ez0 = big ? oz0 : z0, out = (x, z) => !(Math.abs(x) < ex + 3 && z > ez0 - 3 && z < zg + 2) && !(Math.abs(x) < 16.5 && z >= zg && z < zg + 30);
@@ -598,9 +599,10 @@ function dravidaBig(k, p, g, q) {
   const s1 = g.at(0, zg + GT * 1.05 + 4, 0, zg, GT * .48), court = g.at(-sd * 3.4, zi - 2.3, sd * .8, zc, top * .46), inHall = g.at(0, zc + sh.zr + Math.min(sh.hd + .55, 6.2), 0, zc + sh.zd, sh.y + 1.7);
   const rim = big ? g.at(xt - sd * (tk.A - .8), zt + tk.E - .8, xt + sd * 3, zt - 5, 2) : g.at(xt + sd * (tk.A - .8), zt + tk.E - .8, 0, zc, top * .5);
   const line = jain ? TXT.jainGate : TXT.line + (shiva ? TXT.bull : ''), hallT = jain ? TXT.jainHall : TXT.hall + TXT.vimana + (shiva ? TXT.linga : TXT.shut), tankT = jain ? TXT.jainTank : TXT.tank;
-  // before the porch of a Jain temple the visitor starts far down the way in, where the tall pillar and the shrine show over the wall
+  // before the porch of a Jain temple of one enclosure the visitor starts beside the way in, where the tall pillar and the tower of
+  // the shrine show over the wall next to the gate (seen along the way they would hide behind it)
   return { R, ground: set.ground, label: jain ? 'Jain temple' : 'South Indian temple', ...(quiet ? { people: 4 } : {}),
-    ...g.stops(big ? [s1, rim, court, inHall] : [s1, court, inHall, rim], jain ? g.at(0, Math.min(R - 9, zg + 28), 0, zi - 6.6, 5.5) : g.at(0, Math.min(R - 9, zg + GT * 1.5 + 5), 0, zg, GT * .48)),
+    ...g.stops(big ? [s1, rim, court, inHall] : [s1, court, inHall, rim], jain ? (big ? g.at(0, Math.min(R - 9, zg + 28), 0, zi - 6.6, 5.5) : g.at(sd * 17, zg + 20, 0, zi - 6.6, 5.5)) : g.at(0, Math.min(R - 9, zg + GT * 1.5 + 5), 0, zg, GT * .48)),
     see: g.tell(big ? [jain ? 'The gateway' : 'The great gateway', ['The tank court', (jain ? '' : TXT.tower + ' ') + 'Great temples of the south typically grew outwards, one walled court round another, and the outer court often holds the tank and a hall of many pillars.'], ['The inner court', line], ['The pillared hall', hallT]]
       : [jain ? 'The gateway' : 'The gateway tower', ['The courtyard', (jain ? '' : TXT.tower + ' ') + line], ['The pillared hall', hallT], ['The tank', tankT]]) };
 }
@@ -957,6 +959,6 @@ function deccan(k, p, g) {
     see: g.tell([posts ? 'Before the temple' : 'The gate', ['The courtyard', goa && shiva ? courtT + TXT.bull : courtT], ['The hall', hallT], ['The tank', goa ? DTX.goaTank : DTX.tank]]) };
 }
 
-// The two finer keys keep the Jain temples of the south on the granite model built here (a plain stone hall behind a flat gateway,
-// with a free-standing pillar before it): by the lookup order they come before a general 'temple:jain' of another pack.
+// The two finer keys keep the Jain temples of the south on the granite model built here (a plain stone hall behind an open porch of
+// four pillars, with a free-standing pillar before it): by the lookup order they come before a general 'temple:jain' of another pack.
 export const ARCH = { 'temple:dravida': dravida, 'temple:kerala': kerala, 'temple:deccan': deccan, 'temple:jain:dravida': dravida, 'temple:jain:kerala': kerala };

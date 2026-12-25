@@ -88,7 +88,7 @@ const NATION = ['british', 'english', 'european', 'europeans', 'dutch', 'danish'
 function whose(g) {
   const N = (...w) => g.named(...w), raj = N(...RAJ);
   if (N(...MAQBARA) || N(...TITLE) && !raj) return 'islam'; if (raj) return 'raj'; if (N(...NATION, ...RANK, ...FIRST)) return 'euro';
-  return g.opens(...NATION, 'missionary', 'missionaries') ? 'euro' : g.opens('cremated', 'cremation', 'samadhi', 'temple', 'hindu', 'jain', 'jaina') ? 'raj' : g.opens(...MAQBARA, 'mughal', 'muslim', 'mosque', 'khan') ? 'islam' : '';
+  return g.opens(...NATION, 'missionary', 'missionaries', 'lt', 'lieut', 'lieutenant', 'colonel', 'capt', 'captain', 'rev', 'reverend') ? 'euro' : g.opens('cremated', 'cremation', 'samadhi', 'temple', 'hindu', 'jain', 'jaina') ? 'raj' : g.opens(...MAQBARA, 'mughal', 'muslim', 'mosque', 'khan') ? 'islam' : '';
 }
 // A whole thing drawn for a row whose own words speak of ruin: the note owns up to it. The engine says this itself for the archetypes it knows to be whole buildings
 // (tomb and stepwell among them); for the others of this pack (ruins, memorial) the builder has to. RUINED and DRAWN_WHOLE are private copies of the engine's RUINED test and of
@@ -127,10 +127,19 @@ function well(k, S, x, z, c, r = 1.15) {
   k.block(x, z, 2 * r + .3, 2 * r, 0, 2.3); return S;
 }
 // a tree on a round masonry platform, where people sit in the shade
+// A tree in a round masonry seat. The walk engine takes out every tree that stands within a few metres of a stop or in the line of its view (js/walk.js), and a seat without
+// its tree would only puzzle. So the seat is only noted here; seats() draws it when the builder is done and the stops are known, and leaves out a seat whose tree would not stand.
 function treeSeat(k, g, S, x, z, r, c, s = 1.2) {
-  if (!g.set.trees.length) return S;   // where no tree grows (high, bare country) an empty ring of masonry would only puzzle
-  S.lathe(x, 0, z, [[r, 0], [r, .5], [r - .45, .5]], c, 18).lathe(x, 0, z, [[r - .45, .47], [0, .47]], SOIL, 18); k.block(x, z, r * 1.7, r * 1.7, 0, .5); g.keep(x, z, r + 1.2);
-  const kind = g.set.trees.includes('tree') ? 'tree' : g.set.trees[0]; if (kind) k.scatter(kind, [[x, .45, z, kind === 'bush' ? 1.6 : s, g.r() * 6]]); return S;
+  if (!g.set.trees.length) return S;   // where no tree grows (high, bare country) there is no seat either
+  (k.treeSeats ||= []).push([x, z, r, c, s, g.r() * 6]); g.keep(x, z, r + 1.2); return S;
+}
+function seats(k, g, res) {
+  const L = k.treeSeats || []; k.treeSeats = []; if (!L.length || !res || !res.stops) return res;
+  const V = [res.start, ...res.stops], S = sculpt(), kind = g.set.trees.includes('tree') ? 'tree' : g.set.trees[0], stays = ['palm', 'cypress'].includes(kind);
+  const lost = (x, z) => !stays && V.some(([vx, vz, lx, , lz]) => { const dx = x - vx, dz = z - vz; if (Math.hypot(dx, dz) < 6.7) return true; const l = Math.hypot(lx - vx, lz - vz) || 1, f = (dx * (lx - vx) + dz * (lz - vz)) / l; return f > 0 && f < 13.4 && Math.abs(dx * (lz - vz) - dz * (lx - vx)) / l < 3.3 + f * .1; });
+  let n = 0; for (const [x, z, r, c, s, a] of L) { if (lost(x, z)) continue; n++;
+    S.lathe(x, 0, z, [[r, 0], [r, .5], [r - .45, .5]], c, 18).lathe(x, 0, z, [[r - .45, .47], [0, .47]], SOIL, 18); k.block(x, z, r * 1.7, r * 1.7, 0, .5); k.scatter(kind, [[x, .45, z, kind === 'bush' ? 1.6 : s, a]]); }
+  if (n) S.add(k, 'wall'); return res;
 }
 
 // ---- tomb: a domed mausoleum on a platform in a walled garden, with a gateway facing it. The form follows the region. ----
@@ -239,7 +248,7 @@ function mausoleum(k, p, g) {
     bengal: ['Old tombs in Bengal are usually built of brick, with a gently curved cornice that copies the bamboo roof of a village hut.', 'Brick weathers fast in this wet country, so tombs like this often stand among tanks and old trees with their plaster long gone.']
   }[form];
   return {
-    R, ground: set.ground,
+    R, ground: set.ground, label: 'tomb',
     ...g.stops([g.at(sd * (chan ? wk / 2 - 1 : .6), zP + (zG - zP) * .42, 0, cz, y + h * .62), g.at(0, zP + 1.3, 0, cz + a, y + h * .52), [in3[0], in3[1], 0, y + .9, cz - a * .3], g.at(fx + sd * 2.6, Math.min(fz + 6.4, zS - 3.4), 0, cz, y + h * .7)], g.at(0, zG - 4.6, 0, cz, y + h * .5)),
     see: g.tell(['The garden walk', ['The platform', TXT[0]], ['The chamber', 'The stone in the middle is a cenotaph, a marker: in tombs like this the grave itself usually lies below the floor. It is drawn plain, because this map does not know what is carved on the real one.'],
       [tank ? 'The tank' : 'The well', TXT[1]]])
@@ -356,8 +365,8 @@ function cabin(k, S, x, z, c, dz = 1) {
 }
 // loose stones laid out in rows on a low platform: drums, slabs, a capital or two (all plain)
 function looseStones(k, S, g, x, z, w, d, c) {
-  S.box(x, 0, z, w, .3, d, dk(c, .1)); k.block(x, z, w, d, 0, .9); const n = Math.floor(w / 1.25);
-  for (let j = 0; j < 2; j++) for (let i = 0; i < n; i++) { const px = x - w / 2 + (i + .5) * w / n, pz = z + (j - .5) * d * .46, q = g.r(), cc = weather(c, g.r() * .25);
+  S.box(x, 0, z, w, .3, d, dk(c, .1)); k.block(x, z, w, d, 0, .9); const lz = d > w, n = Math.floor((lz ? d : w) / 1.25), m = Math.max(2, Math.floor((lz ? w : d) / 1.5));   // rows run along the longer side
+  for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const u = (i + .5) / n - .5, v = ((j + .5) / m - .5) * .92, px = x + (lz ? v * w : u * w), pz = z + (lz ? u * d : v * d), q = g.r(), cc = weather(c, g.r() * .25);
     if (q < .3) S.lathe(px, .3, pz, [[.3, 0], [.3, .28 + g.r() * .3], [0, .28 + g.r() * .3]].slice(0, 3), cc, 8); else if (q < .55) S.box(px, .3, pz, .7, .22 + g.r() * .2, .5, cc, g.r() - .5); else if (q < .8) S.frust(px, .3, pz, .36, .36, .62, .62, .3, cc, g.r()).box(px, .6, pz, .66, .1, .66, cc); else S.box(px, .3, pz, .34, .5 + g.r() * .5, .26, cc, g.r() - .5); }
   return S;
 }
@@ -375,15 +384,20 @@ function ruins(k, p, g) {
   if (g.named('memory', 'memorial', 'memorials', 'marking the place')) return stele(k, p, g);   // "Stone Cairn to the memory of ...": a memorial, not a megalith
   if (is(g, ...MEGA, 'rock formation', 'rock formations', 'rock engravings')) return stones(k, p, g);
   if (heads(g, 'well', 'wells') || is(g, 'kund', 'kunda', 'pushkarani', 'pushkarini', 'stepwell', 'step well', 'stepped well', 'baoli', 'baori', 'bawdi', 'bavdi', 'vav')) return stepwell(k, p, g);   // named as a tank or a well ("Ruins in the west of Rewa kund" is not)
-  if (heads(g, 'grave', 'graves', 'kabr', 'kabren', 'kabaren', 'qabr')) return grave(k, p, g, whose(g) === 'euro');
+  if (heads(g, 'grave', 'graves', 'kabr', 'kabren', 'kabaren', 'qabr')) return g.named('pandava', 'pandavas', 'pandavar', 'pandu', 'prehistoric', 'megalithic') ? stones(k, p, g, 'mega') : grave(k, p, g, whose(g) === 'euro');   // "Pandava graves" is what megalithic burials are called in the south
   if (heads(g, 'pillar', 'pillars', 'stambh', 'stambha', 'stamba', 'sthambha', 'manastambha', 'manastambh', 'tirthastambha', 'lat', 'column', 'obelisk')) return pillar(k, p, g);
   if (heads(g, 'boulder', 'boulders', 'outcrop', 'rock', 'rocks', 'rock cut') && !heads(g, 'cave', 'caves', 'temple', 'temples', 'shrine', 'shrines', 'fort', 'tomb', 'tank', 'cistern', 'cisterns', 'hall', 'bed', 'beds', 'monastery', 'vihara', 'chaitya', 'palace', 'mosque', 'church', 'house'))
     return stones(k, p, g, heads(g, 'outcrop') && !g.named('inscribed', 'inscription', 'inscriptions', 'carved', 'sculpture', 'sculptures') ? 'natural' : 'rock');
   // an excavated site only when the row itself is named or introduced as one: a mention further on ("kept by the Archaeological Department") decides nothing
-  return says(g, ...DUG) ? excavation(k, p, g) : monument(k, p, g);
+  if (says(g, ...DUG)) return excavation(k, p, g);
+  // named as an old image or a group of sculptures: not a building. On a rock face it is a carved rock; otherwise a plain stone stands for it, because this map does not copy such images
+  if (heads(g, 'image', 'images', 'idol', 'idols', 'statue', 'statues', 'sculpture', 'sculptures', 'murti', 'murtis', 'monolith') && !heads(g, 'temple', 'temples', 'shrine', 'shrines', 'cave', 'caves', 'mound', 'museum'))
+    return g.named('hill', 'hills', 'face', 'faces', 'boulder', 'rock', 'relief', 'reliefs') ? stones(k, p, g, 'rock') : relic(k, p, g, g.named(...CREATURE) ? 'animal' : 'image', true);
+  return monument(k, p, g);
 }
-function monument(k, p, g) {
-  const st = g.style, set = g.set, s = g.size, sd = g.chance(.5) ? 1 : -1, ruin = is(g, 'ruins', 'ruin', 'ruined', 'remains', 'remnants', 'ancient city', 'ancient town', 'ancient site', 'abandoned', 'uninhabited', 'dilapidated');   // said of the sight itself: "there is a ruined fort here" further on decides nothing
+// force: the caller has read in the name that the building is a ruin ("Pillars in the ruined mandapam")
+function monument(k, p, g, force) {
+  const st = g.style, set = g.set, s = g.size, sd = g.chance(.5) ? 1 : -1, ruin = !!force || is(g, 'ruins', 'ruin', 'ruined', 'remains', 'remnants', 'ancient city', 'ancient town', 'ancient site', 'abandoned', 'uninhabited', 'dilapidated');   // said of the sight itself: "there is a ruined fort here" further on decides nothing
   // so that the many rows of unknown kind do not all get one building: which side things stand on, the plinth, the number of bays, arches or beams, the roof and its trimmings all vary
   const s2 = g.chance(.5) ? 1 : -1, hp0 = g.pick([.4, .7, 1.05]), bays = ruin ? 3 : g.pick(s > .4 ? [3, 3, 5] : [1, 3, 3, 5]), v = [g.r(), g.r(), g.r(), g.r(), g.r(), g.r()];
   const post = ['dravida', 'kalinga', 'kerala'].includes(st.key), flat = ['himalaya', 'tibetan'].includes(st.key), late = st.key === 'kerala' || p.st === 'Goa', brick = !late && (st.key === 'bengal' || st.key === 'assam' || (st.key === 'nagara' && g.chance(.3)));
@@ -527,7 +541,7 @@ const rough = (K, g, x, y, z, w, h, d, c, lx = 0, lz = 0) => K.frust(x, y, z, w,
 function stones(k, p, g, force) {
   if (is(g, 'kund', 'stepped tank', 'stepwell')) return stepwell(k, p, g);
   const st = g.style, set = g.set, s = g.size, sd = g.chance(.5) ? 1 : -1, W = sculpt(), M = sculpt(), K = sculpt(), C = weather(mix(st.stone, set.rock, .5), g.rg(.15, .3)), B = dk(C, .1);
-  const tum = says(g, 'tumuli', 'tumulus', 'moidam', 'moidams', 'maidam', 'maidams'), mega = !force && (tum || says(g, ...MEGA, 'umbrellas', 'kudakkallu'));
+  const tum = says(g, 'tumuli', 'tumulus', 'moidam', 'moidams', 'maidam', 'maidams'), mega = force === 'mega' || !force && (tum || says(g, ...MEGA, 'umbrellas', 'kudakkallu'));
   const natural = force === 'natural' || says(g, 'rock formation', 'rock formations', 'natural'), art = says(g, 'rock art', 'rock paintings', 'paintings', 'painted'), peck = says(g, 'petroglyph', 'petroglyphs', 'geoglyph', 'geoglyphs', 'engravings', 'rock engravings'), edict = says(g, 'edict', 'edicts', 'shilalekh', 'ashoka', 'ashok', 'asoka', 'ashokan');
   // a carved rock only when the row is named or introduced as one (force: the caller has read that from the name): a rock mentioned further on in the description decides nothing
   const rock = !mega && (!!force || natural || art || peck || edict || says(g, 'rock', 'rocks', 'bas relief', 'relief', 'cave', 'caves', 'hathigumpha', 'boulder', 'boulders', 'granite', 'penance', 'rock edict', 'rock edicts', 'rock inscription', 'rock inscriptions', 'rock shelter', 'rock shelters'));
@@ -568,7 +582,7 @@ function stones(k, p, g, force) {
     return {
       R, ground: set.ground, label: tum ? 'group of burial mounds' : 'megalithic site',
       // the start stands at the far edge of the paved place, close to the stones; the first stop looks across the whole field from one side
-      ...g.stops([tum ? g.at(sd * 8, 0, -sd * 5, -15, 2) : g.at(-sd * 9, 0, sd * 6, -13, 1.3), V[0][0], V[1][0], V[2][0]], tum ? g.at(0, 1.6, 0, -22, 3) : g.at(0, 1.6, sd * 1.5, -11, 1.4)),
+      ...g.stops([tum ? g.at(sd * 8, 0, -sd * 5, -15, 2) : g.at(-sd * 9, 0, sd * 6, -13, 1.3), V[0][0], V[1][0], V[2][0]], tum ? g.at(0, 1.6, 0, -22, 3) : V[0][1][0] === 'The dolmen' ? g.at(-sd * 1, 5, sd * 2.4, -9, 1.5) : g.at(0, 1.6, sd * 1.5, -11, 1.4)),
       see: g.tell(['The field', V[0][1], V[1][1], V[2][1]])
     };
   }
@@ -617,7 +631,7 @@ function stones(k, p, g, force) {
   W.add(k, 'wall'); M.add(k, 'smooth'); K.add(k, 'rock');
   g.trees(5, 6, YW + 2, { z: cz, ok: (x, z) => z < cz - 3.5 || Math.abs(x) > pw / 2 + 3 }).trees(22, YW + 6, R + 30).scatter('bush', 10, YW + 2, R - 4).scatter(['grass', 'flower'], 14, 6, YW - 1, { z: cz + 3 }).birds(4, { z: cz, y: 12 });
   return {
-    R, ground: set.ground,
+    R, ground: set.ground, label: 'group of ancient stones',
     ...g.stops([g.at(sd * .4, cz + 6.6, 0, cz - 1, 1.5), g.at(0, cz + 2.4, 0, cz - 1.2, 1.4), g.at(-sd * (pw / 2 - .4), cz + 1.9, sd * 1, cz - 1.2, 1.3), g.at(lx + sd * 2.6, lz + 2.4, lx, lz, .5)], g.at(0, zS - 2.4, 0, cz - 1, 1.7)),
     see: g.tell(['The yard', ['The row of stones', 'A hero stone usually remembers someone who died fighting, often in defence of the village and its cattle. An inscribed slab usually records a gift of land or money to a temple, a tank or a village.'],
       ['The panels', 'A hero stone is usually carved in two or three panels that are read from the bottom upwards. The stones are drawn blank here: this map does not know what is carved or written on the real ones.'],
@@ -633,7 +647,7 @@ function stepwell(k, p, g) {
   const rim = (x, z, w, d, yb) => { W.box(x, yb, z, w, -yb, d, C); P.box(x, 0, z, w, .06, d, st.pave); k.floor(x, z, w, d, .06); };
   const yard = (GW, zG, zN) => { court(k, W, 0, (zG + zN) / 2, 2 * GW, zG - zN, 1.6, B, 4.4); piers(k, W, 0, zG, 4.4, 2.5, B); g.board(-sd * 4.4, zG - 3, sd * .5).lampPost(-2.7, zG - 1.5, 4.2, { light: 1 }).lampPost(2.7, zG - 1.5, 4.2, { light: 1 }); };
   if (kund) {
-    const nL = s > .55 ? 5 : 4, dh = 1.45, fw = 1.05, tw = 2.1, a0 = 11.5 + s * 3.5 + (nL - 4) * 2.1, D = nL * dh, an = a0 - nL * tw, yb = -D - 1.6, A = i => a0 - i * tw, GW = a0 + ap + 7 + s * 3, zG = a0 + ap + 5.5, zN = -(a0 + ap + 8), R = Math.round(Math.hypot(GW, -zN) + 22);
+    const nL = 3 + (s > .55 ? 1 : 0) + (g.chance(.6) ? 1 : 0), domed = g.chance(.6), dh = 1.45, fw = 1.05, tw = 2.1, a0 = 11.5 + s * 3.5 + (nL - 4) * 2.1, D = nL * dh, an = a0 - nL * tw, yb = -D - 1.6, A = i => a0 - i * tw, GW = a0 + ap + 7 + s * 3, zG = a0 + ap + 5.5, zN = -(a0 + ap + 8), R = Math.round(Math.hypot(GW, -zN) + 22);
     k.height = (x, z) => Math.abs(x) < a0 + .9 && Math.abs(z) < a0 + .9 ? yb - .4 : 0;
     const ring = (i0, i1, y, f) => { const o = (i0 + i1) / 2, w = i1 - i0; f(0, -o, 2 * i1, w, y); f(0, o, 2 * i1, w, y); f(-o, 0, w, 2 * i0, y); f(o, 0, w, 2 * i0, y); };
     ring(a0, a0 + ap, 0, (x, z, w, d) => rim(x, z, w, d, yb)); for (let i = 1; i <= nL; i++) ring(A(i), A(i - 1), -i * dh, (x, z, w, d, y) => { W.box(x, yb, z, w, y - yb, d, i % 2 ? B : C); k.floor(x, z, w, d, y); });
@@ -648,19 +662,23 @@ function stepwell(k, p, g) {
     // kiosks at the corners, a pillared pavilion on the far side
     for (const qx of [-1, 1]) for (const qz of [-1, 1]) { const x = qx * (a0 + ap - 1.7), z = qz * (a0 + ap - 1.7); kiosk(M, x, .06, z, 2.5, C, D2); k.floor(x, z, 2.6, 2.6, .26); for (const a of [-1, 1]) for (const b of [-1, 1]) k.block(x + a * .88, z + b * .88, .3, .3, 0, 2); }
     const pz = -(a0 + ap / 2 + .2), pwd = Math.min(12, a0 * .9), hp = 3.1; for (let i = 0; i < 4; i++) for (const q of [-1, 1]) { const x = (i - 1.5) * pwd / 3, z = pz + q * 1.3; carved(M, x, .06, z, hp, .17, C); k.block(x, z, .4, .4, 0, hp); }
-    M.box(0, hp + .06, pz, pwd + .8, .3, 3.4, L).frust(0, hp + .32, pz, pwd + 2.2, 4.8, pwd + 1, 3.6, .24, C).box(0, hp + .56, pz, pwd + .4, .4, 3, C); for (const q of [-1, 0, 1]) M.lathe(q * pwd * .33, hp + .96, pz, [[.95, 0], [.95, .15], ...scale(orb(.9, .8, 5, true), 1, 1, .15)], D2, 12).lathe(q * pwd * .33, hp + 1.9, pz, scale(FINIAL, .16, .2), D2, 6);
+    M.box(0, hp + .06, pz, pwd + .8, .3, 3.4, L).frust(0, hp + .32, pz, pwd + 2.2, 4.8, pwd + 1, 3.6, .24, C).box(0, hp + .56, pz, pwd + .4, .4, 3, C); if (domed) for (const q of [-1, 0, 1]) M.lathe(q * pwd * .33, hp + .96, pz, [[.95, 0], [.95, .15], ...scale(orb(.9, .8, 5, true), 1, 1, .15)], D2, 12).lathe(q * pwd * .33, hp + 1.9, pz, scale(FINIAL, .16, .2), D2, 6);
     yard(GW, zG, zN); g.path([[0, R - 8], [0, a0 + ap]], 3); treeSeat(k, g, W, -sd * (a0 + ap + 3.6), a0 + 1, 2.2, B); well(k, M, sd * (a0 + ap + 3.4), a0 - 2, B, 1); g.bench(sd * 4.6, a0 + ap + 1.2, PI).bench(-sd * (a0 + ap + 1), -3, sd * PI / 2);
     k.light(0, -D + 2.5, 0, '#ffe2b8', 40, a0 + 6); W.add(k, 'wall'); M.add(k, 'smooth'); P.add(k, 'pave'); g.keep(0, 0, a0 + ap + .5);
     g.trees(8 + Math.round(s * 5), a0 + ap + 3, GW + 5).trees(20, Math.hypot(GW, zG) * .9, R + 30).scatter('bush', 10, a0 + ap + 3, R - 4).birds(5, { z: 0, y: 14 }); if (set.dry) g.rocks(4, GW + 4, R - 6);
-    return {
+    // the visit starts at the edge of the tank, looking down into it
+    return whole(g, {
       R, ground: set.ground, label: 'stepped tank',
-      ...g.stops([g.at(sd * .6, a0 + ap - .9, 0, -a0 * .45, -D * .85), g.at(sd * 2.2, A(2) + (tw - fw) / 2, -sd * 2, -A(2), -D + .5), g.at(-sd * (a0 + 1.2), a0 - 2.4, sd * a0 * .45, -a0 * .5, -D * .9), g.at(0, pz + .5, 0, a0 * .3, -D)], g.at(0, zG - 2.6, 0, -a0 * .45, -D * .8)),
-      see: g.tell(['The rim', ['On the steps', 'A kund is a stepped tank, usually square and lined with stone on all four sides. As the water falls in the dry months people simply go further down: there is always a step at the edge of the water.'],
-        ['From the corner', 'The small flights of steps are set in pairs, each row shifted half a step sideways from the one above, so that the walls seem cut into a pattern of diamonds. The small niches between them are usually empty now.'],
+      ...g.stops([g.at(sd * (a0 + 1.2), a0 - 1.6, -sd * a0 * .45, -a0 * .5, -D * .9), g.at(sd * 2.2, A(2) + (tw - fw) / 2, -sd * 2, -A(2), -D + .5), g.at(-sd * (a0 + 1.2), -1.2, sd * a0 * .5, -a0 * .2, -D * .9), g.at(0, pz + .5, 0, a0 * .3, -D)], g.at(0, a0 + 1.2, 0, -a0 * .35, -D * .9)),
+      see: g.tell(['From the corner', ['On the steps', 'A kund is a stepped tank, usually square and lined with stone on all four sides. As the water falls in the dry months people simply go further down: there is always a step at the edge of the water.'],
+        ['From the side', 'The small flights of steps are set in pairs, each row shifted half a step sideways from the one above, so that the walls seem cut into a pattern of diamonds. The small niches between them are usually empty now.'],
         ['The pavilion', 'A pillared pavilion usually stands on one side of such a tank, for shade and for looking over the water. Tanks like this are mostly filled by the monsoon and by water seeping in from the ground.']])
-    };
+    });
   }
-  const nF = s > .5 ? 4 : 3, dh = 2.6, rl = 5.2, ll = 4.2, cw = 5 + s * 2, wt = .9, hw = cw / 2 + wt, D = nF * dh, rs = cw / 2 + .2, len = nF * rl + (nF - 1) * ll + 3.2, z0 = Math.round(len * .42), zE = z0 - len, zs = zE - wt - rs, z1 = zs - rs - wt, yb = -D - 1.4, zm = (z0 + z1) / 2;
+  // so that the many stepwells do not all look alike: the number of flights, the length of the landings, the roofs over them and the porch vary.
+  // The baolis of the northern plains are drawn as they usually are there: open to the sky, a broad stair between high walls lined with arched recesses.
+  const north = ['Delhi', 'Haryana', 'Uttar Pradesh', 'Madhya Pradesh', 'Punjab', 'Bihar', 'Chandigarh'].includes(p.st), nF = 3 + (s > .5 ? 1 : 0) + (g.chance(.3) ? 1 : 0), ll = north ? 3.2 : Math.round(g.rg(3.6, 4.8) * 10) / 10, domes = g.chance(.6), porchDome = g.chance(.6);
+  const dh = 2.6, rl = 5.2, cw = (north ? 6.6 : 5) + s * 2, wt = .9, hw = cw / 2 + wt, D = nF * dh, rs = cw / 2 + .2, len = nF * rl + (nF - 1) * ll + 3.2, z0 = Math.round(len * .42), zE = z0 - len, zs = zE - wt - rs, z1 = zs - rs - wt, yb = -D - 1.4, zm = (z0 + z1) / 2;
   const GW = hw + ap + 9 + s * 4, zG = z0 + ap + 14, zN = z1 - ap - 8, R = Math.round(Math.max(60, Math.hypot(GW, Math.max(zG, -zN)) + 20));
   k.height = (x, z) => Math.abs(x) < hw + .9 && z > z1 - .9 && z < z0 + .9 ? yb - .4 : 0;
   rim(0, z0 + ap / 2, 2 * hw + 2 * ap, ap, -.6); rim(0, z1 - ap / 2, 2 * hw + 2 * ap, ap, -.6); for (const q of [-1, 1]) rim(q * (hw + ap / 2), zm, ap, z0 - z1, -.6);
@@ -680,28 +698,34 @@ function stepwell(k, p, g) {
   P.box(0, -.15, z1 + wt + .2, 2.6, .22, 1.1, st.pave); k.floor(0, z1 + (wt + .6) / 2, 2.6, wt + .6, .075); rail(k, M, -1.3, z1 + wt + .68, 1.3, z1 + wt + .68, 1, '#4d4238', { gap: 1.3, pw: .08, y: .07 }); for (const q of [-1, 1]) rail(k, M, q * 1.3, z1 + .5, q * 1.3, z1 + wt + .68, 1, '#4d4238', { gap: 1.3, pw: .08, y: .07 });
   for (const q of [-1, 1]) { M.box(q * (hw - .3), .96, zs, .5, 2.6, .5, C).box(q * (hw - .3), 3.56, zs, .7, .16, .7, L); } M.box(0, 3.3, zs, 2 * hw, .2, .24, '#6a4d34').tube([sd * 1.1, 3.05, zs - .16], [sd * 1.1, 3.05, zs + .16], .2, .2, '#3d3a36', 10).tube([sd * 1.28, 3, zs], [sd * 1.28, -D - .5, zs], .015, .015, '#c9b48a', 3);
   // a pavilion of pillars and beams over every landing: one storey more at each landing down, and a domed kiosk above ground
-  for (const [zc, yl] of lands) { const n = Math.round(-yl / dh), e = ll / 2 - .42, x0 = cw / 2 - .34;
+  if (!north) for (const [zc, yl] of lands) { const n = Math.round(-yl / dh), e = ll / 2 - .42, x0 = cw / 2 - .34;
     for (let j = 0; j < n; j++) { const y = yl + j * dh; for (const qx of [-1, 1]) for (const qz of [-1, 1]) carved(M, qx * x0, y, zc + qz * e, dh - .34, .17, j % 2 ? B : C); for (const qz of [-1, 1]) M.box(0, y + dh - .34, zc + qz * e, cw, .34, .44, L); for (const qx of [-1, 1]) M.box(qx * x0, y + dh - .34, zc, .44, .3, ll - .5, L); }
-    for (const qx of [-1, 1]) for (const qz of [-1, 1]) k.block(qx * x0, zc + qz * e, .42, .42, yl, .1); M.box(0, -.1, zc, cw + .1, .22, ll, B); kiosk(M, 0, .12, zc, Math.min(3.1, cw * .5), C, D2); }
+    for (const qx of [-1, 1]) for (const qz of [-1, 1]) k.block(qx * x0, zc + qz * e, .42, .42, yl, .1); M.box(0, -.1, zc, cw + .1, .22, ll, B); if (domes) kiosk(M, 0, .12, zc, Math.min(3.1, cw * .5), C, D2); }
   // string courses and corbels at each storey along both walls, and small empty niches between them
   for (let j = 1; j < nF; j++) { const za = lands[j - 1][0] - ll / 2, zb = zE; for (const q of [-1, 1]) { M.box(q * (cw / 2 - .2), -j * dh - .22, (za + zb) / 2, .4, .22, za - zb, L); for (let z = za - .8; z > zb + .5; z -= 1.5) M.frust(q * (cw / 2 - .15), -j * dh - .5, z, .1, .3, .3, .3, .28, B); } }
-  for (let j = 0; j < nF; j++) for (let z = z0 - 2.2; z > zE + 1.2; z -= 2.6) { const y = -(j + 1) * dh + .75; if (floorY(z) > y - .5 || lands.some(([zc]) => Math.abs(z - zc) < ll / 2 + .4)) continue; for (const q of [-1, 1]) M.arch(q * (cw / 2 - .02), y, z, .8, 1.15, -q * PI / 2, dark); }
+  if (north) { for (let j = 0; j < nF; j++) { const y = -(j + 1) * dh + .3; for (let z = z0 - 1.5; z > zE + 1.1; z -= 2.3) { if (floorY(z + .85) > y - .1) continue; for (const q of [-1, 1]) M.arch(q * (cw / 2 - .015), y - .12, z, 1.84, 2.12, -q * PI / 2, L).arch(q * (cw / 2 - .04), y, z, 1.5, 1.9, -q * PI / 2, dark); }
+      for (const q of [-1, 1]) { const w = cw / 2 - 1.2 - .8, x = q * (1.2 + (cw / 2 - 1.2) / 2 + .1); M.arch(x, -D + j * dh + .2, zE + .015, w + .3, 2.1, 0, L).arch(x, -D + j * dh + .3, zE + .04, w, 1.9, 0, dark); } } }   // blind arches beside the opening of every storey
+  else for (let j = 0; j < nF; j++) for (let z = z0 - 2.2; z > zE + 1.2; z -= 2.6) { const y = -(j + 1) * dh + .75; if (floorY(z) > y - .5 || lands.some(([zc]) => Math.abs(z - zc) < ll / 2 + .4)) continue; for (const q of [-1, 1]) M.arch(q * (cw / 2 - .02), y, z, .8, 1.15, -q * PI / 2, dark); }
   // the porch at the head of the stairs
-  { const hp = 3.2, za = z0 + .45, zb = z0 + ap - .5, x0 = hw - .3; for (const qx of [-1, 1]) for (const z of [za, zb]) { carved(M, qx * x0, .06, z, hp, .2, C); k.block(qx * x0, z, .46, .46, 0, hp); }
+  if (north) for (const q of [-1, 1]) { M.box(q * (hw - .3), .06, z0 + .5, .9, 1.7, .9, C).box(q * (hw - .3), 1.76, z0 + .5, 1.1, .16, 1.1, L).lathe(q * (hw - .3), 1.92, z0 + .5, scale(FINIAL, .2, .26), D2, 6); k.block(q * (hw - .3), z0 + .5, .9, .9, 0, 1.9); }   // two plain piers at the head of the stairs
+  else { const hp = 3.2, za = z0 + .45, zb = z0 + ap - .5, x0 = hw - .3; for (const qx of [-1, 1]) for (const z of [za, zb]) { carved(M, qx * x0, .06, z, hp, .2, C); k.block(qx * x0, z, .46, .46, 0, hp); }
     M.box(0, hp + .06, (za + zb) / 2, 2 * hw + .3, .32, zb - za + .7, L).frust(0, hp + .36, (za + zb) / 2, 2 * hw + 1.8, zb - za + 2.2, 2 * hw + .5, zb - za + .9, .24, C).box(0, hp + .6, (za + zb) / 2, 2 * hw - .2, .36, zb - za + .2, C);
-    M.lathe(0, hp + .96, (za + zb) / 2, [[hw * .57, 0], [hw * .57, .2], ...scale(orb(.55, .44, 6, true), hw, hw, .2)], D2, 16).lathe(0, hp + 1.16 + hw * .43, (za + zb) / 2, scale(FINIAL, hw * .09, hw * .11), D2, 8); }
+    if (porchDome) M.lathe(0, hp + .96, (za + zb) / 2, [[hw * .57, 0], [hw * .57, .2], ...scale(orb(.55, .44, 6, true), hw, hw, .2)], D2, 16).lathe(0, hp + 1.16 + hw * .43, (za + zb) / 2, scale(FINIAL, hw * .09, hw * .11), D2, 8); }
   yard(GW, zG, zN); g.path([[0, R - 8], [0, z0 + ap]], 3); treeSeat(k, g, W, -sd * (hw + ap + 4.6), z0 - 1, 2.3, B);
   { const x = sd * (hw + ap + 2.2), z = zs + 2; W.box(x, 0, z, 1.1, .62, 3.2, B); M.box(x, .5, z, .8, .08, 2.9, '#3a5560'); k.block(x, z, 1.1, 3.2, 0, .9); g.keep(x, z, 2.6); }
   g.bench(sd * (hw + ap + .9), z0 - 6, -sd * PI / 2).bench(-sd * (hw + ap + .9), zs + 3, sd * PI / 2);
   k.light(0, lands[0][1] + 2.2, lands[0][0], '#ffe2b8', 34, 16); k.light(0, -D + 2.2, zE + 3, '#ffe2b8', 30, 16); W.add(k, 'wall'); M.add(k, 'smooth'); P.add(k, 'pave'); g.keep(0, zs, rs + 3);
   g.trees(8 + Math.round(s * 5), hw + ap + 3, GW + 4, { z: zm }).trees(20, Math.hypot(GW, zG) * .95, R + 30).scatter('bush', 10, hw + ap + 3, R - 4).birds(5, { z: zm, y: 14 }); if (set.dry) g.rocks(4, GW + 5, R - 6);
-  return {
+  // the visit starts at the head of the stairs, looking down them; then the first landing, looking back up the stairs and on down the well, the balcony over the shaft, and the far end, looking back along the
+  // whole length. No stop stands at the side: from there the parapet hides the pit.
+  return whole(g, {
     R, ground: set.ground, label: 'stepwell',
-    ...g.stops([g.at(sd * .6, zG - 4.4, 0, z0, 2.8), g.at(sd * .7, z0 + 1, 0, zE, -D + 3), g.at(sd * 1, lands[0][0] + .4, 0, zE, -D + 1.5), g.at(0, z1 + wt + .05, 0, zE - wt, -D * .42)], g.at(0, zG - 2.6, 0, z0, 3)),
-    see: g.tell(['The gate', ['The steps', 'A stepwell of this kind, called a vav or a baoli, is a well with a stairway built down to it, so that the water can be reached in any season. The steps usually run in one straight line, broken by landings.'],
-      ['The pillared landing', 'Each landing is usually roofed by a frame of pillars and beams, which also braces the long side walls against the earth behind them. It stays cool down here, and people used the landings to rest out of the heat.'],
-      ['The well shaft', 'At the far end is the well itself, a round shaft from which water was also drawn straight up by rope. The water rises and falls with the seasons, covering more of the steps or fewer.']])
-  };
+    ...g.stops([g.at(-sd * .9, lands[0][0] - ll / 2 + .8, 0, z0 + 2, north ? 1.2 : -.2), g.at(sd * 1, lands[0][0] + .4, 0, zE, -D + 1.5), g.at(0, z1 + wt + .05, 0, zE - wt, -D * .5), g.at(0, z1 - 1.9, 0, zE + 6, -2.4)], g.at(0, z0 + 1.7, 0, zE, -D + 1.8)),
+    see: g.tell(['On the first landing', north ? ['The arcaded walls', 'The baolis of the northern plains are usually open to the sky: a broad stair between two high walls, with a landing at every storey. The arched recesses that line the walls lighten the masonry, and people rested in their shade on the way down.']
+        : ['The pillared landing', 'Each landing is usually roofed by a frame of pillars and beams, which also braces the long side walls against the earth behind them. It stays cool down here, and people used the landings to rest out of the heat.'],
+      ['The well shaft', 'At the far end is the well itself, a round shaft from which water was also drawn straight up by rope. The water rises and falls with the seasons, covering more of the steps or fewer.'],
+      ['The whole length', 'A stepwell of this kind, called a vav or a baoli, is a well with a stairway built down to it, so that the water can be reached in any season. The steps usually run in one straight line, broken by landings.']])
+  });
 }
 
 // ---- private: the monuments of an old burial ground, drawn into batch M: weathered plaster over brick, or stone. All blank; no sign of any faith. ----
@@ -869,7 +893,7 @@ const POLISH = '#3b3a3d';   // dark polished granite, for panels that carry name
 function memorial(k, p, g) {
   const N = (...w) => g.named(...w), mem = N('memorial', 'memorials', 'memory', 'smarak', 'smriti', 'smruti', 'smruthi');
   if (says(g, 'fountain', 'fountains', 'houz')) return fountain(k, p, g);
-  if (heads(g, 'pillar', 'pillars', 'column', 'obelisk', 'minar', 'stambh', 'stambha', 'stamba', 'kirtistambh', 'sthambh', 'sthambha', 'tower') || !N('pillar', 'pillars', 'tower') && g.opens('pillar', 'pillars')) return pillar(k, p, g);
+  if (heads(g, 'pillar', 'pillars', 'column', 'obelisk', 'minar', 'stambh', 'stambha', 'stamba', 'kirtistambh', 'sthambh', 'sthambha', 'tower') || !N('pillar', 'pillars', 'tower') && g.opens('pillar', 'pillars') && !g.opens('hall')) return pillar(k, p, g);   // not "a central pillar dominates the hall"
   if (says(g, 'statue', 'statues', 'bust', 'busts')) return statue(k, p, g);
   if (N('house', 'home', 'bhavan', 'bhawan', 'hall', 'library', 'college', 'school', 'asram', 'ashram', 'museum', 'mantapa', 'manimandapam', 'kottam', 'stadium', 'hospital') || N('smriti', 'smruti', 'smruthi', 'smarak') && N('mandir', 'sadan', 'griha')) return hall(k, p, g);
   const war = N('war', 'amar jawan', 'jawan', 'military', 'shaurya', 'victory', 'vijay smarak', 'glorious dead') || g.opens('war memorial', 'war memorials');
@@ -899,16 +923,16 @@ function honour(k, p, g, war) {
   M.lathe(0, wall ? .44 : .6, mz + (wall ? .62 : 1.75), [[.5, 0], [.56, .08], [.5, .14], [.34, .14], [.28, .08], [.34, 0], [.5, 0]], '#3f6b35', 12, { flat: 1 }); for (let i = 0; i < 6; i++) M.box(Math.cos(i * 1.05) * .42, (wall ? .44 : .6) + .12, mz + (wall ? .62 : 1.75) + Math.sin(i * 1.05) * .42, .12, .07, .12, i % 2 ? '#e8961c' : '#c7362b');
   M.lathe(0, 0, fz, [[1.25, 0], [1.25, .18], [.95, .18], [.82, .62], [1, .74], [1, .82], [0, .82]], stone, 16).lathe(0, .82, fz, [[.3, 0], [.62, .2], [.66, .3], [.52, .3], [.3, .12], [0, .12]], '#6d5330', 12); k.lathe(0, 1.02, fz, [[.2, 0], [.27, .18], [.11, .55], [0, .85]], '#ffb347', 'glow', 8); k.light(0, 1.8, fz, '#ffb46b', 24, 11); k.block(0, fz, 2.5, 2.5, 0, 1.7);
   if (!bare) for (const q of [-1, 1]) { M.box(q * (pr + .6), 0, cz, .9, .85, 2 * pd - 3, dk(green, .28)); k.block(q * (pr + .6), cz, .9, 2 * pd - 3, 0, 1); }
-  const tx = sd * (GW - 4.6), tz = cz + pd - 2; treeSeat(k, g, W, tx, tz, 2.2, G.B, 1.4); g.bench(-(pr - 1.2), cz + 1, PI / 2).bench(pr - 1.2, cz + 1, -PI / 2).bench(-sd * (GW - 3), cz - 2, sd * PI / 2).lampPost(-(pr - .8), mz - 1.2, 4.2).lampPost(pr - .8, mz - 1.2, 4.2);
+  const tx = sd * (GW - 4.6), tz = cz + pd - 2; treeSeat(k, g, W, tx + sd * 1.8, tz - 3.9, 2.2, G.B, 1.4);   // clear of the stop beside it, or the engine takes the tree out g.bench(-(pr - 1.2), cz + 1, PI / 2).bench(pr - 1.2, cz + 1, -PI / 2).bench(-sd * (GW - 3), cz - 2, sd * PI / 2).lampPost(-(pr - .8), mz - 1.2, 4.2).lampPost(pr - .8, mz - 1.2, 4.2);
   W.add(k, 'wall'); M.add(k, 'smooth'); planted(g, GW, zS, zN, R, 6 + Math.round(s * 4), (x, z) => Math.abs(x) > pr + 2.5 || z < cz - pd - 2, mz).birds(4, { z: cz, y: 14 });
-  return {
+  return whole(g, {
     R, ground: g.set.ground, label: war ? 'war memorial' : 'memorial',
     ...g.stops([g.at(sd * .6, zS - 3.2, 0, mz, wall ? 2.2 : 4), g.at(-sd * .9, fz + 3.6, 0, mz, wall ? 2 : 4.4), g.at(sd * (wall ? 2.8 : 2.4), mz + (wall ? 3.6 : 5.4), sd * (wall ? 1.4 : 0), mz, 1.5), g.at(tx - sd * 3.2, tz + 1.2, 0, mz, wall ? 2 : 4)], g.at(0, zS - 1.8, 0, mz, wall ? 2.6 : 4.8)),
     see: g.tell(['The gate', ['The flame', war ? 'A war memorial of this kind usually stands in a paved court, where a parade can form up. A flame is often kept burning in a low bowl before it, for soldiers who did not come home.'
         : 'A memorial of this kind usually remembers many people who lost their lives together: for a cause, in the course of their duty or in a disaster. A flame is often kept burning in a low bowl before it.'],
       ['The panels', 'The names of the dead are usually cut into panels of polished stone. The panels are drawn blank here: this map does not know the names.'],
       ['The lawns', 'On days of remembrance wreaths are usually laid at the foot of such a memorial. For the rest of the year it is mostly a quiet garden.']])
-  };
+  });
 }
 
 // a plain stone on a low platform in a garden, or an open domed canopy over it when the row is called a canopy or cenotaph
@@ -920,16 +944,16 @@ function stele(k, p, g) {
   else { M.box(0, .52, cz, 2.3, .3, 1.2, stone).frust(0, .82, cz, 1.8, .62, 1.6, .5, hs, pol).frust(0, .82 + hs, cz, 1.6, .5, 1.1, .34, .3, pol).box(0, 1.3, cz + .29, 1.15, hs * .45, .05, lt(pol, .16)); for (const q of [-1, 1]) M.box(q * (pw - .9), .52, cz - pw + 1.1, .9, .9 + s * .5, .9, stone).box(q * (pw - .9), 1.42 + s * .5, cz - pw + 1.1, 1.05, .12, 1.05, L); }
   for (let i = 0; i < 7; i++) M.lathe((i - 3) * .42, .52, cz + pw - .55 + (i % 2) * .16, [[.2, 0], [.15, .08], [0, .11]], i % 3 ? '#e8961c' : '#f0c330', 8);   // marigolds laid on the edge
   fenceBox(k, M, 0, cz, 2 * pw + 2.6, 2 * pw + 2.6, .8, '#3f3b36', 2.4, { gap: 1.9, pw: .08 });
-  const tx = sd * (GW - 4.8), tz = cz + 2, hx = -sd * (GW - 5), hz = cz - 3; treeSeat(k, g, W, tx, tz, 2.3, G.B, 1.5); g.pave(hx, hz, 6.2, 4.8).pavilion(hx, hz, 4.8, 3.4, 2.6, lt(G.B, .1), { roof: 'hip', sq: 1, ph: 0 }); g.bench(hx, hz - .5).bench(sd * (pr - 1), cz + pr - 1.2, PI).bench(-sd * (pr - 1), cz + pr - 1.2, PI).lampPost(-(pr - .6), cz - pr + .6, 4.2).lampPost(pr - .6, cz - pr + .6, 4.2);
+  const tx = sd * (GW - 4.8), tz = cz + 2, hx = -sd * (GW - 5), hz = cz - 3; treeSeat(k, g, W, tx + sd * 1.9, tz - 3.4, 2.3, G.B, 1.5); g.pave(hx, hz, 6.2, 4.8).pavilion(hx, hz, 4.8, 3.4, 2.6, lt(G.B, .1), { roof: 'hip', sq: 1, ph: 0 }); g.bench(hx, hz - .5).bench(sd * (pr - 1), cz + pr - 1.2, PI).bench(-sd * (pr - 1), cz + pr - 1.2, PI).lampPost(-(pr - .6), cz - pr + .6, 4.2).lampPost(pr - .6, cz - pr + .6, 4.2);
   k.light(0, 3.2, cz + pw + 1, '#fff1d6', 22, 12); W.add(k, 'wall'); M.add(k, 'smooth'); planted(g, GW, zS, zN, R, 8 + Math.round(s * 4), (x, z) => Math.abs(x) > pr + 2 || z < cz - pr - 1.5, cz).birds(4, { z: cz, y: 13 });
-  return {
+  return whole(g, {
     R, ground: g.set.ground, label: 'memorial',
     ...g.stops([g.at(sd * .6, zS - 3.2, 0, cz, 1.8), g.at(-sd * .8, cz + pw + 3, 0, cz, 1.6), g.at(tx - sd * 3.4, tz + 1.6, 0, cz, 1.6), g.at(hx + sd * 3.6, hz + 2.2, 0, cz, 1.6)], g.at(0, zS - 1.8, 0, cz, 2)),
     see: g.tell(['The gate', ['The platform', canopy ? 'A memorial of this kind is often an open canopy: a dome carried on pillars above a plain stone, at a place linked with the person it remembers. Flowers are often laid on the edge of the platform.'
         : 'A memorial of this kind is usually a plain stone on a low platform in a garden, at a place linked with the person or the event it remembers. Flowers are often laid on the edge of the platform.'],
       ['The garden', 'Lawns, flower beds and old trees usually surround such a memorial, and people come as much to sit in the shade as to remember. What is cut into the real stone is not known to this map, so the stone is drawn blank.'],
       ['The shelter', 'On an anniversary a memorial like this usually fills with people, flowers and speeches. On other days a shelter and a few benches are all that is needed.']])
-  };
+  });
 }
 
 // a building put up in someone's memory: a hall, a library, a school, a small museum. A verandah of columns along the front, a garden before it.
@@ -946,15 +970,15 @@ function hall(k, p, g) {
   for (const q of [-1, 1]) for (let i = 0; i < 2; i++) M.box(q * (w / 2 + .03), y + 1, zb + (i - .5) * d * .5, .08, 2.3, 1.2, glass);
   if (hip) g.roofHip(0, y + h + .3, (zb - d / 2 + zv + .5) / 2, w + 1.6, zv + .5 - (zb - d / 2) + 1.2, 2.2 + s, st.roof);
   else { M.box(0, y + h + .3, zv + .3, w + .9, .7, .3, C).box(0, y + h + 1, zv + .3, w * .32, .9, .34, C).box(0, y + h + 1.15, zv + .48, w * .22, .55, .03, L); for (const q of [-1, 1]) M.box(q * (w / 2 + .3), y + h + .3, (zb - d / 2 + zv) / 2, .3, .7, zv - (zb - d / 2), C); }
-  const tx = sd * (GW - 4.6), tz = fz0 + 4.5; treeSeat(k, g, W, tx, tz, 2.3, G.B, 1.5); well(k, M, -sd * (GW - 3.6), fz0 + 2.5, G.B, 1); g.bench(-sd * 5.6, fz0 + 4.4, sd * PI / 2).bench(sd * 5.6, fz0 + 1.6, -sd * PI / 2).lampPost(-4.4, fz0 + .4, 4.2).lampPost(4.4, fz0 + .4, 4.2);
+  const tx = sd * (GW - 4.6), tz = fz0 + 4.5; treeSeat(k, g, W, tx + sd * 1.7, tz - 3.8, 2.3, G.B, 1.5); well(k, M, -sd * (GW - 3.6), fz0 + 2.5, G.B, 1); g.bench(-sd * 5.6, fz0 + 4.4, sd * PI / 2).bench(sd * 5.6, fz0 + 1.6, -sd * PI / 2).lampPost(-4.4, fz0 + .4, 4.2).lampPost(4.4, fz0 + .4, 4.2);
   k.light(0, y + h - 1, zf + 1.6, '#ffe2b8', 22, 12); W.add(k, 'wall'); M.add(k, 'smooth'); planted(g, GW, zS, zN, R, 8 + Math.round(s * 4), (x, z) => z > fz0 + 1 && Math.abs(x) > 6 || Math.abs(x) > w / 2 + 3).birds(4, { z: zb, y: h + 10 });
-  return {
+  return whole(g, {
     R, ground: set.ground, label: 'memorial building',
     ...g.stops([g.at(sd * .6, zS - 3.2, 0, zb, h * .6), g.at(-sd * 1, fz0 + 2.4, 0, zb, h * .7), g.at(sd * (w / 2 - 2), zf + 1.5, -sd * w * .3, zf + 1.6, y + 1.7), g.at(tx - sd * 3.2, tz + 1.4, 0, zb, h * .6)], g.at(0, zS - 1.8, 0, zb, h * .6)),
     see: g.tell(['The gate', ['The front', 'A memorial is not always a monument. Often it is a building put up in a person\'s name: a hall, a library, a school or a small museum. A verandah along the front is usual in this climate.'],
       ['The verandah', 'Inside, a memorial building of this kind usually keeps a few rooms of photographs, letters and belongings, or simply serves the public as a hall or a reading room.'],
       ['The garden', 'The garden is usually part of the memorial: a lawn for gatherings, a few old trees and a board at the gate. The board is drawn blank here, because this map does not copy names.']])
-  };
+  });
 }
 
 // an ornamental fountain: a round basin, two bowls one above the other, falling water; lamps, benches and flower beds round it
@@ -968,79 +992,176 @@ function fountain(k, p, g) {
   for (let i = 0; i < 4; i++) { const a = PI / 4 + i * PI / 2; g.lampPost(Math.cos(a) * (pr - .7), cz + Math.sin(a) * (pr - .7), 4.2); if (!G.bare) g.bed(Math.cos(a) * (pr + 2.3), cz + Math.sin(a) * (pr + 2.3), 2.6, 2.6, 9); }
   g.bench(sd * (r + 3.2), cz, -sd * PI / 2).bench(-sd * (r + 3.2), cz, sd * PI / 2).bench(0, cz - r - 3.2, 0); const tx = sd * (GW - 4.4), tz = cz + pr + 2.5; treeSeat(k, g, W, tx, tz, 2.2, G.B, 1.4);
   W.add(k, 'wall'); M.add(k, 'smooth'); planted(g, GW, zS, zN, R, 8 + Math.round(s * 4), (x, z) => Math.hypot(x, z - cz) > pr + 4, cz).birds(4, { z: cz, y: 12 });
-  return {
+  return whole(g, {
     R, ground: g.set.ground, label: 'fountain',
     ...g.stops([g.at(sd * .6, zS - 3.2, 0, cz, 2), g.at(sd * .8, cz + r + 2.2, 0, cz, y1), g.at(sd * (r + 3) * .72, cz - (r + 3) * .72, 0, cz, y1 + .4), g.at(-sd * (pr + .6) * .9, cz - (pr + .6) * .45, 0, cz, 2)], g.at(0, zS - 1.8, 0, cz, 2.4)),
     see: g.tell(['The gate', ['The fountain', 'An ornamental fountain of this kind usually has a wide basin and one or two bowls, one above the other, from which the water falls. Many were given to a town by a donor or put up in memory of someone.'],
       ['The bowls', 'Such fountains were usually made of carved stone or of cast iron painted in a dark colour. The piece that crowns the top is drawn as a plain urn, because this map does not know what the real one carries.'],
       ['The garden', 'Before piped water reached every house, a public fountain was often also a place to drink. Today most are simply the middle of a small garden or of a traffic circle.']])
-  };
+  });
 }
 
-// memorial:statue: a figure on a tall pedestal in a round paved place with a rail, flower beds and lamps. The figure has no face and is nobody's likeness.
+// memorial:statue: a figure on a pedestal in a paved place with a rail, flower beds and lamps. The figure has no face and is nobody's likeness.
+// An old or sacred image and the figure of an animal are not copied at all: a plain uncarved stone stands for them, in a small plot of its own (relic).
 const FIG = [[.17, 0], [.165, .04], [.15, .42], [.185, .6], [.2, .74], [.16, .8], [.07, .84], [.06, .875]];   // a standing robed figure one unit high, without its head
+const SACRED = ['hanuman', 'anjaneya', 'anjanaya', 'ram', 'rama', 'shiva', 'shiv', 'krishna', 'krishan', 'ganesh', 'ganesha', 'ganapati', 'murugan', 'vishnu', 'padmasambhava', 'chenrezig', 'avalokitesvara', 'maitreya', 'mahavir', 'mahavira', 'parshvanath', 'parshvanatha', 'guru', 'lord', 'swami', 'sant', 'saint', 'adiyogi', 'deity', 'goddess'],
+  ANCIENT = ['image', 'images', 'murti', 'murtis', 'idol', 'idols', 'monolith', 'monoliths', 'colossal', 'colossus', 'colossi', 'collosal', 'jain', 'jaina', 'jains', 'tirthankara', 'tirthankar', 'gommateshwara', 'gomateshwara', 'bahubali'], IMAGE = [...ANCIENT, 'durga', 'narasimha', 'nataraj', 'nataraja', 'varaha', 'nandi'],
+  CREATURE = ['elephant', 'elephants', 'horse', 'horses', 'ghoda', 'lion', 'lions', 'bull', 'bulls'], OLDEN = ['ancient', 'historic', 'historical', 'sculpture', 'sculptures', 'monolithic', 'rock cut', 'granite', 'carved', 'protected'];
 function statue(k, p, g) {
-  const st = g.style, s = g.size, sd = g.chance(.5) ? 1 : -1, W = sculpt(), M = sculpt(), seated = g.named('buddha'), sacred = !seated && g.named('hanuman', 'anjaneya', 'anjanaya', 'ram', 'rama', 'shiva', 'shiv', 'krishna', 'ganesh', 'ganesha', 'murugan', 'vishnu', 'padmasambhava', 'chenrezig', 'gommateshwara', 'bahubali', 'mahavir', 'mahavira', 'guru', 'lord', 'swami', 'sant', 'saint', 'adiyogi'), stone = weather(lt(st.stone, .1), .05), L = lt(stone, .12), D = dk(stone, .1), fc = seated ? '#cfc8b8' : g.chance(.6) ? '#4b4034' : '#d8d2c4';
-  const cz = -4, f = (4 + s * 5) / 2.9, rr = seated ? 3.2 * f * .72 + 1.2 : 4, pr = seated ? Math.max(8 + s * 3.5, rr + 3.6) : 7.6 + s * 3, GW = pr + 7 + s * 3, zS = cz + pr + (seated ? 7.5 : 6.5), zN = cz - pr - 8, G = grounds(k, g, W, M, GW, zS, zN, { sd, cz, pr, round: 1 }), { R } = G; let top, yv;
+  const N = (...w) => g.named(...w), called = N('statue', 'statues', 'murti', 'murtis', 'bust', 'busts', 'image', 'images', 'idol', 'idols', 'monolith', 'monoliths');
+  // rows that are no statue: a carved rock with beds and inscriptions, and a site whose description only comes to a statue further on
+  if (N('inscription', 'inscriptions', 'bed', 'beds')) return stones(k, p, g, 'rock');
+  if (!called && g.opens('site', 'sites', 'archaeological', 'monastery', 'excavated', 'ruins')) return ruins(k, p, g);
+  // what the row's own words say the figure is. The name decides; the description is asked only where the name is silent, and then only its opening, or its first sentence where that says "statue of the Buddha"
+  const first = clean((g.row.desc || '').split(/[.;]/)[0]), numbered = N('11', 'gyarah', 'teen', 'tin'), olden = g.opens(...OLDEN), animal = N(...CREATURE), holy = says(g, ...SACRED);
+  const budd = !animal && (N('buddha', 'buddhas') || !N(...SACRED, ...IMAGE) && /\b(?:statue|statues|image|idol|sculpture|figure) of (?:the |lord |gautama )*buddha\b/.test(first));
+  const image = !animal && !budd && (!numbered && N(...IMAGE) || holy && (!called || olden || g.size < .25));
+  if (animal && olden) return relic(k, p, g, 'animal', true); if (budd && olden && g.size < .3) return relic(k, p, g, 'buddha', true); if (image) return relic(k, p, g, 'image', olden || !numbered && N(...ANCIENT));
+  const st = g.style, s = g.size, sd = g.chance(.5) ? 1 : -1, W = sculpt(), M = sculpt(), seated = budd, sacred = !seated && !animal && holy, stone = weather(lt(st.stone, .1), .05), L = lt(stone, .12), D = dk(stone, .1);
+  // so that the many statues do not all look alike: the pedestal, the paved place, the figure and its colour vary
+  const bust = !seated && !animal && says(g, 'bust', 'busts'), group = seated || animal ? 1 : numbered ? 3 : N('statues', 'busts') || !called && g.opens('busts', 'statues') ? (says(g, 'two', 'pair') ? 2 : 3) : 1, sq = !seated && g.chance(.4), ped = g.pick(['die', 'die', 'drum', 'tiers']), pose = holy ? g.pick(['plain']) : g.pick(['plain', 'plain', 'raised', 'staff']), roofed = !seated && !animal && group === 1 && g.chance(bust ? .5 : .15);
+  const fc = seated ? '#cfc8b8' : g.pick(['#4b4034', '#4b4034', '#d8d2c4', '#2f2d2c', '#6a5a3c']), cz = -4, f = (4 + s * 5) / 2.9, rr = seated ? 3.2 * f * .72 + 1.2 : 4 + (group > 1 ? 1 : 0), pr = seated ? Math.max(8 + s * 3.5, rr + 3.6) : 7.6 + s * 3 + (group > 1 ? 1 : 0);
+  const GW = pr + 7 + s * 3, zS = cz + pr + (seated ? 7.5 : 6.5), zN = cz - pr - 8, G = grounds(k, g, W, M, GW, zS, zN, { sd, cz, pr, round: !sq }), { R } = G; let top, yv;
   if (seated) { // the seated Buddha of the shared kit on a lotus base and a broad terrace
     M.box(0, 0, cz, 3.2 * f + 1, .3, 3.2 * f + 1, D).box(0, .3, cz, 3.2 * f, .5, 3.2 * f, stone).lathe(0, .8, cz, scale([[1.05, 0], [1.3, .16], [1.18, .32], [1.02, .36], [0, .36]], f), L, 18);
     buddha(k, 0, .8 + .36 * f, cz, f, fc, 'smooth'); top = .8 + .36 * f + 2.9 * f; yv = top * .55; k.block(0, cz, 3.2 * f + 1, 3.2 * f + 1, 0, 4);
-  } else { // steps, a tall die with a blank panel on each face, a cornice, the figure
-    const ph = 2.6 + s * 1.6, H = 2.8 + s * 1.6, y0 = .6 + ph + .4; M.lathe(0, 0, cz, [[2.7, 0], [2.7, .2], [2.25, .2], [2.25, .4], [1.8, .4], [1.8, .6], [0, .6]], stone, 20, { flat: 1 }).box(0, .6, cz, 1.7, ph, 1.7, stone).box(0, .6 + ph, cz, 2.06, .22, 2.06, L).box(0, .82 + ph, cz, 1.5, .18, 1.5, stone);
-    for (const [nx, nz] of FACES) M.box(nx * .862, .6 + ph * .2, cz + nz * .862, nx ? .03 : 1.2, ph * .56, nx ? 1.2 : .03, POLISH);
-    M.lathe(0, y0, cz, scale(FIG, H), fc, 12, { sz: .62 }).lathe(0, y0 + .868 * H, cz, scale(orb(.068, .078, 6), H), fc, 10); for (const q of [-1, 1]) M.tube([q * .2 * H, y0 + .76 * H, cz], [q * .215 * H, y0 + .45 * H, cz + .03 * H], .046 * H, .034 * H, fc, 6);
-    top = y0 + H * 1.03; yv = y0 + H * .2; k.block(0, cz, 4.6, 4.6, 0, 4);
+  } else { // steps, a pedestal with a blank panel on each face, a cornice, the figure (or a row of three on one long pedestal)
+    const ph = (bust ? 1.5 : 1.9) + s * 1.4 + g.rg(0, bust ? .7 : 1.5), H = (bust ? 1.5 : 2.8) + s * (bust ? .6 : 1.6), pw = group > 1 ? 4.6 : 1.7, y0 = .6 + ph + .4;
+    if (group > 1 || ped === 'die') { M.box(0, 0, cz, pw + 3.4, .2, 5.1, stone).box(0, .2, cz, pw + 2.5, .2, 4.2, D).box(0, .4, cz, pw + 1.6, .2, 3.3, stone).box(0, .6, cz, pw, ph, 1.7, stone).box(0, .6 + ph, cz, pw + .36, .22, 2.06, L).box(0, .82 + ph, cz, pw - .2, .18, 1.5, stone);
+      for (const [nx, nz] of FACES) M.box(nx * (pw / 2 + .012), .6 + ph * .2, cz + nz * .862, nx ? .03 : pw - .5, ph * .56, nx ? 1.2 : .03, POLISH); }
+    else if (ped === 'drum') { M.lathe(0, 0, cz, [[2.7, 0], [2.7, .2], [2.25, .2], [2.25, .4], [1.8, .4], [1.8, .6], [0, .6]], stone, 20, { flat: 1 }).lathe(0, .6, cz, [[1.05, 0], [1.05, .2], [.9, .28], [.86, ph - .1], [1.08, ph], [1.08, ph + .22], [.8, ph + .22], [.8, ph + .4], [0, ph + .4]], stone, 20, { flat: 1 }); M.box(0, .6 + ph * .25, cz + .9, .9, ph * .45, .04, POLISH); }
+    else { for (let i = 0; i < 4; i++) M.box(0, i * .22, cz, 5 - i * .9, .22, 5 - i * .9, i % 2 ? D : stone); M.frust(0, .88, cz, 1.9, 1.9, 1.5, 1.5, ph - .28, stone).box(0, .6 + ph, cz, 1.86, .22, 1.86, L).box(0, .82 + ph, cz, 1.4, .18, 1.4, stone); M.box(0, .6 + ph * .3, cz + .8, 1.1, ph * .4, .05, POLISH); }
+    for (let i = 0; i < group; i++) { const x = (i - (group - 1) / 2) * 1.5, h = H * (group > 1 ? .78 : 1);
+      if (animal) M.frust(x, y0, cz, 2.3, 1.1, 2, .9, H * .62, fc);   // a plain block where the figure of the animal stands
+      else if (bust) { M.box(x, y0, cz, .52 * h, .22 * h, .4 * h, fc).lathe(x, y0 + .22 * h, cz, [[.2 * h, 0], [.31 * h, .12 * h], [.33 * h, .3 * h], [.2 * h, .42 * h], [.09 * h, .46 * h], [.08 * h, .52 * h]], fc, 12, { sz: .6 }).lathe(x, y0 + .7 * h, cz, orb(.15 * h, .19 * h, 6), fc, 10); }
+      else { M.lathe(x, y0, cz, scale(FIG, h), fc, 12, { sz: .62 }).lathe(x, y0 + .868 * h, cz, scale(orb(.068, .078, 6), h), fc, 10);
+        for (const q of [-1, 1]) { const up = pose === 'raised' && q === sd && group === 1; M.tube([x + q * .2 * h, y0 + .76 * h, cz], up ? [x + q * .3 * h, y0 + .98 * h, cz + .2 * h] : [x + q * .215 * h, y0 + .45 * h, cz + .03 * h], .046 * h, .034 * h, fc, 6); }
+        if (pose === 'staff' && group === 1) M.tube([x - sd * .26 * h, y0, cz + .08 * h], [x - sd * .24 * h, y0 + .92 * h, cz + .05 * h], .014 * h, .012 * h, fc, 5); }
+      }
+    top = y0 + H * (animal ? .62 : bust ? .9 : 1.03); yv = y0 + H * (bust ? .3 : .2); k.block(0, cz, pw + 3, 4.6, 0, 4);
+    if (roofed) { const e = 1.45, hh = top - .6 + .5; for (const qx of [-1, 1]) for (const qz of [-1, 1]) M.lathe(qx * e, .6, cz + qz * e, [[.13, 0], [.11, hh]], stone, 8); M.box(0, .6 + hh, cz, 2 * e + .5, .2, 2 * e + .5, L).frust(0, .8 + hh, cz, 2 * e + 1.5, 2 * e + 1.5, 2 * e + .6, 2 * e + .6, .2, stone).lathe(0, 1 + hh, cz, [[e * .9, 0], [e * .9, .14], ...scale(orb(e * .86, e * .62, 6, true), 1, 1, .14)], L, 14).lathe(0, 1.1 + hh + e * .62, cz, scale(FINIAL, .12, .16), L, 6); top = 1.3 + hh + e * .62; }
   }
-  // a low rail round the foot (open to the south), flower beds, lamps and benches on the paved ring
+  // a low rail round the foot (open to the south), flower beds, lamps and benches on the paved place
   for (let i = 0; i < 14; i++) { const a0 = PI / 2 + (i + 1) / 16 * TAU, a1 = PI / 2 + (i + 2) / 16 * TAU; rail(k, M, Math.cos(a0) * rr, cz + Math.sin(a0) * rr, Math.cos(a1) * rr, cz + Math.sin(a1) * rr, .7, '#3f3b36', { gap: 3, pw: .07 }); }
-  for (let i = 0; i < 4; i++) { const a = PI / 4 + i * PI / 2; g.lampPost(Math.cos(a) * (pr - .7), cz + Math.sin(a) * (pr - .7), 4.2); if (!G.bare) g.bed(Math.cos(a) * (pr + 2.3), cz + Math.sin(a) * (pr + 2.3), 2.6, 2.6, 9); }
+  for (let i = 0; i < 4; i++) { const a = PI / 4 + i * PI / 2, b = i * PI / 2 + PI; g.lampPost(Math.cos(a) * (pr - .7), cz + Math.sin(a) * (pr - .7), 4.2); if (G.bare) continue; if (!sq) g.bed(Math.cos(a) * (pr + 2.3), cz + Math.sin(a) * (pr + 2.3), 2.6, 2.6, 9); else if (i) g.bed(Math.sin(b) * (pr + 1.9), cz + Math.cos(b) * (pr + 1.9), i === 2 ? 2 * pr - 3 : 2, i === 2 ? 2 : 2 * pr - 3, 14); }
   g.bench(sd * (pr - 1.3), cz, -sd * PI / 2).bench(-sd * (pr - 1.3), cz, sd * PI / 2).bench(0, cz - pr + 1.3, 0); const tx = sd * (GW - 4.4), tz = cz + pr + 2.2; treeSeat(k, g, W, tx, tz, 2.2, G.B, 1.4);
-  k.light(0, Math.min(top, 6), cz + rr + 1.5, '#fff1d6', 24, 14); W.add(k, 'wall'); M.add(k, 'smooth'); planted(g, GW, zS, zN, R, 8 + Math.round(s * 4), (x, z) => Math.hypot(x, z - cz) > pr + 4).birds(4, { z: cz, y: top + 8 });
-  return {
+  k.light(0, Math.min(top, 6), cz + rr + 1.5, '#fff1d6', 24, 14); W.add(k, 'wall'); M.add(k, 'smooth'); planted(g, GW, zS, zN, R, 8 + Math.round(s * 4), (x, z) => Math.hypot(x, z - cz) > pr + 4 && (!sq || Math.abs(x) > pr + 3.4 || Math.abs(z - cz) > pr + 3.4), cz).birds(4, { z: cz, y: top + 8 });
+  return whole(g, {
     R, ground: g.set.ground, label: 'statue and its square',
     ...g.stops([g.at(sd * .6, zS - 3, 0, cz, yv), g.at(sd * .9, cz + rr + 2, 0, cz, yv), g.at(sd * (pr - 2.4), cz - 2.8, 0, cz, yv), g.at(-sd * (pr - 2.2) * .72, cz - (pr - 2.2) * .72, 0, cz, yv)], g.at(0, zS - 1.6, 0, cz, yv)),
     see: g.tell(['The gate', seated ? ['The statue', 'A large statue of the Buddha usually shows him seated, with the legs crossed and the hands in the lap or touching the earth. It is drawn here in the simplest outline, without a face.']
+        : animal ? ['The statue', 'The open data for this sight speaks of the figure of an animal. Animal figures are not drawn in these models, so a plain block stands on the pedestal in its place.']
         : sacred ? ['The statue', 'A large statue of a deity, a saint or a teacher is usually raised by a temple, a monastery or a trust, and set high so that it is seen from far away. It is drawn here as a plain figure without a face: this map does not copy sacred images.']
-        : ['The statue', 'A public statue of this kind usually stands on a tall pedestal in the middle of a round or square open place, so that it is seen from every road that meets there. The figure is drawn without a face: it is nobody\'s likeness.'],
+        : bust ? ['The bust', 'A bust shows only the head and shoulders of a person. Public busts of this kind usually stand on a pillar at about the height of the eye, often under a small canopy. This one is drawn without a face: it is nobody\'s likeness.']
+        : ['The statue', `A public statue of this kind usually stands on a pedestal in the middle of a round or square open place, so that it is seen from every road that meets there. ${group > 1 ? 'The figures are' : 'The figure is'} drawn without a face: ${group > 1 ? 'they are' : 'it is'} nobody's likeness.`],
       seated ? ['The base', 'Such a statue is often set on a lotus base on a terrace, so that it can be seen from far away. People usually walk round it with their right side towards it.']
         : sacred ? ['The base', 'People often walk round the foot of such a statue, and flowers or lamps are usually left there. The panels on the base are drawn blank.']
         : ['The pedestal', 'The pedestal usually carries panels with a name, dates and a few lines of praise. They are drawn blank here: this map does not know what the real ones say.'],
-      ['The ring', sacred || seated ? 'A paved place, a low rail and a ring of lamps usually surround such a statue, and it is often lit after dark. On festival days it is usually crowded.' : 'Flower beds, a low rail and a ring of lamps usually surround such a statue. On anniversaries garlands are often hung on it.']])
-  };
+      ['The paved place', sacred || seated ? 'A paved place, a low rail and a ring of lamps usually surround such a statue, and it is often lit after dark. On festival days it is usually crowded.' : 'Flower beds, a low rail and a ring of lamps usually surround such a statue. On anniversaries garlands are often hung on it.']])
+  });
 }
 
-// memorial:pillar: a polished shaft with a bell capital in a railed enclosure; or, when the row is called a stambh, minar or tower, a slender tower built in storeys
+// An old or sacred image, or the old figure of an animal, which this map does not copy: a plain uncarved stone on a low base in a small walled plot, under a simple roof or beside an old tree.
+// what: 'image', 'animal', or 'buddha' (the seated outline of the shared kit, without a face, where the row itself says the image is of the Buddha). old: the row's own words say that it is old
+function relic(k, p, g, what, old) {
+  const st = g.style, set = g.set, s = g.size, sd = g.chance(.5) ? 1 : -1, W = sculpt(), M = sculpt(), K = sculpt(), N = (...w) => g.named(...w), animal = what === 'animal';
+  const C = weather(mix(st.stone, set.rock, .45), g.rg(.15, .3)), B = weather(st.stone, .2), L = lt(B, .12), n = what === 'buddha' ? 1 : N('monoliths', 'colossi') ? 3 : N('statues', 'images', 'idols', 'murtis', 'two', 'pair') ? 2 : 1;
+  const GW = 9 + s * 3 + n, zS = 8.5 + s * 2, zN = -(11.5 + s * 3), cz = -4, R = 56, bw = 1.6 + n * 1.7 + s, h = (animal ? 1.5 : 1.9) + s * 1.8, tree = set.trees.length > 0 && (N('tree') || g.chance(.4)), tiles = ['dravida', 'kerala', 'deccan', 'kalinga', 'bengal', 'assam'].includes(st.key);
+  court(k, W, 0, (zS + zN) / 2, 2 * GW, zS - zN, 1, B, 3.6, .5); piers(k, W, 0, zS, 3.6, 1.9, B); g.path([[0, R - 8], [0, cz + 3.6]], 2.4).pave(0, cz + 1, bw + 3.6, 7);
+  // the base and the stone, or stones
+  W.box(0, 0, cz, bw + 1, .3, 3.4, dk(B, .08)).box(0, .3, cz, bw, .3, 2.6, B); k.block(0, cz, bw + 1, 3.4, 0, 1.6); g.keep(0, cz, bw / 2 + 2.6);
+  for (let i = 0; i < n; i++) { const x = n === 1 ? 0 : (i - (n - 1) / 2) * 1.75, f = i ? g.rg(.62, .86) : 1, c = weather(C, g.r() * .18), ry = g.rg(-.12, .12);
+    if (what === 'buddha') { const fs = (1.5 + s * 1.3) / 2.9; M.box(x, .6, cz, 2.5 * fs, .18, 2 * fs, lt(c, .08)); buddha(k, x, .78, cz, fs, c, 'smooth'); }
+    else if (animal) K.frust(x, .6, cz, 2.5 * f, 1.15 * f, 2.2 * f, .95 * f, h * .72 * f, c, ry);   // a long plain block
+    else K.frust(x, .6, cz, 1.2 * f, .5 * f, 1.05 * f, .4 * f, h * .8 * f, c, ry, 0, -.05).frust(x, .6 + h * .8 * f, cz - .05, 1.05 * f, .4 * f, .5 * f, .3 * f, h * .2 * f, c, ry, 0, -.02); }   // an upright slab, left rough
+  // flowers are left before it only where the row's own name says that the image is a sacred one: nothing is known of a "sculpture"
+  const offer = !animal && (what === 'buddha' || N(...SACRED, 'idol', 'idols', 'murti', 'murtis', 'jain', 'jaina', 'tirthankara', 'tirthankar', 'gommateshwara', 'gomateshwara', 'bahubali', 'durga', 'narasimha', 'nataraj', 'nataraja', 'varaha', 'nandi', 'devi'));
+  if (offer) for (let i = 0; i < 7; i++) M.lathe((i - 3) * .3, .6, cz + 1.02 + (i % 2) * .14, orb(.1, .065, 3), i % 2 ? '#f39a1d' : '#e9b31f', 5);
+  K.frust(-sd * (bw / 2 + 1.5), 0, cz - .6, .9, .5, .7, .4, .5, weather(C, .2), .5).box(-sd * (bw / 2 + 2.2), 0, cz + .5, 1.1, .2, .5, weather(C, .3), -.6); k.block(-sd * (bw / 2 + 1.7), cz - .2, 1.6, 1.8, 0, .8);   // loose pieces laid beside the base
+  // over it a simple roof on four posts; or it stands in the open beside an old tree with a seat built round the trunk
+  if (tree) treeSeat(k, g, W, sd * (GW - 3.4), zN + 3.6, 2.1, B, 1.5);
+  else { const hr = h + 1.5, xw = bw / 2 + .7, zd = 2.1; for (const qx of [-1, 1]) for (const qz of [-1, 1]) { M.box(qx * xw, 0, cz + qz * zd, .16, hr + (tiles ? 0 : qz < 0 ? .5 : 0), .16, '#5b4a3a'); k.block(qx * xw, cz + qz * zd, .2, .2, 0, hr); }
+    if (tiles) { M.box(0, hr, cz, 2 * xw + .5, .12, 2 * zd + .5, '#5b4a3a'); g.roofHip(0, hr + .12, cz, 2 * xw + 1.6, 2 * zd + 1.6, 1.1, '#a45a3c'); }
+    else M.hexa([[-xw - .6, hr, cz + zd + .7], [xw + .6, hr, cz + zd + .7], [xw + .6, hr + .5, cz - zd - .5], [-xw - .6, hr + .5, cz - zd - .5]], [[-xw - .6, hr + .08, cz + zd + .7], [xw + .6, hr + .08, cz + zd + .7], [xw + .6, hr + .58, cz - zd - .5], [-xw - .6, hr + .58, cz - zd - .5]], '#93a0a6').box(0, hr - .1, cz + zd, 2 * xw + .4, .1, .1, '#5b4a3a').box(0, hr + .4, cz - zd, 2 * xw + .4, .1, .1, '#5b4a3a'); }
+  if (tree) well(k, M, -sd * (GW - 3), zS - 3.6, B, .95);
+  g.bench(-sd * (GW - 1.5), cz + 3.2, sd * PI / 2).board(-sd * 3.9, zS + 2.4, sd * .4).lampPost(sd * 3, zS + 1.4, 4.2, { light: 1 }); k.light(0, 2.4, cz + 1.8, '#ffd9a5', 20, 9);
+  W.add(k, 'wall'); M.add(k, 'smooth'); K.add(k, 'rock'); const inside = (x, z) => Math.abs(x) < GW - 1 && z > zN + 1 && z < zS - 1;
+  g.trees(5, GW + 3, GW + 18, { z: cz, ok: (x, z) => !inside(x, z) && (Math.abs(x) > 6 || z < zN) }).trees(20, GW + 20, R + 30).scatter('bush', 9, GW + 2, R - 4, { ok: (x, z) => !inside(x, z) }).scatter(['grass', 'flower'], 16, 3, GW + 4, { z: cz, ok: inside }).birds(4, { z: cz, y: 12 });
+  const thing = animal ? 'stone figures' : 'stone images';
+  return whole(g, {
+    R, ground: set.ground, label: what === 'buddha' ? 'old image of the Buddha' : animal ? 'old stone figure' : old ? 'old stone image' : 'stone image',
+    // the stops keep clear of the tree in the back corner: the walk engine takes out a tree that stands near a stop or in the line of its view
+    ...g.stops([g.at(-sd * 1.6, zS - 1.6, 0, cz, 1.3), g.at(sd * .9, cz + 4, 0, cz, 1.3), g.at(-sd * (GW - 2.4), cz + 3, sd * 2.5, cz - 1.5, 1.5), g.at(-sd * (GW - 2.2), zN + 2.4, sd * 1.5, cz + 2, 1.2)], g.at(0, zS + 5.5, 0, cz, 1.4)),
+    see: g.tell(['The gate', what === 'buddha' ? ['The image', 'An old image of the Buddha usually shows him seated, with the legs crossed and the hands in the lap or touching the earth. It is drawn here in the simplest outline, without a face.']
+        : animal ? ['The stone', 'The open data for this sight speaks of the figure of an animal. Animal figures are not drawn in these models, so a plain block of stone stands in its place. Old stone figures of this kind usually stand on a low base in the open.']
+        : ['The stone', `The open data for this sight speaks of a statue or an image. This map does not copy sacred or ancient images, so a plain uncarved stone stands in its place. ${old ? 'Old images' : 'Images'} of this kind usually stand on a low base, in the open or under a simple roof.`],
+      tree ? ['The tree', `${thing[0].toUpperCase() + thing.slice(1)} of this kind often stand beside a large tree, where a platform is built round the trunk for people to sit in the shade.${offer ? ' Flowers and lamps are often left before them.' : ''}`]
+        : ['The roof', `A simple roof of tin or tiles is often put up over ${thing} of this kind to keep the rain off, and a low wall usually keeps cattle away.${offer ? ' Flowers and lamps are often left before them.' : ''}`],
+      ['The plot', `A plot like this is usually looked after by the village${old ? ' or by the archaeology department' : ' or by a trust'}. The board at the gate is drawn blank: this map does not copy names or notices.`]])
+  });
+}
+
+// memorial:pillar: a single tall shaft in a railed enclosure: round and polished with a bell capital (the old pillars of the northern plains), or square-cut with a bracket capital
+// (the south and the west, and every stambha). A slender tower built in storeys only when the name says a tower of fame or of victory or a minar; an obelisk; the stump of a broken pillar.
 function pillar(k, p, g) {
-  if (g.named('rock', 'rocks') || g.has('rocky pillar', 'rock pillar', 'rock pillars')) return stones(k, p, g, 'natural');   // "Pillar Rocks": a rock, not a monument
-  const st = g.style, s = g.size, sd = g.chance(.5) ? 1 : -1, W = sculpt(), M = sculpt(), minar = g.named('minar', 'tower'), tower = minar || g.named('stambh', 'stambha', 'kirtistambh', 'sthambh', 'sthambha', 'kirti', 'vijay'), obel = !tower && g.named('obelisk', 'obelisks'), iron = !tower && !obel && g.named('iron', 'loha');
-  const stone = weather(lt(st.stone, .08), .06), L = lt(stone, .12), D = dk(stone, .1), dark = dk(stone, .6), cz = -4, a = tower ? 4 + s * 1.5 : 3 + s, pr = a + 3.6, Ht = tower ? 13 + s * 9 : 9.5 + s * 5.5, GW = pr + 8 + s * 2, zS = Math.round(cz + Ht * 1.42 + 2), zN = cz - pr - 9, G = grounds(k, g, W, M, GW, zS, zN, { sd, cz, pr }), { R } = G;
+  const N = (...w) => g.named(...w);
+  if (N('rock', 'rocks') || g.opens('peak', 'cliff', 'cliffs', 'rocky', 'rock pillar', 'rock pillars')) return stones(k, p, g, 'natural');   // "Pillar Rocks": a rock, not a monument
+  if (N('ruined', 'ruins') && N('mandapam', 'mandapa', 'mandap', 'hall')) return monument(k, p, g, true);   // "Pillars in the ruined mandapam": what is left of a pillared hall
+  const fallen = N('broken', 'fallen') || g.opens('only the base', 'broken', 'fallen', 'stump');   // not "ruins" in the name: "a pillar standing on a mound of brick ruins"
+  const st = g.style, s = g.size, sd = g.chance(.5) ? 1 : -1, W = sculpt(), M = sculpt(), minar = N('minar', 'minaret'),
+    tower = minar || N('kirti', 'kirthi', 'kirtistambh', 'kirtistambha', 'vijay', 'vijaya', 'vijaystambh', 'vijayastambha', 'jaystambh', 'jayastambha') || N('tower') && !N('pillar', 'pillars', 'lat', 'column', 'stambh', 'stambha'),
+    obel = !tower && N('obelisk', 'obelisks'), iron = !tower && !obel && N('iron', 'loha'), south = ['dravida', 'kalinga', 'kerala'].includes(st.key),
+    stambha = N('stambh', 'stambha', 'stamba', 'sthambh', 'sthambha', 'manastambha', 'manastambh', 'tirthastambha', 'garuda', 'toran', 'dhwaja', 'dhvaja', 'deepa', 'yupa') || !N('pillar', 'pillars') && g.opens('garuda', 'stambha', 'manastambha'),
+    square = !tower && !obel && !iron && !N('ashoka', 'ashokas', 'ashokan', 'ashok', 'asoka', 'asokan', 'lat', 'column', 'heliodorus') && (south || stambha || ['maru', 'deccan'].includes(st.key)),
+    pair = !tower && !obel && N('pillars', 'two', 'pair', 'stambhas'), pav = square && (stambha || s > .3 || g.chance(.4));
+  const stone = weather(lt(st.stone, .08), .06), L = lt(stone, .12), D = dk(stone, .1), dark = dk(stone, .6), cz = -4, a = tower ? 4 + s * 1.5 : 3 + s, pr = a + 3.6, Ht = tower ? 13 + s * 9 : 9.5 + s * 5.5 + (square ? g.rg(-1.2, .8) : 0), Hv = fallen && !tower ? 4.5 : Ht;
+  const GW = pr + 8 + s * 2, zS = Math.round(cz + Math.max(Hv * 1.42 + 2, pr + 6)), zN = cz - pr - 9, G = grounds(k, g, W, M, GW, zS, zN, { sd, cz, pr }), { R } = G;
   M.box(0, 0, cz, 2 * a + 1.1, .25, 2 * a + 1.1, D).box(0, .25, cz, 2 * a, .3, 2 * a, stone); k.block(0, cz, 2 * a + 1.1, 2 * a + 1.1, 0, 4);
-  if (tower) { const n = 4 + Math.round(s * 3), hs = (Ht - 2.2) / n, w0 = 1.9 + s * .7, sides = minar ? 16 : 8, tw = minar ? 0 : PI / 8; let y = .55, wj = w0;
-    for (let j = 0; j < n; j++) { wj = w0 * (1 - j * .085); M.lathe(0, y, cz, [[wj * 1.04, 0], [wj * 1.04, .3], [wj, .3], [wj * .97, hs * .8]], j % 2 ? stone : weather(stone, .1), sides, { a: tw, flat: 1 }).lathe(0, y + hs * .8, cz, [[wj * .97, 0], [wj * 1.3, .26], [wj * 1.3, .4], [wj * .95, .4], [wj * .95, hs * .2]], L, sides, { a: tw, flat: 1 });
-      for (const [nx, nz] of FACES) M.arch(nx * (wj * (minar ? 1 : Math.cos(PI / 8)) + .02), y + .55, cz + nz * (wj * (minar ? 1 : Math.cos(PI / 8)) + .02), wj * .34, hs * .5, Math.atan2(nx, nz), j || nz <= 0 ? dark : dk(dark, .3)); y += hs; }
-    if (minar) M.lathe(0, y, cz, [[wj * .9, 0], [wj * .9, .5], ...scale(orb(.86, .9, 6, true), wj, wj, .5)], L, 16).lathe(0, y + .5 + wj * .88, cz, scale(FINIAL, .22, .28), L, 6); else kiosk(M, 0, y, cz, wj * 1.5, stone, L, 8);
-  } else { const r0 = .5 + s * .16, r1 = r0 * .8, H = Ht - 1.95, c = iron ? '#4a403a' : weather(mix(st.stone, '#b79a72', .4), .04), y = .55;
-    if (obel) { // a four-sided shaft that narrows to a point, on a die with a blank panel on each face
-      M.box(0, y, cz, 2.9, .3, 2.9, D).box(0, y + .3, cz, 2.1, 1.7, 2.1, stone).box(0, y + 2, cz, 2.4, .18, 2.4, L).frust(0, y + 2.18, cz, 1.35, 1.35, .8, .8, H - 2.1, stone).frust(0, y + H + .08, cz, .8, .8, .02, .02, 1, L); for (const [nx, nz] of FACES) M.box(nx * 1.062, y + .55, cz + nz * 1.062, nx ? .03 : 1.5, 1.2, nx ? 1.5 : .03, POLISH);
-    } else M.lathe(0, y, cz, [[r0, 0], [r1, H]], c, 20).lathe(0, y + H, cz, scale([[1.05, 0], [1.5, .22], [1.74, .56], [1.5, .9], [1.1, 1], [1.62, 1.06], [1.62, 1.36], [0, 1.36]], r1), iron ? c : lt(c, .06), 20);
+  const c = iron ? '#4a403a' : square ? weather(mix(st.stone, '#8b8881', south ? .5 : .15), .1) : weather(mix(st.stone, '#b79a72', .4), .04), r0 = square ? .33 + s * .1 : .5 + s * .16, y = .55, ex = sd * (pr + 4.2), ez = cz - 2;
+  if (tower) { const n = 4 + Math.round(s * 3), hs = (Ht - 2.2) / n, w0 = 1.9 + s * .7, sides = minar ? 16 : 8, tw = minar ? 0 : PI / 8; let yy = y, wj = w0;
+    for (let j = 0; j < n; j++) { wj = w0 * (1 - j * .085); M.lathe(0, yy, cz, [[wj * 1.04, 0], [wj * 1.04, .3], [wj, .3], [wj * .97, hs * .8]], j % 2 ? stone : weather(stone, .1), sides, { a: tw, flat: 1 }).lathe(0, yy + hs * .8, cz, [[wj * .97, 0], [wj * 1.3, .26], [wj * 1.3, .4], [wj * .95, .4], [wj * .95, hs * .2]], L, sides, { a: tw, flat: 1 });
+      for (const [nx, nz] of FACES) M.arch(nx * (wj * (minar ? 1 : Math.cos(PI / 8)) + .02), yy + .55, cz + nz * (wj * (minar ? 1 : Math.cos(PI / 8)) + .02), wj * .34, hs * .5, Math.atan2(nx, nz), j || nz <= 0 ? dark : dk(dark, .3)); yy += hs; }
+    if (minar) M.lathe(0, yy, cz, [[wj * .9, 0], [wj * .9, .5], ...scale(orb(.86, .9, 6, true), wj, wj, .5)], L, 16).lathe(0, yy + .5 + wj * .88, cz, scale(FINIAL, .22, .28), L, 6); else kiosk(M, 0, yy, cz, wj * 1.5, stone, L, 8);
+  } else if (obel) { const H = Ht - 1.95;   // a four-sided shaft that narrows to a point, on a die with a blank panel on each face
+    M.box(0, y, cz, 2.9, .3, 2.9, D).box(0, y + .3, cz, 2.1, 1.7, 2.1, stone).box(0, y + 2, cz, 2.4, .18, 2.4, L).frust(0, y + 2.18, cz, 1.35, 1.35, .8, .8, H - 2.1, stone).frust(0, y + H + .08, cz, .8, .8, .02, .02, 1, L); for (const [nx, nz] of FACES) M.box(nx * 1.062, y + .55, cz + nz * 1.062, nx ? .03 : 1.5, 1.2, nx ? 1.5 : .03, POLISH);
+  } else {
+    // one shaft, or two side by side when the name says so
+    const xs = pair ? [-a * .45, a * .45] : [0], bell = [[1.05, 0], [1.5, .22], [1.74, .56], [1.5, .9], [1.1, 1], [1.62, 1.06], [1.62, 1.36], [0, 1.36]];
+    xs.forEach((x, i) => { const H = (Ht - 1.95) * (pair ? (i ? .78 : .88) : 1), hb = fallen ? (i ? 1.1 : 1.9) + s : 0, r1 = r0 * .8;
+      if (square) { M.box(x, y, cz, r0 * 4.2, .26, r0 * 4.2, D).box(x, y + .26, cz, r0 * 3.3, .46, r0 * 3.3, stone).box(x, y + .72, cz, r0 * 3.7, .13, r0 * 3.7, L);
+        if (fallen) M.box(x, y + .85, cz, r0 * 2.1, hb * .6, r0 * 2.1, c).frust(x, y + .85 + hb * .6, cz, r0 * 2.1, r0 * 2.1, r0 * 1.2, r0 * 1.7, hb * .4, c, 0, r0 * .3, 0);
+        else { const hc = H - .85 - (pav ? r0 * 4.2 + .14 : r0 * 1.9 + .14), yt = y + .85 + hc; carved(M, x, y + .85, cz, hc, r0, c);
+          if (pav) { M.box(x, yt, cz, r0 * 4.3, .14, r0 * 4.3, L); kiosk(M, x, yt + .14, cz, r0 * 2.8, c, lt(c, .1), 4); } else M.box(x, yt, cz, r0 * 3.5, .14, r0 * 3.5, L).lathe(x, yt + .14, cz, scale(FINIAL, r0 * .95, r0 * .86), L, 8); } }
+      else if (fallen) M.lathe(x, y, cz, [[r0, 0], [r0 * .97, hb * .8], [r0 * .7, hb * .86], [r0 * .45, hb], [0, hb * .9]], c, 14);
+      else M.lathe(x, y, cz, [[r0, 0], [r1, H]], c, 20).lathe(x, y + H, cz, scale(bell, r1), iron ? c : lt(c, .06), 20);
+      if (fallen) { const q = i ? -1 : 1, fx = x + q * (pair ? .2 : 1.5), fz = cz + 1.5 + i * .5, len = 1.3 + s * .6;   // the pieces that fell lie where they came down
+        square ? M.box(fx, y, fz, r0 * 2, r0 * 2, len, c, q * .9).box(fx - q * 1.5, y, fz - 2.6, r0 * 2, r0 * 1.9, len * .7, weather(c, .12), -q * .4) : M.tube([fx - .5, y + r0 * .82, fz - q * .4], [fx + len - .5, y + r0 * .82, fz + q * .3], r0 * .84, r0 * .8, c, 12).tube([fx - q * 1.2, y + r0 * .8, fz - 2.9], [fx - q * 1.2 + .9, y + r0 * .8, fz - 2.4], r0 * .8, r0 * .78, weather(c, .12), 12); } });
     fenceBox(k, M, 0, cz, 2 * a + 2.6, 2 * a + 2.6, 1, '#3f3b36', 0, { gap: 1.9, pw: .08 });
     // what is left of another capital, kept under a small roof at the side
-    const ex = sd * (pr + 4.2), ez = cz - 2; if (!obel) { M.box(ex, 0, ez, 2.2, .5, 2.2, D).lathe(ex, .5, ez, scale([[1.1, 0], [1.6, .3], [1.74, .56], [1.5, .9], [0, .9]], .42), weather(c, .15), 14); for (const qx of [-1, 1]) for (const qz of [-1, 1]) M.box(ex + qx * 1.25, 0, ez + qz * 1.25, .1, 2.3, .1, '#5a5f62'); M.box(ex, 2.3, ez, 3.1, .08, 3.1, '#8d9aa0'); k.block(ex, ez, 2.6, 2.6, 0, 2.3); g.keep(ex, ez, 3); g.path([[sd * (pr - .5), ez], [sd * (pr + 2.6), ez]], 1.6); }
+    M.box(ex, 0, ez, 2.2, .5, 2.2, D); square ? M.box(ex, .5, ez, r0 * 2.2, .34, r0 * 2.2, weather(c, .15)).frust(ex, .84, ez, r0 * 2.2, r0 * 2.2, r0 * 4.8, r0 * 2.4, .3, weather(c, .2)).frust(ex, .84, ez, r0 * 2.2, r0 * 2.2, r0 * 2.4, r0 * 4.8, .3, weather(c, .2)).box(ex, 1.14, ez, r0 * 3.4, .2, r0 * 3.4, weather(c, .15))
+      : M.lathe(ex, .5, ez, scale([[1.1, 0], [1.6, .3], [1.74, .56], [1.5, .9], [0, .9]], .42), weather(c, .15), 14);
+    for (const qx of [-1, 1]) for (const qz of [-1, 1]) M.box(ex + qx * 1.25, 0, ez + qz * 1.25, .1, 2.3, .1, '#5a5f62'); M.box(ex, 2.3, ez, 3.1, .08, 3.1, '#8d9aa0'); k.block(ex, ez, 2.6, 2.6, 0, 2.3); g.keep(ex, ez, 3); g.path([[sd * (pr - .5), ez], [sd * (pr + 2.6), ez]], 1.6);
   }
-  const tx = -sd * (GW - 4.4), tz = cz + pr + 1.5; treeSeat(k, g, W, tx, tz, 2.2, G.B, 1.4); g.bench(sd * (pr - 1), cz + pr - 1.1, PI).bench(-sd * (pr - 1), cz + pr - 1.1, PI).bench(-sd * (pr + 2.4), cz - 3, sd * PI / 2).lampPost(-(pr - .6), cz - pr + .6, 4.2).lampPost(pr - .6, cz - pr + .6, 4.2);
-  k.light(0, 4, cz + a + 2.5, '#fff1d6', 24, 14); W.add(k, 'wall'); M.add(k, 'smooth'); planted(g, GW, zS, zN, R, 8 + Math.round(s * 4), (x, z) => Math.abs(x) > pr + 3 || z < cz - pr - 2).birds(4, { z: cz, y: Ht + 6 });
-  return {
-    R, ground: g.set.ground, label: tower ? 'memorial tower' : obel ? 'memorial obelisk' : 'memorial pillar',
-    ...g.stops([g.at(sd * .6, zS - 3, 0, cz, Ht * .45), g.at(-sd * .8, cz + a + 2.6, 0, cz, Ht * .5), tower || obel ? g.at(sd * (a + 2.6), cz + 1, 0, cz, Ht * .4) : g.at(sd * (pr + 1.4), cz + 1.2, sd * (pr + 4.2), cz - 2, .8), g.at(tx + sd * 3.2, tz + 1.2, 0, cz, Ht * .45)], g.at(0, zS - 1.6, 0, cz, Ht * .48)),
+  const tx = -sd * (GW - 2.7), tz = cz + pr - 2.3; treeSeat(k, g, W, tx, tz, 2.2, G.B, 1.4); g.bench(sd * (pr - 1), cz + pr - 1.1, PI).bench(-sd * (pr - 1), cz + pr - 1.1, PI).bench(-sd * (pr + 2.4), cz - 3, sd * PI / 2).lampPost(-(pr - .6), cz - pr + .6, 4.2).lampPost(pr - .6, cz - pr + .6, 4.2);
+  k.light(0, 4, cz + a + 2.5, '#fff1d6', 24, 14); W.add(k, 'wall'); M.add(k, 'smooth'); planted(g, GW, zS, zN, R, 8 + Math.round(s * 4), (x, z) => Math.abs(x) > pr + 3 || z < cz - pr - 2, cz).birds(4, { z: cz, y: Hv + 6 });
+  const shaft = !tower && !obel, broken = fallen && shaft, r = {
+    R, ground: g.set.ground, label: tower ? 'memorial tower' : obel ? 'memorial obelisk' : broken ? 'broken pillar' : pair ? 'pair of stone pillars' : square ? 'stone pillar' : 'memorial pillar',
+    ...g.stops([g.at(sd * .6, zS - 3, 0, cz, Hv * .45), g.at(-sd * .8, cz + a + 2.6, 0, cz, Hv * .5), shaft ? g.at(sd * (pr + 1.4), cz + 1.2, ex, ez, .8) : g.at(sd * (a + 2.6), cz + 1, 0, cz, Ht * .4), g.at(-sd * (GW - 7.6), cz + pr + 2.7, 0, cz, Hv * .45)], g.at(0, zS - 1.6, 0, cz, Hv * .48)),
     see: g.tell(['The gate', tower ? ['The tower', 'A pillar of this kind is really a slender tower, built storey upon storey in masonry. Towers like it were usually raised to mark a victory or to honour a person or a faith, and were meant to be seen from far off.']
         : obel ? ['The obelisk', 'An obelisk is a tall four-sided shaft that narrows to a pointed top. In India most are a few hundred years old at the most, and were usually put up to remember a person or an event.']
+        : broken ? ['The stump', 'Of many old pillars only the lowest part still stands. A tall shaft of stone usually breaks where a flaw runs through it, and the pieces lie where they fell or are carried off to a museum.']
         : iron ? ['The pillar', 'A pillar of iron is a rare thing: most old memorial pillars are of stone. Well-made wrought iron of great age can stand in the open for many centuries with very little rust.']
+        : square ? ['The pillar', 'A tall stone pillar of this kind is usually cut from a single block: square at the foot, eight-sided higher up, with brackets spreading at the top. Pillars like it often stand before a temple, or mark a gift, a victory or a boundary.']
         : ['The pillar', 'A memorial pillar of this kind is usually a single tall shaft of polished stone, cut in one piece. The oldest in India are more than two thousand years old.'],
       tower ? ['The storeys', 'Each storey is usually marked by a projecting gallery, and a narrow stair often winds up inside. The carving that covers real towers of this kind is left out of this drawing.']
         : obel ? ['The base', 'The base of such a shaft usually carries panels with names and dates. They are drawn blank here: this map does not know what the real ones say.']
+        : broken ? ['The fallen pieces', 'Fallen lengths of the shaft and the capital are usually left beside the stump or gathered under a small roof. They are drawn plain: this map does not know what is carved on the real ones.']
+        : square ? ['The capital', 'The brackets at the top of such a pillar usually carry a flat slab, and on it a small pavilion, a lamp or a figure. The top is drawn plain here, like the piece kept under the roof: this map does not know what crowns the real one.']
         : ['The capital', 'The top of such a pillar usually carries a bell-shaped capital and, above it, a figure or an emblem. The piece kept under the roof here is drawn plain, like the one on the pillar: this map does not know what crowns the real one.'],
-      ['The enclosure', tower ? 'A tower like this usually stands on a broad platform in an open court, so that it can be walked round and seen from every side.' : obel ? 'A low railing, a lawn and a few old trees usually surround a monument of this kind, and it is often the middle of a small public garden.' : 'An old pillar is usually fenced, because generations of hands wear the polish from the stone. Any writing cut into the shaft is left out of this drawing.']])
+      ['The enclosure', tower ? 'A tower like this usually stands on a broad platform in an open court, so that it can be walked round and seen from every side.' : obel ? 'A low railing, a lawn and a few old trees usually surround a monument of this kind, and it is often the middle of a small public garden.' : 'An old pillar is usually fenced, because generations of hands wear the surface of the stone. Any writing cut into the shaft is left out of this drawing.']])
   };
+  return broken ? { ...r, ruin: 1 } : whole(g, r);
 }
 
-export const ARCH = { tomb, 'tomb:chhatri': chhatri, ruins, 'ruins:stones': stones, stepwell, cemetery, memorial, 'memorial:statue': statue, 'memorial:pillar': pillar };
+const done = f => (k, p, g) => seats(k, g, f(k, p, g));   // the tree seats are drawn last, when the stops are known
+export const ARCH = { tomb: done(tomb), 'tomb:chhatri': done(chhatri), ruins: done(ruins), 'ruins:stones': done(stones), stepwell: done(stepwell), cemetery: done(cemetery), memorial: done(memorial), 'memorial:statue': done(statue), 'memorial:pillar': done(pillar) };

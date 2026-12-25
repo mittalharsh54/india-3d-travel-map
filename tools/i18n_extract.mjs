@@ -110,6 +110,14 @@ function html(part, file) {
 const decode = s => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, '\u00a0').replace(/&deg;/g, '°').replace(/&hellip;/g, '…').replace(/&middot;/g, '·').replace(/&rarr;/g, '→').replace(/&times;/g, '×').replace(/&ndash;/g, '–').replace(/&mdash;/g, '\u2014').replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&#x([0-9a-f]+);/gi, (_, d) => String.fromCodePoint(parseInt(d, 16))).replace(/\s+/g, ' ');
 for (const [part, files] of Object.entries(PARTS)) for (const f of files) { if (!fs.existsSync(path.join(ROOT, f))) continue; try { f.endsWith('.html') ? html(part, f) : code(part, f); } catch (e) { console.error(`${f}: ${e.message}`); process.exitCode = 1; } }
 for (const w of GLOSS) if (!seen.has('KG' + w) && !seen.has('K' + w)) { const e = { en: w, kind: 'KG', from: ['dates and units'] }; seen.set('KG' + w, e); out.ui.set('KG' + w, e); }
+// The sentences of the typical models come in every combination the code can join ("A. B." and "A. C." and "A."), which would have
+// each sentence translated many times over. The page looks a paragraph up sentence by sentence (js/i18n.js), so here every paragraph
+// is cut into its sentences and each sentence is kept once, in the order in which the paragraphs hold them.
+{ const cut = s => s.replace(/(^|[.!?…])\s*\{\d+\}\s*(?=[A-Z])/g, '$1 ').replace(/([.!?…])\s*\{\d+\}$/, '$1') /* a hole that stands for a whole sentence before or after */.split(/(?<=[.!?…])\s+/).map(x => x.trim()).filter(Boolean), m = new Map();
+  const renum = t => { const seen = []; return t.replace(/\{(\d+)\}/g, (_, d) => { let i = seen.indexOf(d); if (i < 0) i = seen.push(d) - 1; return `{${i}}`; }); };
+  for (const e of out.gen.values()) { const P = e.kind === 'KG' ? [e.en] : cut(e.en); for (let t of P.length ? P : [e.en]) { { t = renum(t); if (!/[A-Za-z]{2}/.test(t.replace(/\{\d+\}/g, ''))) continue; /* a hole that stood for a whole sentence */ }
+      const kind = e.kind === 'KG' ? 'KG' : /\{\d+\}/.test(t) ? 'KP' : 'K', k = kind + t, o = m.get(k); if (o) { for (const f of e.from) if (!o.from.includes(f)) o.from.push(f); } else m.set(k, { ...e, en: t, kind, from: [...e.from] }); } }
+  out.gen = m; }
 const words = s => s.replace(/\{\d+\}/g, ' ').split(/\s+/).filter(w => /[A-Za-z]/.test(w)).length, res = { parts: {} };
 for (const [part, m] of Object.entries(out)) { const L = [...m.values()]; res.parts[part] = L; console.log(`${part.padEnd(7)} ${String(L.length).padStart(5)} texts  ${String(L.reduce((s, e) => s + words(e.en), 0)).padStart(6)} words  (${L.filter(e => e.kind === 'KP').length} with holes)`); }
 fs.mkdirSync(path.join(ROOT, 'data/i18n'), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'data/i18n/src.json'), JSON.stringify(res, null, 0).replace(/\},\{/g, '},\n{') + '\n');
