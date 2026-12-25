@@ -50,7 +50,7 @@ Then open `http://localhost:8123`. Any static web server or host works the same 
 | "Good with children", "Extra care with toddlers" | **This map's own judgement** (`js/kids.js`), plus warnings worked out from height and climate. Published rules are quoted with their source where one was found. Not medical advice. |
 | Themed tours | **This map's own pick** of places to start with, not a ranking. The children's tour is drawn from the same judgement as the rating. |
 | Answers to a question about a place, a trip from one sentence | Written by Claude when the visitor asks, from a web search where the page may search, with its sources listed. Shown as plain text. Not checked by anyone: treat it as a starting point. |
-| Road distances | Real routes on OpenStreetMap roads between the headline places (OSRM). Driving **times are assumptions**: 25 km/h for the first 15 km of a drive, then 54 km/h on the plains or 34 km/h in the hills. Train and flight legs are rough estimates. |
+| Road distances | Real routes on OpenStreetMap roads between the headline places (OSRM). Driving **times are assumptions**: 25 km/h (22 in the hills) for the first 15 km of a drive, then 54 km/h on the plains or 34 km/h in the hills. A local sight counts as hill country when a headline hill place lies within 25 km. Train and flight legs are rough estimates. Inside the Andaman and the Lakshadweep islands, two stops more than 12 km apart that no routed road joins become a **"boat or road" leg**: the straight-line distance, at an assumed 20 km/h plus an hour at the jetties. The map has no ferry timetable, and the plan says so. |
 | Airports and stations | OurAirports and a 2016 list of Indian Railways stations. Newer ones may be missing, and a listed airport may have few flights. |
 | Local sights | Wikivoyage "See" and "Do" listings and Wikidata items in India of the kinds a visitor looks for (with or without an English Wikipedia article), written by volunteers. A listing without coordinates stands at its town's point and says so on its card. See below for what was left out. **Not checked place by place:** opening times, tickets, permits, and whether a sight is open to visitors at all. Hours and prices are shown "as written on Wikivoyage". Coverage is thinner in the North-East, Ladakh and small towns, and village-level sights that only OpenStreetMap records are not in the list. |
 
@@ -67,26 +67,44 @@ Every remaining entry's text was then read once, and 933 more were left out (`da
 clinics, offices); places closed to visitors, inside military areas or in tribal reserves; places outside India or on
 a disputed border; pins standing in the sea or in the wrong state; places that no longer exist; and a few entries
 whose name is a slur today. The last three groups, and islands and reefs closed to visitors, are this map's own
-judgement. Contact details and rude or loaded wording were cut from 229 more entries, 37 descriptions were blanked,
-and the kind of 243 rows was corrected. That leaves 21,505.
+judgement. Contact details and rude or loaded wording were cut from 229 more entries, 37 fields were blanked (24
+descriptions, 7 image names, 4 prices and 2 opening hours), and the kind of 243 rows was corrected. That leaves 21,505.
 
 Each row records where its description comes from (a Wikivoyage listing or the Wikidata item), and the walk-through
 says it. A sight added by a new bake has not been read by anyone: read it before publishing again.
 
+How the page handles what the list does not know:
+
+- **A sight without a spot of its own** (1,665 rows stand at their town's point) is never given a distance: lists
+  and cards say "in or around <town>", the trip plan and the calendar file name the town and leave out the map
+  point, the Google Maps link searches by name and town, and the question box tells Claude that the spot is not
+  recorded.
+- **Sights that share one exact position** (2,463 rows on 724 points) are one dot on the map, with a double ring and
+  a count; it opens the list of the sights there.
+- **A sight's state** is read from the outlines in `assets/india.json`, which are coarse. The small territories are
+  tried before the states around them, and a few boxes stand in for what the outlines miss (Diu, the Lakshadweep
+  islands, Mahe and Yanam towns, the village of Dadra, the north of Daman): `territory()` in `js/nearby.js` and
+  `js/gen/index.js`. One sight that Wikivoyage files under Mahe (Kallappalli Mosque) stands 300 m outside the box
+  and reads Kerala; which side it is on was not confirmed.
+- **Doubles of a headline place** are hidden from the lists only when they are the same Wikidata item or carry the
+  same full name within 2.5 km (three rows today).
+
 ## Real photographs and 360° photographs
 
 `js/photos.js` lists the freely licensed photographs on Wikimedia Commons chosen for the places, with author and
-licence for each. **181 photographs and two 360° photographs are bundled**, for 104 of the 121 places
-(`assets/photos`, long side 1280 px; `assets/pano`, 4096 x 2048). The other 17 places have none that passed, and
-link out to Commons, Street View and Google Maps instead.
+licence for each. **181 photographs and two 360° photographs are bundled**, for 105 of the 121 places
+(`assets/photos`, long side 1280 px; `assets/pano`, 4096 x 2048): 104 have photographs, and the Gateway of India has
+only its 360° photograph. The other 16 places have none that passed, and link out to Commons, Street View and Google
+Maps instead.
 
 How they were chosen: candidates were picked from metadata; titles, captions and credits were read; then **every
 downloaded picture was looked at** twice by independent checkers (does it show the place and is it a good picture;
 people, privacy and sensitive scenes), every flagged picture a third time, and the contact sheets once more.
 Anything doubtful was left out: 212 files in all (`data/photo_review.json`). 68 captions were rewritten after
-looking at the picture, where the uploader's text was wrong, unclear or a file number. In the two 360° photographs
-the lowest part of the view is covered, because it showed the photographer or a signature; the viewer says so with
-the credit (`tools/pano_cover.py`). Most files are CC BY-SA: keep the credits.
+looking at the picture, where the uploader's text was wrong, unclear or a file number. In one 360° photograph
+(Hemis) the lowest part of the view is covered, because it showed the photographer and a signature
+(`tools/pano_cover.py`); in the other (Gateway of India) one passer-by's face is blurred. The viewer says so with the
+credit. Most files are CC BY-SA: keep the credits.
 
 To download them again (Wikimedia asks automated downloads to carry a contact address; it is read from the
 environment and written nowhere):
@@ -184,7 +202,7 @@ Each script says in its header what it reads and needs. All use open data and no
 | `tools/build_info.py` | `js/fees.js` | `data/*.json` |
 | `tools/bake_local.py --wide`, then `node tools/clean_local.mjs` | `js/local.js` | Wikivoyage, Wikidata; the second step applies the read-through decisions in `data/local_review.json` |
 | `tools/bake_local_terrain.py` | `assets/lt/*.png`, `index.json` | Terrain Tiles on AWS: a 17 x 17 grid of heights over 9.6 km for every row of `js/local.js` |
-| `tools/bake_photos.py`, `node tools/clean_photos.mjs`, `tools/pano_cover.py` | `js/photos.js`, `assets/photos`, `assets/pano` | Wikimedia Commons; the later steps tidy credits and captions, apply `data/photo_review.json` and cover the foot of the 360° photographs |
+| `tools/bake_photos.py`, `node tools/clean_photos.mjs`, `tools/pano_cover.py` | `js/photos.js`, `assets/photos`, `assets/pano` | Wikimedia Commons; the later steps tidy credits and captions, apply `data/photo_review.json` and cover the foot of a 360° photograph where it shows the photographer |
 | `tools/bake_thumbs.mjs`, then `tools/bake_small.py` | `assets/thumbs/<id>.jpg`, then the sheets `assets/thumbs/s/<k>.jpg` and `js/thumbs.js` | the walk-through scenes (needs Playwright and the local server); the small pictures come from a place's first photograph where it has one |
 
 The terrain of the local sights must be baked again whenever `js/local.js` changes: a chunk's file name carries a key
@@ -196,7 +214,7 @@ sample as open water only where most pixels round it are low and fractional, so 
 backwaters are water. Lakes and rivers inland are not in the tiles as water at all: a lake scene gets its water from
 its builder.
 
-Checks (all but the first two need Playwright and the local server):
+Checks (all but the first three need Playwright and the local server):
 
 - `node tools/check_scenes.mjs` builds every scene of the 121 places and reports broken geometry.
 - `node tools/check_trip.mjs` checks the visitor model against the published counts and plans the ready-made routes.
@@ -253,7 +271,7 @@ turn when two renders are already running on the machine.
 - A local sight's walk-through shows a typical place of its kind, not the sight. The kind is read from the row's own
   words by rules, so now and then it is wrong or too plain; the land is real only at 600 m detail; sights of one kind
   in one region look alike.
-- Seventeen headline places have no bundled photograph, and no local sight has one.
+- Sixteen headline places have no bundled picture (one more has only a 360° photograph), and no local sight has one.
 - Sound has been checked for levels and errors only, not by ear.
 - Fees and rules come from search-result text and can be out of date.
 - The parts that need Claude (asking about a place, a trip from one sentence, the Claude voice, the count of people,
