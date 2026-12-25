@@ -47,7 +47,7 @@ export const TOURS = LIST.map(([id, n, s, note]) => { let ids = []; try { ids = 
 // ---- state ----
 // T: the tour that is running, i: its stop. away: the card shows a place outside the tour (the bar keeps the tour's place).
 // playing: Play is on. t0: when the stop was opened, t1: when the map came to rest there (the time at the stop counts from t1).
-let api = null, bar = null, live = null, T = null, i = 0, away = false, playing = false, timer = 0, t0 = 0, t1 = 0, skip = 0;
+let api = null, bar = null, live = null, T = null, i = 0, away = false, playing = false, timer = 0, t0 = 0, t1 = 0, skip = 0, guard = null;   // guard: where and until when a second click still belongs to the one that started the tour
 const PREV = 'M17 6l-8 6 8 6zM6.5 6v12', NEXT = 'M7 6l8 6-8 6zM17.5 6v12', PLAY = 'M8 5.5v13l10.5-6.5z', PAUSE = 'M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z', AGAIN = 'M5.5 12.5a6.5 6.5 0 102-4.7M5 4.5v4h4';
 const state = () => ({ tour: T ? T.id : null, stop: T ? i : -1, of: T ? T.ids.length : 0, id: T ? T.ids[i] : null, playing, away, tours: TOURS.map(t => ({ id: t.id, n: t.n, ids: t.ids.slice() })) });
 if (typeof window !== 'undefined' && window.TRAILS) window.TRAILS.state = state;
@@ -56,16 +56,18 @@ const prog = f => { const u = bar?.querySelector('#trprog u'); if (u) u.style.tr
 
 // ---- the bar ----
 function paint() {
-  if (!bar) return; bar.hidden = !T; bar.classList.toggle('playing', !!T && playing); $('explore')?.classList.toggle('touring', !!T); if (!T) return;
+  if (!bar) return; const E = $('explore'), at = document.activeElement; bar.hidden = !T; bar.classList.toggle('playing', !!T && playing); E?.classList.toggle('touring', !!T); if (!T) { if (E) E.style.scrollPaddingTop = ''; return; }
   const n = T.ids.length, p = BY[T.ids[i]], last = i === n - 1, S = api.trip?.stops || [], all = T.ids.every(d => S.includes(d));
   bar.classList.toggle('away', away); bar.setAttribute('aria-label', `Themed tour: ${T.n}`);
-  $('trtitle').textContent = T.n; $('trcount').textContent = `${i + 1} of ${n}`; $('trname').textContent = p.n;
+  $('trtitle').textContent = T.n; $('trtitle').title = T.n; $('trcount').textContent = `${i + 1} of ${n}`; $('trname').textContent = p.n;
   const note = i || away ? '' : T.note; $('trnote').hidden = !note; $('trnote').textContent = note;   // the tour's one-line note belongs to its first stop
   const P = $('trprev'), Y = $('trplay'), N = $('trnext'), A = $('tradd');
   P.disabled = !i && !away; name(P, away ? `Back to ${p.n}` : i ? `Previous stop: ${BY[T.ids[i - 1]].n}` : 'Previous stop');
   Y.hidden = last || reduced(); name(Y, playing ? 'Pause the tour' : 'Play the tour'); path(Y, playing ? PAUSE : PLAY);   // with reduced motion nothing moves by itself: there is no Play
   N.classList.toggle('again', last); path(N, last ? AGAIN : NEXT); N.lastChild.textContent = last ? 'Start again' : ''; name(N, last ? 'Start again from the first stop' : `Next stop: ${BY[T.ids[i + 1]].n}`);
   path(A, all ? ICON.check : ICON.plus); A.lastChild.textContent = all ? 'All in my trip' : 'Add all to my trip'; name(A, A.lastChild.textContent); A.classList.toggle('done', all);
+  if ((at === P && P.disabled) || (at === Y && Y.hidden)) N.focus({ preventScroll: true });   // the button that held the focus is gone: Next, which is always there, takes it
+  if (E) E.style.scrollPaddingTop = bar.offsetHeight + 8 + 'px';   // the bar stays at the top of the panel: what takes the focus under it is scrolled clear of it
 }
 // The card is drawn by the app's own open(). On a phone a new card lifts a sheet that is at peek (js/intro.js); during a tour a
 // sheet that the visitor lowered to watch the map stays low, and the bar names the stop.
@@ -95,18 +97,18 @@ function addAll() {
   if (!T) return; const S = api.trip.stops, add = T.ids.filter(d => !S.includes(d)), n = T.ids.length, k = add.length, rest = n - k;
   if (k) { S.push(...add); api.save(); }
   api.toast(!k ? `All ${n} places are already in your trip` : !rest ? `${k} places added to your trip` : `${k} place${k > 1 ? 's' : ''} added to your trip. ${rest} ${rest > 1 ? 'were' : 'was'} already in it.`);
-  if (k && !away && add.includes(T.ids[i]) && $('addtrip')) draw(T.ids[i], { still: true, quiet: true, keep: true });   // the card of this stop is drawn again, so that its own button says "In your trip"
+  const B = $('addtrip'); if (k && !away && add.includes(T.ids[i]) && B) { B.setAttribute('aria-pressed', 'true'); B.lastChild.textContent = 'In your trip'; B.querySelector('path')?.setAttribute('d', ICON.check); }   // the card's own button says so too; the card is not drawn again, so a question to the guide in it stays
   paint();
 }
 // A tour starts with the sheet at half on a phone: the card under the map that it flies over.
-function start(t) {
-  if (!api || !t) return; if (phone() && sheet.state !== 'half') sheet.set('half'); T = t; i = 0; away = false; go(0); if (!T) return; bar.focus({ preventScroll: true });
+function start(t, e) {
+  if (!api || !t) return; guard = e?.detail ? { t: e.timeStamp + 600, x: e.clientX, y: e.clientY } : null; if (phone() && sheet.state !== 'half') sheet.set('half'); T = t; i = 0; away = false; go(0); if (!T) return; bar.focus({ preventScroll: true });
   if (t.note && getComputedStyle($('trnote')).display === 'none') api.toast(t.note);   // no room for the note in the bar (a short phone, see css/trails.css): it is said once
 }
 // how: 'bar' (its Close button or Escape: the place card stays open) or 'card' (the card was closed, so the list is back)
 function end(how) {
   if (!T) return; const t = T, a = document.activeElement; play(false); T = null; away = false; paint(); say(`${t.n}: tour closed`);
-  if (how !== 'card') $('card')?.focus({ preventScroll: true }); else if (!a || a === document.body || a.closest('[hidden]')) document.querySelector(`.trcard[data-tour="${t.id}"]`)?.focus();   // back in the list, at the tour that was running: the row scrolls to it
+  if (how !== 'card') $('card')?.focus({ preventScroll: true }); else if (!a || a === document.body || a.closest('[hidden]')) document.querySelector(`.trcard[data-tour="${t.id}"]`)?.focus({ preventScroll: phone() && sheet.state === 'peek' });   // back in the list, at the tour that was running: the row scrolls to it
 }
 // a place card was drawn (X.card in js/app.js)
 function card(p) {
@@ -119,7 +121,7 @@ function card(p) {
 // a: { open(id, o), toast(text), trip: { stops }, save(), X: the hook object, map: the IndiaMap or null }
 export function mount(a) {
   const F = $('finder'), C = $('card'); if (bar || !a?.open || !a.trip || !F || !C || !TOURS.length) return; api = a;
-  const row = h('ul', { id: 'trailrow' }, TOURS.map(t => h('li', null, h('button', { type: 'button', class: 'trcard', 'data-tour': t.id, title: t.note || null, on: { click: () => start(t) } },
+  const row = h('ul', { id: 'trailrow' }, TOURS.map(t => h('li', null, h('button', { type: 'button', class: 'trcard', 'data-tour': t.id, title: t.note || null, on: { click: e => start(t, e) } },
     thumb(h('img', { alt: '', width: 64, height: 48 }), t.ids[0]), h('b', null, t.n), h('span', null, `${t.ids.length} places`)))));
   // A finger swipes the row and the keyboard walks through its cards. A mouse gets two small round buttons beside the heading (css/trails.css shows them to a mouse only).
   const nav = (d, t) => h('button', { type: 'button', class: 'trnav', 'data-to': d, tabindex: -1, 'aria-label': t, title: t, on: { click: () => row.scrollBy({ left: d * 250, behavior: reduced() ? 'auto' : 'smooth' }) } }, icon(d < 0 ? ICON.left : ICON.right));
@@ -146,7 +148,8 @@ export function mount(a) {
   if ($('tripcount')) new MutationObserver(() => { if (T) paint(); }).observe($('tripcount'), { childList: true, characterData: true, subtree: true });
   // Play ends with any tap, scroll or key. Its own button is left out: that press is the button's to answer.
   const mine = e => e.target instanceof Element && !!e.target.closest('#trplay'), opt = { capture: true, passive: true };
-  for (const k of ['pointerdown', 'touchstart', 'wheel']) addEventListener(k, e => { if (playing && !mine(e)) play(false); }, opt);
+  for (const k of ['pointerdown', 'touchstart', 'wheel', 'click']) addEventListener(k, e => { if (playing && !mine(e)) play(false); }, opt);   // click too: assistive technology presses a control without a pointer or a key
+  addEventListener('click', e => { const g = guard; if (!g) return; if (e.timeStamp > g.t) { guard = null; return; } if (e.detail > 1 || Math.hypot(e.clientX - g.x, e.clientY - g.y) < 24) { e.stopPropagation(); e.preventDefault(); } }, true);   // the second click of a double click on a tour card. The times are those of the presses themselves, so a page that was busy drawing the card in between still knows them as one double click.
   addEventListener('keydown', e => { if (playing && !(mine(e) && (e.key === 'Enter' || e.key === ' '))) play(false); }, opt);
   document.addEventListener('scroll', e => { if (!playing) return; if (skip && e.target === $('explore')) { const own = now() < skip; skip = 0; if (own) return; } play(false); }, opt);
   document.addEventListener('visibilitychange', () => { if (document.hidden) play(false); });

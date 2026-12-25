@@ -124,7 +124,7 @@ function unstick(W, t) {
 
 // ---- the guided tour ----
 function start(byItself) { const W = walk(); if (!W?.on || !P) return; cd = null; hush(); if (byItself) store.set('autotour', store.get('autotour', 0) + 1); go(0, true); }
-function advance(d) { const W = walk(); if (!W?.on || !touring()) return; if (ti + d >= P.see.length) return finish(); go(Math.max(0, ti + d), true); }
+function advance(d) { const W = walk(); if (!W?.on || !touring() || jumping) return; /* a fade of the tour is on its way: a second press waits for it */ if (ti + d >= P.see.length) return finish(); go(Math.max(0, ti + d), true); }
 function pause() { if (mode !== 'tour') return; const W = walk(); spare = dwell ? Math.max(0, dwell.ms - (now() - dwell.t0)) : 0; dwell = null; leg = null; gen++; mode = 'paused'; if (W) W.tour = false; paint(); }
 function resume() {
   const W = walk(); if (mode !== 'paused' || !W?.on) return; mode = 'tour'; W.tour = true;
@@ -206,7 +206,7 @@ export function init(a) {
   $('wmoreb').onclick = () => { const o = $('wtext').classList.toggle('open'); $('wmoreb').firstChild.textContent = o ? 'Less' : 'More'; $('wmoreb').setAttribute('aria-expanded', String(o)); };
   // the automatic start is called off by any touch, click or key
   $('walk').addEventListener('pointerdown', uncount, true); addEventListener('keydown', e => { if (cd && api.inside() && !['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) uncount(); }, true);
-  $('stage').addEventListener('pointerdown', () => { if (api.inside() && !$('walk').hidden) opt(false); });
+  $('stage').addEventListener('pointerdown', e => { if (api.inside() && !$('walk').hidden && $('wopt').classList.contains('open')) { opt(false); e.stopImmediatePropagation(); } }, true);   // the tap that closes Options is not also a step: it never reaches the engine
   $('wmonth').addEventListener('change', () => { leg = null; gen++; if (mode === 'tour') pause(); ways = new Map(); });   // the scene is built again for the month
   $('wpano').addEventListener('click', () => { uncount(); if (mode === 'tour') pause(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { uncount(); if (mode === 'tour') pause(); } });

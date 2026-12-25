@@ -61,8 +61,11 @@ body:has(#trailbar:not([hidden])) #toast{width:max-content;text-align:center;tex
 body[data-sheet=peek] #trailbar{flex-wrap:nowrap;padding:6px 8px 9px}
 body[data-sheet=peek] #trprev,body[data-sheet=peek] #tradd,body[data-sheet=peek] #trnote,body[data-sheet=peek] #trnext span{display:none}
 body[data-sheet=peek] #trplay{order:1}body[data-sheet=peek] #trnext{order:2}body[data-sheet=peek] #trclose{order:4;margin:0}
-body[data-sheet=peek] #trhead{order:3;flex:1 1 0;grid-template-areas:"n n" "c t";padding-left:4px}
-body[data-sheet=peek] #trcount{font-size:13px}
+/* the place on the first line, "2 of 8" and the tour on the second. A tour title that does not fit beside "2 of 8" drops to a third line, which is not shown: a title is never cut short. */
+body[data-sheet=peek] #trhead{order:3;flex:1 1 0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px;max-height:35px;overflow:hidden;padding-left:4px}
+body[data-sheet=peek] #trname{order:1;flex:0 0 100%}
+body[data-sheet=peek] #trcount{order:2;font-size:13px}
+body[data-sheet=peek] #trtitle{order:3;flex:none;overflow:visible}
 body[data-sheet=peek] #trnext.again{padding:0}
 }
 /* a short phone with the sheet at half: the note would leave nothing of the card to see. js/trails.js then says it once in the toast, and it is in the bar when the sheet is tall. */
