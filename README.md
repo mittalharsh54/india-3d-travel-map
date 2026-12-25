@@ -7,7 +7,7 @@ An interactive 3D map of India for choosing places, stepping inside them and pla
   there, permits, tips), real photographs where freely licensed ones were found, a rating for visits with children
   and a clear "Extra care with toddlers" sign where a visit is demanding with a small child (a caution with its
   reason, never a ban).
-- **21,505 local sights** around them (temples, forts, museums, lakes, waterfalls, parks, viewpoints), shown as
+- **21,500 local sights** around them (temples, forts, museums, lakes, waterfalls, parks, viewpoints), shown as
   "Worth visiting nearby", as dots when you zoom in, in search, and addable to a trip. They carry facts and links,
   and every one of them can be stepped inside as well: not a model of the sight itself, which nobody has surveyed,
   but a **typical place of its kind** (a typical hill fort, lake, Kerala church) built by the page on the real lie
@@ -66,13 +66,13 @@ graves and catalogue items (an inscription, a sculpture) without a heritage desi
 coordinates that are events, activities with no fixed place, or by their own words 10 km or more from the town they
 were filed under.
 
-Every remaining entry's text was then read once, and 933 more were left out (`data/local_review.json`, applied by
+Every remaining entry's text was then read once, and 938 more were left out (`data/local_review.json`, applied by
 `tools/clean_local.mjs`): businesses and adverts; places that are not sights (power stations, housing blocks,
 clinics, offices); places closed to visitors, inside military areas or in tribal reserves; places outside India or on
 a disputed border; pins standing in the sea or in the wrong state; places that no longer exist; and a few entries
 whose name is a slur today. The last three groups, and islands and reefs closed to visitors, are this map's own
 judgement. Contact details and rude or loaded wording were cut from 229 more entries, 37 fields were blanked (24
-descriptions, 7 image names, 4 prices and 2 opening hours), and the kind of 243 rows was corrected. That leaves 21,505.
+descriptions, 7 image names, 4 prices and 2 opening hours), and the kind of 243 rows was corrected. That leaves 21,500.
 
 Each row records where its description comes from (a Wikivoyage listing or the Wikidata item), and the walk-through
 says it. A sight added by a new bake has not been read by anyone: read it before publishing again.

@@ -10,7 +10,7 @@
 //   --sizes   desk wide pane tabp tabl phone small tiny land (see SIZES)
 //   --states  names from STATES, and "resize" for the turn-of-the-screen check (rule 11); without --states every state of the
 //             chosen area runs, and the resize check runs once at the end
-//   --out     the folder for report.json and the pictures; defaults to /tmp/claude-0/s/607647707839/scratchpad/dr/layout
+//   --out     the folder for report.json and the pictures; defaults to bharat-layout in the system's temporary folder
 //   --shots   also saves <out>/<state>-<size>.png of every state at every size
 //   --add     keeps what the report in <out> already holds; what this run measures takes its place state by state, so one size
 //             or one state can be checked again (after a fix, or after a run that was stopped) without running the rest
@@ -67,7 +67,7 @@ const RAJ = [26.92, 75.79];                            // Jaipur: where the "zoo
 // takes on a quiet machine and stretched by the load: load average over the number of CPUs, between 1 and 6.
 const busy = () => Math.min(6, Math.max(1, os.loadavg()[0] / os.cpus().length));
 // ---- arguments ----
-const argv = process.argv.slice(2); let base = 'http://localhost:8123', out = '/tmp/claude-0/s/607647707839/scratchpad/dr/layout', shots = false, add = false, onlySizes = null, onlyStates = null, onlyArea = null;
+const argv = process.argv.slice(2); let base = 'http://localhost:8123', out = path.join(os.tmpdir(), 'bharat-layout'), shots = false, add = false, onlySizes = null, onlyStates = null, onlyArea = null;
 const list = v => String(v || '').split(',').map(s => s.trim()).filter(Boolean), stop = m => { console.error(m); process.exit(2); };
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];

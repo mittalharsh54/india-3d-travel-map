@@ -373,7 +373,7 @@ failures. `--jobs N` sets the worker threads (default 3).
 
 ```bash
 export NODE_PATH=$(npm root -g)
-node tools/shot_local.mjs http://localhost:8123 /tmp/claude-0/s/607647707839/scratchpad/<you>/shots \
+node tools/shot_local.mjs http://localhost:8123 <a folder> \
   arch:fort:4 arch:fort:maru:2 name:"Lonar Lake" 1234 --stops --above
 ```
 
@@ -397,7 +397,7 @@ that passes the check can still look wrong.
 
 **The render tool queues itself.** This machine has no graphics card and renders are slow, so at most two run at a time
 for everybody together: the tool takes one of two lock directories under
-`/tmp/claude-0/s/607647707839/scratchpad/locks/` and prints `waiting for a render slot` while both are taken (a lock
+a folder in the system temp directory (`bharat-3d-locks`) and prints `waiting for a render slot` while both are taken (a lock
 left by a killed render is cleared after ten minutes). **Put all your specs in one call**: the page is reused, which is
 several times faster than one call per row, and you wait in the queue once. Never delete the lock directories by hand.
 

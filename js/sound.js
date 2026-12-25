@@ -43,8 +43,8 @@ export class Sound {
   // ---- the spoken guide ----
   // The device's voices for a language, best first: one from India before any other, a finer one before a plain one.
   device(lang = 'en') { if (!this.dev) return []; try { const b = base(lang); return speechSynthesis.getVoices().filter(v => base(v.lang) === b).sort((x, y) => IN(y) - IN(x) || fine(y) - fine(x) || (b === 'en' ? /GB/i.test(y.lang) - /GB/i.test(x.lang) : 0) || !!y.default - !!x.default); } catch { return []; } }
-  // Whether the Claude voice reads this language. It says which it reads only in some versions: where it does not say, English is taken as read and any other language is tried.
-  claude(lang) { return !!this.tts && !this.denied && (base(lang) === 'en' || !this.langs || this.langs.some(x => base(x) === base(lang))); }
+  // Whether the Claude voice reads this language: English always, another language only where the voice itself lists it (it does so only in some versions)
+  claude(lang) { return !!this.tts && !this.denied && (base(lang) === 'en' || !!this.langs?.some(x => base(x) === base(lang))); }
   // What can read a text in this language, for the menu in Options: [{ id, label, indian, hindi, v }]. For English a Hindi voice counts too (it reads English with an Indian accent, sometimes stumbling), and is said to be one.
   choices(lang = 'en') {
     const out = this.device(lang).map(v => ({ id: 'd:' + v.voiceURI, v, label: what(v), indian: IN(v) }));

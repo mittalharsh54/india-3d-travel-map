@@ -37,3 +37,16 @@ html.tr #panel:has(#explore:not([hidden]) #card:not([hidden])) #tab-plan{max-wid
 /* the two main buttons of a card: a translated label is often longer than "Step inside", so it may take two lines in smaller letters */
 html.tr #card .cta .btn{white-space:normal;line-height:1.15;font-size:14.5px;padding:4px 8px;gap:6px;text-align:center;overflow-wrap:break-word}
 html.tr #card .cta .btn svg{flex:none}
+/* Urdu's time label is one line with its parts in Urdu's own order */
+html[lang=ur] #timelabel{direction:rtl;text-align:right}
+html[lang=ur] #timelabel span{unicode-bidi:normal}
+/* The narrowest phones. Longer words than the English ones: the two round buttons show their sign alone (their words stay for screen readers), "Themed tours" takes two lines, and the search field keeps a usable width */
+@media(max-width:400px){html.tr #zhome span,html.tr #now[aria-pressed=true] .lv{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html.tr #zhome{width:44px;padding:0;justify-content:center}
+html.tr #legbtn{max-width:calc(100vw - 84px)}
+html.tr #now[aria-pressed=true]{width:44px;padding:0;justify-content:center}
+html.tr .srow{grid-template-columns:minmax(118px,1fr)}
+html.tr #tourbtn{white-space:normal;line-height:1.15;font-size:13px;text-align:start;overflow-wrap:anywhere}
+html.tr #tabs button{font-size:14px;padding-left:6px;padding-right:6px}}
+/* a Hindi page has the name in Hindi already */
+html[lang=hi] .hin{display:none}

@@ -33,7 +33,7 @@ for (const s of specs) {
 if (!rows.length) process.exit(2);
 
 // ---- wait for a render slot: two at most on this machine ----
-const LOCKS = process.env.BHARAT_LOCKS || (fs.existsSync('/tmp/claude-0/s/607647707839/scratchpad') ? '/tmp/claude-0/s/607647707839/scratchpad/locks' : path.join(os.tmpdir(), 'bharat-3d-locks')), STALE = 10 * 60e3; fs.mkdirSync(LOCKS, { recursive: true });
+const LOCKS = process.env.BHARAT_LOCKS || path.join(os.tmpdir(), 'bharat-3d-locks'), STALE = 10 * 60e3; fs.mkdirSync(LOCKS, { recursive: true });
 let lock = null, beat = null; const release = () => { if (beat) clearInterval(beat); if (lock) { try { fs.rmSync(lock, { recursive: true, force: true }); } catch (e) { } lock = null; } };
 process.on('exit', release); for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { release(); process.exit(130); }); process.on('uncaughtException', e => { console.error(e); release(); process.exit(1); }); process.on('unhandledRejection', e => { console.error(e); release(); process.exit(1); });
 // A slot is a directory: mkdir either makes it or fails, so two tools can never take the same one. Its owner touches it every 30 s;

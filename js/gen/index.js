@@ -470,6 +470,9 @@ export const saysRuin = row => RUINED.test(`${row[NAME]}. ${row[DESC] || ''}`) |
 const OPEN_AIR = ['lake', 'waterfall', 'dam', 'ghat', 'spring', 'garden', 'island', 'cave', 'peak', 'pass', 'forest', 'wild', 'zoo', 'golf', 'beach', 'viewpoint', 'bridge', 'cemetery'];
 // Async: the place object the walk-through takes. i: row number; row: the row itself; extra: { id, st, cat, stay, hrs } from the caller
 // (js/nearby.js knows the id and the state). Never throws for a bad builder: the sight then gets the plain fallback and says so in gen.fallback.
+// The picture key and the name of a sight's typical model without building it, for the lists (js/nearby.js). The height is that of the nearest headline
+// place, not of the sight's own land, so in the few regions whose style turns on the height it can differ from what placeFor picks.
+export function pictureOf(row, st = '') { const c = classify(row), s = styleOf(row, st, nearestAlt(row[LAT], row[LON])); return { key: resolve(c.arch, c.variant, s.key).key, label: labelOf(c.arch, c.variant, s.key) }; }
 export async function placeFor(i, row, extra = {}) {
   const lat = row[LAT], lon = row[LON], st = extra.st || '', D = await demOf(i, seedOf(row)), dem = D.ok ? D.dem : flatDem(nearestAlt(lat, lon)), set = settingOf(dem, lat, lon), style = styleOf(row, st, set.alt), c = classify(row), seed = seedOf(row);
   const size = Math.max(0, Math.min(1, (row[SCORE] - 10) / 70)), info = { row: { name: row[NAME], desc: row[DESC] || '', kind: row[KIND], score: row[SCORE], un: !!row[UN], wv: row[WV] || '', src: row[14] || '' }, arch: c.arch, variant: c.variant, why: c.why, style, set, size };

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/tour.css">
 <link rel="stylesheet" href="css/intro.css">
 <link rel="stylesheet" href="css/trails.css">
+<link rel="stylesheet" href="css/lang.css">
 </head>
 <body>
 <div id="stage" aria-label="3D map of India. Drag to move, scroll or pinch to zoom, right-drag to turn. Every place is also in the list."></div>
@@ -28,10 +29,10 @@
   <header>
     <h1>India 3D travel map</h1>
     <p id="sub">121 places in every state and union territory. Pick one, step inside, then plan the trip.</p>
-    <div id="tabs" role="tablist" aria-label="Sections">
+    <div id="tabrow"><div id="tabs" role="tablist" aria-label="Sections">
       <button id="tab-explore" role="tab" type="button" aria-selected="true" aria-controls="explore">Explore</button>
       <button id="tab-plan" role="tab" type="button" aria-selected="false" aria-controls="plan">Plan trip<span id="tripcount" hidden></span></button>
-    </div>
+    </div><label id="langbox" data-lang title="Language" hidden><span aria-hidden="true" data-notr><b>A</b><b>अ</b></span><select id="lang" aria-label="Language"></select></label></div>
   </header>
   <section id="explore" role="tabpanel" aria-labelledby="tab-explore">
     <div id="finder">
@@ -86,6 +87,7 @@
     <div id="wopthd"><h3 id="wopth">Options</h3><button id="woptx" type="button" aria-label="Close options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="wo2"><label class="wof" for="wmonth"><span>Month</span><select id="wmonth"></select></label><label class="wof" for="wwx"><span>Weather</span><select id="wwx"></select></label></div>
     <div class="wof"><span id="wtimel">Time of day</span><div id="wtime" class="seg" role="group" aria-labelledby="wtimel"></div></div>
+    <label class="wof" for="wlang" id="wlangf" data-lang hidden><span>Language</span><select id="wlang"></select></label>
     <label class="wof" for="wvoice" id="wvoicef" hidden><span>Guide's voice</span><select id="wvoice"></select><small id="wvoicen"></small></label>
     <div class="wo2 woa">
       <button id="wsound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="wsoundi" d=""/></svg><span>Sound: off</span></button>

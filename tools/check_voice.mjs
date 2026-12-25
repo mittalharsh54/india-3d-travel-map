@@ -20,7 +20,7 @@ VOICES = [mk('Google US English', 'en-US', 1), mk('Google UK English Female', 'e
 ok(s.auto('en').hindi === true, 'no Indian English voice and no Claude voice: the Hindi voice reads English: ' + s.auto('en').label);
 s.tts = tts(null); ok(s.auto('en').id === 'claude', 'with the Claude voice on offer it comes before a Hindi voice reading English');
 ok(s.auto('hi').v.name === 'Google हिन्दी', 'Hindi text: the device Hindi voice');
-ok(s.auto('te')?.id === 'claude', 'Telugu text, no device voice, a Claude voice that does not say what it reads: it is tried');
+ok(s.auto('te') === null, 'Telugu text, no device voice, a Claude voice that does not say what it reads: nothing is offered, and the guide stays in English');
 s.tts = tts(['en', 'hi']); s.langs = ['en', 'hi']; ok(s.auto('te') === null, 'a Claude voice that lists its languages without Telugu is not offered for Telugu');
 // 3. the viewer has turned reading aloud off
 VOICES = [mk('Google US English', 'en-US', 1)]; s = new Sound(); s.tts = tts(['en'], 'not_granted'); let told = 0; s.ondenied = () => told++;

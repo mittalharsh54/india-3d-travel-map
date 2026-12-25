@@ -77,6 +77,7 @@ body.night .lab.sel{background:#0b2a33f0;box-shadow:0 0 0 1px #ffffff2e}
 body.night .lab span{font-weight:600}
 /* local sights: a dot that stands for several close together carries their number; the open sight is named on a plate */
 .lm.clu i{display:grid;place-items:center;width:26px;height:26px;border:2px solid #fff;background:var(--acc);color:#fff;font:700 13px/1 var(--body);font-style:normal;box-shadow:0 1px 4px #0006}
+.lm.clu span{top:31px;max-width:190px}.lm.clu.named span,.lm.clu.hot span,.lm.clu:focus-visible span{display:flex;gap:4px}.lm.clu span b{overflow:hidden;text-overflow:ellipsis;max-width:136px;font-weight:600}.lm.clu.pr span{left:33px;top:50%}.lm.clu.pl span{left:auto;right:33px;top:50%}.lm.clu.pa span{top:auto;bottom:31px}
 .lm.cur span{display:block;max-width:200px;padding:3px 10px;border-radius:10px;background:#fff;box-shadow:0 1px 6px #0b2a3350;text-shadow:none;translate:calc(-50% + var(--dx,0px))}
 .lm.cur.pa span{bottom:27px}.lm.cur.pb span{top:27px}body.night .lm.cur span{background:#0b2a33}
 #areabtn{max-width:calc(100vw - var(--pw) - 150px)}#areabtn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -98,7 +99,7 @@ body.night .lab span{font-weight:600}
 #list button:first-child{grid-template-columns:56px minmax(0,1fr)}#list .th{width:56px;height:42px;border-radius:8px}
 #list b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #list .tag.no{padding-left:0;background:none;color:var(--cauink);white-space:nowrap}
-.near.local button:first-child{grid-template-columns:56px minmax(0,1fr)}.near.local .lk{justify-self:center}
+.near.local button:first-child{grid-template-columns:56px minmax(0,1fr)}.near.local .lk{justify-self:center}.near.local .lk.pic{width:56px;height:42px;border-radius:8px;background-color:var(--soft);background-repeat:no-repeat}
 #list li,.near.local li{grid-template-columns:minmax(0,1fr);align-content:start}
 #list li>button:first-child:has(+.rin),.near.local li>button:first-child:has(+.rin){min-height:0;padding-bottom:5px}
 #list .rin,.near.local .rin{position:relative;justify-self:start;display:inline-flex;grid-template-columns:none;align-items:center;gap:5px;width:auto;min-height:0;height:32px;margin:0 0 9px 60px;padding:0 12px 0 8px;border:0;border-radius:16px;background:var(--tint);color:var(--acc2);font-size:13.5px;font-weight:600;white-space:nowrap}

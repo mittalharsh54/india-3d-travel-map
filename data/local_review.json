@@ -3732,6 +3732,26 @@
   {
    "k": "0|Pulamanthole Mana|10.98|76.23",
    "why": "herbal medicine clinic listed as activity, not a sight"
+  },
+  {
+   "k": "0|Bear Shola falls|10.2401|77.4781",
+   "why": "by its own text not open to the public (January 2025)"
+  },
+  {
+   "k": "4866788|Bashirbagh Palace|17.3998|78.4766",
+   "why": "demolished: it no longer exists"
+  },
+  {
+   "k": "0|PVR|28.47|77.03",
+   "why": "a cinema chain's screens and ticket prices, not a sight"
+  },
+  {
+   "k": "926543|Rutland Island|11.4167|92.1667",
+   "why": "the pin stands in open sea, half a degree west of the island"
+  },
+  {
+   "k": "0|murals|24.2206|71.2131",
+   "why": "no name and no text: nothing says what or where it is"
   }
  ],
  "edit": [
@@ -5337,6 +5357,139 @@
    "a": "Mohammedan",
    "b": "Muslim",
    "why": "a dated word for Muslims that many find offensive"
+  },
+  {
+   "k": "20191136|Parang La Trek|32.4469|78.0422",
+   "f": "desc",
+   "a": " See also Leh#On foot, where it is mentioned as…",
+   "b": "",
+   "why": "wiki cross-reference, cut off mid-sentence"
+  },
+  {
+   "k": "0|Kalsi|30.5179|77.8439",
+   "f": "desc",
+   "a": "Edicts_of_Ashoka",
+   "b": "Edicts of Ashoka",
+   "why": "the name of a wiki page left in the text"
+  },
+  {
+   "k": "0|Agatti Beach|10.8602|72.1937",
+   "f": "desc",
+   "a": " * Swimming and wading: Safe…",
+   "b": "",
+   "why": "list markup, cut off mid-item"
+  },
+  {
+   "k": "22806742|Nokrek Biosphere Reserve|25.4855|90.338",
+   "f": "desc",
+   "a": " | designated",
+   "b": ", designated",
+   "why": "field separator left in the text"
+  },
+  {
+   "k": "99537362|Rana Kumbha's Palace|24.8957|74.6435",
+   "f": "price",
+   "a": "[Admission Fee:",
+   "b": "Admission fee:",
+   "why": "bracket never closed"
+  },
+  {
+   "k": "5617014|Gujarat Science City|23.0799|72.4948",
+   "f": "price",
+   "a": " parking), Extra…",
+   "b": " parking",
+   "why": "stray bracket and a cut-off fragment"
+  },
+  {
+   "k": "97441110|Great Manastambha at Hariyangadi (otherwise called Haliyangadi|13.206|74.9868",
+   "f": "name",
+   "a": "(otherwise called Haliyangadi",
+   "b": "(otherwise called Haliyangadi)",
+   "why": "bracket never closed in the source (Wikidata label)"
+  },
+  {
+   "k": "97440419|Mahal (Idgah near the Ain Ulmul Kha's tomb|16.8265|75.7726",
+   "f": "name",
+   "a": "Kha's tomb",
+   "b": "Kha's tomb)",
+   "why": "bracket never closed in the source (Wikidata label)"
+  },
+  {
+   "k": "0|BRP|13.833|75.7081",
+   "f": "name",
+   "a": "BRP",
+   "b": "BRP dam",
+   "why": "a bare code as a name; its own text calls it a dam"
+  },
+  {
+   "k": "0|Anjanadri Hill|15.3521|76.4705",
+   "f": "hours",
+   "a": "No entry fee or fixed hours",
+   "b": "No fixed hours",
+   "why": "the price was written in the hours field (the price field already says Free)"
+  },
+  {
+   "k": "3525234|Thrikkakara Temple|10.0356|76.33",
+   "f": "price",
+   "a": "Open, free",
+   "b": "Free",
+   "why": "an opening note in the price field"
+  },
+  {
+   "k": "3634500|Khatu Shyam Temple,|27.3667|75.4",
+   "f": "name",
+   "a": "Khatu Shyam Temple,",
+   "b": "Khatu Shyam Temple",
+   "why": "stray punctuation at the end of the name"
+  },
+  {
+   "k": "7585676|Thiruvangad Sree Ramaswami Temple,|11.7456|75.5035",
+   "f": "name",
+   "a": "Thiruvangad Sree Ramaswami Temple,",
+   "b": "Thiruvangad Sree Ramaswami Temple",
+   "why": "stray punctuation at the end of the name"
+  },
+  {
+   "k": "0|Akhand Jyoti Sansthan,|27.4833|77.6833",
+   "f": "name",
+   "a": "Akhand Jyoti Sansthan,",
+   "b": "Akhand Jyoti Sansthan",
+   "why": "stray punctuation at the end of the name"
+  },
+  {
+   "k": "0|Kodikuthimala:|10.9802|76.2917",
+   "f": "name",
+   "a": "Kodikuthimala:",
+   "b": "Kodikuthimala",
+   "why": "stray punctuation at the end of the name"
+  },
+  {
+   "k": "0|Stambheshwar Mahadev Temple,|22.3131|72.6194",
+   "f": "name",
+   "a": "Stambheshwar Mahadev Temple,",
+   "b": "Stambheshwar Mahadev Temple",
+   "why": "stray punctuation at the end of the name"
+  },
+  {
+   "k": "12420262|Kuleshwar Temple,|20.9621|81.8711",
+   "f": "name",
+   "a": "Kuleshwar Temple,",
+   "b": "Kuleshwar Temple",
+   "why": "stray punctuation at the end of the name"
+  },
+  {
+   "k": "18125900|Immaculate Heart Church,|29.709|77.0105",
+   "f": "name",
+   "a": "Immaculate Heart Church,",
+   "b": "Immaculate Heart Church",
+   "why": "stray punctuation at the end of the name"
+  },
+  {
+   "k": "19898481|St. Sebastian's Church,|28.6875|77.316",
+   "f": "name",
+   "a": "St. Sebastian's Church,",
+   "b": "St. Sebastian's Church",
+   "why": "stray punctuation at the end of the name"
   }
  ],
  "blank": [
