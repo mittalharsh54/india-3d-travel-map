@@ -7,7 +7,9 @@ An interactive 3D map of India for choosing places, stepping inside them and pla
   there, permits, tips), a rating for visits with children and a clear "Extra care with toddlers" sign where a visit is demanding with a small child (a caution with its reason, never a ban).
 - **About 10,400 local sights** around them (temples, forts, museums, lakes, waterfalls, parks, viewpoints), shown
   as "Worth visiting nearby", as dots when you zoom in, in search, and addable to a trip. They carry facts and
-  links, not 3D scenes.
+  links, and each can be stepped inside as well: not a model of the sight itself, which nobody has surveyed, but a
+  **typical place of its kind** (a typical fort, lake, church) built by the page on the real lie of the land there,
+  and labelled as such everywhere.
 - **A trip planner**: pick places, get them put in order, a day-by-day plan with travel legs, a budget, a packing
   list, permits to arrange, and exports (text, calendar file, Google Maps route).
 
@@ -29,6 +31,7 @@ Then open `http://localhost:8123`. Any static web server or host works the same 
 | "≈ N there now", busy levels | **Estimated.** India has no public live counter for its tourist places. The last published yearly count for a place is spread over months, weekdays and opening hours with assumed patterns (`js/crowd.js`). Each place links the source of its count (`js/footfall.js`). Where only a town, district, state or monument-circle total exists, it is shown as context and never turned into a number for the place. |
 | "People exploring this map now" | **Live**, but only when the page runs as a shared Claude artifact: it counts people who have the page open. |
 | Walk-through scenes | **Models, not scans.** Simplified 3D reconstructions from each place's known layout and style (`js/scenes.js`), standing on real elevation data. |
+| Step inside a local sight | **A typical model, not a likeness.** The row is sorted into a kind of place from its own name and description (`js/gen/index.js`); a faith is shown only where those words name it, otherwise a plain place of worship or visitor site stands in. The buildings follow the region's usual style and are generated in the browser (`js/gen/`). The land is real but coarse: one height every 600 m (`assets/lt`). The first stop reads out the row's own description with its source; nothing else said inside is a fact about that sight. Weather is borrowed from the nearest headline place within 120 km and 400 m of height, and says so; where there is none, a clear day is shown. The people are there for scale: no visitor estimate exists for these sights. |
 | Weather in the walk-through | **Typical, not forecast.** The month's climate averages are turned into clear sky, cloud, rain, snow or mist with a rule of thumb (`typical()` in `js/guide.js`). Sound is synthesised in the browser; the guide is read by the device's own voice. |
 | Climate by month | Long-run averages, mostly 1991 to 2020. For 69 places: India Meteorological Department station normals as given in Wikipedia climate tables (`js/climate_obs.js`), not checked against the Department's own publications; six tables cover older years and three carry a caveat on the card. For the rest: NASA POWER, corrected for altitude and nudged towards nearby NOAA GHCN stations (`js/climate.js`); hill and mountain places without a station nearby are marked as rough estimates. |
 | Tickets, permits, age rules | Collected by web search in December 2026 and read from search-result text, because the official sites could not be opened from the build machine. Each carries its source (`data/*.json`, `js/fees.js`). **Not checked at the counter: confirm before you go.** |
@@ -86,6 +89,8 @@ js/scenes.js     42 scene builders          js/kit.js    building blocks for the
 js/places.js     the 121 places             js/crowd.js  the visitor estimate
 js/guide.js      visitor guide sections     js/trip.js   routing, schedule, budget, exports
 js/nearby.js     local-sights layer         js/pano.js   360° viewer and photo gallery
+js/gen/          typical walk-throughs of local sights: index.js (sorting, style, terrain), common.js (helpers),
+                 base.js and ten pack files of builders, README.md (the guide for writing one)
 js/sound.js      synthetic ambience and spoken guide
 js/footfall.js climate.js climate_obs.js access.js fees.js kids.js local.js photos.js   data
 assets/          relief and height maps, state outlines, terrain per place, road matrix, thumbnails
@@ -113,6 +118,28 @@ Each script says in its header what it reads and needs. All use open data and no
 Checks: `node tools/check_scenes.mjs` builds every scene and reports broken geometry; `node tools/check_trip.mjs`
 checks the visitor model against the published counts and plans the ready-made routes.
 
+## Typical walk-throughs of local sights
+
+`js/gen/index.js` sorts every row of `js/local.js` into one of 47 kinds of place, picks one of ten regional building
+styles from its state, reads its terrain from `assets/lt` and hands it to a builder from the registry (`js/gen/base.js`
+and the pack files beside it). A kind without a builder of its own falls back to a plain visitor site, a place of
+worship of unstated faith to a plain hall and court, so every row can be entered. `js/gen/README.md` is the guide for
+writing builders. Two tools go with it:
+
+```bash
+node tools/check_local.mjs
+```
+
+builds every row without a browser and checks it: nothing throws, two builds are identical, every stop can be walked
+to, the words are there, the budgets hold. `--arch fort`, `--rows 12,340` and `--sample 500` narrow it down.
+
+```bash
+NODE_PATH=$(npm root -g) node tools/shot_local.mjs http://localhost:8123 shots arch:lake:3 name:"Lonar Lake" --stops --above
+```
+
+renders chosen rows through the walk-through engine to JPEG files (needs Playwright and the local server). It waits its
+turn when two renders are already running on the machine.
+
 ## Credits and licences
 
 - Elevation: [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/). Land colour, coast, rivers:
@@ -130,6 +157,8 @@ checks the visitor model against the published counts and plans the ready-made r
 
 - No place has a live visitor feed; every on-site figure is modelled.
 - The scenes are stylised. For the real look of a place use the photo and Street View links.
+- A local sight's walk-through shows a typical place of its kind, not the sight. The kind is read from the row's own
+  words by rules, so now and then it is wrong or too plain; the land is real only at 600 m detail.
 - Sound has been checked for levels and errors only, not by ear.
 - Fees and rules come from search-result text and can be out of date.
 - Local sights added by a new bake have not been read by anyone: read them before publishing again.

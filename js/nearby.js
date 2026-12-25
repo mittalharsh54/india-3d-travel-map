@@ -1,9 +1,10 @@
 // The local-sights layer: thousands of places from Wikivoyage and Wikidata. They are listed near every headline place,
-// drawn on the map once you zoom in, found by search and can be added to a trip. They carry facts and links only:
-// there is no 3D walk-through for them. The list itself is js/local.js, loaded after the map is up.
+// drawn on the map once you zoom in, found by search and can be added to a trip. They carry facts and links, and
+// "Step inside" opens a typical model of that kind of place on the real land around it (js/gen), never a likeness
+// of the sight itself. The list itself is js/local.js, loaded after the map is up.
 import { $, h, icon, link, put, sec, km, ICON } from './dom.js';
 import { askBox } from './ask.js';
-const NAME = 0, LAT = 1, LON = 2, KIND = 3, SCORE = 4, DESC = 5, WV = 6, QID = 7, WP = 8, HOURS = 9, PRICE = 10, IMG = 11, UN = 12;
+const NAME = 0, LAT = 1, LON = 2, KIND = 3, SCORE = 4, DESC = 5, WV = 6, QID = 7, WP = 8, HOURS = 9, PRICE = 10, IMG = 11, UN = 12, AT = 13;   // AT: the town a row is shown at when its own spot is not recorded (empty in most rows)
 export const KINDS = { monument: ['Monument or fort', ICON.monument, 'monument', 2], worship: ['Place of worship', ICON.temple, 'temple', 1], museum: ['Museum', ICON.museum, 'city', 1.5], nature: ['Nature', ICON.leaf, 'mountain', 2], view: ['Viewpoint', ICON.eye, 'mountain', 1], water: ['Lake, river or falls', ICON.water, 'water', 1.5], beach: ['Beach', ICON.beach, 'beach', 2], wild: ['Wildlife', ICON.wild, 'wild', 3], fun: ['Things to do', ICON.star, 'city', 2], other: ['Sight', ICON.pin, 'city', 1] };
 let L = null, META = null, A = null, layer = null, marks = [], view = [], key = '', areaBtn = null, lastT = 0;
 const GRID = new Map(), cellOf = (a, b) => (a + 400) * 2000 + b + 800, norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\b(the|temple|fort|palace|mandir|national park|beach|lake|caves?)\b/g, '').replace(/[^a-z0-9]+/g, '');
@@ -34,7 +35,10 @@ export function around(lat, lon, rad, keep = i => !twin.has(i)) {
 }
 const best = (lat, lon, rad) => around(lat, lon, rad).sort((x, y) => RK[y[0]] * (1 - .45 * y[1] / rad) - RK[x[0]] * (1 - .45 * x[1] / rad));
 export function search(q, max = 24) { q = q.trim().toLowerCase(); if (!L || q.length < 3) return []; const out = []; for (let i = 0; i < L.length; i++) { if (twin.has(i)) continue; const n = L[i][NAME].toLowerCase(), at = n.indexOf(q); if (at >= 0) out.push([i, (at === 0 ? 2 : n[at - 1] === ' ' ? 1 : 0) * 1e6 + RK[i]]); } return out.sort((a, b) => b[1] - a[1]).slice(0, max).map(x => x[0]); }
-function stateOf(r) { const S = A.map?.geo?.states; if (!S) return ''; const x = r[LON], y = r[LAT]; for (const s of S) for (const ring of s.p) { let inside = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside; } if (inside) return s.n; } return ''; }
+function stateOf(r) { const S = A.map?.geo?.states; if (!S) return ''; const x = r[LON], y = r[LAT]; for (const s of S) for (const ring of s.p) { let inside = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside; } if (inside) return s.n; }
+  // a few hundred sights on beaches, jetties and islets lie just outside every outline: they belong to the state whose boundary is nearest
+  let best = 1e9, name = ''; const c = Math.cos(y * Math.PI / 180); for (const s of S) for (const ring of s.p) for (const [a, b] of ring) { const d = ((a - x) * c) ** 2 + (b - y) ** 2; if (d < best) { best = d; name = s.n; } } return name; }
+export const rowOf = i => L[i], stateAt = i => stateOf(L[i]);
 // a local sight as a trip stop: enough of a place for the planner, flagged local so nothing pretends to know its hours or crowds
 export function asPlace(i) { const r = L[i], k = kindOf(r); return { id: idOf(i), n: r[NAME], st: stateOf(r), lat: r[LAT], lon: r[LON], cat: k[2], stay: k[3], d: r[DESC] || '', kind: r[KIND] }; }
 export const find = id => L ? IDS.indexOf(id) : -1;
@@ -53,17 +57,20 @@ export function nearBox(p) {
 // ---- one local sight ----
 export function show(i, from = {}) {
   const r = L[i], k = kindOf(r), id = idOf(i), g = `${r[LAT]},${r[LON]}`, back = from.place ? () => A.open(from.place, { still: true, quiet: true }) : from.area ? () => area() : () => A.close(), inTrip = () => A.hasStop(id);
-  const add = h('button', { type: 'button', class: 'btn w' + (inTrip() ? '' : ' pri'), id: 'ladd', 'aria-pressed': String(inTrip()), on: { click: () => { A.toggleLocal(asPlace(i)); put(add, icon(inTrip() ? ICON.check : ICON.plus), inTrip() ? 'In your trip' : 'Add to trip'); add.setAttribute('aria-pressed', inTrip()); add.classList.toggle('pri', !inTrip()); } } }, icon(inTrip() ? ICON.check : ICON.plus), inTrip() ? 'In your trip' : 'Add to trip');
+  const add = h('button', { type: 'button', class: 'btn w', id: 'ladd', 'aria-pressed': String(inTrip()), on: { click: () => { A.toggleLocal(asPlace(i)); put(add, icon(inTrip() ? ICON.check : ICON.plus), inTrip() ? 'In your trip' : 'Add to trip'); add.setAttribute('aria-pressed', inTrip()); } } }, icon(inTrip() ? ICON.check : ICON.plus), inTrip() ? 'In your trip' : 'Add to trip');
+  // Step inside: a typical model of this kind of place, generated on the real land here (js/gen). The note names the model once it is known.
+  const step = h('button', { type: 'button', class: 'btn pri w', id: 'lstep', on: { click: () => A.stepLocal(i, from) } }, icon(ICON.walk), 'Step inside'), stepNote = t => `Step inside shows a typical ${t}, built by this map on the real lie of the land here. It is not a likeness of this place: no 3D survey of it exists. Whether it is open to visitors, and whether you need a ticket or a permit, has not been checked: confirm before you set out.`, note = h('p', { class: 'note', id: 'lnote' }, stepNote('model of this kind of place'));
+  A.prepare?.(i).then(p => { if (p?.gen?.label && note.isConnected) note.textContent = stepNote(p.gen.label); }, () => { });
   const near = from.place ? A.BY[from.place] : null, facts = [r[HOURS] && ['Hours', r[HOURS]], r[PRICE] && ['Price', r[PRICE]]].filter(Boolean);
   A.card([h('div', { class: 'ctop flat' }, h('button', { type: 'button', class: 'back', id: 'cardback', on: { click: back } }, icon(ICON.left), near ? near.n.replace(/,.*/, '') : from.area ? 'Sights in this area' : 'All places')),
     h('p', { class: 'kindline' }, h('i', { class: 'lk' }, icon(k[1])), k[0], r[UN] ? h('span', { class: 'tag' }, 'World Heritage') : null),
     h('h2', { id: 'cardname', tabindex: -1 }, r[NAME]), h('p', { class: 'hi' }, [stateOf(r), near && `${dist(km(near, ll(r)))} from ${near.n.replace(/,.*/, '')}`].filter(Boolean).join('. ')),
     r[DESC] ? h('p', { class: 'desc' }, r[DESC]) : h('p', { class: 'note' }, 'No description is available for this sight.'),
-    facts.length ? h('dl', { class: 'facts' }, facts.flatMap(([a, b]) => [h('dt', null, a), h('dd', null, b)])) : null, facts.length ? h('p', { class: 'note' }, 'Hours and prices are as written on Wikivoyage and may be out of date. Check before you go.') : null, APX.has(i) ? h('p', { class: 'note' }, 'Other sights share this exact map position in the source data, so the pin may mark only the town or neighbourhood. Check the map link before you set out.') : null,
+    facts.length ? h('dl', { class: 'facts' }, facts.flatMap(([a, b]) => [h('dt', null, a), h('dd', null, b)])) : null, facts.length ? h('p', { class: 'note' }, 'Hours and prices are as written on Wikivoyage and may be out of date. Check before you go.') : null, r[AT] ? h('p', { class: 'note', id: 'lat' }, `Exact spot not recorded: shown at ${r[AT]}.`) : APX.has(i) ? h('p', { class: 'note' }, 'Other sights share this exact map position in the source data, so the pin may mark only the town or neighbourhood. Check the map link before you set out.') : null,
     h('div', { class: 'links' }, link(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r[NAME])}%20${g}`, 'Google Maps'), link(`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${g}`, 'Street View'), r[WP] ? link(`https://en.wikipedia.org/wiki/${encodeURIComponent(r[WP].replace(/ /g, '_'))}`, 'Wikipedia') : null, r[WV] ? link(`https://en.wikivoyage.org/wiki/${encodeURIComponent(r[WV].replace(/ /g, '_'))}`, `Wikivoyage: ${r[WV]}`) : null, r[IMG] ? link(`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(r[IMG].replace(/ /g, '_'))}`, 'Photo on Wikimedia Commons') : null),
-    h('p', { class: 'note' }, 'This is a local sight from open travel data. It has links and facts, but no 3D walk-through, visitor estimate or climate table of its own. Whether it is open to visitors, and whether you need a ticket or a permit, has not been checked: confirm before you set out.'), askBox({ n: r[NAME], st: stateOf(r), lat: r[LAT], lon: r[LON], kind: k[0], d: r[DESC], hours: r[HOURS], fee: r[PRICE] }), credit(),
-    h('div', { class: 'cta' }, h('button', { type: 'button', class: 'btn w', id: 'lshow', on: { click: () => { A.sheet?.(false); A.map?.go(A.map.view(A.map.X(r[LON]), A.map.Z(r[LAT]), 3.8, .86), 1.1); } } }, icon(ICON.pin), 'Show on map'), add)]);
-  cur = i; key = '';
+    note, askBox({ n: r[NAME], st: stateOf(r), lat: r[LAT], lon: r[LON], kind: k[0], d: r[DESC], hours: r[HOURS], fee: r[PRICE] }), credit(),
+    h('div', { class: 'cta lcta' }, step, h('button', { type: 'button', class: 'btn w', id: 'lshow', on: { click: () => { A.sheet?.(false); A.map?.go(A.map.view(A.map.X(r[LON]), A.map.Z(r[LAT]), 3.8, .86), 1.1); } } }, icon(ICON.pin), 'Show on map'), add)]);
+  cur = i; key = ''; try { history.replaceState(null, '', '#local=' + encodeURIComponent(id)); } catch { }   // a link to this card: read again in app.js once the layer has loaded
 }
 let cur = -1;
 export const clear = () => { cur = -1; key = ''; };

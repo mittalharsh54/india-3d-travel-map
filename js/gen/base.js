@@ -33,7 +33,7 @@ function shrine(k, p, g) {
   const y = g.plinth(0, -17.5, 21, 16, .9, S, { steps: 'S', sw: 8 }); g.room(0, hz, hw, hd, hh, C, { y, dw: 3.4, dh: 3.5, roof: 'flat', rc: lt(S, .1), li: 34 });
   for (const x of [-6.6, -2.3, 2.3, 6.6]) k.pillar(x, y, -11, .24, 3.9, S, {}); parts().box(0, y + 3.9, -12.6, 16, .3, 4.4, lt(S, .1)).box(0, y + .01, hz + 1, 5, .03, 3.4, st.accent).add(k, 'smooth'); for (const x of [-5.6, 5.6]) k.lamp(x, y + 3.2, hz + hd / 2 - .9);
   // court: a small tank on one side, a seat round a planter on the other, benches along the walls
-  g.pond(sd * 12, -1, 5, 5, { kerb: S }); k.cyl(-sd * 11, 0, 3, 2.2, .5, S, 'wall', { s: 18, solid: true }); k.cyl(-sd * 11, .5, 3, 1.95, .04, '#5d4a36', 'ground', { s: 18 }); k.scatter(set.trees[0] === 'palm' ? 'palm' : set.trees[0] || 'bush', [[-sd * 11, .5, 3, 1, 2]]);
+  g.pond(sd * 12, -1, 5, 5, { kerb: S }); k.cyl(-sd * 11, 0, 3, 2.2, .5, S, 'wall', { s: 18, solid: true }); k.cyl(-sd * 11, .5, 3, 1.95, .04, '#5d4a36', 'ground', { s: 18 }); if (set.trees[0]) k.scatter(set.trees[0], [[-sd * 11, .5, 3, 1, 2]]);
   g.bench(-17.6, -8, PI / 2).bench(17.6, -12, -PI / 2).lampPost(-3.6, 21.6, 4.2, { light: 1 }).lampPost(3.6, 21.6).lampPost(sd * 8, 8);
   g.trees(26, 30, R + 30).scatter('bush', 10, 27, R - 4).birds(4);
   return {
@@ -53,7 +53,7 @@ function temple(k, p, g) {
   // sanctum: a square cell open to the front, with its tower
   k.arch(0, y, cz + w / 2, w, sh, 1.2, 2.6, 3.9, C, { flat: 1, trim: L }); k.box(0, y, cz - w / 2, w, sh, 1.2, C, 'wall'); for (const s of [-1, 1]) k.box(s * w / 2, y, cz, 1.2, sh, w, C, 'wall');
   const B = parts(); B.box(0, y + sh, cz, w * 1.16, .6, w * 1.16, L); for (let q = 0; q < 3; q++) for (const [dx, dz, a, b] of [[0, -1, w + 1.3, .3], [1, 0, .3, w + 1.3], [-1, 0, .3, w + 1.3]]) B.box(dx * (w / 2 + .68), y + sh * (.14 + q * .3), cz + dz * (w / 2 + .68), a, .32, b, q % 2 ? L : dk(C, .12)); B.box(0, y + .01, cz, w - 1.4, .04, w - 1.4, '#6d6258'); B.add(k, 'smooth');
-  k.shikhara(0, y + sh + .6, cz, w * .94, H, C, { gold: 1, flag: st.accent });
+  k.shikhara(0, y + sh + .6, cz, w * .94, H, C, { gold: 1, flag: jain ? 0 : st.accent });
   // what stands in the sanctum is only what the row's own words allow: a lingam where it names Shiva, nothing at all in a Jain temple
   if (jain) { parts().box(0, y, cz - w * .22, 2.4, .9, 1.5, L).box(0, y + .9, cz - w * .22, 1.9, .12, 1.2, st.accent).add(k, 'smooth'); }
   else if (g.has('shiva', 'shiv', 'siva', 'sivan', 'mahadev', 'mahadeva', 'mahadeo', 'shankar', 'jyotirlinga', 'lingam', 'linga')) lingam(k, 0, y, cz - .6, .8); else deity(k, 0, y, cz - w * .26, .78);
@@ -65,13 +65,13 @@ function temple(k, p, g) {
   if (g.size > .3) for (const s of [-1, 1]) { k.box(s * 19, 0, -36, 4.4, 3.3, 4.4, C, 'wall'); k.niche(s * 19, .3, -33.75, 1.5, 2.3, 0, '#2a1d14', L); k.shikhara(s * 19, 3.3, -36, 4.1, 6.2, C, {}); }
   parts().box(sd * 6, 0, 13, 1.5, .6, 1.5, L).post(sd * 6, .6, 13, .34, 5.4, C, .2, 10).box(sd * 6, 6, 13, .9, .14, .9, L).add(k, 'smooth'); k.block(sd * 6, 13, 1.5, 1.5, 0, 6); k.lamp(sd * 6, 6.3, 13);
   if (g.size > .25) { g.stalls(-7.4, R - 26, 2, 6.2, 1); g.stalls(7.4, R - 26, 2, 6.2, -1); }
-  g.bench(-26.4, 4, PI / 2).bench(26.4, -6, -PI / 2).lampPost(-4, 26.8, 4.2, { light: 1 }).lampPost(4, 26.8); g.trees(24, 40, R + 30).scatter('bush', 8, 38, R - 3).birds(5);
+  g.bench(-26.4, 4, PI / 2).bench(26.4, -6, -PI / 2).lampPost(-4, 26.8, 4.2, { light: 1 }).lampPost(4, 26.8); g.avenue(0, 46, 30, 8, { half: 8.5 }).trees(30, 40, R + 30).scatter('bush', 8, 38, R - 3).birds(5);
   const top = y + sh + H * .45;
   return {
-    R, ground: set.ground, label: home ? 'North Indian temple' : null, note: home ? null : 'This map has no model yet of the temple style of this region, so the North Indian form is shown.',
-    ...g.stops([g.at(0, 36, 0, cz, H * .5), g.at(sd * 10, 13.5, 0, cz, top), [0, hz + 1.4, 0, y + 1.9, cz], [-sd * (w / 2 + 3.6), cz + 2.2, 0, top + 2, cz - .5]], g.at(0, R - 18, 0, cz, H * .5)),
+    R, ground: set.ground, label: jain ? 'Jain temple' : home ? 'North Indian temple' : null, note: home ? null : 'This map has no model yet of the temple style of this region, so the North Indian form is shown.',
+    ...g.stops([g.at(0, 36, 0, cz, H * .5), g.at(sd * 10, 13.5, 0, cz, top), [0, hz + 1.4, 0, y + 1.9, cz], g.at(-sd * 20, cz + 9, 0, cz, top)], g.at(0, R - 22, 0, cz, H * .5)),
     see: g.tell(['The gateway', ['The courtyard', 'A North Indian temple is known by its curved tower, the shikhara, which rises over the sanctum and is seen from far off.' + (home ? '' : ' Temples in this part of India are usually built in another form.')],
-      ['The pillared hall', 'Worshippers gather in the pillared hall, the mandapa, before the doorway of the sanctum. At most temples shoes are left outside.'],
+      ['The pillared hall', 'Worshippers gather in the pillared hall, the mandapa, before the doorway of the sanctum. At most temples shoes are left outside.' + (jain ? ' The sanctum of this model is left without an image.' : '')],
       ['Round the shrine', 'It is the custom to walk round a shrine clockwise, keeping it on your right.']])
   };
 }
@@ -86,7 +86,7 @@ function lake(k, p, g) {
   // path round the western bank to a shelter; a second way to the eastern bank
   const arc = (a0, a1, rr) => Array.from({ length: 7 }, (_, i) => { const a = a0 + (a1 - a0) * i / 6; return [Math.cos(a) * rr, cz + Math.sin(a) * rr]; });
   g.path([[0, zs + 7], ...arc(PI / 2 + .12, PI, r + 7)], 2.4).path([[0, zs + 7], ...arc(PI / 2 - .12, .3, r + 7)], 2.4);
-  const py = g.pavilion(px, cz, 6, 7, 3.1, st.stone, { roof: 'hip' }); g.bench(8, zs + 9.5, PI).bench(-8, zs + 9.5, PI).board(4.6, zs + 13, -.4).lampPost(-2.4, zs + 5);
+  const py = g.pavilion(px, cz, 7, 5, 3.1, st.stone, { roof: 'hip' }); g.bench(8, zs + 9.5, PI).bench(-8, zs + 9.5, PI).board(4.6, zs + 13, -.4).lampPost(-2.4, zs + 5);   // 7 by 5: no pillar stands in the middle of the side that faces the water
   const ea = .34, ex = Math.cos(ea) * (r + 7), ez = cz + Math.sin(ea) * (r + 7);
   // an islet with a few trees for larger lakes
   if (g.size > .35 && !high) { const ix = r * .3, iz = cz - r * .32; k.cyl(ix, -.5, iz, 5.5, .8, set.ground, 'ground', { s: 18, rt: 4.4 }); if (set.trees.length) k.scatter(set.trees[0], [[ix - 1.2, .3, iz, .9, 1], [ix + 1.6, .3, iz + .8, .7, 3]]); k.rock(ix + 3.2, 0, iz - 2.4, 1.3, .8, 1, set.rock); }

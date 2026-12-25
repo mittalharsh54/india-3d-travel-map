@@ -39,30 +39,44 @@ const along = ry => [Math.sin(ry), Math.cos(ry)];   // where a part's own +z poi
 
 // ---- the engine's own rule for where a person can stand, usable while building ----
 export const walker = (k, r) => Object.assign(Object.create(Walk.prototype), { s: r, k });
-export const standAt = (W, x, z) => { const y = W.floorAt(x, z, 999); return W.stand(x, z, y) === null ? null : y; };
+export const standAt = (W, x, z) => { const y = W.floorAt(x, z, 999); return y < -3 || W.stand(x, z, y) === null ? null : y; };   // below -3 is the bed of the sea or of a river
 
 const PAD = { tree: 2.4, dry: 2, pine: 2, cypress: 1.1, palm: 1, mangrove: 2, bush: .9, grass: .4, flower: .35, tea: .8, coffee: .8, berry: .4, lily: 0 }, TALL = { tree: 1, dry: 1, pine: 1, cypress: 1, palm: 1, mangrove: 1 };
+// What grows where: above 3,800 m only grass and flowers, in the high cold desert and up to the tree line low scrub as well, no palms in the mountains, mangroves only by the sea.
+const PLANT = { tree: 1, dry: 1, pine: 1, cypress: 1, palm: 1, bush: 1, tea: 1, coffee: 1, berry: 1, grass: 1, flower: 1, lily: 1, mangrove: 1 };
+export const grows = (kind, set) => { const f = set.flora; return !PLANT[kind] || (f === 'none' ? kind === 'grass' || kind === 'flower' : f === 'scrub' ? ['bush', 'grass', 'flower', 'dry'].includes(kind) : f === 'conifer' ? !['palm', 'mangrove', 'coffee'].includes(kind) : kind !== 'mangrove' || !!set.coast || set.alt < 40); };
+// is (x, z) within pad of a path, a paved patch or another spot that must stay clear? C holds [x, z, r], [x0, x1, z0, z1] and [x1, z1, x2, z2, halfWidth]
+const inClear = (C, x, z, pad) => { for (const c of C) { if (c.length === 3) { if (Math.hypot(x - c[0], z - c[1]) < c[2] + pad) return true; } else if (c.length === 4) { if (x > c[0] - pad && x < c[1] + pad && z > c[2] - pad && z < c[3] + pad) return true; } else { const dx = c[2] - c[0], dz = c[3] - c[1], t = Math.max(0, Math.min(1, ((x - c[0]) * dx + (z - c[1]) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(x - c[0] - dx * t, z - c[1] - dz * t) < c[4] + pad) return true; } } return false; };
 const FIRST = ['The approach', 'The middle of the site', 'A closer look', 'The far side'];
+// Birds may fly anywhere. Any other animal stands in a scene only when the row's own name or description names it: these are the words that do.
+export const ANIMALS = { tiger: 'tiger|tigers', lion: 'lion|lions', elephant: 'elephant|elephants', rhino: 'rhino|rhinos|rhinoceros|rhinoceroses', deer: 'deer|blackbuck|blackbucks|chital|sambar|antelope|antelopes|hangul|barasingha|chinkara|nilgai',
+  camel: 'camel|camels', cow: 'cow|cows|cattle|gaushala|goshala|bull|bulls|buffalo|buffaloes|yak|yaks' };
+const SNOW = '#eef3f6', UNDER_SNOW = ['flower', 'grass', 'lily', 'berry', 'tea', 'coffee'];   // what a fall of snow covers
 export const NO_DESC = 'No description of this sight is available in the open data this map uses.';
 // The first stop always speaks the row's own words and says where they come from; nothing else in a scene may claim a fact about this sight.
-export const firstText = row => row.desc ? `From ${row.wv ? 'Wikivoyage' : 'Wikidata'}: ${row.desc}` : NO_DESC;
+// where the words come from: the list records it per row ("v" a Wikivoyage listing, "d" the Wikidata item); older lists only say whether a listing exists
+export const firstText = row => row.desc ? `From ${row.src === 'v' ? 'Wikivoyage' : row.src === 'd' ? 'Wikidata' : row.wv ? 'Wikivoyage' : 'Wikidata'}: ${row.desc}` : NO_DESC;
 
 // The object every builder gets as its third argument. o: { row, arch, variant, key, style, set, size, snow }
 export function context(k, p, o) {
-  const R = k.r, S = { clear: [], water: [], plants: [], warn: [], lights: 0 }, NM = clean(o.row.name), DS = clean(o.row.desc), st = o.style, set = o.set;
+  const R = k.r, S = { clear: [], water: [], plants: [], patches: [], laid: [], warn: [], lights: 0 }, NM = clean(o.row.name), DS = clean(o.row.desc), st = o.style, set = o.set;
   const g = {
     k, p, _: S, r: R, rg: (a, b) => a + R() * (b - a), ri: (a, b) => a + Math.floor(R() * (b - a + 1)), pick: L => L[Math.floor(R() * L.length)], chance: q => R() < q,
     row: o.row, arch: o.arch, variant: o.variant, key: o.key, style: st, set, size: o.size, snow: !!o.snow,
-    has: (...w) => { const re = words(w.map(clean).filter(Boolean).join('|')); return re.test(NM) || re.test(DS); }
+    has: (...w) => { const re = words(w.map(clean).filter(Boolean).join('|')); return re.test(NM) || re.test(DS); },
+    animal: kind => !!ANIMALS[kind] && words(ANIMALS[kind]).test(NM + ' ' + DS),   // may this animal be shown? only when the row itself names it
+    white: (c, t = .9) => o.snow ? mix(c, SNOW, t) : c   // the colour of open ground: itself, or nearly white when snow lies (g.snow)
   };
   const turnBlock = (x, z, w, d, ry, y0, y1) => { const q = Math.abs(Math.sin(ry)); q < .02 ? k.block(x, z, w, d, y0, y1) : q > .98 ? k.block(x, z, d, w, y0, y1) : k.block(x, z, Math.max(w, d) * .75, Math.max(w, d) * .75, y0, y1); };
 
   // ---- ground ----
-  g.patch = (x, z, w, d, c, m = 'ground', y = Y.lawn) => { ground(k, x, z, w, d, c, m, y); if (m === 'pave') S.clear.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); return g; };
+  // Rectangles of paving and lawn are laid when the builder has returned, with a hole wherever a pond or a lake of g lies in them:
+  // water is drawn below the ground, so a patch laid straight over it would hide it.
+  g.patch = (x, z, w, d, c, m = 'ground', y = Y.lawn) => { S.patches.push([x, z, w, d, c, m, y]); if (m === 'pave') S.clear.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); return g; };
   g.pave = (x, z, w, d, c = st.pave, y = Y.pave) => g.patch(x, z, w, d, c, 'pave', y);
   g.lawn = (x, z, w, d, c = set.grass, y = Y.lawn) => g.patch(x, z, w, d, c, 'ground', y);
-  g.disc = (x, z, r, c = st.pave, m = 'pave', y = Y.pave) => { k.add(new T.CircleGeometry(r, 40).rotateX(-PI / 2), x, y, z, 1, 1, 1, c, m); if (m === 'pave') S.clear.push([x, z, r]); return g; };
-  g.path = (pts, w = 3, c = st.pave, y = Y.path) => { for (let i = 0; i < pts.length - 1; i++) { const [x1, z1] = pts[i], [x2, z2] = pts[i + 1], L = Math.hypot(x2 - x1, z2 - z1); if (L < .01) continue; k.add(new T.PlaneGeometry(w, L).rotateX(-PI / 2), (x1 + x2) / 2, y, (z1 + z2) / 2, 1, 1, 1, c, 'pave', Math.atan2(x2 - x1, z2 - z1)); S.clear.push([x1, z1, x2, z2, w / 2]); } for (const [x, z] of pts.slice(1, -1)) k.add(new T.CircleGeometry(w / 2, 14).rotateX(-PI / 2), x, y, z, 1, 1, 1, c, 'pave'); return g; };
+  g.disc = (x, z, r, c = st.pave, m = 'pave', y = Y.pave) => { k.add(new T.CircleGeometry(r, 40).rotateX(-PI / 2), x, y, z, 1, 1, 1, c, m); S.laid.push([x, z, x, z, r]); if (m === 'pave') S.clear.push([x, z, r]); return g; };
+  g.path = (pts, w = 3, c = st.pave, y = Y.path) => { for (let i = 0; i < pts.length - 1; i++) { const [x1, z1] = pts[i], [x2, z2] = pts[i + 1], L = Math.hypot(x2 - x1, z2 - z1); if (L < .01) continue; k.add(new T.PlaneGeometry(w, L).rotateX(-PI / 2), (x1 + x2) / 2, y, (z1 + z2) / 2, 1, 1, 1, c, 'pave', Math.atan2(x2 - x1, z2 - z1)); S.clear.push([x1, z1, x2, z2, w / 2]); S.laid.push([x1, z1, x2, z2, w / 2]); } for (const [x, z] of pts.slice(1, -1)) k.add(new T.CircleGeometry(w / 2, 14).rotateX(-PI / 2), x, y, z, 1, 1, 1, c, 'pave'); return g; };
   g.keep = (x, z, r) => { S.clear.push([x, z, r]); return g; };   // nothing is planted within r of this spot
 
   // ---- still water inside the site: a sheet the visitor and the crowd cannot walk into ----
@@ -74,14 +88,21 @@ export function context(k, p, o) {
   };
   g.lake = (x, z, r, q = {}) => {
     const sh = q.shore ?? 2.6; (k.discs ||= []).push([x, z, r, Y.water]); S.water.push({ x, z, r, cut: Math.max(0, sh - .3) });
-    if (sh) k.add(new T.RingGeometry(r - .8, r + sh, 64).rotateX(-PI / 2), x, Y.shore, z, 1, 1, 1, q.sand || set.shore, 'ground');
+    if (sh) k.add(new T.RingGeometry(r - .8, r + sh, 64).rotateX(-PI / 2), x, Y.shore, z, 1, 1, 1, g.white(q.sand || set.shore, .8), 'ground');
     const ring = (n, a, b) => Array.from({ length: n }, () => { const t = R() * TAU, d = r + a + R() * (b - a); return [x + Math.cos(t) * d, z + Math.sin(t) * d, t]; });
     if (q.reeds) k.scatter('grass', ring(q.reeds, -.2, sh).map(([a, b]) => [a, NaN, b, .9 + R() * .9, R() * 6]));
     if (q.lilies) k.scatter('lily', ring(q.lilies, -r * .45, -2.5).map(([a, b]) => [a, Y.water + .012, b, .8 + R() * .7, R() * 6]));
     for (const [a, b] of ring(q.rocks || 0, -.4, sh)) { const s = .5 + R() * .9; k.rock(a, .1, b, s * 1.3, s * .7, s, set.rock); }
     return g;
   };
-  g.wet = (x, z, m = 0) => S.water.some(w => w.r ? Math.hypot(x - w.x, z - w.z) < w.r + m : Math.abs(x - w.x) < w.w / 2 + m && Math.abs(z - w.z) < w.d / 2 + m);
+  g.wet = (x, z, m = 0) => (S.sea != null && z < S.sea + m) || (S.river && z < S.river[0] + m && z > S.river[0] - S.river[1] - m) || S.water.some(w => w.r ? Math.hypot(x - w.x, z - w.z) < w.r + m : Math.abs(x - w.x) < w.w / 2 + m && Math.abs(z - w.z) < w.d / 2 + m);
+  // ---- water the engine draws to the horizon. Call one of these at most, and only where the real place has it. ----
+  // a shelving strip of sand or mud from the edge of the level ground (y = 0 at z0) down under the water, dir -1 towards -z
+  const shelf = (z0, dir, c, L = 12, a = .27) => k.add(new T.PlaneGeometry(520, L).rotateX(-PI / 2 - a * -dir), 0, -L * Math.sin(a) / 2, z0 + dir * L * Math.cos(a) / 2, 1, 1, 1, c, 'ground');
+  // the open sea beyond z = wz (wz is negative: the sea lies in front of the visitor). Only for a sight on the real coast: test g.set.coast first.
+  g.sea = (wz = -30, q = {}) => { if (S.sea != null || S.river) throw new Error('one sea or one river to a scene'); S.sea = wz; shelf(wz, -1, g.white(q.sand || set.shore, .8)); return g; };
+  // a river ww metres wide whose near bank is the line z = wz; it runs across the whole view. For sights that lie low beside their river.
+  g.river = (wz = -20, ww = 60, q = {}) => { if (S.sea != null || S.river) throw new Error('one sea or one river to a scene'); S.river = [wz, ww]; S.wc = q.colour; const c = g.white(q.bank || set.shore, .8); shelf(wz, -1, c, 8, .3); shelf(wz - ww, 1, c, 8, .3); return g; };
 
   // ---- plants: placed when the builder has returned, so they keep off paths, paving, water, buildings, the stops and their views ----
   g.scatter = (kinds, n, r0, r1, q = {}) => { const L = []; kinds = [].concat(kinds); for (let i = 0; i < Math.ceil(n * 1.8) + 4; i++) { const a = R() * TAU, d = Math.sqrt(r0 * r0 + R() * (r1 * r1 - r0 * r0)); L.push([kinds[Math.floor(R() * kinds.length)], (q.x || 0) + Math.cos(a) * d, (q.z || 0) + Math.sin(a) * d, (q.s || 1) * (.75 + R() * .55), R() * 6.28]); } S.plants.push({ L, n, ok: q.ok, y: q.y }); return g; };
@@ -89,7 +110,7 @@ export function context(k, p, o) {
   g.plant = (kind, x, z, s = 1, y) => { S.plants.push({ L: [[kind, x, z, s, R() * 6.28]], n: 1, y, fixed: 1 }); return g; };   // one plant at a chosen spot: still dropped if it would stand in the way
   g.avenue = (x, z0, z1, gap = 8, q = {}) => { const kind = q.kind || set.trees[0], hw = q.half ?? 5; if (!kind) return g; for (let z = Math.max(z0, z1); z >= Math.min(z0, z1); z -= gap) for (const s of [-1, 1]) g.plant(kind, x + s * hw, z, q.s || 1); return g; };
   g.birds = (n = 6, q = {}) => { const cx = q.x || 0, cz = q.z ?? -20, y = q.y || 22; k.scatter('bird', Array.from({ length: n }, () => [cx + (R() - .5) * 60, y + R() * 14, cz + (R() - .5) * 50, 1.6 + R(), R() * 6])); return g; };
-  g.rocks = (n, r0, r1, q = {}) => { for (let i = 0; i < n; i++) { const a = R() * TAU, d = r0 + R() * (r1 - r0), x = (q.x || 0) + Math.cos(a) * d, z = (q.z || 0) + Math.sin(a) * d, s = (q.s || 1) * (.6 + R() * 1.1); if (g.wet(x, z, s * 2)) continue; k.rock(x, s * .25, z, s * 1.4, s * .8, s * 1.1, q.c || set.rock, s > 1.1); S.clear.push([x, z, s * 1.5]); } return g; };
+  g.rocks = (n, r0, r1, q = {}) => { for (let i = 0; i < n; i++) { const a = R() * TAU, d = r0 + R() * (r1 - r0), x = (q.x || 0) + Math.cos(a) * d, z = (q.z || 0) + Math.sin(a) * d, s = (q.s || 1) * (.6 + R() * 1.1); if (g.wet(x, z, s * 2) || inClear(S.clear, x, z, s * 1.6 + 1)) continue; k.rock(x, s * .25, z, s * 1.4, s * .8, s * 1.1, q.c || set.rock, s > 1.1); S.clear.push([x, z, s * 1.5]); } return g; };
 
   // ---- steps, plinths, walls ----
   // (x, z) is the middle of the foot of the flight; dir is the side you come from: 'S' climbs towards -z, 'N' towards +z, 'W' towards +x, 'E' towards -x
@@ -159,7 +180,7 @@ export function context(k, p, o) {
   // a notice board with nothing written on it: this map does not know what the real one says
   g.board = (x, z, ry = 0, c = '#5b4a3a') => { const [ax, az] = along(ry), B = parts(); for (const s of [-1, 1]) B.box(x + az * s * .8, 0, z - ax * s * .8, .1, 2.1, .1, c, ry); B.box(x, .95, z, 1.9, 1.05, .07, dk(c, .1), ry).box(x + ax * .04, 1.02, z + az * .04, 1.7, .9, .03, '#e7dfcc', ry).box(x, 2.1, z, 2.2, .07, .5, c, ry).add(k, 'smooth'); turnBlock(x, z, 1.9, .3, ry, 0, 2.1); S.clear.push([x, z, 1.6]); return g; };
   g.stalls = (x, z0, n, dz, side = 1, C) => { stalls(k, x, z0, n, dz, side, C); S.clear.push([x - 2.2, x + 2.2, z0 - (n - 1) * dz - 1.8, z0 + 1.8]); return g; };
-  g.bed = (x, z, w, d, n = 10, c = '#6b4f38') => { ground(k, x, z, w, d, c, 'ground', Y.lawn + .03); k.scatter('flower', Array.from({ length: n }, () => [x + (R() - .5) * (w - .5), NaN, z + (R() - .5) * (d - .5), .9 + R() * .7, R() * 6])); S.clear.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); return g; };
+  g.bed = (x, z, w, d, n = 10, c = '#6b4f38') => { ground(k, x, z, w, d, g.white(c), 'ground', Y.lawn + .03); k.scatter('flower', Array.from({ length: n }, () => [x + (R() - .5) * (w - .5), NaN, z + (R() - .5) * (d - .5), .9 + R() * .7, R() * 6])); S.clear.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); return g; };
 
   // ---- stops and words ----
   g.at = (x, z, lx, lz, ly = 1.6) => [x, z, lx, ly, lz];   // stand at (x, z), look at (lx, ly, lz)
@@ -169,14 +190,44 @@ export function context(k, p, o) {
 }
 
 // Called for every scene once its builder has returned: lays the ground, sets out the plants, checks the stops and fills what is missing.
-export function finish(k, p, g, r, strict) {
+export function finish(k, p, g, r) {
   const S = g._, set = g.set, st = g.style, warn = t => S.warn.push(t);
   if (!r || typeof r !== 'object') throw new Error('the builder returned nothing');
-  r.R = Math.max(55, Math.min(120, +r.R || 80)); r.ground ||= g.snow ? '#e9eef1' : set.ground; r.small ??= 1; if (set.dry && r.dry === undefined) r.dry = 1; if (g.snow && r.snow === undefined) r.snow = 1;
-  const reach = w => w.r ? w.r + (w.cut || 0) : Math.hypot(w.w, w.d) / 2 + (w.t || 0);
+  // under snow the open ground is white: the base, lawns and shores. Paving is shown swept.
+  r.R = Math.max(55, Math.min(120, +r.R || 80)); r.ground = g.white(r.ground || set.ground); r.small ??= 1; if (set.dry && r.dry === undefined) r.dry = 1; if (g.snow && r.snow === undefined) r.snow = 1;
+  // water the engine draws to the horizon: set by g.sea or g.river, or by the builder in its result
+  if (S.sea != null) { r.water = 'sea'; r.wz = S.sea; } else if (S.river) { r.water = 'river'; r.wz = S.river[0]; r.ww = S.river[1]; if (S.wc) r.wc = S.wc; }
+  if (r.water === 'lake') throw new Error("water: 'lake' floods all level land to the horizon: use g.lake(x, z, r) for a sheet of water inside the site");
+  if (r.water && r.water !== 'sea' && r.water !== 'river') throw new Error('unknown water: ' + r.water);
+  if (r.water && (typeof r.wz !== 'number' || r.wz !== r.wz || r.wz > r.R - 12 || (r.water === 'river' && !(r.ww >= 4)))) throw new Error('sea and river need wz (and a river ww): the water lies beyond z = wz, with ground left to stand on');
+  if (r.wdir) throw new Error('wdir is not supported in generated scenes: the water lies towards -z');
+  if (r.water === 'sea') S.sea = r.wz; else if (r.water === 'river') S.river = [r.wz, r.ww];
+  const reach = w => w.r ? w.r + (w.cut || 0) : Math.hypot(w.w, w.d) / 2 + (w.t || 0), deep = (z, m) => (S.sea != null && z < S.sea + m) || (S.river && z < S.river[0] + m && z > S.river[0] - S.river[1] - m);
+  for (const w of S.water) if (deep(w.z - reach(w), 1) || deep(w.z + reach(w), 1) || deep(w.z, 1)) throw new Error('a pond or lake reaches into the sea or the river: keep it on the ground');
   S.water.forEach((w, i) => { if (Math.hypot(w.x, w.z) + reach(w) > r.R * 1.03) throw new Error('water reaches beyond the site: keep ponds and lakes inside R'); for (const v of S.water.slice(0, i)) if (Math.hypot(w.x - v.x, w.z - v.z) < reach(w) + reach(v)) throw new Error('two sheets of water touch: keep them apart'); });
+  // discs and paths are not cut: one that runs over water would hide it, which is never what the builder meant
+  for (const [x1, z1, x2, z2, hw] of S.laid) for (const w of S.water) { const wr = (w.r || Math.min(w.w, w.d) / 2) - .5, dx = x2 - x1, dz = z2 - z1, t = Math.max(0, Math.min(1, ((w.x - x1) * dx + (w.z - z1) * dz) / (dx * dx + dz * dz || 1))); if (wr > 0 && Math.hypot(w.x - x1 - dx * t, w.z - z1 - dz * t) < hw + wr) throw new Error('a path or a paved disc runs over a pond or lake and would hide the water: end it at the bank'); }
+  // paving and lawns, with holes for the water that lies in them
+  const outline = (w, h) => { if (w.r) h.absarc(w.x, -w.z, w.r + (w.cut || 0), 0, TAU, true); else { const a = w.w / 2, b = w.d / 2; h.moveTo(w.x - a, -w.z - b); h.lineTo(w.x - a, -w.z + b); h.lineTo(w.x + a, -w.z + b); h.lineTo(w.x + a, -w.z - b); h.lineTo(w.x - a, -w.z - b); } return h; };
+  const span = w => { const a = w.r ? w.r + (w.cut || 0) : w.w / 2, b = w.r ? a : w.d / 2; return [w.x - a, w.x + a, w.z - b, w.z + b]; };
+  for (const [x, z, w, d, c, m, y] of S.patches) {
+    const X0 = x - w / 2, X1 = x + w / 2, Z0 = z - d / 2, Z1 = z + d / 2, hit = S.water.map(q => [q, span(q)]).filter(([, b]) => b[0] < X1 && b[1] > X0 && b[2] < Z1 && b[3] > Z0);
+    const col = m === 'ground' ? g.white(c) : c; if (!hit.length) { ground(k, x, z, w, d, col, m, y); continue; }
+    if (hit.every(([, b]) => b[0] > X0 + .05 && b[1] < X1 - .05 && b[2] > Z0 + .05 && b[3] < Z1 - .05)) {   // every sheet lies wholly inside: holes of their own outline
+      const s = new T.Shape(); s.moveTo(X0, -Z1); s.lineTo(X1, -Z1); s.lineTo(X1, -Z0); s.lineTo(X0, -Z0); s.lineTo(X0, -Z1); for (const [q] of hit) s.holes.push(outline(q, new T.Path())); k.add(new T.ShapeGeometry(s, 48).rotateX(-PI / 2), 0, y, 0, 1, 1, 1, col, m); continue;
+    }
+    // a sheet crosses the edge of the patch: the patch is cut into rectangles round the square each sheet fills
+    let rects = [[X0, X1, Z0, Z1]]; for (const [, b] of hit) rects = rects.flatMap(([a0, a1, c0, c1]) => b[0] >= a1 || b[1] <= a0 || b[2] >= c1 || b[3] <= c0 ? [[a0, a1, c0, c1]] : [[a0, Math.min(a1, b[0]), c0, c1], [Math.max(a0, b[1]), a1, c0, c1], [Math.max(a0, b[0]), Math.min(a1, b[1]), c0, Math.min(c1, b[2])], [Math.max(a0, b[0]), Math.min(a1, b[1]), Math.max(c0, b[3]), c1]].filter(e => e[1] - e[0] > .01 && e[3] - e[2] > .01));
+    const B = parts(); for (const [a0, a1, c0, c1] of rects) B.quad([a0, y, c1], [a1, y, c1], [a1, y, c0], [a0, y, c0], [0, 1, 0], col); B.add(k, m);
+  }
   // the level ground of the site, cut away where there is water, so nobody ever walks on the bare terrain mesh
-  if (!r.bare && !k.height) { const s = new T.Shape(); s.absarc(0, 0, r.R * 1.045, 0, TAU, false); for (const w of S.water) { const h = new T.Path(); if (w.r) h.absarc(w.x, -w.z, w.r + (w.cut || 0), 0, TAU, true); else { const a = w.w / 2, b = w.d / 2; h.moveTo(w.x - a, -w.z - b); h.lineTo(w.x - a, -w.z + b); h.lineTo(w.x + a, -w.z + b); h.lineTo(w.x + a, -w.z - b); h.lineTo(w.x - a, -w.z - b); } s.holes.push(h); } k.add(new T.ShapeGeometry(s, 48).rotateX(-PI / 2), 0, Y.base, 0, 1, 1, 1, r.ground, 'ground'); }
+  if (!r.bare && !k.height) {
+    // part of the disc on one side of a line across it, in the plane of the shape, where y is -z: y <= c (below) or y >= c
+    const Rr = r.R * 1.045, part = (c, below) => { const s = new T.Shape(); if (Math.abs(c) >= Rr) { if ((c > 0) !== below) return null; s.absarc(0, 0, Rr, 0, TAU, false); return s; } const t = Math.asin(c / Rr); below ? s.absarc(0, 0, Rr, PI - t, TAU + t, false) : s.absarc(0, 0, Rr, t, PI - t, false); s.closePath(); return s; };
+    const near = part(r.water ? -r.wz : Rr * 2, true), far = r.water === 'river' ? part(r.ww - r.wz, false) : null;
+    for (const w of S.water) (far && w.z < r.wz - r.ww ? far : near).holes.push(outline(w, new T.Path()));
+    k.add(new T.ShapeGeometry([near, far].filter(Boolean), 48).rotateX(-PI / 2), 0, Y.base, 0, 1, 1, 1, r.ground, 'ground');
+  }
   // stops and start: five finite numbers each, on ground a person can stand on
   if (!Array.isArray(r.stops) || r.stops.length !== 4) throw new Error('a scene needs exactly four stops');
   const W = walker(k, r), fix = (s, name) => {
@@ -189,15 +240,18 @@ export function finish(k, p, g, r, strict) {
   r.stops = r.stops.map((s, i) => fix(s, 'stop ' + (i + 1))); r.start = fix(r.start || [r.stops[0][0], r.stops[0][1] + 5, r.stops[0][2], r.stops[0][3], r.stops[0][4]], 'start');
   // plants, now that buildings, water, paths and stops are known
   const V = [r.start, ...r.stops], by = {}, bad = (kind, x, z) => {
-    const pad = PAD[kind] ?? 1;
+    const pad = PAD[kind] ?? 1; if (deep(z, pad + 1)) return true;
     if (kind !== 'lily') for (const w of S.water) if (w.r ? Math.hypot(x - w.x, z - w.z) < w.r + (w.cut || 0) + pad + .5 : Math.abs(x - w.x) < w.w / 2 + (w.t || 0) + pad + .5 && Math.abs(z - w.z) < w.d / 2 + (w.t || 0) + pad + .5) return true;
-    for (const c of S.clear) { if (c.length === 3) { if (Math.hypot(x - c[0], z - c[1]) < c[2] + pad) return true; } else if (c.length === 4) { if (x > c[0] - pad && x < c[1] + pad && z > c[2] - pad && z < c[3] + pad) return true; } else { const dx = c[2] - c[0], dz = c[3] - c[1], t = Math.max(0, Math.min(1, ((x - c[0]) * dx + (z - c[1]) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(x - c[0] - dx * t, z - c[1] - dz * t) < c[4] + pad) return true; } }
+    if (inClear(S.clear, x, z, pad)) return true;
     if (Math.hypot(x, z) < r.R * 1.2) { for (const s of k.solids) if (s[4] < 3 && x > s[0] - pad && x < s[1] + pad && z > s[2] - pad && z < s[3] + pad) return true; for (const f of k.floors) if (x > f[0] - pad && x < f[1] + pad && z > f[2] - pad && z < f[3] + pad) return true; }
     for (const [vx, vz, lx, , lz] of V) { const dx = x - vx, dz = z - vz; if (Math.hypot(dx, dz) < 3 + pad) return true; if (!TALL[kind]) continue; const l = Math.hypot(lx - vx, lz - vz) || 1, f = (dx * (lx - vx) + dz * (lz - vz)) / l; if (f > 0 && f < Math.min(l + 4, 46) && Math.abs(dx * (lz - vz) - dz * (lx - vx)) / l < 2 + pad * .5 + f * .1) return true; }
     return false;
   };
-  for (const q of S.plants) { let n = 0; for (const [kind, x, z, s, a] of q.L) { if (n >= q.n) break; if ((q.ok && !q.ok(x, z)) || bad(kind, x, z)) continue; (by[kind] ||= []).push([x, q.y ?? NaN, z, s, a]); n++; } }
+  for (const q of S.plants) { let n = 0; for (const [kind, x, z, s, a] of q.L) { if (n >= q.n) break; if (!grows(kind, set)) { n++; continue; } if ((q.ok && !q.ok(x, z)) || bad(kind, x, z)) continue; (by[kind] ||= []).push([x, q.y ?? NaN, z, s * (set.flora === 'scrub' && kind === 'bush' ? .5 : 1), a]); n++; } }
+  for (const e of k.inst) if (e[1].length && !grows(e[0], set)) { warn(`${e[0]} does not grow in this setting (removed)`); e[1].length = 0; }   // only plants a builder set out by hand come here: g.scatter, g.trees and g.plant leave them out quietly
   for (const kind in by) k.scatter(kind, by[kind]);
+  if (g.snow) for (const e of k.inst) if (UNDER_SNOW.includes(e[0])) e[1].length = 0;   // small plants lie under the snow
+  for (const e of k.inst) if (ANIMALS[e[0]] && e[1].length && !g.animal(e[0])) { warn(`animal not named by the row: ${e[0]} (removed)`); e[1].length = 0; }
   // words: four titles and texts, the first of them always the row's own description
   const see = Array.isArray(r.see) ? r.see : []; r.see = FIRST.map((t, i) => { const q = Array.isArray(see[i]) ? see[i] : []; return [String(q[0] || t), i ? String(q[1] || 'This part of the model is typical of such a place. It is not copied from this one.') : firstText(g.row)]; });
   if (k.lights.length > 4) { warn(`${k.lights.length} lights: only four are kept`); k.lights.length = 4; }

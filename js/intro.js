@@ -29,7 +29,7 @@ export const sheet = (() => {
     if (now > d.lt) { d.v = (e.clientY - d.ly) / (now - d.lt); d.ly = e.clientY; d.lt = now; } live = clamp(d.h - dy, H('peek') - 24, H('tall')); P.style.height = live + 'px'; root.style.setProperty('--sheet', live + 'px'); emit(); });
   const end = e => { const d = drag; if (!d || e.pointerId !== d.id) return; drag = null; if (!d.moved) return; P.classList.remove('drag'); swallow = true; setTimeout(() => { swallow = false; }, 120);
     // a flick goes one state further in its direction; a slow drag settles on the nearest state
-    const near = ORDER.reduce((a, s) => Math.abs(H(s) - live) < Math.abs(H(a) - live) ? s : a, 'peek'), up = ORDER.find(s => H(s) > live + 4) || 'tall', down = [...ORDER].reverse().find(s => H(s) < live - 4) || 'peek', to = d.v < -.45 ? up : d.v > .45 ? down : near; st = ''; set(to); };
+    const v = performance.now() - d.lt > 110 ? 0 : d.v /* a finger that rested before it let go did not flick */, near = ORDER.reduce((a, s) => Math.abs(H(s) - live) < Math.abs(H(a) - live) ? s : a, 'peek'), up = ORDER.find(s => H(s) > live + 4) || 'tall', down = [...ORDER].reverse().find(s => H(s) < live - 4) || 'peek', to = v < -.45 ? up : v > .45 ? down : near; st = ''; set(to); };
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
   P.addEventListener('click', e => { if (swallow) { swallow = false; e.stopPropagation(); e.preventDefault(); } }, true);   // the click that ends a drag is not a tap on what lies under the finger
   G.onclick = () => { if (!phone()) return; if (st === 'tall') dir = -1; if (st === 'peek') dir = 1; step(dir); };
@@ -54,7 +54,8 @@ export const sheet = (() => {
   const B = $('legbtn'), L = $('legend'), shut = () => { L.classList.remove('open'); B.setAttribute('aria-expanded', 'false'); };
   if (B && L) {
     B.onclick = () => { const o = !L.classList.contains('open'); L.classList.toggle('open', o); B.setAttribute('aria-expanded', o); };
-    addEventListener('pointerdown', e => { if (L.classList.contains('open') && !e.target.closest?.('#legend, #legbtn')) shut(); }, true);
+    // a tap outside closes it; on the map that is all the tap does, or it would also open whatever landmark is under the finger
+    addEventListener('pointerdown', e => { if (L.classList.contains('open') && !e.target.closest?.('#legend, #legbtn')) { shut(); if (e.target.closest?.('#stage')) e.stopPropagation(); } }, true);
     addEventListener('keydown', e => { if (e.key === 'Escape' && L.classList.contains('open')) { e.stopPropagation(); shut(); B.focus(); } }, true);
     $('how')?.addEventListener('click', shut);
   }
@@ -70,7 +71,8 @@ export function opening(map, o = {}) {
   const HN = $('maphint'), done = () => { if (!busy) return; busy = false; const f = after; after = null; f?.(); };
   const clear = b => { map.keep = b; map.dirty = true; };   // the labels of the map stay clear of the hint while it is there
   const hush = () => { clearTimeout(ht); if (!HN || HN.hidden) return done(); HN.classList.remove('on'); clear(null); ht = setTimeout(() => { HN.hidden = true; done(); }, 380); };
-  const say = (t, ms) => { if (!HN) return; clearTimeout(ht); HN.textContent = t; HN.hidden = false; const r = HN.getBoundingClientRect(); clear([r.left - 6, r.top - 14, r.right + 6, r.bottom]); HN.classList.add('on'); ht = setTimeout(hush, ms); };
+  const say = (t, ms) => { if (!HN) return; clearTimeout(ht); HN.textContent = t; HN.hidden = false; const r = HN.getBoundingClientRect(); clear([r.left - 4, r.top - 10, r.right + 4, r.bottom]); HN.classList.add('on'); ht = setTimeout(hush, ms); };
+  sheet.on(() => { if (HN && !HN.hidden) hush(); });   // on a phone the hint sits on the sheet: when the sheet moves, it goes
   const EV = ['pointerdown', 'wheel', 'keydown', 'touchstart'], opt = { capture: true, passive: true };
   const cut = e => { touched = true; map.skip(e); }, quiet = () => { EV.forEach(k => removeEventListener(k, quiet, opt)); hush(); };
   EV.forEach(k => addEventListener(k, cut, opt));   // any input ends the opening at once
@@ -92,11 +94,12 @@ export function opening(map, o = {}) {
       SN.style.transform = map.coarse ? `translate(${Math.round(clamp(x - w / 2, 6, innerWidth - w - 6))}px,${Math.round(Math.max(6, y - hh - 30))}px)` : `translate(${Math.round(clamp(x + 16, 6, innerWidth - w - 6))}px,${Math.round(clamp(y + 20, 6, innerHeight - hh - 6))}px)`; }; }
   // -- the dots: said once in the legend for good, and once as a hint to a first-time visitor --
   map.fx.dots = n => { if (!n) return; const L = $('legend'), t = `Small dots are ${fmt(n)} local sights. Zoom in to open them.`; if (L) { $('dotnote')?.remove(); L.insertBefore(h('p', { id: 'dotnote' }, h('i', { 'aria-hidden': 'true' }), `Small dots: ${fmt(n)} local sights. Zoom in to open them.`), $('how')); }
-    if (store.get('dots')) return; const tell = () => setTimeout(() => { if (!map.on || map.D < 30) return; store.set('dots', 1); say(t, 7000); }, 800); if (busy) after = tell; else tell(); };
+    if (store.get('dots')) return; const tell = () => setTimeout(() => { if (!map.on || map.D < 30 || map.sel || map.fly || document.hidden || sheet.state !== 'peek' && phone()) return; /* not while a place is being opened or the sheet leaves little of the map; another visit will do */ store.set('dots', 1); say(t, 7000); }, 800); if (busy) after = tell; else tell(); };
   return map.intro({ plain: !!o.plain || window.INTRO === 'off', short: !first, force: window.INTRO === 'force' }).then(whole => {
     store.set('intro', 1);
     // one line on how to move, worded for the input in use; it goes with the first input and does not come back in this session
-    setTimeout(() => { EV.forEach(k => removeEventListener(k, cut, opt)); if (touched || session.get('hint') || !map.on) return done(); session.set('hint'); say(map.coarse ? 'Drag to move, pinch to zoom, tap a place' : 'Drag to move, scroll to zoom, click a place', first ? 20000 : 9000); EV.forEach(k => addEventListener(k, quiet, opt)); }, whole ? 150 : 600);
+    const tell = () => { EV.forEach(k => removeEventListener(k, cut, opt)); if (touched || session.get('hint') || !map.on) return done(); session.set('hint'); say(map.coarse ? 'Drag to move, pinch to zoom, tap a place' : 'Drag to move, scroll to zoom, click a place', first ? 20000 : 9000); EV.forEach(k => addEventListener(k, quiet, opt)); };
+    setTimeout(() => { if (document.hidden) document.addEventListener('visibilitychange', tell, { once: true }); else tell(); }, whole ? 150 : 600);   // a page that was opened in a background tab keeps the hint until it is looked at
     return whole;
   });
 }

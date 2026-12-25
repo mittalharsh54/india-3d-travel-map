@@ -13,11 +13,15 @@ body.in #stage::after{display:none}
 .lab{translate:0 4px;transition:opacity .3s ease,translate .3s ease}.lab.on{translate:0 0}
 body.opening .lab{transition-duration:.6s}
 .lab.bare span{display:none}
-#sub{min-height:2.7em}
+/* room for the three lines that the text takes once the local sights have loaded, so the panel does not jump then */
+#sub{min-height:4.05em}
 
 /* ---- one line on how to use the map ---- */
 #maphint{position:fixed;left:var(--mx);bottom:84px;z-index:2;translate:-50% 8px;width:max-content;max-width:min(100vw - 24px,470px);padding:9px 17px;border-radius:22px;background:var(--ink);color:var(--panel);font-size:15px;font-weight:500;line-height:1.3;text-align:center;box-shadow:var(--sh);pointer-events:none;opacity:0;transition:opacity .35s ease,translate .35s ease}
 #maphint.on{opacity:1;translate:-50% 0}
+body.night #maphint{box-shadow:0 0 0 1px #ffffff2e,var(--sh)}
+/* the button for the local sights of an area takes the same spot when zoomed in, and matters more */
+#areabtn:not([hidden])~#maphint{visibility:hidden}
 
 /* ---- the place under the pointer ---- */
 #preview{position:fixed;left:0;top:0;z-index:4;display:flex;align-items:center;gap:11px;width:max-content;max-width:310px;padding:6px 13px 6px 6px;border-radius:13px;background:var(--panel);color:var(--ink);box-shadow:var(--sh);pointer-events:none;opacity:0;transition:opacity .14s ease}
@@ -39,6 +43,7 @@ body.in #maphint,body.in #preview,body.in #stname,body.in #legbtn{visibility:hid
 #legbtn{display:none}
 #dotnote{display:flex;align-items:center;gap:8px;margin-top:3px;font-size:13.5px;line-height:1.3;color:var(--mut)}
 #dotnote i{flex:none;width:6px;height:6px;margin-right:17px;border-radius:50%;background:#dd5a21;box-shadow:8.5px 0 #f39a05,17px 0 #2475e0}
+body.night #dotnote i{background:#f0a030;box-shadow:8.5px 0 #f0a030,17px 0 #f0a030}
 
 @media(max-width:1080px){:root{--mx:calc(50% + 177px)}}
 
@@ -73,3 +78,5 @@ body[data-sheet=tall] #maphint{visibility:hidden}
 #stopfollow{bottom:min(var(--sheet,46dvh) + 14px,100dvh - 190px);transition:bottom .34s cubic-bezier(.2,.8,.2,1)}
 #areabtn{bottom:min(var(--sheet,50dvh) + 12px,100dvh - 190px);transition:bottom .34s cubic-bezier(.2,.8,.2,1)}
 }
+/* at 360 px the words in the search field were cut off at the end */
+@media(max-width:380px){#lucky{padding:0 10px;gap:6px}#q{padding:0 9px}}

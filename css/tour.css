@@ -1,1 +1,11 @@
 /* Walk-throughs of local sights, and additions to the walk-through controls. */
+/* A local sight's card has three actions: Step inside takes the whole first row, the other two share the second. */
+.lcta{flex-wrap:wrap}.lcta #lstep{flex:1 1 100%}.lcta .btn{min-width:0}.lcta .btn:not(.pri){padding:0 10px}
+/* Inside a generated sight the note is long: what is real, what is typical, where the weather comes from. On a phone it folds to
+   two lines so the view stays open, and a tap unfolds it. The subtitle above it always says "a typical ..., not a likeness". */
+@media(max-width:760px){
+#wnote.gen{pointer-events:auto;cursor:pointer;position:relative;min-height:44px;padding:3px 0}
+#wnote.gen:not(.open){max-height:44px;overflow:hidden;padding-right:58px}
+#wnote.gen:not(.open)::after{content:'More';position:absolute;right:0;bottom:3px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#wnote.gen.open::after{content:' Less';font-weight:600;text-decoration:underline;text-underline-offset:3px}
+}

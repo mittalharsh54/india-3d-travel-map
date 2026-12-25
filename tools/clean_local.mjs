@@ -42,7 +42,8 @@ const unread = !!LOCAL_META.wide && !R.wideRead;      // a --wide bake whose add
 head.splice(2, 0, unread ? '// Cleaned by tools/clean_local.mjs with the decisions in data/local_review.json. They come from reading the plain build: the rows that --wide adds have NOT been read by anyone yet.'
   : '// Cleaned by tools/clean_local.mjs with the decisions in data/local_review.json (every row was read once before publishing).');
 const meta = { ...LOCAL_META, count: rows.length, wikivoyage: rows.filter(r => r[WV]).length, wikidataOnly: rows.filter(r => !r[WV]).length };
-if ('atTown' in LOCAL_META) meta.atTown = rows.filter(r => r[13]).length;
+if ('atTown' in LOCAL_META) meta.atTown = rows.filter(r => r[13]).length;          // --wide: rows that stand at the point of their article
+if ('noArticle' in LOCAL_META) meta.noArticle = rows.filter(r => !r[WV] && !r[8]).length;   // --wide: Wikidata rows without an English Wikipedia article
 meta.incomplete = (LOCAL_META.incomplete || []).map(s => s.replace(/\. Fewest places:.*$/, ''));
 meta.review = { read: '2026-12-24', leftOut: (LOCAL_META.review?.leftOut || 0) + nDrop, textTrimmed: (LOCAL_META.review?.textTrimmed || 0) + touched.size, notChecked: 'opening times, tickets, permits and whether each place is open to visitors' };
 if (LOCAL_META.wide) Object.assign(meta.review, unread ? { notRead: 'the rows added by the --wide build' } : { wideRead: R.wideRead });

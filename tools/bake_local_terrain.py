@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real terrain around every local sight, small enough to ship: assets/lt/<k>.bin.
+"""Real terrain around every local sight, small enough to ship: assets/lt/<k>.png.
 
 For each row of js/local.js (in file order) a 17 x 17 grid of heights over a 9.6 km square centred on the sight
 (600 m between samples), read from AWS Terrain Tiles (terrarium, zoom 10, about 140 m a pixel in India). That is
@@ -8,11 +8,17 @@ underfoot. The walk-through adds fine detail of its own and says so.
 
 Layout of one sight (293 bytes): int16 lo (metres, little endian), uint16 span (metres), then 289 bytes, row by row
 from the north-west corner, each (height - lo) / span * 255. Rows of sea are clamped to -5 m, as in bake_terrain.py.
-A chunk file holds CHUNK consecutive sights. assets/lt/index.json holds the count, the chunk size and a checksum of
-the coordinates, so the page can tell when the terrain no longer belongs to the list it has loaded.
+A chunk file holds CHUNK consecutive sights as a grey 8-bit PNG: one sight to a row of 293 pixels, each pixel one of
+those bytes (a picture only so that every file of the page is a plain media type; js/gen/index.js reads the bytes back
+exactly). assets/lt/index.json holds the count, the chunk size, the file type and a checksum of the coordinates, so
+the page can tell when the terrain no longer belongs to the list it has loaded.
 
-Usage: python3 tools/bake_local_terrain.py <tile cache folder>        (needs numpy, scipy, Pillow, node and curl)
-Run it again after every new bake or clean of js/local.js: the two are matched by row number.
+Usage: python3 tools/bake_local_terrain.py <tile cache folder> [<local.js> [<output folder>]]
+       (needs numpy, scipy, Pillow, node and curl)
+Without the two optional arguments it reads js/local.js and writes assets/lt. Give both to bake the terrain of a
+list kept somewhere else (a bake written with "bake_local.py --out"): the rows are read from that file and the
+chunks and index.json are written to that folder.
+Run it again after every new bake or clean of the list: the two are matched by row number.
 """
 import hashlib, json, math, os, subprocess, sys
 from collections import OrderedDict
@@ -26,9 +32,10 @@ Z, G, R, CHUNK = 10, 17, 4800, 256
 N = 2 ** Z
 
 
-def rows():
-    js = "import('" + ROOT + "/js/local.js').then(m => console.log(JSON.stringify(m.LOCAL.map(r => [r[1], r[2]]))))"
-    return json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
+def rows(path):
+    js = ("import('node:url').then(u => import(u.pathToFileURL(process.argv[1]).href))"
+          ".then(m => console.log(JSON.stringify(m.LOCAL.map(r => [r[1], r[2]]))))")
+    return json.loads(subprocess.run(['node', '-e', js, path], capture_output=True, text=True, check=True).stdout)
 
 
 def grid(lat, lon):
@@ -40,11 +47,14 @@ def grid(lat, lon):
 
 
 def main():
+    if not 2 <= len(sys.argv) <= 4:
+        sys.exit(__doc__)
     cache = sys.argv[1]
     os.makedirs(cache, exist_ok=True)
-    out = f'{ROOT}/assets/lt'
+    local = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else f'{ROOT}/js/local.js'
+    out = os.path.abspath(sys.argv[3]) if len(sys.argv) > 3 else f'{ROOT}/assets/lt'
     os.makedirs(out, exist_ok=True)
-    P = rows()
+    P = rows(local)
     grids = [grid(a, b) for a, b in P]
     need = set()
     for x, y in grids:
@@ -91,12 +101,13 @@ def main():
         packed[n] = np.array([lo], '<i2').tobytes() + np.array([min(span, 65535)], '<u2').tobytes() + q.tobytes()
     size = 4 + G * G
     for old in os.listdir(out):
-        if old.endswith('.bin'):
+        if old.endswith('.bin') or old.endswith('.png'):
             os.remove(f'{out}/{old}')
     for k in range(0, len(P), CHUNK):
-        open(f'{out}/{k // CHUNK}.bin', 'wb').write(b''.join(packed[k:k + CHUNK]))
+        rows = packed[k:k + CHUNK]
+        Image.frombytes('L', (size, len(rows)), b''.join(rows)).save(f'{out}/{k // CHUNK}.png', optimize=True)
     key = hashlib.sha256(json.dumps(P, separators=(',', ':')).encode()).hexdigest()[:16]
-    json.dump({'count': len(P), 'chunk': CHUNK, 'grid': G, 'half': R, 'bytes': size, 'coords': key,
+    json.dump({'count': len(P), 'chunk': CHUNK, 'grid': G, 'half': R, 'bytes': size, 'ext': 'png', 'coords': key,
                'source': 'Terrain Tiles on AWS (terrarium, zoom 10), 600 m between samples'}, open(f'{out}/index.json', 'w'), separators=(',', ':'))
     spans = sorted(int.from_bytes(p[2:4], 'little') for p in packed)
     print('chunks', math.ceil(len(P) / CHUNK), 'bytes', sum(map(len, packed)), 'span of heights: median', spans[len(spans) // 2], 'm, largest', spans[-1], 'm', flush=True)

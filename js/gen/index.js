@@ -31,7 +31,7 @@ export const VARIANTS = { temple: ['jain'], cave: ['rockcut'], tomb: ['chhatri']
 export const LABELS = {
   temple: 'temple', 'temple:nagara': 'North Indian temple', 'temple:jain': 'Jain temple', church: 'church', mosque: 'mosque', dargah: 'dargah', gurdwara: 'gurdwara', gompa: 'Buddhist monastery', stupa: 'stupa', ashram: 'ashram', synagogue: 'synagogue',
   shrine: 'place of worship', cave: 'cave', 'cave:rockcut': 'rock-cut cave', fort: 'fort', palace: 'palace', tomb: 'tomb', 'tomb:chhatri': 'memorial pavilion', cemetery: 'cemetery', memorial: 'memorial', 'memorial:statue': 'statue and its square',
-  'memorial:pillar': 'memorial pillar', gate: 'gateway', tower: 'tower', 'tower:clock': 'clock tower', 'tower:minar': 'minar', stepwell: 'stepwell', ruins: 'ruined site', 'ruins:stones': 'group of old stones', house: 'historic house', museum: 'museum',
+  'memorial:pillar': 'memorial pillar', gate: 'gateway', tower: 'tower', 'tower:clock': 'clock tower', 'tower:minar': 'minar', stepwell: 'stepwell', ruins: 'old monument', 'ruins:stones': 'group of ancient stones', house: 'historic house', museum: 'museum',
   'museum:science': 'science centre', lake: 'lake', 'lake:tank': 'tank', waterfall: 'waterfall', dam: 'dam', ghat: 'riverside ghat', 'ghat:bank': 'river bank', spring: 'spring', garden: 'public garden', island: 'island', peak: 'hilltop', 'peak:valley': 'valley',
   pass: 'mountain pass', forest: 'forest', wild: 'wildlife reserve', 'wild:forest': 'forest reserve', 'wild:grass': 'grassland reserve', 'wild:wetland': 'wetland reserve', 'wild:marine': 'marine reserve', zoo: 'zoo', stadium: 'stadium', hall: 'public hall',
   funpark: 'amusement park', golf: 'golf course', market: 'market street', bridge: 'bridge', station: 'railway station', campus: 'public building', village: 'village', beach: 'beach', viewpoint: 'viewpoint', lighthouse: 'lighthouse', site: 'visitor site'
@@ -125,84 +125,101 @@ function faithOpening(n, d) {
   const h = d.split(' ').slice(0, 6).join(' '), b = BUILDING.find(x => x[2].test(h)), q = groups(h); if (q.length > 1) return null; if (b) return [b[0], b[1]];
   return TEMPLE.test(h) ? (q.length ? byGroup(q[0], h, d) : ['temple', '']) : W('monastery').test(h) && q[0] === 'buddhist' ? ['gompa', ''] : null;
 }
-const M = ['monument'], MO = ['monument', 'other'], NV = ['nature', 'view'];
-const RULES = [   // [archetype, variant, words in the name, kinds the rule is for (every kind when left out)]
-  ['beach', '', 'beach|beaches|chowpatty|chowpaty|sea ?shore|sea ?face'],
+const MO = ['monument', 'other'], NV = ['nature', 'view'], DRY = ['monument', 'other', 'nature', 'view', 'fun'], MUSEUM = W('museum|museums|sangrahalaya|sangrahalay|gallery|galleries|exhibition|archives'), SCIENCE = W('planetarium|science (centre|center|city|park|museum|express)|regional science|birla science');
+const RULES = [   // [archetype, variant, words in the name, kinds the rule is for (every kind when left out), words in the description that cancel it]
+  ['museum', 'science', SCIENCE],
+  ['museum', '', MUSEUM],
+  ['beach', '', 'beach|beaches|chowpatty|chowpaty|sea ?shore'],
   ['waterfall', '', 'water ?falls?|falls|jharna|aruvi|cascade|cascades|dhuandhar'],
-  ['stepwell', '', 'step ?wells?|vav|baoli|baolis|baori|bawdi|bawri|bavdi|baodi'],
+  ['waterfall', '', 'fall', ['water']],
+  ['stepwell', '', 'step ?wells?|vav|vaav|baoli|baolis|baori|bawdi|bawri|bavdi|baodi'],
   ['cave', '', CAVE],
   ['lighthouse', '', 'light ?house'],
-  ['museum', 'science', 'planetarium|science (centre|center|city|park|museum|express)|regional science|birla science'],
-  ['museum', '', 'museum|museums|sangrahalaya|sangrahalay|gallery|galleries|exhibition|archives'],
   ['bridge', '', 'bridge|bridges|setu|sethu|viaduct|aqueduct|causeway|sea link|pul'],
   ['zoo', '', ZOO],
   ['wild', '', WILD],
+  ['viewpoint', '', 'view ?point|viewpoint|sunset|sunrise|promenade|sea ?face|marine drive'],
+  ['garden', '', '(memorial|smriti|smarak|shaheed|martyrs?)( \\w+)* (park|garden|gardens|udyan|upvan|vatika|bagh)'],   // a park named in someone's memory is a park
   ['faith', '', null, MO],
   ['tomb', 'chhatri', 'chhatri|chhatris|chatri|chatris|cenotaph|cenotaphs|samadhi|samadhis'],
   ['tomb', '', 'tomb|tombs|maqbara|makbara|maqbaras|gumbad|gumbaz|gumbaj|mausoleum|rauza|roza'],
-  ['cemetery', '', 'cemetery|cemeteries|graveyard|burial ground|kabristan'],
-  ['palace', '', 'palace|palaces|mahal|mahals|rajbari|rajwada|haveli|havelis|kothi|mansion|vilas|castle|wada|manzil'],
-  ['fort', '', 'fort|forts|fortress|qila|quila|qilla|killa|kila|garh|gadh|gad|durg|durgam|kote|kotta|kottai|citadel|bastion|burj|ramparts?'],
+  ['cemetery', '', 'cemetery|cemeteries|graveyard|burial ground|kabristan|qabristan'],
+  ['palace', '', 'palace|palaces|mahal|mahals|rajbari|rajbati|rajwada|haveli|havelis|kothi|mansion|vilas|castle|wada|manzil'],
+  ['fort', '', 'fort|forts|fortress|qila|quila|qilla|killa|kila|garh|gadh|gad|durg|durgam|kote|kotta|kottai|citadel|bastion|burj|ramparts?', DRY],
+  ['fort', '', '\\w{3,}(gad|gadh|garh|durg|kottai)', ['monument'], 'archaeological|archeological|excavat\\w*|mound|mounds|village|town|city'],   // Sinhagad, Kumbhalgarh, Padmadurg: the ending is the word for a fort
   ['memorial', 'statue', 'statue|statues|murti|bust'],
   ['memorial', 'pillar', 'pillar|pillars|stambh|stambha|sthambh\\w*|column|obelisk'],
-  ['memorial', '', 'memorial|memorials|smarak|smriti|martyrs?|shaheed|amar jawan|monument'],
+  ['memorial', '', 'memorial|memorials|smarak|smriti|martyrs?|shaheed|amar jawan|monument|fountain|fountains', ['monument', 'other', 'museum', 'fun', 'view']],
   ['gate', '', 'gate|gates|gateway|darwaza|darwaja|toran|torana|pol', ['monument', 'other', 'view']],
   ['tower', 'clock', 'clock ?tower|ghanta ?ghar|clock', ['monument', 'other', 'view', 'fun']],
   ['tower', 'minar', 'minar|minars|minaret|minarets', ['monument', 'other', 'view']],
   ['tower', '', 'tower|towers', ['monument', 'other', 'view', 'fun']],
-  ['ruins', 'stones', 'hero stones?|inscriptions?|edicts?|megalith\\w*|dolmens?|menhirs?|petroglyphs?|geoglyphs?|rock art|rock paintings?|veeragallu'],
+  ['ruins', 'stones', 'hero stones?|inscriptions?|edicts?|shilalekh|megalith\\w*|dolmens?|menhirs?|petroglyphs?|geoglyphs?|rock art|rock paintings?|veeragallu'],
   ['ruins', '', 'ruins|ruin|excavation|excavations|excavated|archaeological|archeological|mound|mounds|ancient (city|site|town)'],
   ['stadium', '', 'stadium|stadia|cricket|sports complex|arena|race ?course|gymkhana|velodrome'],
   ['golf', '', 'golf'],
-  ['funpark', '', 'amusement|water ?park|theme park|fun ?city|fun world|adventure park|snow ?world|water ?world|wonderla|essel ?world|imagica'],
+  ['funpark', '', 'amusement|water ?park|theme park|fun ?city|fun ?world|fun blast|adventure (park|zone)|snow ?world|water ?world|water kingdom|wonder ?land|dream ?world|wonderla|essel ?world|imagica'],
   ['dam', '', 'dam|dams|barrage|anicut|anaicut|weir'],
   ['ghat', '', 'ghat|ghats|river ?front', ['water', 'other', 'monument', 'fun']],
-  ['pass', '', 'ghat|ghats', NV],
+  ['pass', '', 'ghat|ghats|churam', NV],
   ['spring', '', 'kund|kunda|hot springs?|springs?|chashma', ['water', 'nature', 'other']],
   ['island', '', 'island|islands|isle|islet|dweep'],
-  ['lake', 'tank', 'tank|pond|ponds|talab|talao|talav|dighi|pushkarini|kalyani|kulam', ['water', 'nature', 'other', 'fun', 'view', 'monument']],
+  ['lake', 'tank', 'tank|pond|ponds|talab|talao|talav|dighi|pushkarini|kalyani|kulam|teppakulam|theppakulam', ['water', 'nature', 'other', 'fun', 'view', 'monument']],
   ['lake', '', 'lake|lakes|tal|taal|sagar|sagara|sarovar|jheel|jhil|beel|tso|reservoir|cheruvu|kere|lagoon|backwaters?|kayal|samudram', ['water', 'nature', 'other', 'fun', 'view']],
-  ['ghat', 'bank', 'river|rivers|sangam|confluence|canal|creek|estuary|nala|nallah', ['water', 'nature', 'other', 'fun', 'view']],
+  ['ghat', 'bank', 'river|rivers|riverside|sangam|confluence|canal|creek|estuary|nala|nallah|nadi|nadhi|khola', ['water', 'nature', 'other', 'fun', 'view']],
+  ['ghat', 'bank', '\\w+puzha', ['water']],
+  ['site', '', 'tea (garden|gardens|estate|estates)|coffee estate|estate|plantation|plantations|vineyard|vineyards'],   // working land: no archetype of its own
   ['market', '', 'mall road|road|street|bazaar|bazar|market|markets|chowk|mandi|haat', ['other', 'fun', 'monument']],
-  ['garden', '', 'park|parks|garden|gardens|udyan|upvan|bagh|baug|vatika|botanical|botanic|nursery|arboretum|maidan|lawns?'],
-  ['pass', '', /\b(pass|jot)\b|\bla$/, ['nature', 'view', 'other']],
-  ['viewpoint', '', 'view ?point|viewpoint|point|view|sunset|sunrise|lookout|nose|seat|echo|ropeway|cable car|watch ?tower', ['view', 'nature', 'fun', 'other']],
+  ['garden', '', 'park|parks|garden|gardens|udyan|upvan|bagh|baug|vatika|botanical|botanic|nursery|arboretum|maidan|lawns?|parade ground|grounds?'],
+  ['pass', '', /\b(pass|jot)\b|\bla$|\bla pass\b/, ['nature', 'view', 'other', 'fun']],
+  ['viewpoint', '', 'point|view|lookout|nose|seat|echo|ropeway|cable car|watch ?tower|dunes?|desert', ['view', 'nature', 'fun', 'other']],
   ['peak', 'valley', 'valley|valleys|meadow|meadows|bugyal|marg', NV],
-  ['peak', '', 'hill station|hill|hills|peak|peaks|rock|rocks|mount|mountain|mountains|parvat|parbat|giri|betta|malai|mala|mudi|dhar|tibba|top|trek|glacier|konda|gutta|pahar|pahad|tekdi|hillock|ridge|plateau|cliff|dongar', ['nature', 'view', 'fun']],
+  ['peak', '', 'hill station|hill|hills|peak|peaks|rock|rocks|mount|mountain|mountains|parvat|parbat|giri|betta|malai|mala|mudi|dhar|tibba|top|trek|trail|glacier|konda|gutta|pahar|pahad|tekdi|hillock|ridge|plateau|cliff|dongar', ['nature', 'view', 'fun']],
   ['peak', '', 'hill station|hill|hills|peak|peaks|mountain|mountains|hillock', ['other']],
   ['forest', '', 'forest|forests|jungle|woods|grove|groves|shola|mangrove|mangroves|bamboo', ['nature', 'other', 'fun', 'view']],
-  ['house', '', 'house|bungalow|bungalows|birth ?place|janmasthan|villa|cottage|kuthi|kutir|niwas|nivas|residency|residence|lodge|home', ['monument', 'other', 'museum']],
-  ['ashram', '', 'ashram|ashrama|math|mutt', ['monument', 'other', 'museum', 'nature', 'fun']],
+  ['house', '', 'house|bungalow|bungalows|birth ?place|janmasthan|villa|cottage|kuthi|kutir|niwas|nivas|residency|residence|lodge|home', ['monument', 'other']],
+  ['ashram', '', 'ashram|ashrama|math|mutt', ['monument', 'other', 'nature', 'fun']],
   ['station', '', 'railway station|station|terminus|junction', MO],
+  ['station', '', 'railway|toy train', ['fun', 'other', 'monument']],
   ['hall', '', 'cinema|cinemas|theatre|theater|auditorium|club|mall|multiplex|opera|town hall|convention|kala kendra|rangmanch', ['fun', 'other', 'monument']],
+  ['site', '', 'mela|fair|festival|utsav|utsavam|pooram|vela|jatra|carnival|harbour|harbor|jetty|wharf|dock|docks|dockyard|pier|fishing nets', ['fun', 'other', 'view', 'nature']],   // an event or a working waterfront
   ['market', '', 'square|circle|emporium|shopping', ['other', 'fun']],
   ['village', '', 'village|villages|gaon|hamlet', ['other', 'nature', 'fun']],
-  ['campus', '', 'institute|university|college|school|academy|library|court|secretariat|bhavan|bhawan|sadan|soudha|vidhana|assembly|observatory|laboratory|centre|center|office|headquarters|hospital|mint|bank|building|complex|society', ['other', 'monument', 'fun', 'museum']]
-].map(([a, v, w, k]) => [a, v, w === null || w instanceof RegExp ? w : W(w), k]);
-const TEXT = {   // the same for descriptions, kind by kind: a description may refine a kind but not move a sight to another family
-  monument: [['fort', '', 'fort|fortress|citadel|fortification|fortified'], ['tomb', 'chhatri', 'cenotaph|cenotaphs|samadhi|chhatri'], ['tomb', '', 'tomb|tombs|mausoleum'], ['stepwell', '', 'step ?well|stepwells'], ['palace', '', 'palace|mansion|haveli'], ['cemetery', '', 'cemetery'],
-    ['memorial', 'statue', 'statue'], ['tower', '', 'tower|minaret|watchtower'], ['gate', '', 'gate|gateway'], ['ruins', 'stones', 'inscription|inscriptions|megalith\\w*|hero stones?'], ['ruins', '', 'archaeological|archeological|ruins|ruined|excavat\\w*|ancient city'],
-    ['memorial', '', 'memorial|monument|pillar'], ['house', '', 'residence|bungalow|house'], ['campus', '', 'building|structure']],
-  museum: [['museum', 'science', 'planetarium|science']],
-  water: [['waterfall', '', 'waterfalls?'], ['dam', '', 'dam|barrage'], ['ghat', '', 'ghat|ghats'], ['stepwell', '', 'step ?well|stepped tank'], ['spring', '', 'hot springs?|spring'], ['lake', 'tank', 'tank|pond'], ['lake', '', 'lake|reservoir|lagoon'], ['ghat', 'bank', 'river|stream|confluence|canal']],
-  nature: [['cave', '', 'cave|caves'], ['island', '', 'island|atoll|islet'], ['waterfall', '', 'waterfalls?'], ['pass', '', 'pass'], ['peak', 'valley', 'valley|meadow|meadows'], ['peak', '', 'mountain|peak|hill|hills|summit|ridge|plateau|cliff|rock formation|trek'], ['viewpoint', '', 'view ?point|scenic view'],
-    ['forest', '', 'forest|grove|mangrove|mangroves'], ['wild', '', 'sanctuary|reserve|national park'], ['lake', '', 'lake|lagoon|pond'], ['ghat', 'bank', 'river|stream'], ['beach', '', 'beach'], ['spring', '', 'hot springs?|spring'], ['garden', '', 'park|garden']],
+  ['campus', '', 'institute|university|college|school|academy|library|court|secretariat|bhavan|bhawan|sadan|soudha|vidhana|assembly|observatory|laboratory|centre|center|office|headquarters|hospital|mint|bank|building|complex|society|madrasa|madrasah', MO]
+].map(([a, v, w, k, not]) => [a, v, w === null || w instanceof RegExp ? w : W(w), k, not && W(not)]);
+// The same for descriptions, kind by kind: a description may say which sort of monument or water a sight is, but it does not move it to
+// another family. A rule that ends in 1 looks only at the opening words ("Village in Kerala, India"): such words mean little further on.
+const TEXT = {
+  monument: [['fort', '', 'fort|forts|fortress|citadel|fortification|fortifications|fortified'], ['tomb', 'chhatri', 'cenotaph|cenotaphs|samadhi|chhatri|chhatris'], ['tomb', '', 'tomb|tombs|mausoleum'], ['stepwell', '', 'step ?wells?|stepped well'], ['palace', '', 'palace|mansion|mansions|haveli'],
+    ['cemetery', '', 'cemetery|graveyard'], ['memorial', 'statue', 'statue|statues|busts'], ['memorial', '', 'fountain'], ['tower', '', 'tower|minaret|watchtower'], ['gate', '', 'gate|gateway'], ['ruins', 'stones', 'inscription|inscriptions|megalith\\w*|hero stones?|bas relief|edicts?|tumuli'],
+    ['ruins', '', 'archaeological|archeological|ruins|ruined|excavat\\w*|ancient city|mound|remains|remnants'], ['memorial', '', 'memorial|monument|pillar'], ['house', '', 'residence|bungalow|house|ancestral home']],
+  water: [['waterfall', '', 'waterfalls?'], ['dam', '', 'dam|barrage'], ['ghat', '', 'ghat|ghats'], ['stepwell', '', 'step ?well|stepped tank'], ['spring', '', 'hot springs?|hot water springs?|spring|springs'], ['lake', 'tank', 'tank|pond'], ['lake', '', 'lake|lakes|reservoir|lagoon'],
+    ['ghat', 'bank', 'river|rivers|stream|confluence|canal|tributary']],
+  nature: [['cave', '', 'cave|caves'], ['island', '', 'island|islands|atoll|islet'], ['waterfall', '', 'waterfalls?'], ['spring', '', 'hot springs?|hot water springs?'], ['pass', '', 'pass|mountainous section'], ['peak', 'valley', 'valley|meadow|meadows'],
+    ['peak', '', 'hill station|mountain|mountains|peak|peaks|hill|hills|hillocks?|summit|ridge|plateau|cliff|cliffs|rock formations?|rocks|boulders|trek|trekking'], ['viewpoint', '', 'view ?point|scenic view|dunes?'], ['forest', '', 'forest|forests|grove|mangrove|mangroves'],
+    ['wild', '', 'sanctuary|reserve|national park'], ['lake', '', 'lake|lagoon|pond'], ['ghat', 'bank', 'river|rivers|stream'], ['beach', '', 'beach'], ['spring', '', 'spring|springs'], ['garden', '', 'park|parks|garden|gardens'],
+    ['village', '', 'village|hamlet|human settlement|settlement', 1], ['market', '', 'town|city|locality|neighbou?rhood|suburb', 1]],
   view: [['lighthouse', '', 'lighthouse'], ['pass', '', 'pass'], ['peak', '', 'peak|summit|mountain|hill']],
-  wild: [], beach: [],
-  fun: [['stadium', '', 'stadium|cricket|football|race track'], ['golf', '', 'golf'], ['funpark', '', 'amusement|theme park|water park|rides'], ['garden', '', 'park|garden'], ['hall', '', 'cinema|theatre|theater|club|hall|mall|auditorium'], ['market', '', 'market|bazaar|shopping'],
-    ['ghat', 'bank', 'river|boat|boating|rafting'], ['lake', '', 'lake'], ['peak', '', 'trek|trekking|hike|hill'], ['viewpoint', '', 'view|views']],
-  other: [['bridge', '', 'bridge'], ['fort', '', 'fort'], ['palace', '', 'palace'], ['museum', '', 'museum'], ['station', '', 'railway station'], ['lake', '', 'lake'], ['garden', '', 'park|garden'], ['viewpoint', '', 'view ?point|scenic|vantage|cliff'], ['peak', '', 'hill|mountain'],
-    ['village', '', 'village|hamlet'], ['market', '', 'town|neighbou?rhood|locality|suburb|city|municipality|market'], ['campus', '', 'building|library|institute|station|residence|office|campus|university|college|school|hospital']]
+  wild: [], beach: [], museum: [],
+  fun: [['stadium', '', 'stadium|cricket|football|race track|sports complex|swimming pool'], ['golf', '', 'golf'], ['funpark', '', 'amusement|theme park|water park|rides|arcade|bowling|trampoline|adventure activities'], ['cemetery', '', 'graveyard|cemetery'], ['garden', '', 'park|garden'],
+    ['hall', '', 'cinema|theatre|theater|club|hall|mall|auditorium|convention|performances'], ['market', '', 'market|bazaar|shopping'], ['ghat', 'bank', 'river|boat|boating|rafting'], ['lake', '', 'lake'], ['pass', '', 'pass'], ['peak', '', 'trek|trekking|hike|hill|valleys'],
+    ['viewpoint', '', 'view|views|promenade'], ['site', '', 'festival|fair|fairs|harbour'], ['village', '', 'village|hamlet', 1]],
+  other: [['bridge', '', 'bridge', 1], ['fort', '', 'fort|fortress', 1], ['palace', '', 'palace', 1], ['museum', '', 'museum', 1], ['station', '', 'railway station', 1], ['stepwell', '', 'step ?well|stepped well'], ['zoo', '', 'zoo|aviary|aquarium', 1], ['ruins', 'stones', 'rock edicts?|edicts?|megalith\\w*|petroglyphs?'],
+    ['ruins', '', 'archaeological|archeological|ruins|ruined|excavat\\w*|remnants'], ['memorial', '', 'memorial|statue', 1], ['lake', '', 'lake', 1], ['ghat', 'bank', 'river|rivers|stream', 1], ['garden', '', 'park|garden', 1], ['viewpoint', '', 'view ?point|scenic|vantage|cliff'],
+    ['peak', '', 'hill|hills|mountain|mountains|highest point|peak', 1], ['house', '', 'mansion|bungalow|residence', 1], ['village', '', 'village|hamlet|human settlement|settlement', 1], ['market', '', 'town|city|neighbou?rhood|locality|suburb|municipality|market', 1],
+    ['campus', '', 'building|library|institute|station|office|campus|university|college|school|hospital', 1]]
 };
-for (const kind in TEXT) TEXT[kind] = TEXT[kind].map(([a, v, w]) => [a, v, W(w)]);
-const DEFAULT = { worship: ['shrine', ''], monument: ['ruins', ''], museum: ['museum', ''], water: ['lake', ''], nature: ['garden', ''], wild: ['wild', 'forest'], fun: ['hall', ''], other: ['site', ''], beach: ['beach', ''], view: ['viewpoint', '']};
-// Pure: a row in, { arch, variant, why } out. why is 'name', 'text' (description), 'hint' (a weak sign), 'mixed' (several faiths named) or 'kind' (the default of its kind).
+for (const kind in TEXT) TEXT[kind] = TEXT[kind].map(([a, v, w, head]) => [a, v, W(w), head]);
+const DEFAULT = { worship: ['shrine', ''], monument: ['ruins', ''], museum: ['museum', ''], water: ['lake', ''], nature: ['garden', ''], wild: ['wild', 'forest'], fun: ['hall', ''], other: ['site', ''], beach: ['beach', ''], view: ['viewpoint', ''] };
+// Pure: a row in, { arch, variant, why } out. why says what decided: 'name', 'text' (the description), 'hint' (a weak sign in the name),
+// 'mixed' (several faiths named, so none is shown) or 'kind' (nothing matched: the default of its kind).
 export function classify(row) {
   const kind = DEFAULT[row[KIND]] ? row[KIND] : 'other', n = clean(row[NAME]), d = clean(row[DESC]), out = (a, v, why) => ({ arch: a, variant: v, why });
   if (kind === 'worship') return out(...worship(n, d, row));
+  if (kind === 'museum') return out('museum', SCIENCE.test(n) || W('planetarium|science').test(d) ? 'science' : '', MUSEUM.test(n) || SCIENCE.test(n) ? 'name' : 'kind');
   if (kind === 'wild') return ZOO.test(n) ? out('zoo', '', 'name') : WILD.test(n) || !W('zoo|zoological|aquarium').test(d) ? out('wild', wildKind(n + ' ' + d), WILD.test(n) ? 'name' : 'kind') : out('zoo', '', 'text');
-  for (const [a, v, re, kinds] of RULES) {
-    if (kinds && !kinds.includes(kind)) continue;
+  for (const [a, v, re, kinds, not] of RULES) {
+    if ((kinds && !kinds.includes(kind)) || (not && not.test(d))) continue;
     if (a === 'faith') { const f = faithNamed(n, d); if (f) return out(f[0], f[1], 'name'); continue; }
     if (!re.test(n)) continue;
     if (a === 'cave') return out('cave', kind === 'monument' || ROCKCUT.test(n + ' ' + d) ? 'rockcut' : '', 'name');
@@ -210,7 +227,10 @@ export function classify(row) {
     return out(a, v, 'name');
   }
   if (kind === 'monument' || kind === 'other') { const f = faithOpening(n, d); if (f) return out(f[0], f[1], 'text'); }   // "Hindu temple in Tamil Nadu, India": the opening of a description says what the thing is
-  for (const [a, v, re] of TEXT[kind]) if (re.test(d)) return a === 'wild' ? out('wild', wildKind(n + ' ' + d), 'text') : a === 'cave' ? out('cave', ROCKCUT.test(n + ' ' + d) ? 'rockcut' : '', 'text') : out(a, v, 'text');
+  // The opening words of a description say what the thing is ("Royal cenotaphs built in marble ..."); what follows often only names what
+  // stands near it ("... below the fort"). So every rule is tried on the opening first, and only then on the whole text.
+  const head = d.split(' ').slice(0, 8).join(' ');
+  for (const text of [head, d]) for (const [a, v, re, first] of TEXT[kind]) if ((text === head || !first) && re.test(text)) return a === 'wild' ? out('wild', wildKind(n + ' ' + d), 'text') : a === 'cave' ? out('cave', ROCKCUT.test(n + ' ' + d) ? 'rockcut' : '', 'text') : out(a, v, 'text');
   return out(...DEFAULT[kind], 'kind');
 }
 
@@ -243,7 +263,9 @@ export function stateAt(states, lat, lon) {
   let best = 1e9, name = ''; const c = Math.cos(lat * Math.PI / 180); for (const s of states) for (const ring of s.p) for (const [x, y] of ring) { const d = ((x - lon) * c) ** 2 + (y - lat) ** 2; if (d < best) { best = d; name = s.n; } } return name;
 }
 
-// ---- real terrain: assets/lt/<chunk>.bin, 17 x 17 heights 600 m apart round every row ----
+// ---- real terrain: assets/lt/<chunk>.png, 17 x 17 heights 600 m apart round every row ----
+// The chunks are grey 8-bit pictures, one sight to a row of pixels, so that every file of the page is a plain media type.
+// (An older set kept the same bytes in .bin files: index.json names the type in "ext".)
 const io = { load: async path => { const r = await fetch(path); if (!r.ok) throw new Error(path + ' ' + r.status); return r.arrayBuffer(); }, rows: null };
 export const setLoader = (load, rows) => { io.load = load; io.rows = rows || null; LT = null; CH.clear(); };   // Node: load(path) reads the file; rows may hand over the list instead of importing it
 function sha256(s) {   // hex digest of an ASCII string. Written out here because crypto.subtle is missing on plain http pages.
@@ -261,7 +283,25 @@ export const coordsKey = rows => sha256(JSON.stringify(rows.map(r => [r[LAT], r[
 let LT = null; const CH = new Map();
 // the index of the terrain files, checked once against the list of sights that is loaded: the two are matched by row number
 const ltIndex = () => LT ||= (async () => { try { const J = JSON.parse(new TextDecoder().decode(await io.load('assets/lt/index.json'))), rows = io.rows || (await import('../local.js')).LOCAL; return { ...J, ok: J.grid === 17 && J.half === 4800 && J.count === rows.length && J.coords === coordsKey(rows) }; } catch (e) { return { ok: false }; } })();
-const chunk = (c) => { if (!CH.has(c)) CH.set(c, Promise.resolve(io.load(`assets/lt/${c}.bin`)).then(b => new Uint8Array(b.buffer && !(b instanceof ArrayBuffer) ? b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) : b), () => null)); return CH.get(c); };
+// the bytes of a grey 8-bit PNG, read exactly (no canvas: a canvas may apply colour management). Where the browser cannot inflate, the picture is drawn instead.
+async function grey(u) {
+  const dv = new DataView(u.buffer, u.byteOffset, u.byteLength), idat = []; let p = 8, w = 0, h = 0;
+  while (p + 12 <= u.length) { const n = dv.getUint32(p), t = String.fromCharCode(u[p + 4], u[p + 5], u[p + 6], u[p + 7]);
+    if (t === 'IHDR') { w = dv.getUint32(p + 8); h = dv.getUint32(p + 12); if (u[p + 16] !== 8 || u[p + 17] !== 0 || u[p + 20] !== 0) throw new Error('not a plain grey picture'); }
+    else if (t === 'IDAT') idat.push(u.subarray(p + 8, p + 8 + n)); else if (t === 'IEND') break; p += 12 + n; }
+  if (typeof DecompressionStream === 'undefined') {   // older browsers
+    const bmp = await createImageBitmap(new Blob([u], { type: 'image/png' }), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }), cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(bmp, 0, 0); const d = cx.getImageData(0, 0, w, h).data, o = new Uint8Array(w * h); for (let q = 0; q < o.length; q++) o[q] = d[q * 4]; return o;
+  }
+  const raw = new Uint8Array(await new Response(new Blob(idat).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()), out = new Uint8Array(w * h);
+  if (raw.length < (w + 1) * h) throw new Error('short picture');
+  for (let y = 0; y < h; y++) { const f = raw[y * (w + 1)], s = y * (w + 1) + 1, o = y * w;
+    for (let x = 0; x < w; x++) { const a = x ? out[o + x - 1] : 0, b = y ? out[o - w + x] : 0, c = x && y ? out[o - w + x - 1] : 0; let v = raw[s + x];
+      if (f === 1) v += a; else if (f === 2) v += b; else if (f === 3) v += (a + b) >> 1; else if (f === 4) { const q = a + b - c, pa = Math.abs(q - a), pb = Math.abs(q - b), pc = Math.abs(q - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c; }
+      out[o + x] = v & 255; } }
+  return out;
+}
+const chunk = (c, ext = 'bin') => { if (!CH.has(c)) CH.set(c, Promise.resolve(io.load(`assets/lt/${c}.${ext}`)).then(b => { const u = new Uint8Array(b.buffer && !(b instanceof ArrayBuffer) ? b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) : b); return ext === 'png' ? grey(u) : u; }).catch(() => null)); return CH.get(c); };
 const SEA = -5, LAND = 2;   // sea cells are stored at -5 m; land is kept at 2 m or more so the engine's "1.6 m or lower is sea" never bites a field
 const n2 = (x, y, s) => { const h = (i, j) => { let t = Math.imul(i * 374761393 + j * 668265263 ^ s, 1274126177); t ^= t >>> 15; return (t >>> 0) / 4294967296; }, i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return (h(i, j) * (1 - a) + h(i + 1, j) * a) * (1 - b) + (h(i, j + 1) * (1 - a) + h(i + 1, j + 1) * a) * b; };
 // 17 x 17 coarse heights to the engine's 97 x 97 grid (100 m apart, row 0 north): smooth curves through the samples, a little
@@ -287,7 +327,7 @@ export const flatDem = h => new Float32Array(9409).fill(Math.max(LAND, h || 0));
 // Async: { dem, ok } for row i. ok is false when the terrain files do not belong to the loaded list or a file is missing: the caller then shows flat land and says so.
 export async function demOf(i) {
   const J = await ltIndex(); if (!J.ok || !(i >= 0 && i < J.count)) return { dem: null, ok: false };
-  const B = await chunk(Math.floor(i / J.chunk)), o = (i % J.chunk) * J.bytes; if (!B || B.length < o + J.bytes) return { dem: null, ok: false };
+  const B = await chunk(Math.floor(i / J.chunk), J.ext === 'png' ? 'png' : 'bin'), o = (i % J.chunk) * J.bytes; if (!B || B.length < o + J.bytes) return { dem: null, ok: false };
   const lo = (B[o] | B[o + 1] << 8) << 16 >> 16, span = B[o + 2] | B[o + 3] << 8, c = new Float32Array(289); for (let q = 0; q < 289; q++) c[q] = lo + B[o + 4 + q] / 255 * span;
   return { dem: upsample(c, i * 7919 + 13), ok: true };
 }
@@ -304,9 +344,9 @@ export function settingOf(dem, lat, lon) {
   const wet = (lat < 12.9 && lon < 77.4) || (lat < 20.5 && lon < 74.6 && lon > 72.5 && lat >= 12.9) || (lon > 89.6 && lat < 29.6 && lat > 21.5) || (lat > 26.3 && lon > 88 && lon <= 89.6) || (lon > 92 && lat < 14.5);   // Kerala and the far south-west, the Konkan and the windward Ghats, the north-east and north Bengal, the Andamans
   const desert = lon < 74.5 && lat > 23.5 && lat < 30 && alt < 600, coldDesert = alt > 2800 && lat > 31 && lon > 75.8 && lon < 80.2, dry = desert || coldDesert;
   const biome = alt >= 3500 ? 'alpine' : alt >= 1800 || relief >= 500 ? 'mountain' : coast && alt < 80 ? 'coast' : desert ? 'desert' : alt >= 600 || relief >= 150 ? 'hills' : wet ? 'wet' : 'plain';
-  const trees = TREES[alt >= 3800 ? 'none' : coldDesert || alt >= 3200 ? 'scrub' : alt >= 1500 ? 'conifer' : desert ? 'dry' : coast || lat < 13 ? 'palm' : wet ? 'lush' : 'broad'];
+  const flora = alt >= 3800 ? 'none' : coldDesert || alt >= 3200 ? 'scrub' : alt >= 1500 ? 'conifer' : desert ? 'dry' : coast || lat < 13 ? 'palm' : wet ? 'lush' : 'broad', trees = TREES[flora];
   const ground = biome === 'alpine' ? '#9a9482' : desert ? '#c9ad7c' : coldDesert ? '#b3a384' : biome === 'coast' ? '#a9a66c' : biome === 'mountain' ? '#7a8f57' : wet ? '#648c44' : biome === 'hills' ? '#78904e' : '#8a9958';
-  return { alt: Math.round(alt), relief, slope: +slope.toFixed(3), coast, seaKm: coast ? +(near / 1000).toFixed(1) : null, seaDir: coast ? Math.round((Math.atan2(sx, -sy) * 180 / Math.PI + 360) % 360) : null, high, wet, dry, biome, trees,
+  return { alt: Math.round(alt), relief, slope: +slope.toFixed(3), coast, seaKm: coast ? +(near / 1000).toFixed(1) : null, seaDir: coast ? Math.round((Math.atan2(sx, -sy) * 180 / Math.PI + 360) % 360) : null, high, wet, dry, biome, flora, trees,
     ground, grass: desert ? '#8f9650' : alt >= 3200 ? '#86905e' : '#6f8f45', shore: desert || coast ? '#cdb88c' : alt >= 1800 ? '#9d988a' : '#b3a67f', rock: alt >= 3200 || coldDesert ? '#8d8777' : desert ? '#a88b66' : '#7f796c' };
 }
 
@@ -318,26 +358,40 @@ const nearestAlt = (lat, lon) => { let best = 1e9, alt = 0; for (const p of PLAC
 export const seedOf = row => hash(row[QID] ? 'Q' + row[QID] : `${row[NAME]}|${row[LAT]},${row[LON]}`);
 const CAT = { monument: 'monument', worship: 'temple', museum: 'city', nature: 'mountain', view: 'mountain', water: 'water', beach: 'beach', wild: 'wild', fun: 'city', other: 'city' }, STAY = { monument: 2, worship: 1, museum: 1.5, nature: 2, view: 1, water: 1.5, beach: 2, wild: 3, fun: 2, other: 1 };
 
+// A number that changes when anything a visitor could see or bump into changes: tools/check_local.mjs builds every scene twice and compares.
+export function signature(k, r) {
+  let h = 2166136261; const add = v => { h = Math.imul(h ^ (Math.round((v === v ? v : -7777) * 1000) | 0), 16777619); };
+  for (const m of Object.keys(k.b).sort()) { const P = k.b[m].p; add(P.length); for (let i = 0; i < P.length; i++) add(P[i]); }
+  for (const [n, L] of k.inst) { add(n.length * 31 + L.length); for (const q of L) for (const v of q) add(v); }
+  for (const s of [r.start, ...r.stops]) for (const v of s) add(v); for (const s of k.solids) for (const v of s) add(v); for (const f of k.floors) for (let j = 0; j < 6; j++) add(f[j]);
+  return h >>> 0;
+}
 // Builds one scene into kit k. Used twice for every visit: once here to learn the stops and the words, once by the walk-through itself.
 function run(k, p, o) {
   const g = context(k, p, { ...o, snow: !!(p.opt && p.opt.snow) }), r = finish(k, p, g, ARCH[o.key](k, p, g));
   r.label = r.label || o.label; return r;
 }
+// archetypes that are a piece of country more than a set of buildings: the note of the walk-through words itself to suit
+const OPEN_AIR = ['lake', 'waterfall', 'dam', 'ghat', 'spring', 'garden', 'island', 'cave', 'peak', 'pass', 'forest', 'wild', 'zoo', 'golf', 'beach', 'viewpoint', 'bridge', 'cemetery'];
 // Async: the place object the walk-through takes. i: row number; row: the row itself; extra: { id, st, cat, stay, hrs } from the caller
 // (js/nearby.js knows the id and the state). Never throws for a bad builder: the sight then gets the plain fallback and says so in gen.fallback.
 export async function placeFor(i, row, extra = {}) {
   const lat = row[LAT], lon = row[LON], st = extra.st || '', D = await demOf(i), dem = D.ok ? D.dem : flatDem(nearestAlt(lat, lon)), set = settingOf(dem, lat, lon), style = styleOf(row, st), c = classify(row), seed = seedOf(row);
-  const size = Math.max(0, Math.min(1, (row[SCORE] - 10) / 70)), info = { row: { name: row[NAME], desc: row[DESC] || '', kind: row[KIND], score: row[SCORE], un: !!row[UN], wv: row[WV] || '' }, arch: c.arch, variant: c.variant, style, set, size };
+  const size = Math.max(0, Math.min(1, (row[SCORE] - 10) / 70)), info = { row: { name: row[NAME], desc: row[DESC] || '', kind: row[KIND], score: row[SCORE], un: !!row[UN], wv: row[WV] || '', src: row[14] || '' }, arch: c.arch, variant: c.variant, style, set, size };
   const p = { id: extra.id || 'L' + (row[QID] || `${lat.toFixed(4)},${lon.toFixed(4)}`), n: row[NAME], st, lat, lon, cat: extra.cat || CAT[row[KIND]] || 'city', d: row[DESC] || '', kind: row[KIND], local: true, scene: 'local', opt: set.alt >= 1500 && lat > 26 ? { snow: 1 } : {},
     best: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], hrs: extra.hrs || [9, 17.5], stay: extra.stay || STAY[row[KIND]] || 1, dem, at: row[AT] || '' };
   let res = resolve(c.arch, c.variant, style.key), o = { ...info, key: res.key, label: labelOf(c.arch, c.variant, style.key) }, r, failed = '';
-  try { r = run(new Kit(seed), p, o); } catch (e) {   // a builder that throws must not cost the visitor the sight
-    failed = `${res.key}: ${e.message}`; if (extra.strict) throw e; res = { key: FAITH.includes(c.arch) || c.arch === 'shrine' ? 'shrine' : 'site', fallback: true }; if (res.key === o.key) res.key = 'site'; o = { ...info, key: res.key, label: LABELS[res.key] }; r = run(new Kit(seed), p, o);
+  let k0 = new Kit(seed);
+  try { r = run(k0, p, o); } catch (e) {   // a builder that throws must not cost the visitor the sight
+    failed = `${res.key}: ${e.message}`; if (extra.strict) throw e; res = { key: FAITH.includes(c.arch) || c.arch === 'shrine' ? 'shrine' : 'site', fallback: true }; if (res.key === o.key) res.key = 'site'; o = { ...info, key: res.key, label: LABELS[res.key] }; r = run(k0 = new Kit(seed), p, o);
   }
   p.build = (k, q) => run(k, q, o); p.see = r.see;
-  const wx = D.ok ? weatherFrom(lat, lon, set.alt) : null, note = [D.ok ? `The land is real at coarse detail (one height every 600 m). The buildings are a typical ${r.label} for this region, not copied from this place.` : `The terrain for this sight could not be loaded, so the land is shown flat. The buildings are a typical ${r.label} for this region, not copied from this place.`];
+  // 'The buildings are a typical lake' would read oddly: for places that are not buildings the sentence speaks of the site instead
+  const what = OPEN_AIR.includes(c.arch) && !res.fallback ? 'The site itself is' : 'The buildings are', wx = D.ok ? weatherFrom(lat, lon, set.alt) : null;
+  const note = [`${D.ok ? 'The land is real at coarse detail (one height every 600 m).' : 'The terrain for this sight could not be loaded, so the land is shown flat.'} ${what} a typical ${r.label} for this region, not copied from this place.`];
   if (r.note) note.push(r.note); if (p.at) note.push(`The land shown is the land around ${p.at}, not this exact spot.`);
-  p.gen = { arch: c.arch, variant: c.variant, why: c.why, key: res.key, fallback: res.fallback, failed, style: style.key, setting: set, label: r.label, note: note.join(' '), seed, wxFrom: wx, people: Math.round(6 + 24 * size), terrain: D.ok, warn: r.warn || [] };
+  p.gen = { arch: c.arch, variant: c.variant, why: c.why, key: res.key, fallback: res.fallback, failed, style: style.key, setting: set, label: r.label, note: note.join(' '), seed, wxFrom: wx, people: Number.isFinite(r.people) ? Math.max(0, Math.min(40, Math.round(r.people))) : Math.round(6 + 24 * size), terrain: D.ok, warn: r.warn || [] };
+  if (extra.strict) p.gen.sig = signature(k0, r);
   return p;
 }
 export { firstText, hash, clean };
