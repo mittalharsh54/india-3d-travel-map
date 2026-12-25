@@ -34,3 +34,6 @@ html.tr #tabs button{line-height:1.15;white-space:normal}
 /* A phone's card: its top bar holds Back, the place's name and the Plan tab, and has no room for the language button too (it is on the list and in a walk-through's Options) */
 @media(max-width:560px),(max-width:760px) and (min-height:521px),(max-width:900px) and (orientation:portrait){#panel:has(#explore:not([hidden]) #card:not([hidden])) #langbox{display:none}
 html.tr #panel:has(#explore:not([hidden]) #card:not([hidden])) #tab-plan{max-width:112px;font-size:12.5px;line-height:1.1;white-space:normal!important;text-align:center;padding-left:8px;padding-right:8px}}
+/* the two main buttons of a card: a translated label is often longer than "Step inside", so it may take two lines in smaller letters */
+html.tr #card .cta .btn{white-space:normal;line-height:1.15;font-size:14.5px;padding:4px 8px;gap:6px;text-align:center;overflow-wrap:break-word}
+html.tr #card .cta .btn svg{flex:none}

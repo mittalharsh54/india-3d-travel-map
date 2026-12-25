@@ -19,7 +19,11 @@ An interactive 3D map of India for choosing places, stepping inside them and pla
   wildlife, sacred places of many faiths, the south, the north-east, waterfalls and lakes, good with children) that
   fly from place to place and can be added to a trip in one go.
 - **A trip planner**: pick places, get them put in order, a day-by-day plan with travel legs, a budget, a packing
-  list, permits to arrange, and exports (text, calendar file, Google Maps route).
+  list, permits to arrange, and exports (text, calendar file, Google Maps route). A trip can start from any of 517
+  Indian cities, or at its first stop (then no journey from home is counted, and none back).
+- **Ten Indian languages** besides English: Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia and
+  Malayalam, chosen with the "A अ" button. The guide speaks in an Indian voice where the device has one, and in the
+  page's language where a voice for it exists (see Languages below).
 - **Opened as a Claude artifact** the page can also answer a question about a place from a web search, turn a trip
   described in one sentence into a route, read the guide in a Claude voice, and show how many people have the map
   open. Opened anywhere else those parts stay hidden.
@@ -127,6 +131,70 @@ python3 tools/bake_small.py
 
 Look at any newly downloaded picture before publishing.
 
+## Languages
+
+The page is written in English and can be read in the ten most spoken languages of India (2011 census): Hindi, Bengali,
+Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia and Malayalam. The round "A अ" button beside the Explore and Plan
+tabs chooses the language, and so does "Language" in a walk-through's Options. The choice is remembered on the device. On
+a first visit the page starts in the device's own language if it is one of the ten.
+
+**How the translations were made.** By Claude, working from a term list for each language, and then read entry by entry
+against the English by a second, independent Claude pass that corrected what it found. Every table was also checked by
+script: nothing missing, the same holes, the same numbers, the right script. **No native speaker has read them.** Treat
+them as a careful machine translation, and tell us where one reads wrong.
+
+**What is translated.** The page's own controls and messages; the names and descriptions of the 121 headline places; the
+visitor guide on each card (tickets, hours, families, how to get there); the guide's lines in the walk-throughs; and the
+sentences of the typical models of local sights. `js/lang/index.js` says how much of each part a language has. A text
+without a translation stays in English.
+
+**What stays as it was written.** The names and descriptions of the local sights (from Wikivoyage and Wikidata, in
+Latin letters); the names of the 517 start cities; photo captions, authors and licences; names of websites and
+sources; and what Claude answers in "Ask the guide" (Claude is asked to answer in the page's language). Digits stay
+Western. Urdu is set right to left line by line; the layout of the page is not mirrored.
+
+**The spoken guide.** The guide reads a line in the page's language only where something can speak it: a voice for that
+language on the device, or the Claude voice where it lists the language. Otherwise it reads the English line in the
+Indian English voice and the voice menu says why. Which languages a device speaks differs from phone to phone and could
+not be tested here.
+
+**How it works.** The rest of the code knows nothing about languages and goes on writing English. `js/i18n.js` watches
+the page and looks every text up in the chosen language's table (`js/lang/<code>.js`, in the order of
+`js/lang/keys.js`; the models' sentences in `gen_<code>.js`, loaded when a local sight is entered). Texts that the code
+puts together from pieces are taken apart the same way: sentences, lists, a name in a hole. An element marked
+`data-notr` is left alone. Letters: Mukta and Rozha One carry Devanagari; the other scripts load a Noto family from
+Google Fonts when their language is chosen (`css/lang.css`).
+
+**Rebuilding.**
+
+```
+npm i --no-save acorn                 # the collector parses the code
+node tools/i18n_extract.mjs           # every text of the page -> data/i18n/src.json
+                                      #   (translations live in data/i18n/<code>.json: English text -> translation)
+node tools/i18n_build.mjs             # -> js/lang/keys.js, keys_gen.js, <code>.js, gen_<code>.js, index.js
+node tools/check_i18n.mjs --lang hi   # opens every card, route, tour and walk-through and lists what stayed English
+```
+
+A text that is new or reworded in the code has no translation until one is added to `data/i18n/<code>.json` and the
+tables are built again; until then that text shows in English.
+
+## The guide's voice
+
+The guide is read aloud only when the visitor turns sound on. The voice is chosen like this (`js/sound.js`, checked
+by `node tools/check_voice.mjs` with made-up device voices):
+
+- **A line in an Indian language** (the page is in that language and the line is translated in full): a voice of the
+  device for that language, such as a `hi-IN` voice for Hindi; else the Claude voice, where the page runs as a Claude
+  artifact that offers reading aloud and lists that language. If neither exists the guide reads the
+  English line instead, and the voice menu says why.
+- **A line in English**: a device voice for Indian English (`en-IN`) first; else the Claude voice (a fixed set of
+  voices with no Indian accent to choose, and the menu says so); else a Hindi voice of the device reading the English
+  text; else any English voice of the device.
+
+Options in a walk-through lists the voices found and lets the visitor pick one; the choice is remembered. Which voices
+exist depends on the phone or computer and on the voice data installed on it. None of this could be listened to or
+tried on a real device here.
+
 ## As a Claude artifact
 
 The page declares four capabilities, and works without any of them:
@@ -161,7 +229,7 @@ page's folders), and put a new per-place asset into a pack rather than into file
 
 ```
 index.html, config.js
-css/app.css intro.css tour.css trails.css ask.css
+css/app.css intro.css tour.css trails.css ask.css lang.css
 js/app.js        the page: finder, place card, planner, walk controls
 js/map.js        the 3D map of India        js/intro.js  the opening, hints, the phone sheet
 js/walk.js       walk-through engine (light, weather, people)
@@ -174,6 +242,9 @@ js/nearby.js     local-sights layer         js/pano.js   360° viewer and photo 
 js/gen/          typical walk-throughs of local sights: index.js (sorting, style, terrain), common.js (helpers),
                  base.js and ten pack files of builders, README.md (the guide for writing one)
 js/ask.js        the two helpers that ask Claude
+js/i18n.js       the page in ten Indian languages     js/lang/   their tables (written by tools/i18n_build.mjs)
+js/cities.js     the 517 cities a trip can start from (written by tools/bake_cities.py)
+js/local_thumbs.js   which tile of assets/local_thumbs.webp pictures which kind of typical model
 js/sound.js      synthetic ambience and spoken guide
 js/post.js people.js   contact shading, visitors
 js/footfall.js climate.js climate_obs.js access.js fees.js kids.js local.js photos.js   data
@@ -181,7 +252,7 @@ js/thumbs.js     where each place's small picture sits in the sheets (written by
 assets/          relief and height maps, state outlines, terrain of the places (terrain/, eight to a file) and of
                  the local sights (lt/), road matrix, thumbnails (thumbs/, sheets of small ones in thumbs/s/),
                  photographs (photos/, pano/)
-data/            research notes behind js/fees.js, the read-through decisions with sources, and the terrain tile
+data/            the English texts and their translations (i18n/), research notes behind js/fees.js, the read-through decisions with sources, and the terrain tile
                  of each place before packing (terrain/); not part of the page
 tools/           scripts that rebuild the data (below)
 vendor/three.min.js
@@ -199,6 +270,9 @@ Each script says in its header what it reads and needs. All use open data and no
 | `tools/bake_climate_obs.py` | `js/climate_obs.js` | Wikipedia climate tables (IMD normals) |
 | `tools/bake_access.py` | `js/access.js` | OurAirports, DataMeet railways |
 | `tools/bake_roads.py` | `assets/roads.json` | public OSRM server (OpenStreetMap) |
+| `tools/bake_cities.py` | `js/cities.js` | GeoNames, Wikidata, OurAirports: every city of 100,000 people or more, every state and union-territory capital, every town with scheduled flights, each with its nearest such airport |
+| `node tools/bake_local_thumbs.mjs` | `assets/local_thumbs.webp`, `js/local_thumbs.js` | the typical models themselves: one picture for each kind that some sight uses (needs Playwright and the local server; about five minutes) |
+| `node tools/i18n_extract.mjs`, then `node tools/i18n_build.mjs` | `data/i18n/src.json`, then `js/lang/*` | the page's own code and `data/i18n/<language>.json` (see Languages) |
 | `tools/build_info.py` | `js/fees.js` | `data/*.json` |
 | `tools/bake_local.py --wide`, then `node tools/clean_local.mjs` | `js/local.js` | Wikivoyage, Wikidata; the second step applies the read-through decisions in `data/local_review.json` |
 | `tools/bake_local_terrain.py` | `assets/lt/*.png`, `index.json` | Terrain Tiles on AWS: a 17 x 17 grid of heights over 9.6 km for every row of `js/local.js` |
@@ -223,6 +297,11 @@ Checks (all but the first three need Playwright and the local server):
 - `node tools/check_trails.mjs` checks the themed tours at five window sizes.
 - `node tools/check_trails_more.mjs` replays the themed tours' edge cases: the keyboard focus is never under the tour bar,
   any click ends Play, a double click on a tour card starts the tour and nothing else, the bar on three phone sizes.
+- `node tools/check_layout.mjs` drives the page through its screens at nine sizes, from a large monitor down to a
+  320 px phone and a phone on its side, and reports controls that cannot be reached or pressed, cut or tiny text,
+  and a 3D view squeezed by the panels.
+- `node tools/check_voice.mjs` checks the order in which the guide's voice is chosen (no browser needed).
+- `node tools/check_i18n.mjs` lists the texts of the page that the language tables do not cover.
 - `node tools/check_walk.mjs` replays stepping inside and the guided walk: calling a slow place or 360° photo off
   (Escape, Cancel), the tap that closes Options, two presses of Next stop, Shift and browser shortcuts, reduced
   motion, sound that arrives late.
@@ -271,10 +350,14 @@ turn when two renders are already running on the machine.
 - A local sight's walk-through shows a typical place of its kind, not the sight. The kind is read from the row's own
   words by rules, so now and then it is wrong or too plain; the land is real only at 600 m detail; sights of one kind
   in one region look alike.
-- Sixteen headline places have no bundled picture (one more has only a 360° photograph), and no local sight has one.
+- Sixteen headline places have no bundled picture (one more has only a 360° photograph), and no local sight has one:
+  the picture on a local sight's dot and card shows the typical model of its kind, and says so.
+- The ten translations were made and checked by Claude, not by native speakers. Local sights' own names and
+  descriptions, city names and photo credits stay in English.
+- Whether the guide can speak a language, and with what accent, depends on the voices of the visitor's device.
 - Sound has been checked for levels and errors only, not by ear.
 - Fees and rules come from search-result text and can be out of date.
 - The parts that need Claude (asking about a place, a trip from one sentence, the Claude voice, the count of people,
   saving files) have not been tried inside the hosted page by anyone but the visitor.
-- Tested in headless Chromium at phone, tablet and desktop sizes, with touch simulated. Not tested on real phones,
+- Tested in headless Chromium at nine emulated screen sizes, with touch simulated. Not tested on real phones,
   Safari or Firefox.
