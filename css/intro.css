@@ -112,7 +112,7 @@ body.night .lab span{font-weight:600}
 @media(min-width:901px) and (max-height:899px),(min-width:901px) and (max-width:1080px),(min-width:761px) and (max-width:900px) and (orientation:landscape),(min-width:561px) and (max-height:520px){
 #sub{display:none}
 #hello:not([hidden]){display:flex;flex-wrap:wrap;gap:0 7px;margin:0 0 9px;color:var(--mut);font-size:13.5px;font-weight:500}#hello li+li::before{content:"›";margin-right:7px}
-.tiles{gap:5px;margin-bottom:8px}.tiles button{min-height:50px;gap:1px;padding:5px 2px 4px;font-size:12.5px;line-height:1.15}.tiles svg{width:20px;height:20px}
+.tiles{gap:5px;margin-bottom:8px}.tiles button{min-height:50px;gap:1px;padding:5px 2px 4px;font-size:13px;line-height:1.15}.tiles svg{width:20px;height:20px}
 }
 @media(pointer:coarse) and (min-width:901px) and (max-height:899px),(pointer:coarse) and (min-width:901px) and (max-width:1080px),(pointer:coarse) and (min-width:761px) and (max-width:900px) and (orientation:landscape),(pointer:coarse) and (min-width:561px) and (max-height:520px){
 /* under a finger the kinds keep their words and their size, in a row that is swiped */
@@ -200,6 +200,7 @@ body[data-sheet=peek] #tourbtn{display:inline-flex}
 /* a card is open on a low screen: the tabs give their row to it (its own Back button leads to the list), and the bar of a themed tour is one row */
 #panel:has(#explore:not([hidden]) #card:not([hidden])) header{display:none}
 #panel #explore #trailbar{flex-wrap:nowrap;padding-top:3px;padding-bottom:4px}#trailbar :is(#tradd,#trnote,#trprev){display:none}#panel #trailbar #trhead{order:0;flex:1 1 0}
+#panel #explore #trailbar:has(#trnext.again){flex-wrap:wrap}#trailbar:has(#trnext.again) #trhead{flex:1 1 calc(100% - 50px)}#trailbar:has(#trnext.again) #trplay{display:none}#trailbar:has(#trnext.again) #tradd{display:inline-flex}   /* at the last stop: Start again and Add all to my trip */
 #areabtn{bottom:76px;max-width:calc(100vw - var(--pw) - 130px)}#stopfollow{bottom:76px}
 }
 @media(max-height:520px) and (min-width:561px) and (pointer:coarse){#ctl button:nth-child(-n+2){display:none}#ctl button+button{border-top:0}}   /* fingers pinch: only "Show all of India" stays */

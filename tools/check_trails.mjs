@@ -187,7 +187,7 @@ CHECKS.landscape = async () => {
   try {
     ok(await p.T(() => document.querySelectorAll('#trailrow .trcard').length === 10), 'the row shows ten tours');
     await p.press('.trcard[data-tour=coast]'); ok(await count(p, '1 of 7'), 'a tour starts: "Coast and islands", 1 of 7');
-    let f = await p.fit('trailbar'); ok(f.n === 5 && !f.small.length && !f.tiny.length && !f.out.length && !f.wide && f.addLines === 1 && f.box[3] <= f.view[1], 'the bar fits in the panel: five buttons of 44 px, nothing cut off, "Add all to my trip" on one line', f);
+    let f = await p.fit('trailbar'); ok(f.n === 3 && !f.small.length && !f.tiny.length && !f.out.length && !f.wide && f.box[3] <= 64, 'the bar is one row: Play, Next and Close of 44 px, nothing cut off', f);
     await p.press('#trnext'); ok(await count(p, '2 of 7') && (await p.see()).card === 'Gokarna', 'Next shows the second stop');
     ok(await p.T(() => { const b = document.getElementById('stepin').getBoundingClientRect(); return b.height >= 44 && b.bottom <= innerHeight; }), 'Step inside is on the screen under the bar');
     for (let k = 2; k < 7; k++) { await p.press('#trnext'); await count(p, `${k + 1} of 7`); } f = await p.fit('trailbar'); ok((await p.see()).nextText === 'Start again' && !f.small.length && !f.out.length && !f.wide && f.addLines === 1, 'the last stop fits as well: "Start again" and "Add all to my trip" side by side, each on one line', f);

@@ -12,6 +12,8 @@ An interactive 3D map of India for choosing places, stepping inside them and pla
   and every one of them can be stepped inside as well: not a model of the sight itself, which nobody has surveyed,
   but a **typical place of its kind** (a typical hill fort, lake, Kerala church) built by the page on the real lie
   of the land there, and labelled as such everywhere.
+  Each has its name by its dot and a picture card (a picture of the typical model). Sights too close together to tell
+  apart share a numbered dot with the best-known name and how many more there are; a press comes closer or lists them.
 - **Stepping inside is one tap.** A guided tour of the four stops starts by itself (the first three times, and
   never where the device asks for reduced motion), walks from stop to stop and reads the words; any touch hands the
   walk to the visitor. Month, time of day, weather, sound and "Save a picture" are under Options.
@@ -212,7 +214,7 @@ page that declares it may not be shareable by public link; the viewer is dragged
 (files and removals together) and 64 MiB. That is why small things are packed: the list pictures of the 121 places
 are cut from five sheets (`assets/thumbs/s/<k>.jpg`, mapped by `js/thumbs.js`), the terrain of the 121 places sits
 eight to a file (`assets/terrain/<k>.png`, mapped by `assets/terrain.json`), and the terrain of the local sights
-256 to a file (`assets/lt`). The page as built holds 466 files. Count before adding any (`find . -type f` over the
+256 to a file (`assets/lt`). The page as built holds 493 files. Count before adding any (`find . -type f` over the
 page's folders), and put a new per-place asset into a pack rather than into files of its own.
 
 ## Settings

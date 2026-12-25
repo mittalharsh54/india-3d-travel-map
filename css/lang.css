@@ -50,3 +50,8 @@ html.tr #tourbtn{white-space:normal;line-height:1.15;font-size:13px;text-align:s
 html.tr #tabs button{font-size:14px;padding-left:6px;padding-right:6px}}
 /* a Hindi page has the name in Hindi already */
 html[lang=hi] .hin{display:none}
+/* the kinds of place beside the map: longer words than in English, so each box is as wide as its word and the row wraps */
+@media(min-width:901px) and (pointer:fine){html:not([lang=en]) #cats.tiles{display:flex;flex-wrap:wrap;overflow:visible}html:not([lang=en]) #cats.tiles button{flex:1 0 auto;min-width:calc(25% - 5px);max-width:100%;padding-left:7px;padding-right:7px}}
+@media(min-width:901px) and (pointer:fine){html:not([lang=en]) #cats.tiles button{font-size:13px}}
+/* Urdu: the three steps under the title run from the right, with room for the letters' lower parts */
+html[lang=ur] #hello{direction:rtl;overflow:visible;line-height:1.75}html[lang=ur] #hello li{overflow:visible;line-height:1.75}html[lang=ur] #hello li+li::before{margin:0 0 0 7px}

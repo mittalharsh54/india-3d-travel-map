@@ -15,7 +15,7 @@ export const sheet = (() => {
   const card = () => !$('card').hidden && !$('explore').hidden;
   const inset = () => { const i = h('i', { style: 'position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden' }); document.body.append(i); sab = i.offsetHeight || 0; i.remove(); };
   // tall leaves the time bar and 8 px under it; peek is the handle, the tabs and the search row on every screen, so nothing is cut by the foot of the screen
-  const H = s => s === 'tall' ? Math.max(200, innerHeight - 74) : s === 'half' ? Math.max(200, Math.round(innerHeight * (card() && innerHeight > 640 ? .57 : .5) /* a place's card gets a little more than a list */)) : 160 + sab;
+  const H = s => s === 'tall' ? Math.max(200, innerHeight - 74) : s === 'half' ? Math.max(200, Math.round(innerHeight * (card() && innerHeight > 640 ? .54 : .5) /* a place's card gets a little more than a list */)) : 160 + sab;
   const emit = () => { for (const f of subs) try { f(!!drag?.moved); } catch (e) { console.error(e); } };
   function apply() {
     const ph = phone(); P.classList.toggle('up', ph && st !== 'peek'); P.classList.toggle('tall', ph && st === 'tall'); G.setAttribute('aria-expanded', st !== 'peek');
