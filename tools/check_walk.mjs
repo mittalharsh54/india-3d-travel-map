@@ -85,7 +85,7 @@ CHECKS.double = async () => {
     await p.T(() => document.getElementById('wtour').click()); await p.until(() => APP.hud.state().mode === 'tour' && APP.walk.stop === 0 && !APP.hud.state().leg, null, 25000); await p.sleep(400);
     await p.pg.screenshot({ path: process.env.OUT ? process.env.OUT + '/taj-stop1.png' : '/dev/null' }).catch(() => { });
     const a0 = await p.T(() => APP.walk.yaw); await p.sleep(1200); const a1 = await p.T(() => APP.walk.yaw); ok(Math.abs(a1 - a0) > 1e-4, 'without reduced motion the view still turns slowly at a stop', [a0, a1]);
-    await p.T(() => { document.getElementById('wfwd').click(); document.getElementById('wfwd').click(); }); await p.sleep(3000); const s = await p.st(); ok(s.mode === 'tour' && s.stop === 1, 'two quick presses of Next stop keep the tour', s);
+    await p.T(() => { document.getElementById('wfwd').click(); document.getElementById('wfwd').click(); }); await p.until(() => { const h = APP.hud.state(); return !h.leg && APP.walk.stop === h.stop && h.stop > 0; }, null, 20000); await p.sleep(400); const s = await p.st(); ok(s.mode === 'tour' && (s.stop === 1 || s.stop === 2) && s.wstop === s.stop, 'two quick presses of Next stop keep the guided tour (one or two stops on, depending on whether the second press came during the fade)', s);
     ok(!p.errs.length, 'no errors', p.errs);
   } finally { await p.close(); }
 };

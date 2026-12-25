@@ -61,7 +61,7 @@ export const SCENES = {
   },
   tomb(k, p) {
     const o = p.opt, C = o.c || '#b25a3c', D = o.dome || '#efe9de', gol = o.gol, W = '#efe6d6'; ground(k, 0, 0, 200, 220, lawn); ground(k, 0, 45, 9, 110, '#cdb596', 'pave', .03); ground(k, 0, 45, 110, 9, '#cdb596', 'pave', .035);
-    pool(k, 0, 60, 2, 48); k.block(0, 60, 2, 48, -1, 1); /* the channel ends before the first stop */ avenueTrees(k, 'tree', 22, 96, 28, 14); k.ring('tree', 26, 70, 100, { ok: (x, z) => Math.abs(x) > 14 });
+    pool(k, 0, 66, 2, 60); k.block(0, 66, 2, 60, -1, 1); avenueTrees(k, 'tree', 22, 96, 28, 14); k.ring('tree', 26, 70, 100, { ok: (x, z) => Math.abs(x) > 14 });
     const py = gol ? 1.6 : 6.5, a = gol ? 25 : 21, h = gol ? 34 : 19, w = gol ? 60 : 72; k.box(0, 0, -20, w, py, w, dk(C, .05), 'wall', { solid: false }); k.floor(0, -20, w, w, py);
     if (!gol) { for (const x of [-20.5, 20.5]) k.block(x, 16.2, 31, .5, 0, py - .4); for (const s of [-1, 1]) k.block(s * 36.2, -20, .5, 72, 0, py - .4); for (let i = 0; i < 17; i++) { const x = (i - 8) * 4.2; if (Math.abs(x) > 5.5) k.niche(x, .3, 16, 2.8, 4.9, 0, dk(C, .55), W); } }
     k.stairs(0, gol ? 14 : 27, 9, 0, py, gol ? 4 : 11, lt(C, .15));
@@ -70,7 +70,7 @@ export const SCENES = {
     if (gol) { for (const x of [-1, 1]) for (const z of [-1, 1]) { const X = x * (a + .5), Z = cz + z * (a + .5); k.cyl(X, 0, Z, 4.6, h + 4, C, 'wall', { s: 8, solid: true }); for (let i = 0; i < 7; i++) k.cyl(X, y + i * 4.8 + 4, Z, 5, .5, dk(C, .12), 'smooth', { s: 8 }); k.dome(X, h + 4, Z, 4.6, C, { onion: .1 }); } k.merlons(-a, cz + a, a, cz + a, y + h + .8, C, 1.4); k.dome(0, y + h + .8, cz, 22, D, { h: .98, onion: .02, f: .14 }); k.dome(0, y + 16, cz, 21, '#d9cbb0', { in: '#cbb995', fin: false, onion: 0, h: .8 }); }
     else { for (const x of [-1, 1]) for (const z of [-1, 1]) k.chhatri(x * 13, y + h + .8, cz + z * 13, 4.2, C, D, 8); k.cyl(0, y + h + .8, cz, 9.6, 6.5, C, 'wall', { s: 40 }); k.cyl(0, y + h + 6.6, cz, 9.9, .7, W, 'smooth', { s: 40 }); k.dome(0, y + h + 7.3, cz, 9.7, D, { h: 1.12, onion: .1, f: .4 }); k.dome(0, y + 11.5, cz, 13, '#efe6d6', { in: '#efe2cb', fin: false, onion: 0, h: .55 }); }
     k.box(0, y, cz, 6, .5, 8, lt(C, .2)); k.box(0, y + .5, cz, 1.6, .9, 3.2, '#f4efe5'); k.box(0, y + 1.4, cz, 1, .3, 2.3, '#f4efe5'); k.light(0, y + 8, cz, '#ffd9a5', 170, 40);
-    k.wallRun(-98, -108, 98, -108, 6, 1.4, C); for (const s of [-1, 1]) k.wallRun(s * 98, -108, s * 98, 108, 6, 1.4, C); return { start: [0, 98, 0, 16, -20], stops: [[0, 88, 0, 18, -20], gol ? [34, 14, 25, 16, 5] : [18, 11, 0, 18, -14], [7, -8, 0, 9, -24], [66, 44, 0, 18, -20]], ground: lawn, R: 105 };
+    k.wallRun(-98, -108, 98, -108, 6, 1.4, C); for (const s of [-1, 1]) k.wallRun(s * 98, -108, s * 98, 108, 6, 1.4, C); return { start: [0, 98, 0, 16, -20], stops: [[1.8, 88, 0, 18, -20] /* on the paving beside the water channel, not in it */, gol ? [34, 14, 25, 16, 5] : [18, 11, 0, 18, -14], [7, -8, 0, 9, -24], [66, 44, 0, 18, -20]], ground: lawn, R: 105 };
   },
   minar(k) {
     const C = '#b4623f', L = '#cf9a6b'; ground(k, 0, 0, 160, 160, lawn); ground(k, 0, 10, 70, 90, pave, 'pave', .03); const ring = []; for (let i = 0; i < 48; i++) { const a = i / 48 * PI * 2, t = i % 4; ring.push([Math.cos(a) * (t === 0 ? 1.08 : t === 2 ? 1.04 : .96), Math.sin(a) * (t === 0 ? 1.08 : t === 2 ? 1.04 : .96)]); }
