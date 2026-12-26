@@ -154,11 +154,11 @@ export const PHOTOS = {
   "pelling": {"q":"Q7161856","wp":"Pemayangtse Monastery","commons":"Pemayangtse Monastery","pics":[],"pano":[]},
   "dawki": {"q":"Q5242368","wp":"Dawki","commons":"Dawki","pics":[],"pano":[]},
   "ziro": {"q":"Q663062","wp":"Ziro","commons":"Ziro, Arunachal Pradesh","pics":[],"pano":[]},
-  "srisailam": {"q":"Q2767976","wp":"Mallikarjuna Temple, Srisailam","commons":"Mallikarjuna Jyotirlinga","pics":[],"pano":[]},
+  "srisailam": {"q":"Q2767976","wp":"Mallikarjuna Temple, Srisailam","commons":"Mallikarjuna Jyotirlinga","pics":[{"f":"assets/photos/srisailam-1.jpg","w":1130,"h":465,"title":"File:Srisailam-temple-entrance.jpg","by":"Chintohere","lic":"Public domain","licUrl":"","page":"https://commons.wikimedia.org/wiki/File:Srisailam-temple-entrance.jpg","cap":"A gateway tower of Srisailam Temple","mod":"cropped"}],"pano":[]},
   "chikmagalur": {"q":"Q980917","wp":"Chikmagalur","commons":"Chikmagalur","pics":[],"pano":[]},
   "murudeshwar": {"q":"Q2992986","wp":"Murdeshwar","commons":"Murudeshwar","pics":[],"pano":[]},
   "padmanabhaswamy": {"q":"Q1473969","wp":"Padmanabhaswamy Temple","commons":"Padmanabhaswamy Temple","pics":[],"pano":[]},
-  "srirangam": {"q":"Q2671548","wp":"Ranganathaswamy Temple, Srirangam","commons":"Ranganathaswamy Temple, Srirangam","pics":[],"pano":[]},
+  "srirangam": {"q":"Q2671548","wp":"Ranganathaswamy Temple, Srirangam","commons":"Ranganathaswamy Temple, Srirangam","pics":[{"f":"assets/photos/srirangam-1.jpg","w":960,"h":1280,"title":"File:Srirangam1.jpg","by":"Ssriram mt","lic":"CC BY-SA 4.0","licUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Srirangam1.jpg","cap":"A gateway tower of Srirangam Temple"}],"pano":[]},
 };
 export const PHOTO_CANDIDATES = {
   "taj": {"pics":[{"title":"File:Taj Mahal, Agra, India edit3.jpg","by":"Yann; edited by King of Hearts","lic":"CC BY-SA 3.0","licUrl":"https://creativecommons.org/licenses/by-sa/3.0","page":"https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India_edit3.jpg","w":3144,"h":2173,"cap":"Taj Mahal, Agra, India","found":"P18"},{"title":"File:Taj Mahal Entry.jpg","by":"Sourabh Rai","lic":"CC0","licUrl":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","page":"https://commons.wikimedia.org/wiki/File:Taj_Mahal_Entry.jpg","w":6000,"h":4000,"cap":"The opening arch of Taj Mahal Complex","found":"category"}],"pano":[]},
@@ -302,9 +302,9 @@ export const PHOTO_CANDIDATES = {
   "pelling": {"pics":[],"pano":[]},
   "dawki": {"pics":[],"pano":[]},
   "ziro": {"pics":[],"pano":[]},
-  "srisailam": {"pics":[],"pano":[]},
+  "srisailam": {"pics":[{"title":"File:Srisailam-temple-entrance.jpg","by":"Chintohere","lic":"Public domain","licUrl":"","page":"https://commons.wikimedia.org/wiki/File:Srisailam-temple-entrance.jpg","w":2304,"h":1728,"cap":"A gateway tower of Srisailam Temple","found":"P18","mod":"cropped"}],"pano":[]},
   "chikmagalur": {"pics":[],"pano":[]},
   "murudeshwar": {"pics":[],"pano":[]},
   "padmanabhaswamy": {"pics":[],"pano":[]},
-  "srirangam": {"pics":[],"pano":[]},
+  "srirangam": {"pics":[{"title":"File:Srirangam1.jpg","by":"Ssriram mt","lic":"CC BY-SA 4.0","licUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Srirangam1.jpg","w":2448,"h":3264,"cap":"A gateway tower of Srirangam Temple","found":"P18"}],"pano":[]},
 };

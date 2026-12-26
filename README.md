@@ -114,8 +114,8 @@ How the page handles what the list does not know:
 ## Real photographs and 360° photographs
 
 `js/photos.js` lists the freely licensed photographs on Wikimedia Commons chosen for the places, with author and
-licence for each. **219 photographs and two 360° photographs are bundled** (`assets/photos`, long side 1280 px;
-`assets/pano`, 4096 x 2048). 129 of the 147 places have photographs. The other 18 have none that passed or could be
+licence for each. **221 photographs and two 360° photographs are bundled** (`assets/photos`, long side 1280 px;
+`assets/pano`, 4096 x 2048). 131 of the 147 places have photographs. The other 16 have none that passed or could be
 fetched yet, and link out to Commons, Street View and Google Maps instead.
 
 How they were chosen: candidates were picked from metadata; titles, captions and credits were read; then **every
@@ -125,7 +125,7 @@ Anything doubtful was left out: 212 files in all (`data/photo_review.json`). 68 
 looking at the picture, where the uploader's text was wrong, unclear or a file number. In one 360° photograph
 (Hemis) the lowest part of the view is covered, because it showed the photographer and a signature
 (`tools/pano_cover.py`); in the other (Gateway of India) one passer-by's face is blurred. The viewer says so with the
-credit. The 38 pictures added later were looked at once, not twice. Most files are CC BY-SA: keep the credits.
+credit. The 40 pictures added later were looked at once, not twice. Most files are CC BY-SA: keep the credits.
 
 To download them again (Wikimedia asks automated downloads to carry a contact address; it is read from the
 environment and written nowhere):
@@ -405,7 +405,7 @@ turn when two renders are already running on the machine.
 - A local sight's walk-through shows a typical place of its kind, not the sight. The kind is read from the row's own
   words by rules, so now and then it is wrong or too plain; the land is real only at 600 m detail; sights of one kind
   in one region look alike.
-- Eighteen headline places have no bundled picture, and no local sight has one:
+- Sixteen headline places have no bundled picture, and no local sight has one:
   the picture on a local sight's dot and card shows the typical model of its kind, and says so.
 - The ten translations were made and checked by Claude, not by native speakers. Local sights' own names and
   descriptions, city names and photo credits stay in English.

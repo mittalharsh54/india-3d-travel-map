@@ -1666,7 +1666,9 @@
   "File:Auli hill station.jpg",
   "File:Kasol mountain view.jpg",
   "File:Pahalgham(the valley of shepherds).jpg",
-  "File:Ranakpur-Adinath-Jaintempel-18-Westseite-2018-gje.jpg"
+  "File:Ranakpur-Adinath-Jaintempel-18-Westseite-2018-gje.jpg",
+  "File:Srirangam1.jpg",
+  "File:Srisailam-temple-entrance.jpg"
  ],
  "caption": [
   {
@@ -2198,6 +2200,16 @@
    "id": "ranakpur",
    "title": "File:Ranakpur-Adinath-Jaintempel-18-Westseite-2018-gje.jpg",
    "cap": "Ranakpur Jain Temple from the west"
+  },
+  {
+   "id": "srirangam",
+   "title": "File:Srirangam1.jpg",
+   "cap": "A gateway tower of Srirangam Temple"
+  },
+  {
+   "id": "srisailam",
+   "title": "File:Srisailam-temple-entrance.jpg",
+   "cap": "A gateway tower of Srisailam Temple"
   }
  ],
  "cover": [
@@ -2223,6 +2235,11 @@
   {
    "title": "File:Ganga Dwar, Gateway of Corridor of Kashi Vishwanath Temple, Varanasi 2.webp",
    "f": "assets/photos/kashi-1.jpg",
+   "note": "cropped"
+  },
+  {
+   "title": "File:Srisailam-temple-entrance.jpg",
+   "f": "assets/photos/srisailam-1.jpg",
    "note": "cropped"
   }
  ],
