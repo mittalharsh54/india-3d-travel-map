@@ -8,6 +8,7 @@ const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--ena
 let bad = 0; const ok = (c, t, x = '') => { if (!c) bad++; console.log(`  ${c ? 'ok  ' : 'FAIL'} ${t}${x !== '' ? '  ' + (typeof x === 'string' ? x : JSON.stringify(x)) : ''}`); };
 async function page(o = {}) {
   const cx = await browser.newContext({ viewport: { width: o.w || 1100, height: o.h || 700 }, deviceScaleFactor: 1, hasTouch: !!o.touch, isMobile: !!o.touch, reducedMotion: o.reduced ? 'reduce' : 'no-preference' });
+  await cx.addInitScript(() => { try { localStorage.getItem('india3d.lang') || localStorage.setItem('india3d.lang', '"en"'); } catch { } });   // not the first-visit language box
   const pg = await cx.newPage(), errs = []; pg.on('console', m => { if (m.type() === 'error' && !/assets\/photos\//.test(m.location()?.url || '')) errs.push(m.text().slice(0, 200)); }); pg.on('pageerror', e => errs.push('page error: ' + e.message.slice(0, 200)));
   await pg.addInitScript(`window.INTRO = 'off'; window.TOUR = ${JSON.stringify(o.tour || {})}; window.__ac = 0; for (const k of ['AudioContext', 'webkitAudioContext']) if (window[k]) { const A = window[k]; window[k] = class extends A { constructor(...a) { super(...a); window.__ac++; } }; } ${o.init || ''}`);
   for (const [r, ms] of o.hold || []) await pg.route(r, x => setTimeout(() => x.continue().catch(() => { }), ms));

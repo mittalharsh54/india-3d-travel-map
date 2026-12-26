@@ -35,6 +35,7 @@ const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--ena
 // o: { w, h, touch, reduced, init: more script, hash, abort: [regex], hold: [[regex, ms]], after(pg, cx): before the page loads, wait: false to return before the app is ready }
 async function page(o = {}) {
   const cx = await browser.newContext({ viewport: { width: o.w || 1280, height: o.h || 800 }, deviceScaleFactor: 1, hasTouch: !!o.touch, isMobile: !!o.touch, reducedMotion: o.reduced ? 'reduce' : 'no-preference' });
+  await cx.addInitScript(() => { try { localStorage.getItem('india3d.lang') || localStorage.setItem('india3d.lang', '"en"'); } catch { } });   // not the first-visit language box
   const pg = await cx.newPage(), errs = [], mine = u => (o.abort || []).some(r => r.test(u));
   pg.on('console', m => { if (m.type() !== 'error') return; const u = m.location()?.url || '', t = m.text(); if (mine(u)) return; if (/assets\/photos\//.test(u)) return void notes.add('not found, and not part of the opening: ' + u.replace(base, '')); errs.push(t.slice(0, 240) + (u ? '  <' + u.replace(base, '') + '>' : '')); });
   pg.on('pageerror', e => errs.push('page error: ' + e.message));

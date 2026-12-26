@@ -3349,8 +3349,8 @@
  "Sunset ridge": "സൂര്യാസ്തമയ വരമ്പ്",
  "Sunset turns the salt pink.": "സൂര്യാസ്തമയത്തിൽ ഉപ്പുപാടം പിങ്ക് നിറമാകും.",
  "Suraj Pol": "സൂരജ് പോൾ",
- "Surprise me": "ഒരു സ്ഥലം കാണിക്കൂ",
- "Surprise me: open a place at random": "ഒരു സ്ഥലം കാണിക്കൂ: ഏതെങ്കിലും ഒരു സ്ഥലം തുറന്നുകാണിക്കും",
+ "Surprise me": "സർപ്രൈസ് തരൂ",
+ "Surprise me: open a place at random": "സർപ്രൈസ് തരൂ: ഏതെങ്കിലും ഒരു സ്ഥലം തുറന്നുകാണിക്കും",
  "Suspension bridge": "തൂക്കുപാലം",
  "Suspension bridges over the Ganga, river beaches and an evening lamp ceremony.": "ഗംഗയ്ക്കു കുറുകെയുള്ള തൂക്കുപാലങ്ങൾ, നദീതീരത്തെ മണൽപ്പരപ്പുകൾ, വൈകിട്ടത്തെ ആരതി.",
  "Swaminarayan Akshardham New Delhi - official website, exhibitions page": "സ്വാമിനാരായണ അക്ഷർധാം, ന്യൂഡൽഹി - ഔദ്യോഗിക വെബ്സൈറ്റ്, പ്രദർശനങ്ങളുടെ പേജ്",
@@ -5524,5 +5524,15 @@
  "Email this trip": "ഈ ട്രിപ്പ് ഇമെയിൽ ചെയ്യൂ",
  "Open my mail app": "എന്റെ മെയിൽ ആപ്പ് തുറക്കൂ",
  "Open Gmail": "Gmail തുറക്കൂ",
- "Your trip is filled in. You choose who gets it and press Send. If no mail opens, use Copy the plan and paste it.": "ഇമെയിലിൽ നിങ്ങളുടെ ട്രിപ്പ് നേരത്തേ എഴുതിയിട്ടുണ്ടാകും. ആർക്ക് അയയ്ക്കണമെന്ന് നിങ്ങൾ തിരഞ്ഞെടുത്ത് അയയ്ക്കുക അമർത്തൂ. മെയിൽ തുറന്നില്ലെങ്കിൽ “പ്ലാൻ കോപ്പി ചെയ്യുക” അമർത്തി എഴുത്ത് പേസ്റ്റ് ചെയ്യൂ."
+ "Your trip is filled in. You choose who gets it and press Send. If no mail opens, use Copy the plan and paste it.": "ഇമെയിലിൽ നിങ്ങളുടെ ട്രിപ്പ് നേരത്തേ എഴുതിയിട്ടുണ്ടാകും. ആർക്ക് അയയ്ക്കണമെന്ന് നിങ്ങൾ തിരഞ്ഞെടുത്ത് അയയ്ക്കുക അമർത്തൂ. മെയിൽ തുറന്നില്ലെങ്കിൽ “പ്ലാൻ കോപ്പി ചെയ്യുക” അമർത്തി എഴുത്ത് പേസ്റ്റ് ചെയ്യൂ.",
+ "{0} to {1}: a Vande Bharat Express takes about {2}.": "{0} മുതൽ {1} വരെ: വന്ദേ ഭാരത് എക്സ്പ്രസ് ഏകദേശം {2} എടുക്കും.",
+ "Vande Bharat times were read from Wikipedia’s list of services in December 2026.": "വന്ദേ ഭാരത് ട്രെയിൻ സമയങ്ങൾ 2026 ഡിസംബറിൽ Wikipedia-യിലെ പട്ടികയിൽനിന്ന് എടുത്തതാണ്.",
+ "The other train times come from the 2016 timetable: newer trains can be quicker, and some may have changed. Check and book on": "മറ്റു ട്രെയിൻ സമയങ്ങൾ 2016-ലെ സമയപ്പട്ടികയിലേതാണ്: പുതിയ ട്രെയിനുകൾക്ക് വേഗം കൂടുതലാകാം, ചിലത് മാറിയിട്ടുമുണ്ടാകാം. നോക്കാനും ബുക്ക് ചെയ്യാനും:",
+ "Vande Bharat travel times:": "വന്ദേ ഭാരത് ട്രെയിൻ സമയങ്ങൾ:",
+ "Visitor guides to all places, in English": "എല്ലാ സ്ഥലങ്ങളുടെയും വിവരങ്ങൾ, ഇംഗ്ലീഷിൽ",
+ "Eravikulam National Park, Indian adult": "ഇരവികുളം ദേശീയോദ്യാനം, ഇന്ത്യക്കാരായ മുതിർന്നവർ",
+ "Eravikulam National Park, foreign adult": "ഇരവികുളം ദേശീയോദ്യാനം, വിദേശികളായ മുതിർന്നവർ",
+ "These are for Eravikulam National Park near Munnar. It closes in February and March, when the wild goats have their young.": "മൂന്നാറിനടുത്തുള്ള ഇരവികുളം ദേശീയോദ്യാനത്തിലെ നിരക്കാണിത്. വരയാടുകൾ പ്രസവിക്കുന്ന ഫെബ്രുവരിയിലും മാർച്ചിലും ഇത് അടച്ചിടും.",
+ "The visitors you meet in the walk-throughs stand for typical people, not for any particular person. Their clothes follow what is commonly worn in each region. Their figures and movements:": "3D നടത്തത്തിൽ കാണുന്ന ആളുകളെ സാധാരണ സഞ്ചാരികളെപ്പോലെയാണ് നിർമ്മിച്ചിരിക്കുന്നത്, അവർ ഏതെങ്കിലും പ്രത്യേക വ്യക്തിയല്ല. ഓരോ നാട്ടിലും സാധാരണ ധരിക്കുന്ന വസ്ത്രങ്ങളാണ് അവരുടേത്. അവരുടെ രൂപങ്ങളും ചലനങ്ങളും:",
+ "Eravikulam National Park online booking site": "ഇരവികുളം ദേശീയോദ്യാനത്തിന്റെ ഓൺലൈൻ ബുക്കിങ് വെബ്സൈറ്റ്"
 }

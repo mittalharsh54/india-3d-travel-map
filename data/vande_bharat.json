@@ -1,0 +1,452 @@
+{
+ "source": "Wikipedia, \"Vande Bharat Express\", table of services (CC BY-SA 4.0)",
+ "url": "https://en.wikipedia.org/wiki/Vande_Bharat_Express",
+ "read": "2026-12-26",
+ "note": "station code, station code, minutes from end to end, service. The quicker of two services between the same stations.",
+ "trains": [
+  [
+   "AADR",
+   "NDLS",
+   320,
+   "New Delhi–Amb Andaura"
+  ],
+  [
+   "ADI",
+   "BCT",
+   325,
+   "Ahmedabad–Mumbai Central"
+  ],
+  [
+   "ADI",
+   "OKHA",
+   390,
+   "Ahmedabad–Okha"
+  ],
+  [
+   "AGC",
+   "BSBS",
+   420,
+   "Agra Cantt.–Banaras"
+  ],
+  [
+   "AII",
+   "CDG",
+   505,
+   "Ajmer–Chandigarh"
+  ],
+  [
+   "AJNI",
+   "PUNE",
+   720,
+   "Ajni (Nagpur)–Pune"
+  ],
+  [
+   "ALD",
+   "GKP",
+   445,
+   "Gorakhpur–Prayagraj"
+  ],
+  [
+   "ANVT",
+   "DDN",
+   285,
+   "Dehradun–Anand Vihar Terminal"
+  ],
+  [
+   "ANVT",
+   "FD",
+   500,
+   "Anand Vihar Terminal–Ayodhya Cantt."
+  ],
+  [
+   "ASR",
+   "DLI",
+   330,
+   "Amritsar–Delhi Junction"
+  ],
+  [
+   "ASR",
+   "SVDK",
+   340,
+   "SMVD Katra–Amritsar"
+  ],
+  [
+   "BAM",
+   "TATA",
+   545,
+   "Tatanagar–Brahmapur"
+  ],
+  [
+   "BBS",
+   "VSKP",
+   345,
+   "Bhubaneswar–Visakhapatnam"
+  ],
+  [
+   "BCT",
+   "GNC",
+   385,
+   "Mumbai Central–Gandhinagar Capital"
+  ],
+  [
+   "BGM",
+   "SBC",
+   500,
+   "Belagavi–KSR Bengaluru"
+  ],
+  [
+   "BKN",
+   "DEC",
+   375,
+   "Bikaner–Delhi Cantt."
+  ],
+  [
+   "BNC",
+   "CBE",
+   385,
+   "Coimbatore–Bengaluru Cantt."
+  ],
+  [
+   "BNC",
+   "MDU",
+   465,
+   "Madurai–Bengaluru Cantt."
+  ],
+  [
+   "BSB",
+   "DGHR",
+   440,
+   "Varanasi–Deoghar"
+  ],
+  [
+   "BSB",
+   "MTC",
+   715,
+   "Meerut City–Varanasi"
+  ],
+  [
+   "BSB",
+   "NDLS",
+   480,
+   "Varanasi–New Delhi"
+  ],
+  [
+   "BSB",
+   "RNC",
+   470,
+   "Ranchi–Varanasi"
+  ],
+  [
+   "BSBS",
+   "KURJ",
+   460,
+   "Banaras–Khajuraho"
+  ],
+  [
+   "BSP",
+   "NGP",
+   330,
+   "Bilaspur–Nagpur"
+  ],
+  [
+   "CBE",
+   "MAS",
+   360,
+   "Chennai Central–Coimbatore"
+  ],
+  [
+   "CSTM",
+   "MAO",
+   465,
+   "Mumbai CSMT–Madgaon"
+  ],
+  [
+   "CSTM",
+   "NED",
+   580,
+   "Hazur Sahib Nanded–Mumbai CSMT"
+  ],
+  [
+   "CSTM",
+   "SNSI",
+   310,
+   "Mumbai CSMT–Sainagar Shirdi"
+  ],
+  [
+   "CSTM",
+   "SUR",
+   390,
+   "Mumbai CSMT–Solapur"
+  ],
+  [
+   "DDN",
+   "LKO",
+   500,
+   "Lucknow–Dehradun"
+  ],
+  [
+   "DEC",
+   "JU",
+   485,
+   "Jodhpur–Delhi Cantt."
+  ],
+  [
+   "DLI",
+   "FZR",
+   395,
+   "Firozpur Cantt.–Delhi Junction"
+  ],
+  [
+   "DNR",
+   "JBN",
+   485,
+   "Jogbani–Danapur"
+  ],
+  [
+   "DURG",
+   "VSKP",
+   480,
+   "Durg–Visakhapatnam"
+  ],
+  [
+   "DWR",
+   "SBC",
+   385,
+   "KSR Bengaluru–Dharwad"
+  ],
+  [
+   "ERS",
+   "SBC",
+   520,
+   "KSR Bengaluru–Ernakulam Junction"
+  ],
+  [
+   "GAYA",
+   "HWH",
+   345,
+   "Howrah–Gaya"
+  ],
+  [
+   "GHY",
+   "NJP",
+   330,
+   "New Jalpaiguri–Guwahati"
+  ],
+  [
+   "GKP",
+   "PPTA",
+   420,
+   "Gorakhpur–Patliputra"
+  ],
+  [
+   "GR",
+   "SMVB",
+   525,
+   "Kalaburagi–SMVT Bengaluru"
+  ],
+  [
+   "GTNR",
+   "PNBE",
+   505,
+   "Patna–Gomti Nagar (Lucknow)"
+  ],
+  [
+   "GTNR",
+   "SRE",
+   520,
+   "Gomti Nagar (Lucknow)–Saharanpur"
+  ],
+  [
+   "HBJ",
+   "NZM",
+   456,
+   "Rani Kamalapati (Habibganj)–Hazrat Nizamuddin"
+  ],
+  [
+   "HBJ",
+   "REWA",
+   480,
+   "Rani Kamalapati (Habibganj)–Rewa"
+  ],
+  [
+   "HWH",
+   "JMP",
+   395,
+   "Howrah–Jamalpur"
+  ],
+  [
+   "HWH",
+   "NJP",
+   450,
+   "Howrah–New Jalpaiguri"
+  ],
+  [
+   "HWH",
+   "PNBE",
+   395,
+   "Patna–Howrah"
+  ],
+  [
+   "HWH",
+   "PURI",
+   385,
+   "Howrah–Puri"
+  ],
+  [
+   "HWH",
+   "RNC",
+   430,
+   "Ranchi–Howrah"
+  ],
+  [
+   "HWH",
+   "ROU",
+   350,
+   "Howrah–Rourkela"
+  ],
+  [
+   "INDB",
+   "NGP",
+   500,
+   "Indore–Nagpur"
+  ],
+  [
+   "JAT",
+   "SINA",
+   280,
+   "Jammu Tawi–Srinagar"
+  ],
+  [
+   "JU",
+   "SBI",
+   360,
+   "Jodhpur–Sabarmati (Ahmedabad)"
+  ],
+  [
+   "KCG",
+   "YPR",
+   495,
+   "Kacheguda–Yesvantpur"
+  ],
+  [
+   "KGQ",
+   "TVC",
+   490,
+   "Kasaragod–Thiruvananthapuram"
+  ],
+  [
+   "KOP",
+   "PUNE",
+   315,
+   "SCSMT Kolhapur–Pune"
+  ],
+  [
+   "KURJ",
+   "NZM",
+   500,
+   "Hazrat Nizamuddin–Khajuraho"
+  ],
+  [
+   "MAO",
+   "YPR",
+   800,
+   "Yesvantpur–Madgaon"
+  ],
+  [
+   "MAQ",
+   "TVC",
+   520,
+   "Mangaluru Central–Thiruvananthapuram"
+  ],
+  [
+   "MAS",
+   "MYS",
+   385,
+   "Mysuru–Chennai Central"
+  ],
+  [
+   "MAS",
+   "NS",
+   520,
+   "Chennai Central–Narasapur"
+  ],
+  [
+   "MS",
+   "NCJ",
+   530,
+   "Chennai Egmore–Nagercoil"
+  ],
+  [
+   "MS",
+   "TEN",
+   470,
+   "Chennai Egmore–Tirunelveli"
+  ],
+  [
+   "NDLS",
+   "SVDK",
+   485,
+   "SMVD Katra–New Delhi"
+  ],
+  [
+   "NGP",
+   "SC",
+   435,
+   "Nagpur–Secunderabad"
+  ],
+  [
+   "NJP",
+   "PNBE",
+   415,
+   "New Jalpaiguri–Patna"
+  ],
+  [
+   "PNBE",
+   "RNC",
+   360,
+   "Patna–Ranchi"
+  ],
+  [
+   "PNBE",
+   "TATA",
+   435,
+   "Tatanagar–Patna"
+  ],
+  [
+   "PUNE",
+   "UBL",
+   510,
+   "SSS Hubballi–Pune"
+  ],
+  [
+   "PURI",
+   "ROU",
+   465,
+   "Puri–Rourkela"
+  ],
+  [
+   "SBI",
+   "VRL",
+   415,
+   "Sabarmati (Ahmedabad)–Veraval"
+  ],
+  [
+   "SC",
+   "TPTY",
+   499,
+   "Secunderabad–Tirupati"
+  ],
+  [
+   "SC",
+   "VSKP",
+   515,
+   "Secunderabad–Visakhapatnam"
+  ],
+  [
+   "ST",
+   "UDZ",
+   450,
+   "Surat–Udaipur City"
+  ]
+ ]
+}

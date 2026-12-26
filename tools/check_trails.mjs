@@ -25,6 +25,7 @@ const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--ena
 // o: { w, h, touch, reduced }
 async function page(o = {}) {
   const cx = await browser.newContext({ viewport: { width: o.w || 1280, height: o.h || 800 }, deviceScaleFactor: 1, hasTouch: !!o.touch, isMobile: !!o.touch, reducedMotion: o.reduced ? 'reduce' : 'no-preference' });
+  await cx.addInitScript(() => { try { localStorage.getItem('india3d.lang') || localStorage.setItem('india3d.lang', '"en"'); } catch { } });   // not the first-visit language box
   const pg = await cx.newPage(), errs = [];
   pg.on('console', m => { if (m.type() !== 'error') return; const u = m.location()?.url || '', t = m.text(); if (/assets\/photos\//.test(u)) return void notes.add('not found, and not part of the tours: ' + u.replace(base, '')); errs.push(t.slice(0, 240) + (u ? '  <' + u.replace(base, '') + '>' : '')); });
   pg.on('pageerror', e => errs.push('page error: ' + e.message));

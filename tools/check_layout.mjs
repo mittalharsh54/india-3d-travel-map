@@ -422,6 +422,7 @@ class Session {
 
 async function open(size) {
   const cx = await browser.newContext({ viewport: { width: size.w, height: size.h }, deviceScaleFactor: 1, hasTouch: size.touch, isMobile: size.touch });
+  await cx.addInitScript(() => { try { localStorage.getItem('india3d.lang') || localStorage.setItem('india3d.lang', '"en"'); } catch { } });   // not the first-visit language box
   const pg = await cx.newPage(), S = new Session(cx, pg, size);
   try {
     pg.on('pageerror', e => S.errs.push(String(e.message).slice(0, 200)));

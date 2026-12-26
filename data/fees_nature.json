@@ -953,6 +953,32 @@
       "quote": "₹50 application fee per person",
       "seen": "summary",
       "conflict": "Some 2026 blogs give a ₹50 to ₹100 permit fee plus ₹100 to ₹200 processing charges, and an older outlet gives ₹300 per person. A green tax is mentioned without an amount. Bangaram / SPORTS: only an undated SPORTS package sheet on Scribd and third-party hotel listings were seen, so no usable current tariff."
+    },
+    {
+      "id": "munnar",
+      "found": true,
+      "prices": [
+        {
+          "what": "Indian adult",
+          "inr": 200,
+          "unit": "per person",
+          "note": ""
+        },
+        {
+          "what": "Foreign national",
+          "inr": 500,
+          "unit": "per person",
+          "note": ""
+        }
+      ],
+      "season": "Closed in February and March for the breeding season of the Nilgiri tahr (Onmanorama, 30 March 2026).",
+      "as_of": "",
+      "source_name": "Eravikulam National Park online booking site",
+      "source_url": "https://eravikulamnationalpark.in/",
+      "source_kind": "official",
+      "quote": "Indian Adults – 200/- Foreign Nationals – 500/-",
+      "seen": "summary",
+      "conflict": "Outlook Traveller gives about INR 125 for Indian adults and INR 95 for children."
     }
   ]
 }

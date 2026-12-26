@@ -3349,8 +3349,8 @@
  "Sunset ridge": "சூரிய அஸ்தமன முகடு",
  "Sunset turns the salt pink.": "சூரிய அஸ்தமனம் உப்புவெளியை இளஞ்சிவப்பாக்குகிறது.",
  "Suraj Pol": "சூரஜ் போல்",
- "Surprise me": "ஏதாவது இடம் காட்டு",
- "Surprise me: open a place at random": "ஏதாவது இடம் காட்டு: ஏதாவது ஓர் இடம் தானாகத் திறக்கும்",
+ "Surprise me": "சர்ப்ரைஸ் தா",
+ "Surprise me: open a place at random": "சர்ப்ரைஸ் தா: ஏதாவது ஓர் இடம் தானாகத் திறக்கும்",
  "Suspension bridge": "தொங்கு பாலம்",
  "Suspension bridges over the Ganga, river beaches and an evening lamp ceremony.": "கங்கையின் மேல் தொங்கு பாலங்கள், ஆற்று மணற்கரைகள், மாலையில் தீப ஆராதனை.",
  "Swaminarayan Akshardham New Delhi - official website, exhibitions page": "சுவாமிநாராயண் அக்ஷர்தாம், புதுடெல்லி - அதிகாரப்பூர்வ இணையதளம், கண்காட்சிகள் பக்கம்",
@@ -5524,5 +5524,15 @@
  "Email this trip": "இந்தப் பயணத்தை மின்னஞ்சல் செய்",
  "Open my mail app": "என் மின்னஞ்சல் செயலியைத் திற",
  "Open Gmail": "Gmail-ஐத் திற",
- "Your trip is filled in. You choose who gets it and press Send. If no mail opens, use Copy the plan and paste it.": "மின்னஞ்சலில் உங்கள் பயணம் ஏற்கெனவே எழுதப்பட்டிருக்கும். யாருக்கு அனுப்புவது என்பதை நீங்களே தேர்ந்தெடுத்து, அனுப்பு என்பதை அழுத்துங்கள். மின்னஞ்சல் திறக்காவிட்டால், “திட்டத்தை நகலெடு” என்பதை அழுத்தி உரையை ஒட்டுங்கள்."
+ "Your trip is filled in. You choose who gets it and press Send. If no mail opens, use Copy the plan and paste it.": "மின்னஞ்சலில் உங்கள் பயணம் ஏற்கெனவே எழுதப்பட்டிருக்கும். யாருக்கு அனுப்புவது என்பதை நீங்களே தேர்ந்தெடுத்து, அனுப்பு என்பதை அழுத்துங்கள். மின்னஞ்சல் திறக்காவிட்டால், “திட்டத்தை நகலெடு” என்பதை அழுத்தி உரையை ஒட்டுங்கள்.",
+ "{0} to {1}: a Vande Bharat Express takes about {2}.": "{0} – {1}: வந்தே பாரத் எக்ஸ்பிரஸ் சுமார் {2} எடுத்துக்கொள்ளும்.",
+ "Vande Bharat times were read from Wikipedia’s list of services in December 2026.": "வந்தே பாரத் ரயில் நேரங்கள் 2026 டிசம்பரில் Wikipedia பட்டியலிலிருந்து எடுக்கப்பட்டவை.",
+ "The other train times come from the 2016 timetable: newer trains can be quicker, and some may have changed. Check and book on": "மற்ற ரயில் நேரங்கள் 2016-ஆம் ஆண்டுக் கால அட்டவணையிலிருந்து எடுக்கப்பட்டவை: புதிய ரயில்கள் இன்னும் வேகமாகச் செல்லலாம்; சில ரயில்கள் மாறியிருக்கலாம். நேரத்தைச் சரிபார்த்து முன்பதிவு செய்ய:",
+ "Vande Bharat travel times:": "வந்தே பாரத் ரயில் நேரங்கள்:",
+ "Visitor guides to all places, in English": "எல்லா இடங்களின் தகவல்கள், ஆங்கிலத்தில்",
+ "Eravikulam National Park, Indian adult": "இரவிகுளம் தேசியப் பூங்கா, இந்தியப் பெரியவர்",
+ "Eravikulam National Park, foreign adult": "இரவிகுளம் தேசியப் பூங்கா, வெளிநாட்டுப் பெரியவர்",
+ "These are for Eravikulam National Park near Munnar. It closes in February and March, when the wild goats have their young.": "இவை மூணாறு அருகிலுள்ள இரவிகுளம் தேசியப் பூங்காவின் கட்டணங்கள். வரையாடுகள் குட்டி போடும் பிப்ரவரி, மார்ச் மாதங்களில் பூங்கா மூடப்பட்டிருக்கும்.",
+ "The visitors you meet in the walk-throughs stand for typical people, not for any particular person. Their clothes follow what is commonly worn in each region. Their figures and movements:": "3D நடையில் காணப்படும் மனிதர்கள் பொதுவான பயணிகளைப் போல் உருவாக்கப்பட்டவர்கள்; குறிப்பிட்ட எவரையும் குறிப்பவர்கள் அல்ல. அவர்களின் உடைகள் அந்தந்தப் பகுதியில் வழக்கமாக அணிபவை. அவர்களின் உருவங்களும் அசைவுகளும்:",
+ "Eravikulam National Park online booking site": "இரவிகுளம் தேசியப் பூங்காவின் ஆன்லைன் முன்பதிவுத் தளம்"
 }

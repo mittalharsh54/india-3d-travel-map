@@ -105,6 +105,13 @@ body.night .lab span{font-weight:600}
 #list .rin,.near.local .rin{position:relative;justify-self:start;display:inline-flex;grid-template-columns:none;align-items:center;gap:5px;width:auto;min-height:0;height:32px;margin:0 0 9px 60px;padding:0 12px 0 8px;border:0;border-radius:16px;background:var(--tint);color:var(--acc2);font-size:13.5px;font-weight:600;white-space:nowrap}
 #list .rin::after,.near.local .rin::after{content:"";position:absolute;inset:-7px -4px}   /* 32 px to look at, 46 to press */
 #list .rin span,.near.local .rin span{display:inline;font-size:13.5px;line-height:1}#list .rin svg,.near.local .rin svg{width:17px;height:17px}
+/* "Add to trip" beside it, outlined; where the two do not fit side by side the second goes under the first */
+#list li,.near.local li{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:0 8px;padding-left:60px}
+#list li>button:first-child,.near.local li>button:first-child{flex:0 0 calc(100% + 68px);width:calc(100% + 68px);margin:0 0 0 -68px}#list .rin,.near.local .rin{margin-left:0}
+#list button.radd,.near.local button.radd{position:relative;display:inline-flex;grid-template-columns:none;align-items:center;gap:5px;width:auto;min-height:0;height:32px;margin:0 0 9px;padding:0 12px 0 8px;border:1px solid var(--line);border-radius:16px;background:none;color:var(--ink);font-size:13.5px;font-weight:600;white-space:nowrap}
+html.tr #list :is(.rin,.radd),html.tr .near.local :is(.rin,.radd){gap:4px;padding:0 9px 0 6px}html:is([lang=ta],[lang=ml],[lang=te],[lang=kn],[lang=or]) :is(#list,.near.local) li{column-gap:6px}html:is([lang=ta],[lang=ml]) :is(#list,.near.local) :is(.rin,.radd) span{font-size:12px!important}
+.radd::after{content:"";position:absolute;inset:-7px -4px}.radd span{display:inline!important;color:inherit!important;font-size:13.5px!important;line-height:1}.radd svg{width:16px;height:16px;flex:none;color:var(--acc)}
+#list button.radd:hover,.near.local button.radd:hover{background:var(--soft)}#list button.radd[aria-pressed=true],.near.local button.radd[aria-pressed=true]{background:var(--soft);border-color:transparent}
 #list .rin:hover,.near.local .rin:hover{background:var(--acc);color:var(--on)}#list .rin:hover svg,.near.local .rin:hover svg{color:inherit}
 
 @media(max-width:999px){:root{--pw:354px}}

@@ -3349,8 +3349,8 @@
  "Sunset ridge": "સૂર્યાસ્તની ટેકરી",
  "Sunset turns the salt pink.": "સૂર્યાસ્ત મીઠાને ગુલાબી રંગે રંગી દે છે.",
  "Suraj Pol": "સૂરજ પોળ",
- "Surprise me": "કોઈ પણ સ્થળ બતાવો",
- "Surprise me: open a place at random": "કોઈ પણ સ્થળ બતાવો: ગમે તે એક સ્થળ ખુલશે",
+ "Surprise me": "મને સરપ્રાઇઝ આપો",
+ "Surprise me: open a place at random": "મને સરપ્રાઇઝ આપો: ગમે તે એક સ્થળ ખુલશે",
  "Suspension bridge": "ઝૂલતો પુલ",
  "Suspension bridges over the Ganga, river beaches and an evening lamp ceremony.": "ગંગા પરના ઝૂલતા પુલ, નદીના રેતાળ કિનારા અને સાંજની આરતી.",
  "Swaminarayan Akshardham New Delhi - official website, exhibitions page": "સ્વામિનારાયણ અક્ષરધામ નવી દિલ્હી - સત્તાવાર વેબસાઇટ, પ્રદર્શનોનું પેજ",
@@ -5524,5 +5524,15 @@
  "Email this trip": "આ પ્રવાસ ઈમેલ કરો",
  "Open my mail app": "મારી મેલ ઍપ ખોલો",
  "Open Gmail": "Gmail ખોલો",
- "Your trip is filled in. You choose who gets it and press Send. If no mail opens, use Copy the plan and paste it.": "ઈમેલમાં તમારો પ્રવાસ પહેલેથી લખેલો હશે. કોને મોકલવો તે તમે પસંદ કરો અને મોકલો દબાવો. મેલ ન ખૂલે તો “કાર્યક્રમ કૉપિ કરો” દબાવીને લખાણ પેસ્ટ કરો."
+ "Your trip is filled in. You choose who gets it and press Send. If no mail opens, use Copy the plan and paste it.": "ઈમેલમાં તમારો પ્રવાસ પહેલેથી લખેલો હશે. કોને મોકલવો તે તમે પસંદ કરો અને મોકલો દબાવો. મેલ ન ખૂલે તો “કાર્યક્રમ કૉપિ કરો” દબાવીને લખાણ પેસ્ટ કરો.",
+ "{0} to {1}: a Vande Bharat Express takes about {2}.": "{0}થી {1}: વંદે ભારત એક્સપ્રેસને લગભગ {2} લાગે છે.",
+ "Vande Bharat times were read from Wikipedia’s list of services in December 2026.": "વંદે ભારત ટ્રેનોના સમય ડિસેમ્બર 2026માં Wikipediaની યાદીમાંથી લીધા છે.",
+ "The other train times come from the 2016 timetable: newer trains can be quicker, and some may have changed. Check and book on": "બાકીની ટ્રેનોના સમય 2016ના સમયપત્રકમાંથી લીધા છે: નવી ટ્રેનો વધુ ઝડપી હોઈ શકે, અને કેટલીક બદલાઈ હોય. અહીં ચકાસો અને બુકિંગ કરો:",
+ "Vande Bharat travel times:": "વંદે ભારત ટ્રેનોના સમય:",
+ "Visitor guides to all places, in English": "બધાં સ્થળોની માહિતી, અંગ્રેજીમાં",
+ "Eravikulam National Park, Indian adult": "એરાવિકુલમ રાષ્ટ્રીય ઉદ્યાન, ભારતીય પુખ્ત",
+ "Eravikulam National Park, foreign adult": "એરાવિકુલમ રાષ્ટ્રીય ઉદ્યાન, વિદેશી પુખ્ત",
+ "These are for Eravikulam National Park near Munnar. It closes in February and March, when the wild goats have their young.": "આ ભાવ મુન્નાર પાસેના એરાવિકુલમ રાષ્ટ્રીય ઉદ્યાનના છે. ફેબ્રુઆરી અને માર્ચમાં, જંગલી બકરીઓને બચ્ચાં થાય ત્યારે, તે બંધ રહે છે.",
+ "The visitors you meet in the walk-throughs stand for typical people, not for any particular person. Their clothes follow what is commonly worn in each region. Their figures and movements:": "3D સફરમાં દેખાતા લોકો સામાન્ય પ્રવાસીઓ જેવા બનાવ્યા છે, કોઈ ખાસ વ્યક્તિના નથી. તેમનાં કપડાં દરેક વિસ્તારના સામાન્ય પહેરવેશ પ્રમાણે છે. તેમની આકૃતિઓ અને હલનચલન:",
+ "Eravikulam National Park online booking site": "એરાવિકુલમ રાષ્ટ્રીય ઉદ્યાનની ઓનલાઇન બુકિંગ વેબસાઇટ"
 }

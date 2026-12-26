@@ -167,6 +167,21 @@ export function mount(sels, store) { const L = offered(); sels = sels.filter(Boo
   for (const s of sels) { s.setAttribute('data-notr', ''); s.replaceChildren(...L.map(([c, n]) => { const o = document.createElement('option'); o.value = c; o.textContent = n; o.lang = c; return o; })); s.value = lang; const box = s.closest('[data-lang]') || s; box.hidden = L.length < 2;
     s.addEventListener('change', async () => { const c = s.value; try { await set(c); store?.set('lang', lang); } catch { /* its table did not load: the page stays as it was */ } for (const x of sels) x.value = lang; }); }
   onChange(c => { for (const x of sels) x.value = c; }); }
+// The first visit asks once which language to use. The page is already in the device's language by then, and that one is marked; one tap on any
+// language chooses it, and closing the box keeps the marked one. The menu in the panel changes it later. Nothing is asked where the browser cannot keep the answer.
+export function ask(store) {
+  const L = offered(); if (L.length < 2 || !store || store.get('lang') || !globalThis.HTMLDialogElement) return Promise.resolve(false);
+  store.set('langask', 1); if (!store.get('langask')) return Promise.resolve(false);
+  return new Promise(done => {
+    const E = (t, a, ...k) => { const e = document.createElement(t); for (const x in a) e.setAttribute(x, a[x]); e.append(...k); return e; }, mine = L.some(l => l[0] === wanted()) ? wanted() : 'en';
+    const d = E('dialog', { id: 'langask', 'aria-labelledby': 'langaskh', 'data-notr': '', dir: 'ltr' }), said = E('p', { class: 'langwait', role: 'status' });
+    const pick = async c => { d.dataset.busy = 1; said.textContent = c === lang ? '' : '…'; try { await set(c); } catch { /* its table did not load: the page stays as it was */ } store.set('lang', lang); for (const f of listeners) f(lang); d.close(); };
+    d.append(E('h2', { id: 'langaskh' }, 'Choose your language'), E('p', { class: 'langhi', lang: 'hi' }, 'अपनी भाषा चुनिए'), E('div', { class: 'langs' }, ...L.map(([c, n]) => {
+      const b = E('button', { type: 'button', lang: c, ...(c === mine ? { 'aria-current': 'true', autofocus: '' } : {}) }, E('b', {}, n), E('span', { lang: 'en' }, c === 'en' ? 'India' : NAMES[c])); if (c === 'en') b.lastChild.remove();
+      b.addEventListener('click', () => d.dataset.busy || pick(c)); return b; })), said, E('p', { class: 'langlater' }, 'You can change it any time with the ', E('b', {}, 'Aअ'), ' button.'));
+    d.addEventListener('close', () => { if (!store.get('lang')) store.set('lang', lang); d.remove(); done(true); });
+    document.body.append(d); d.showModal(); });
+}
 // What the visitor's device asks for first, if it is one of the eleven
 export const wanted = () => { const b = String(navigator.language || '').toLowerCase().split('-')[0]; return LANGS.some(l => l[0] === b) ? b : 'en'; };
 if (typeof window !== 'undefined') window.I18N = { keep, get lang() { return lang; }, get name() { return NAMES[lang]; }, set, tr, say, models, offered, fix: el => { if (lang !== 'en' && el) walk(el); } /* translate this element now, before it is measured */, get missing() { return [...missing].sort((a, b) => b[1] - a[1]); }, LANGS };

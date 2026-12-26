@@ -62,3 +62,15 @@ html.tr #grip span{line-height:1.55;margin:-4px 0 -3px;padding:0;overflow:visibl
 html.tr .tags{min-width:0}html.tr :is(#list .tag.no,.tag,.lvl,.lvl>span){white-space:normal;min-width:0;max-width:100%;text-align:start}html.tr .tag svg{flex:none}
 html.tr #plan .acts.go .btn{white-space:normal;max-width:100%;line-height:1.2}
 @media(max-width:360px){html.tr #plan .dbtn{min-width:0}html.tr #plan .dbtn span{min-width:0;font-size:14px;white-space:normal;line-height:1.15}html.tr #plan .key{flex-wrap:wrap}html.tr #plan .key .kn{white-space:normal}html.tr #plan .ideas i{white-space:normal}}
+
+/* The first visit's question: which language? */
+#langask{width:min(560px,100vw - 28px);text-align:center}
+#langask h2{margin:0}#langask .langhi{margin:2px 0 16px;color:var(--mut);font-size:17px}
+#langask .langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#langask .langs button{display:grid;place-content:center;gap:1px;min-height:62px;padding:8px 6px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+#langask .langs b{font-size:18px;line-height:1.45;font-weight:600}#langask .langs span{font-size:13px;line-height:1.3;color:var(--mut)}
+#langask .langs button:hover{border-color:var(--acc)}#langask .langs button[aria-current]{border-color:var(--acc);background:var(--tint)}
+#langask .langs button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#langask[data-busy] .langs{opacity:.55}#langask .langwait{margin:0;height:14px;line-height:14px}#langask .langlater{margin:4px 0 0;font-size:14px;color:var(--mut)}
+@media(max-width:560px){#langask{padding:20px 16px calc(18px + env(safe-area-inset-bottom))}#langask .langs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#langask .langs button{min-height:56px}#langask .langs button:first-child{grid-column:1/-1}}
+@media(max-height:520px){#langask .langs{grid-template-columns:repeat(4,minmax(0,1fr))}#langask .langs button:first-child{grid-column:auto}#langask .langs button{min-height:48px}#langask .langhi{margin-bottom:8px}}

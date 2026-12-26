@@ -15,7 +15,8 @@ const url = (A[0] && !A[0].startsWith('--') ? A[0] : 'http://localhost:8123').re
 const [W, H] = opt('size', '1280x800').split('x').map(Number), nPlaces = opt('places', 'all'), shots = opt('shots', ''), out = opt('out', '');
 if (shots) fs.mkdirSync(shots, { recursive: true });
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const cx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, hasTouch: W < 800, isMobile: W < 800 }), pg = await cx.newPage(), errs = [];
+const cx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, hasTouch: W < 800, isMobile: W < 800 }); await cx.addInitScript(() => { try { localStorage.getItem('india3d.lang') || localStorage.setItem('india3d.lang', '"en"'); } catch { } });   // not the first-visit language box
+const pg = await cx.newPage(), errs = [];
 pg.on('pageerror', e => errs.push(e.message));
 if (pseudo) for (const f of ['hi.js', 'gen_hi.js']) await pg.route('**/js/lang/' + f, r => r.fulfill({ body: fs.readFileSync(path.join(pseudo, f)), contentType: 'text/javascript' }));
 await pg.addInitScript(() => { window.INTRO = 'off'; window.TOUR = 'off'; });

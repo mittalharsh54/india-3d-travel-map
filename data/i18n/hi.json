@@ -3349,8 +3349,8 @@
  "Sunset ridge": "सूर्यास्त वाला टीला",
  "Sunset turns the salt pink.": "सूर्यास्त के समय नमक गुलाबी दिखने लगता है।",
  "Suraj Pol": "सूरज पोल",
- "Surprise me": "कोई भी जगह दिखाएँ",
- "Surprise me: open a place at random": "कोई भी जगह दिखाएँ: बिना चुने कोई एक जगह खुल जाएगी",
+ "Surprise me": "मुझे सरप्राइज़ दें",
+ "Surprise me: open a place at random": "मुझे सरप्राइज़ दें: बिना चुने कोई एक जगह खुल जाएगी",
  "Suspension bridge": "झूला पुल",
  "Suspension bridges over the Ganga, river beaches and an evening lamp ceremony.": "गंगा पर झूला पुल, नदी के रेतीले किनारे और शाम की गंगा आरती।",
  "Swaminarayan Akshardham New Delhi - official website, exhibitions page": "स्वामीनारायण अक्षरधाम नई दिल्ली - आधिकारिक वेबसाइट, प्रदर्शनियों का पेज",
@@ -5525,5 +5525,15 @@
  "Email this trip": "यह यात्रा ईमेल करें",
  "Open my mail app": "मेरा मेल ऐप खोलें",
  "Open Gmail": "Gmail खोलें",
- "Your trip is filled in. You choose who gets it and press Send. If no mail opens, use Copy the plan and paste it.": "ईमेल में आपकी यात्रा पहले से लिखी होगी। किसे भेजना है, यह आप चुनें और भेजें दबाएँ। अगर मेल न खुले, तो “योजना कॉपी करें” दबाकर उसे पेस्ट कर दें।"
+ "Your trip is filled in. You choose who gets it and press Send. If no mail opens, use Copy the plan and paste it.": "ईमेल में आपकी यात्रा पहले से लिखी होगी। किसे भेजना है, यह आप चुनें और भेजें दबाएँ। अगर मेल न खुले, तो “योजना कॉपी करें” दबाकर उसे पेस्ट कर दें।",
+ "{0} to {1}: a Vande Bharat Express takes about {2}.": "{0} से {1}: वंदे भारत एक्सप्रेस को करीब {2} लगते हैं।",
+ "Vande Bharat times were read from Wikipedia’s list of services in December 2026.": "वंदे भारत ट्रेनों का समय दिसंबर 2026 में Wikipedia की सूची से लिया गया है।",
+ "The other train times come from the 2016 timetable: newer trains can be quicker, and some may have changed. Check and book on": "बाकी ट्रेनों का समय 2016 की समय-सारणी से लिया गया है: नई ट्रेनें इससे जल्दी पहुँचा सकती हैं, और हो सकता है कि कुछ का समय बदल गया हो। सही समय देखने और टिकट बुक करने के लिए वेबसाइट:",
+ "Vande Bharat travel times:": "वंदे भारत ट्रेनों का समय:",
+ "Visitor guides to all places, in English": "सभी जगहों की जानकारी, अंग्रेज़ी में",
+ "Eravikulam National Park, Indian adult": "एराविकुलम राष्ट्रीय उद्यान, भारतीय वयस्क",
+ "Eravikulam National Park, foreign adult": "एराविकुलम राष्ट्रीय उद्यान, विदेशी वयस्क",
+ "These are for Eravikulam National Park near Munnar. It closes in February and March, when the wild goats have their young.": "ये दाम मुन्नार के पास एराविकुलम राष्ट्रीय उद्यान के हैं। फ़रवरी और मार्च में, जब जंगली बकरियों के बच्चे होते हैं, यह बंद रहता है।",
+ "The visitors you meet in the walk-throughs stand for typical people, not for any particular person. Their clothes follow what is commonly worn in each region. Their figures and movements:": "3D सैर में दिखने वाले लोग आम यात्रियों जैसे बनाए गए हैं, किसी असली व्यक्ति के नहीं। उनके कपड़े हर इलाके के आम पहनावे के हिसाब से हैं। उनके शरीर और चाल के मॉडल:",
+ "Eravikulam National Park online booking site": "एराविकुलम राष्ट्रीय उद्यान की ऑनलाइन बुकिंग वेबसाइट"
 }

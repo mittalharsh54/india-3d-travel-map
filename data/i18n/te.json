@@ -3349,8 +3349,8 @@
  "Sunset ridge": "సూర్యాస్తమయం చూసే తిన్నె",
  "Sunset turns the salt pink.": "సూర్యాస్తమయ వేళ ఉప్పు నేల గులాబీ రంగులోకి మారుతుంది.",
  "Suraj Pol": "సూరజ్ పోల్",
- "Surprise me": "ఏదైనా చోటు చూపండి",
- "Surprise me: open a place at random": "ఏదైనా చోటు చూపండి: ఏదో ఒక ప్రదేశం దానంతట అదే తెరుచుకుంటుంది",
+ "Surprise me": "సర్‌ప్రైజ్ చేయండి",
+ "Surprise me: open a place at random": "సర్‌ప్రైజ్ చేయండి: ఏదో ఒక ప్రదేశం దానంతట అదే తెరుచుకుంటుంది",
  "Suspension bridge": "వేలాడే వంతెన",
  "Suspension bridges over the Ganga, river beaches and an evening lamp ceremony.": "గంగపై వేలాడే వంతెనలు, నది ఒడ్డున ఇసుక బీచ్‌లు, సాయంత్రం హారతి.",
  "Swaminarayan Akshardham New Delhi - official website, exhibitions page": "స్వామినారాయణ్ అక్షరధామ్ న్యూఢిల్లీ - అధికారిక వెబ్‌సైట్, ప్రదర్శనల పేజీ",
@@ -5524,5 +5524,15 @@
  "Email this trip": "ఈ ట్రిప్‌ను ఇమెయిల్ చేయండి",
  "Open my mail app": "నా మెయిల్ యాప్ తెరవండి",
  "Open Gmail": "Gmail తెరవండి",
- "Your trip is filled in. You choose who gets it and press Send. If no mail opens, use Copy the plan and paste it.": "ఇమెయిల్‌లో మీ ట్రిప్ ముందే రాసి ఉంటుంది. ఎవరికి పంపాలో మీరే ఎంచుకుని, పంపు నొక్కండి. మెయిల్ తెరుచుకోకపోతే “ప్లాన్ కాపీ చేయండి” నొక్కి పేస్ట్ చేయండి."
+ "Your trip is filled in. You choose who gets it and press Send. If no mail opens, use Copy the plan and paste it.": "ఇమెయిల్‌లో మీ ట్రిప్ ముందే రాసి ఉంటుంది. ఎవరికి పంపాలో మీరే ఎంచుకుని, పంపు నొక్కండి. మెయిల్ తెరుచుకోకపోతే “ప్లాన్ కాపీ చేయండి” నొక్కి పేస్ట్ చేయండి.",
+ "{0} to {1}: a Vande Bharat Express takes about {2}.": "{0} నుంచి {1}: వందే భారత్ ఎక్స్‌ప్రెస్‌కు సుమారు {2} పడుతుంది.",
+ "Vande Bharat times were read from Wikipedia’s list of services in December 2026.": "వందే భారత్ రైళ్ల సమయాలను 2026 డిసెంబర్‌లో Wikipedia జాబితా నుంచి తీసుకున్నాం.",
+ "The other train times come from the 2016 timetable: newer trains can be quicker, and some may have changed. Check and book on": "మిగతా రైలు సమయాలు 2016 నాటి టైమ్‌టేబుల్ నుంచి తీసుకున్నాం: కొత్త రైళ్లు ఇంకా త్వరగా చేరవచ్చు, కొన్ని మారి ఉండవచ్చు. చూసుకుని బుక్ చేయాల్సిన చోటు:",
+ "Vande Bharat travel times:": "వందే భారత్ రైళ్ల సమయాలు:",
+ "Visitor guides to all places, in English": "అన్ని ప్రదేశాల సమాచారం, ఇంగ్లిష్‌లో",
+ "Eravikulam National Park, Indian adult": "ఎరవికులం జాతీయ పార్కు, భారతీయ పెద్దలు",
+ "Eravikulam National Park, foreign adult": "ఎరవికులం జాతీయ పార్కు, విదేశీ పెద్దలు",
+ "These are for Eravikulam National Park near Munnar. It closes in February and March, when the wild goats have their young.": "ఈ ధరలు మున్నార్ దగ్గరి ఎరవికులం జాతీయ పార్కువి. అడవి మేకలు పిల్లలు పెట్టే ఫిబ్రవరి, మార్చి నెలల్లో ఇది మూసి ఉంటుంది.",
+ "The visitors you meet in the walk-throughs stand for typical people, not for any particular person. Their clothes follow what is commonly worn in each region. Their figures and movements:": "3D నడకలో కనిపించే మనుషులు మామూలు సందర్శకుల్లా తయారు చేసినవారు, ఏ నిజమైన వ్యక్తినీ చూపరు. వారి దుస్తులు ఆయా ప్రాంతాల్లో సాధారణంగా వేసుకునేవి. వారి రూపాలు, కదలికలు:",
+ "Eravikulam National Park online booking site": "ఎరవికులం జాతీయ పార్కు ఆన్‌లైన్ బుకింగ్ వెబ్‌సైట్"
 }

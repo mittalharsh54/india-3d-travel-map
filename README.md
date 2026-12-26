@@ -68,6 +68,7 @@ Then open `http://localhost:8123`. Any static web server or host works the same 
 | Answers to a question about a place, a trip from one sentence | Written by Claude when the visitor asks, from a web search where the page may search, with its sources listed. Shown as plain text. Not checked by anyone: treat it as a starting point. |
 | Road distances | Real routes on OpenStreetMap roads between the headline places (OSRM). Driving **times are assumptions**: 25 km/h (22 in the hills) for the first 15 km of a drive, then 54 km/h on the plains or 34 km/h in the hills. A local sight counts as hill country when a headline hill place lies within 25 km. Flight legs are rough estimates. Inside the Andaman and the Lakshadweep islands, two stops more than 12 km apart that no routed road joins become a **"boat or road" leg**: the straight-line distance, at an assumed 20 km/h plus an hour at the jetties. The map has no ferry timetable, and the plan says so. |
 | Train journeys | The quickest direct train between two station areas in **DataMeet's copy of the 2016 timetable** (`tools/bake_trains.py`, `assets/trains.json`), or one change with two hours between trains. Where the data holds none, an estimate from the distance, marked as such. A few stations opened later are added by hand. Trains have changed since: the plan says to check and book on IRCTC. |
+| Vande Bharat trains | End-to-end times from Wikipedia's table of services, read in December 2026 (`data/vande_bharat.json`, `tools/bake_vande.py`), used where they beat the 2016 timetable. Stops in between are not in that table. |
 | Airports and stations | OurAirports and a 2016 list of Indian Railways stations. Newer ones may be missing, and a listed airport may have few flights. |
 | Local sights | Wikivoyage "See" and "Do" listings and Wikidata items in India of the kinds a visitor looks for (with or without an English Wikipedia article), written by volunteers. A listing without coordinates stands at its town's point and says so on its card. See below for what was left out. **Not checked place by place:** opening times, tickets, permits, and whether a sight is open to visitors at all. Hours and prices are shown "as written on Wikivoyage". Coverage is thinner in the North-East, Ladakh and small towns, and village-level sights that only OpenStreetMap records are not in the list. |
 
@@ -145,6 +146,8 @@ python3 tools/bake_small.py
 Look at any newly downloaded picture before publishing.
 
 ## Languages
+
+On a first visit a small box asks for the language (`ask` in `js/i18n.js`). The choice is kept in the browser, and the box does not come back.
 
 The page is written in English and can be read in the ten most spoken languages of India (2011 census): Hindi, Bengali,
 Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia and Malayalam. The round "A अ" button beside the Explore and Plan
@@ -225,6 +228,14 @@ that offers it, else by any voice of the device for the language; an English lin
 local sight's first stop quotes from Wikivoyage or Wikidata stands on the screen and is not read by the recorded voice.
 Options in a walk-through lets the visitor pick another voice; the choice is remembered.
 
+## On its own web address
+
+`index.html` carries a description, a link preview (`site/preview.jpg`), icons and `manifest.json`, so the map can be added to a
+phone's home screen (it still needs the internet). `places/` holds one plain page for each of the 121 places, for search engines and
+for readers without 3D; `sitemap.xml` lists them. They name `india.addrawtech.com`: change `SITE` in `tools/build_pages.mjs` and the
+addresses in `index.html` for another one. The hosted Claude artifact does not use these parts: `node tools/artifact_index.mjs <file>`
+writes its `index.html` without them.
+
 ## As a Claude artifact
 
 The page declares four capabilities, and works without any of them:
@@ -301,6 +312,9 @@ Each script says in its header what it reads and needs. All use open data and no
 | `tools/bake_climate_obs.py` | `js/climate_obs.js` | Wikipedia climate tables (IMD normals) |
 | `tools/bake_access.py` | `js/access.js` | OurAirports, DataMeet railways |
 | `tools/bake_trains.py` | `assets/trains.json` | DataMeet railways (timetable of 2016), and the later stations listed in the script |
+| `tools/bake_vande.py` | the Vande Bharat times in `assets/trains.json`; run it after `bake_trains.py` | `data/vande_bharat.json` |
+| `tools/build_pages.mjs` | `places/`, `sitemap.xml`, `robots.txt`, `manifest.json` | the map's own data; run it after changing places, fees, photos or climate |
+| `tools/build_site_art.mjs` | `site/`, `favicon.ico` | `assets/india.json` and the map itself, in a headless browser |
 | `tools/bake_roads.py` | `assets/roads.json` | public OSRM server (OpenStreetMap) |
 | `tools/bake_cities.py` | `js/cities.js` | GeoNames, Wikidata, OurAirports: every city of 100,000 people or more, every state and union-territory capital, every town with scheduled flights, each with its nearest such airport |
 | `node tools/bake_local_thumbs.mjs` | `assets/local_thumbs.webp`, `js/local_thumbs.js` | the typical models themselves: one picture for each kind that some sight uses (needs Playwright and the local server; about five minutes) |
@@ -367,6 +381,7 @@ turn when two renders are already running on the machine.
 
 ## Credits and licences
 
+- Vande Bharat travel times: Wikipedia, [Vande Bharat Express](https://en.wikipedia.org/wiki/Vande_Bharat_Express), CC BY-SA 4.0.
 - Elevation: [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/). Land colour, coast, rivers:
   [Natural Earth](https://www.naturalearthdata.com/) (public domain).
 - State boundaries and railway stations: [DataMeet](https://github.com/datameet), CC BY 4.0.
@@ -391,7 +406,7 @@ turn when two renders are already running on the machine.
   descriptions, city names and photo credits stay in English.
 - The recorded voice is a computer voice. Urdu, and lines without a recording, depend on the Claude voice or the device.
 - Sound has been checked for levels, errors and (a sample of the speech) with speech recognition, not by ear.
-- Train times come from a 2016 timetable: check every train on IRCTC.
+- Train times come from a 2016 timetable, apart from the Vande Bharat trains: check every train on IRCTC.
 - Fees and rules come from search-result text and can be out of date.
 - The parts that need Claude (asking about a place, a trip from one sentence, the Claude voice, the count of people,
   saving files) have not been tried inside the hosted page by anyone but the visitor.

@@ -3349,8 +3349,8 @@
  "Sunset ridge": "সূর্যাস্ত দেখার টিলা",
  "Sunset turns the salt pink.": "সূর্যাস্তে নুন গোলাপি হয়ে ওঠে।",
  "Suraj Pol": "সুরজ পোল",
- "Surprise me": "যেকোনো জায়গা দেখান",
- "Surprise me: open a place at random": "যেকোনো জায়গা দেখান: ম্যাপ নিজেই একটি জায়গা বেছে খুলবে",
+ "Surprise me": "আমাকে চমকে দিন",
+ "Surprise me: open a place at random": "আমাকে চমকে দিন: ম্যাপ নিজেই একটি জায়গা বেছে খুলবে",
  "Suspension bridge": "ঝুলন্ত সেতু",
  "Suspension bridges over the Ganga, river beaches and an evening lamp ceremony.": "গঙ্গার ওপর ঝুলন্ত সেতু, নদীর বালুচর আর সন্ধ্যারতি।",
  "Swaminarayan Akshardham New Delhi - official website, exhibitions page": "স্বামীনারায়ণ অক্ষরধাম নয়াদিল্লি - অফিশিয়াল ওয়েবসাইট, প্রদর্শনী পেজ",
@@ -5524,5 +5524,15 @@
  "Email this trip": "এই সফর ইমেল করুন",
  "Open my mail app": "আমার মেল অ্যাপ খুলুন",
  "Open Gmail": "Gmail খুলুন",
- "Your trip is filled in. You choose who gets it and press Send. If no mail opens, use Copy the plan and paste it.": "ইমেলে আপনার সফর আগে থেকেই লেখা থাকবে। কাকে পাঠাবেন তা আপনি বেছে নিয়ে পাঠান চাপুন। মেল না খুললে “পরিকল্পনা কপি করুন” চেপে লেখাটি পেস্ট করুন।"
+ "Your trip is filled in. You choose who gets it and press Send. If no mail opens, use Copy the plan and paste it.": "ইমেলে আপনার সফর আগে থেকেই লেখা থাকবে। কাকে পাঠাবেন তা আপনি বেছে নিয়ে পাঠান চাপুন। মেল না খুললে “পরিকল্পনা কপি করুন” চেপে লেখাটি পেস্ট করুন।",
+ "{0} to {1}: a Vande Bharat Express takes about {2}.": "{0} থেকে {1}: বন্দে ভারত এক্সপ্রেসে লাগে প্রায় {2}।",
+ "Vande Bharat times were read from Wikipedia’s list of services in December 2026.": "বন্দে ভারত ট্রেনের সময় 2026 সালের ডিসেম্বরে Wikipedia-র তালিকা থেকে নেওয়া।",
+ "The other train times come from the 2016 timetable: newer trains can be quicker, and some may have changed. Check and book on": "বাকি ট্রেনের সময় 2016 সালের সময়সূচি থেকে নেওয়া: নতুন ট্রেনে আরও কম সময় লাগতে পারে, কোনো কোনো ট্রেন বদলেও গিয়ে থাকতে পারে। দেখে নিয়ে টিকিট কাটুন এখানে:",
+ "Vande Bharat travel times:": "বন্দে ভারত ট্রেনের সময়:",
+ "Visitor guides to all places, in English": "সব জায়গার তথ্য, ইংরেজিতে",
+ "Eravikulam National Park, Indian adult": "এরাভিকুলাম জাতীয় উদ্যান, ভারতীয় প্রাপ্তবয়স্ক",
+ "Eravikulam National Park, foreign adult": "এরাভিকুলাম জাতীয় উদ্যান, বিদেশি প্রাপ্তবয়স্ক",
+ "These are for Eravikulam National Park near Munnar. It closes in February and March, when the wild goats have their young.": "এই দাম মুন্নারের কাছে এরাভিকুলাম জাতীয় উদ্যানের। ফেব্রুয়ারি ও মার্চে, যখন বুনো ছাগলের বাচ্চা হয়, এটি বন্ধ থাকে।",
+ "The visitors you meet in the walk-throughs stand for typical people, not for any particular person. Their clothes follow what is commonly worn in each region. Their figures and movements:": "3D ভ্রমণে যাঁদের দেখা যায়, তাঁরা সাধারণ পর্যটকের মতো করে বানানো, কোনো বিশেষ ব্যক্তির মতো নন। প্রতিটি অঞ্চলে সাধারণত যেমন পোশাক পরা হয়, তাঁদের পোশাকও তেমন। তাঁদের চেহারা ও চলাফেরার মডেল:",
+ "Eravikulam National Park online booking site": "এরাভিকুলাম জাতীয় উদ্যানের অনলাইন বুকিং ওয়েবসাইট"
 }
