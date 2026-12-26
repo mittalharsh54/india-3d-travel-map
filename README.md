@@ -463,3 +463,18 @@ curl -fsSL https://raw.githubusercontent.com/mittalharsh54/india-3d-travel-map/m
 ```
 
 It adds one nginx site with HTTPS, touches no other site, and fetches the newest `main` every five minutes. `bash india-map.sh --remove` takes the site off again.
+
+### Visitor statistics (optional)
+
+`deploy/stats.py` counts visits on the map's own server and shows them on a password-protected page, `/stats/`: who is on the map now and what
+they do, visits by day and hour, places opened and stepped into, language, device, and for visitors who allow it approximate country, state and
+city, return visits, and the age group, gender and travel company they choose to give. The figures are kept in SQLite and can be downloaded as CSV.
+
+    bash /srv/india-3d-travel-map/deploy/stats.sh               # set up (as root), or refresh the location file
+    bash /srv/india-3d-travel-map/deploy/stats.sh --password    # a new password
+    bash /srv/india-3d-travel-map/deploy/stats.sh --remove      # switch it off
+
+Without permission a visit is one anonymous row. Internet addresses, names, e-mails and exact positions are never stored; an answer of "Under 18"
+withdraws the permission and deletes the row; "Stop and delete my data" is under "How it works". Browsers that send Global Privacy Control or Do Not
+Track are treated as a no. The service runs without rights of its own, cannot reach the internet, and is reached only through nginx.
+Locations: [IP Geolocation by DB-IP](https://db-ip.com), CC BY 4.0. Without the server part the page asks nothing (`js/stats.js`).
