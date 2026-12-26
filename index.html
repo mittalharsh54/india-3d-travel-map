@@ -18,12 +18,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Rozha+One&display=swap">
-<link rel="stylesheet" href="css/app.css">
-<link rel="stylesheet" href="css/ask.css">
-<link rel="stylesheet" href="css/tour.css">
-<link rel="stylesheet" href="css/intro.css">
-<link rel="stylesheet" href="css/trails.css">
-<link rel="stylesheet" href="css/lang.css">
+<!-- site-only --><script>
+// A phone can keep an old copy of this page. It is compared with the server's version, and a newer one is fetched whole, once (tools/version.mjs).
+(() => { const V = 'd88af6558d', K = 'india3d.fresh', once = n => { try { if (sessionStorage.getItem(K) === n) return false; sessionStorage.setItem(K, n); return true; } catch { return false; } };
+  let busy = false; addEventListener('pointerdown', () => { busy = true; }, { capture: true, passive: true });
+  const get = () => fetch(location.pathname, { cache: 'reload' }).then(() => location.reload());
+  const look = () => fetch('version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : V).then(n => { n = n.trim(); if (/^\w{6,}$/.test(n) && n !== V && !busy && once(n)) return get(); }).catch(() => { });
+  globalThis.FRESH = () => { if (once('failed ' + V)) get().catch(() => { }); };   // the 3D map did not start: one clean try before saying so for good
+  look(); addEventListener('pageshow', e => { if (e.persisted) { busy = false; look(); } }); })();
+</script>
+<script type="importmap">{"imports":{"./js/access.js":"./js/access.js?v=61e6407ec6","./js/ask.js":"./js/ask.js?v=0896485edd","./js/cities.js":"./js/cities.js?v=7b29c616fb","./js/climate.js":"./js/climate.js?v=48a98d08cb","./js/climate_obs.js":"./js/climate_obs.js?v=91dcd12779","./js/clips.js":"./js/clips.js?v=99e7ecd4cb","./js/crowd.js":"./js/crowd.js?v=a413422314","./js/dom.js":"./js/dom.js?v=3fec21c3c5","./js/fees.js":"./js/fees.js?v=4d713ae189","./js/footfall.js":"./js/footfall.js?v=eed82130af","./js/gen/base.js":"./js/gen/base.js?v=b1ccd0a56f","./js/gen/buddhist.js":"./js/gen/buddhist.js?v=f75d8142cd","./js/gen/civic.js":"./js/gen/civic.js?v=a0de1337ac","./js/gen/common.js":"./js/gen/common.js?v=399823e23f","./js/gen/faiths.js":"./js/gen/faiths.js?v=2d76fbdd18","./js/gen/forts.js":"./js/gen/forts.js?v=006fbf83aa","./js/gen/index.js":"./js/gen/index.js?v=a4085b5066","./js/gen/nature.js":"./js/gen/nature.js?v=2900cc8b89","./js/gen/temples_n.js":"./js/gen/temples_n.js?v=774b215803","./js/gen/temples_s.js":"./js/gen/temples_s.js?v=55c8c9ad67","./js/gen/tombs.js":"./js/gen/tombs.js?v=166048c4aa","./js/gen/water.js":"./js/gen/water.js?v=75cc972cb6","./js/gen/wild_fun.js":"./js/gen/wild_fun.js?v=f55ac91c11","./js/guide.js":"./js/guide.js?v=09d02f8ac3","./js/i18n.js":"./js/i18n.js?v=386bb4a5ce","./js/intro.js":"./js/intro.js?v=c17b2050a7","./js/kids.js":"./js/kids.js?v=4e92361bd8","./js/kit.js":"./js/kit.js?v=0998e56ffb","./js/lang/bn.js":"./js/lang/bn.js?v=bda1ccf675","./js/lang/gen_bn.js":"./js/lang/gen_bn.js?v=6d232d137e","./js/lang/gen_gu.js":"./js/lang/gen_gu.js?v=e05db1846e","./js/lang/gen_hi.js":"./js/lang/gen_hi.js?v=df5c8010a7","./js/lang/gen_kn.js":"./js/lang/gen_kn.js?v=5da5ce2e94","./js/lang/gen_ml.js":"./js/lang/gen_ml.js?v=3cf158ed1e","./js/lang/gen_mr.js":"./js/lang/gen_mr.js?v=1d44bd2885","./js/lang/gen_or.js":"./js/lang/gen_or.js?v=09c7644faa","./js/lang/gen_ta.js":"./js/lang/gen_ta.js?v=66e05cfa94","./js/lang/gen_te.js":"./js/lang/gen_te.js?v=2a961655cd","./js/lang/gen_ur.js":"./js/lang/gen_ur.js?v=1fab4891b3","./js/lang/gu.js":"./js/lang/gu.js?v=056ca8751a","./js/lang/hi.js":"./js/lang/hi.js?v=88bb3921ef","./js/lang/index.js":"./js/lang/index.js?v=f5a485b026","./js/lang/keys.js":"./js/lang/keys.js?v=2372c2af37","./js/lang/keys_gen.js":"./js/lang/keys_gen.js?v=fdf9b2826b","./js/lang/kn.js":"./js/lang/kn.js?v=3b3652d2dd","./js/lang/ml.js":"./js/lang/ml.js?v=05523b4bc3","./js/lang/mr.js":"./js/lang/mr.js?v=841ea1602b","./js/lang/or.js":"./js/lang/or.js?v=7c11279228","./js/lang/ta.js":"./js/lang/ta.js?v=47d1c1000c","./js/lang/te.js":"./js/lang/te.js?v=86097f3a7e","./js/lang/ur.js":"./js/lang/ur.js?v=ff6bba524f","./js/local.js":"./js/local.js?v=4025c940b2","./js/local_more.js":"./js/local_more.js?v=08dfb0501e","./js/local_thumbs.js":"./js/local_thumbs.js?v=2b9519c1fb","./js/map.js":"./js/map.js?v=591d60d855","./js/nearby.js":"./js/nearby.js?v=bde15b342f","./js/pano.js":"./js/pano.js?v=c5eb94941f","./js/people.js":"./js/people.js?v=e2f89b0ac2","./js/photos.js":"./js/photos.js?v=a8f032930d","./js/places.js":"./js/places.js?v=f0e4aae874","./js/post.js":"./js/post.js?v=ded44d63da","./js/scenes.js":"./js/scenes.js?v=ee18d21be3","./js/sound.js":"./js/sound.js?v=8dbdfeb58a","./js/stats.js":"./js/stats.js?v=e2ca30e5fb","./js/thumbs.js":"./js/thumbs.js?v=e805c040d2","./js/tour.js":"./js/tour.js?v=e68630268a","./js/trails.js":"./js/trails.js?v=9d310fca3c","./js/trip.js":"./js/trip.js?v=a3c7455865","./js/trips.js":"./js/trips.js?v=446b48d608","./js/walk.js":"./js/walk.js?v=bb87d133cc","./vendor/three.min.js":"./vendor/three.min.js?v=8677c07b77"}}</script><!-- /site-only -->
+<link rel="stylesheet" href="css/app.css?v=b5473d73f2">
+<link rel="stylesheet" href="css/ask.css?v=25c24fcf33">
+<link rel="stylesheet" href="css/tour.css?v=88d2f5a9bb">
+<link rel="stylesheet" href="css/intro.css?v=eac27920e6">
+<link rel="stylesheet" href="css/trails.css?v=474effa30e">
+<link rel="stylesheet" href="css/lang.css?v=4a6d23fc85">
 </head>
 <body>
 <div id="stage" aria-label="3D map of India. Drag to move, scroll or pinch to zoom, right-drag to turn. Every place is also in the list."></div>
@@ -179,6 +189,6 @@
   <p>Vande Bharat travel times: <a href="https://en.wikipedia.org/wiki/Vande_Bharat_Express" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0.</p>
   </div>
 </dialog>
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/app.js?v=5cd460222c"></script>
 </body>
 </html>

@@ -464,6 +464,9 @@ curl -fsSL https://raw.githubusercontent.com/mittalharsh54/india-3d-travel-map/m
 
 It adds one nginx site with HTTPS, touches no other site, and fetches the newest `main` every five minutes. `bash india-map.sh --remove` takes the site off again.
 
+Before every commit that changes `index.html`, `js/`, `css/` or `vendor/`, run `node tools/version.mjs`. It gives each script and style an address
+of its own per version and writes `version.txt`, so a phone that kept an old page never mixes it with new files: it fetches the new page once.
+
 ### Visitor statistics (optional)
 
 `deploy/stats.py` counts visits on the map's own server and shows them on a password-protected page, `/stats/`: who is on the map now and what

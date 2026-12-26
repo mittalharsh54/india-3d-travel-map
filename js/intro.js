@@ -116,7 +116,7 @@ export function opening(map, o = {}) {
   // -- the state under the pointer, or under a tap on empty land --
   const SN = $('stname');
   if (SN) { const nm = h('b'), ct = h('span'); SN.append(nm, ct);
-    { const N = $('north'), v = N.firstElementChild; map.fx.turned = a => { const on = Math.abs(a) > .06; if (N.hidden === on) N.hidden = !on; if (on) v.style.transform = `rotate(${a}rad)`; }; }   // the compass is there only while north is not up
+    const N = $('north'); if (N) { const v = N.firstElementChild; map.fx.turned = a => { const on = Math.abs(a) > .06; if (N.hidden === on) N.hidden = !on; if (on) v.style.transform = `rotate(${a}rad)`; }; }   // the compass is there only while north is not up
     map.fx.state = (s, x, y) => { if (!s || x == null || !map.coarse && (x < (map.pad[0] || 0) + 12 || x > innerWidth - 12 || y < 12 || y > innerHeight - 12) /* the pointer is leaving the map */) { SN.hidden = true; return; } nm.textContent = s.n; ct.textContent = s.places ? `${s.places} place${s.places > 1 ? 's' : ''}` : ''; SN.hidden = false; const w = SN.offsetWidth, hh = SN.offsetHeight;
       // never over the time bar: under it where it lies at the top, above it where it lies at the foot
       const tb = $('timebar').getBoundingClientRect(), up = tb.height && tb.top < innerHeight / 2, lo = up ? tb.bottom + 6 : 6, hi = (tb.height && !up ? tb.top : innerHeight) - hh - 6, x0 = (map.pad[0] || 0) + 6;
