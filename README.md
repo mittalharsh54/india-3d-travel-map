@@ -200,11 +200,12 @@ The guide is read aloud only when the visitor turns sound on.
 **The recordings.** The guide's lines were prepared in advance with [Indic-TTS](https://github.com/AI4Bharat/Indic-TTS)
 by AI4Bharat at IIT Madras (MIT licence, copyright 2023 AI4Bharat): a computer voice trained on recordings of Indian
 speakers, one female voice for each language. **It is not a live person**, and nobody has listened to every line: a
-sample of clips was checked with speech recognition. In Hindi the recordings cover the 121 headline places
-and the sentences of the typical models of local sights; in English, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Odia and
+sample of clips was checked with speech recognition. In English and Hindi the recordings cover the 121 headline places
+and the sentences of the typical models of local sights; in Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Odia and
 Malayalam the headline places. There is no Urdu voice in that project.
 
-They sit in `assets/voice`: one long MP3 a language and part, and `index.json`, which says where each line lies.
+They sit in `assets/voice`: one long MP3 a language for the headline places, `local1.mp3` and on for the
+local sights of all languages together, and `index.json`, which says where each line lies.
 `js/clips.js` fetches only the bytes of the lines it needs. A line is found by a hash of its English text, so a line
 that is reworded in the code simply has no recording until it is made again:
 

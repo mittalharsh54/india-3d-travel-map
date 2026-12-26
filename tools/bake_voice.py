@@ -86,23 +86,30 @@ def say(work, models, lang, part, workers=4):
 
 def pack(work, out):
     os.makedirs(out, exist_ok=True); units = json.load(open(f'{work}/units.json')); langs = {}; used = []
+    pool = {'name': None, 'blob': bytearray(), 'k': 0}          # the lines of local sights: all languages share these files, as the page may hold only 512
+    def save(fn, blob): open(f'{out}/{fn}', 'wb').write(blob); print(fn, round(len(blob) / 1e6, 1), 'MB')
     for l in sorted(os.listdir(f'{work}/clips')):
-        text = {str(u['h']): english(u['en']) for u in units} if l == 'en' else json.load(open(f'{work}/say_{l}.json')); files, at, old = [], {}, 0
-        for part, name in (('head', l), ('gen', f'{l}_local')):
-            blob = bytearray(); k = 1
-            def write():
-                fn = f"{name}{k if k > 1 else ''}.mp3"; open(f'{out}/{fn}', 'wb').write(blob); files.append(fn); print(fn, round(len(blob) / 1e6, 1), 'MB')
+        text = {str(u['h']): english(u['en']) for u in units} if l == 'en' else json.load(open(f'{work}/say_{l}.json')); files, at, old = [f'{l}.mp3'], {}, 0; head = bytearray()
+        for part in ('head', 'gen'):
             for u in units:
                 f = f"{work}/clips/{l}/{u['h']}.mp3"
                 if u['part'] != part or not os.path.exists(f) or str(u['h']) not in text: continue
                 raw = f[:-3] + 'raw'
                 if not os.path.exists(raw) or open(raw).read() != text[str(u['h'])]: old += 1; continue   # recorded from an earlier wording
                 b = open(f, 'rb').read()
-                if len(blob) + len(b) > 30e6: write(); blob = bytearray(); k += 1   # a file of the page may hold 32 MB
-                at[u['h']] = (len(files), len(blob), len(b)); blob += b
-            if blob: write()
+                if part == 'head': blob, fn = head, files[0]
+                else:
+                    if not pool['name'] or len(pool['blob']) + len(b) > 32e6:          # a file of the page may hold 32 MiB (33.5e6 bytes)
+                        if pool['name']: save(pool['name'], pool['blob'])
+                        pool['k'] += 1; pool['name'] = f"local{pool['k']}.mp3"; pool['blob'] = bytearray()
+                    blob, fn = pool['blob'], pool['name']
+                    if fn not in files: files.append(fn)
+                at[u['h']] = (files.index(fn), len(blob), len(b)); blob += b
+        if len(head) > 32e6: sys.exit(f'{l}: the lines of the headline places do not fit in one file')
+        save(files[0], head)
         if old: print(l, 'left out:', old, 'recordings of an earlier wording')
         langs[l] = (files, at); used.append(set(at))
+    if pool['name']: save(pool['name'], pool['blob'])
     keep = [u['h'] for u in units if any(u['h'] in s for s in used)]
     json.dump({'about': "The guide's recorded lines: Indic-TTS by AI4Bharat (IIT Madras), MIT licence, a computer voice trained on recordings of Indian speakers. Written by tools/bake_voice.py; js/clips.js reads it.", 'units': keep, 'langs': {l: {'files': f, 'at': [n for h in keep for n in at.get(h, (0, 0, 0))]} for l, (f, at) in langs.items()}}, open(f'{out}/index.json', 'w'), separators=(',', ':'))
     print('index.json', round(os.path.getsize(f'{out}/index.json') / 1e3), 'KB,', len(keep), 'lines,', {l: len(a) for l, (_, a) in langs.items()})

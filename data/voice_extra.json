@@ -1,0 +1,173 @@
+{
+ "about": "Fixed sentences the walk-throughs of local sights put together from templates, which src.json does not hold as whole lines: English to { language: spoken text }. Read by tools/voice_units.mjs.",
+ "lines": {
+  "The approach": {
+   "hi": "आने का रास्ता"
+  },
+  "The model shows the sort of old hall that often survives in this region, built of dark basalt, the rock of the Deccan plateau.": {
+   "hi": "मॉडल में वैसा पुराना हॉल दिखाया गया है जैसा इस इलाके में अक्सर बचा रह जाता है, और जो इस सामग्री से बना होता है: गहरे रंग का बेसाल्ट पत्थर, जो दक्कन के पठार की चट्टान है।"
+  },
+  "Monks or nuns usually sit in facing rows down the length of the hall.": {
+   "hi": "भिक्षु या भिक्षुणियाँ आम तौर पर हॉल की लंबाई में आमने-सामने की कतारों में बैठती हैं।"
+  },
+  "The far side": {
+   "hi": "दूसरा छोर"
+  },
+  "Tibetan communities settled in India usually build their monasteries in the manner of the plateau: whitewashed walls that lean slightly inward, a dark red band under a flat roof and gilded ornaments above the door.": {
+   "hi": "भारत में बसे तिब्बती समुदाय आम तौर पर अपने मठ तिब्बत के पठार की शैली में बनाते हैं: सफ़ेदी से पुती, थोड़ी भीतर की ओर झुकी दीवारें, सपाट छत के नीचे गहरे लाल रंग की पट्टी और दरवाज़े के ऊपर सोने का पानी चढ़ी सजावट।"
+  },
+  "Monks or nuns usually sit in facing rows down the length of the hall, with butter lamps before the altar and the cloth-wrapped books of the scriptures beside it.": {
+   "hi": "भिक्षु या भिक्षुणियाँ आम तौर पर हॉल की लंबाई में आमने-सामने की कतारों में बैठती हैं, वेदी के सामने मक्खन के दीये होते हैं और पास ही कपड़े में लिपटे धर्मग्रंथ।"
+  },
+  "The model shows the sort of old hall that often survives in this region, built of granite, split into long beams and pillars.": {
+   "hi": "मॉडल में वैसा पुराना हॉल दिखाया गया है जैसा इस इलाके में अक्सर बचा रह जाता है, और जो इस सामग्री से बना होता है: ग्रेनाइट, जिसे चीरकर लंबे शहतीर और खंभे बनाए जाते हैं।"
+  },
+  "No description of this sight is available in the open data this map uses.": {
+   "hi": "जिस खुली जानकारी से यह नक्शा बना है, उसमें इस जगह के बारे में कुछ नहीं लिखा है।"
+  },
+  "The model shows the sort of old hall that often survives in this region, built of sandstone, often quarried not far away.": {
+   "hi": "मॉडल में वैसा पुराना हॉल दिखाया गया है जैसा इस इलाके में अक्सर बचा रह जाता है, और जो इस सामग्री से बना होता है: बलुआ पत्थर, जिसकी खदान अक्सर ज़्यादा दूर नहीं होती।"
+  },
+  "The deer drawn here is shown because this sight's own name or description mentions it.": {
+   "hi": "यहाँ हिरण दिखाने की वजह यह है कि इस जगह के अपने नाम या विवरण में इसका ज़िक्र है।"
+  },
+  "Across the square a swinging ship hangs in its frame.": {
+   "hi": "चौक के उस पार एक नाव वाला झूला अपने ढाँचे में लटका है।"
+  },
+  "The deer and elephants drawn here are shown because this sight's own name or description mentions them.": {
+   "hi": "यहाँ हिरण और हाथी दिखाने की वजह यह है कि इस जगह के अपने नाम या विवरण में इनका ज़िक्र है।"
+  },
+  "Old buildings in this region are usually built of thin burnt bricks laid in lime mortar.": {
+   "hi": "इस इलाके की पुरानी इमारतें आम तौर पर इस सामग्री से बनी होती हैं: चूने के गारे में चिनी गई पतली पकी ईंटें।"
+  },
+  "The deer, elephants and tiger drawn here are shown because this sight's own name or description mentions them.": {
+   "hi": "यहाँ हिरण, हाथी और बाघ दिखाने की वजह यह है कि इस जगह के अपने नाम या विवरण में इनका ज़िक्र है।"
+  },
+  "In the forested Himalaya a monastery usually stands on a levelled spur among the trees, with the houses of the monks or nuns below it.": {
+   "hi": "जंगलों वाले हिमालय में मठ आम तौर पर पेड़ों के बीच, पहाड़ की धार को समतल करके बनाया जाता है, और उसके नीचे भिक्षुओं या भिक्षुणियों के घर होते हैं।"
+  },
+  "The tiger drawn here is shown because this sight's own name or description mentions it.": {
+   "hi": "यहाँ बाघ दिखाने की वजह यह है कि इस जगह के अपने नाम या विवरण में इसका ज़िक्र है।"
+  },
+  "In the high, dry Himalaya a monastery usually crowns a rock above its village, with the houses of the monks or nuns stacked below the temples.": {
+   "hi": "ऊँचे, सूखे हिमालय में मठ आम तौर पर अपने गाँव के ऊपर किसी चट्टान की चोटी पर बना होता है, और मंदिरों के नीचे भिक्षुओं या भिक्षुणियों के घर एक के ऊपर एक बने होते हैं।"
+  },
+  "The model shows the sort of old hall that often survives in this region, built of laterite, a red stone that is cut soft from the ground and hardens in the air.": {
+   "hi": "मॉडल में वैसा पुराना हॉल दिखाया गया है जैसा इस इलाके में अक्सर बचा रह जाता है, और जो इस सामग्री से बना होता है: लैटेराइट, एक लाल पत्थर जो ज़मीन से काटते समय नरम होता है और हवा लगने पर सख्त हो जाता है।"
+  },
+  "Across the square a swing ride lifts its seats outwards as it turns.": {
+   "hi": "चौक के उस पार एक कुर्सी झूला घूमते हुए अपनी सीटों को बाहर की ओर उठा रहा है।"
+  },
+  "The model shows a typical hot spring of this region, not this one.": {
+   "hi": "इस मॉडल में इस इलाके का एक आम नमूना दिखाया गया है: गर्म पानी का सोता। यह हूबहू यही जगह नहीं है।"
+  },
+  "The model shows a typical suspension footbridge of this region, not this one.": {
+   "hi": "इस मॉडल में इस इलाके का एक आम नमूना दिखाया गया है: पैदल झूला पुल। यह हूबहू यही जगह नहीं है।"
+  },
+  "The model shows the sort of old hall that often survives in this region, built of thin burnt bricks laid in lime mortar.": {
+   "hi": "मॉडल में वैसा पुराना हॉल दिखाया गया है जैसा इस इलाके में अक्सर बचा रह जाता है, और जो इस सामग्री से बना होता है: चूने के गारे में चिनी गई पतली पकी ईंटें।"
+  },
+  "Stone images of this kind often stand beside a large tree, where a platform is built round the trunk for people to sit in the shade.": {
+   "hi": "इस तरह की पत्थर की मूर्तियाँ अक्सर किसी बड़े पेड़ के पास होती हैं, जहाँ तने के चारों ओर चबूतरा बना होता है ताकि लोग छाँव में बैठ सकें।"
+  },
+  "Old buildings in this region are usually built of sandstone, often quarried not far away.": {
+   "hi": "इस इलाके की पुरानी इमारतें आम तौर पर इस सामग्री से बनी होती हैं: बलुआ पत्थर, जिसकी खदान अक्सर ज़्यादा दूर नहीं होती।"
+  },
+  "The elephants drawn here are shown because this sight's own name or description mentions them.": {
+   "hi": "यहाँ हाथी दिखाने की वजह यह है कि इस जगह के अपने नाम या विवरण में इनका ज़िक्र है।"
+  },
+  "The model shows the sort of old hall that often survives in this region, built of rough stone and rammed earth, with walls that lean inwards.": {
+   "hi": "मॉडल में वैसा पुराना हॉल दिखाया गया है जैसा इस इलाके में अक्सर बचा रह जाता है, और जो इस सामग्री से बना होता है: अनगढ़ पत्थर और कूटकर जमाई गई मिट्टी, और इनसे बनी दीवारें भीतर की ओर झुकी होती हैं।"
+  },
+  "The model shows a typical stone arch bridge of this region, not this one.": {
+   "hi": "इस मॉडल में इस इलाके का एक आम नमूना दिखाया गया है: पत्थर का मेहराबदार पुल। यह हूबहू यही जगह नहीं है।"
+  },
+  "The model shows a typical steel truss bridge of this region, not this one.": {
+   "hi": "इस मॉडल में इस इलाके का एक आम नमूना दिखाया गया है: स्टील के ढाँचे वाला पुल। यह हूबहू यही जगह नहीं है।"
+  },
+  "A monastery of the Tibetan tradition is usually built in the manner of the plateau: whitewashed walls that lean slightly inward, a dark red band under a flat roof and gilded ornaments above the door.": {
+   "hi": "तिब्बती परंपरा का मठ आम तौर पर तिब्बत के पठार की शैली में बनाया जाता है: सफ़ेदी से पुती, थोड़ी भीतर की ओर झुकी दीवारें, सपाट छत के नीचे गहरे लाल रंग की पट्टी और दरवाज़े के ऊपर सोने का पानी चढ़ी सजावट।"
+  },
+  "The model shows a typical causeway of this region, not this one.": {
+   "hi": "इस मॉडल में इस इलाके का एक आम नमूना दिखाया गया है: रपटा। यह हूबहू यही जगह नहीं है।"
+  },
+  "Across the square small cars wait under the roof of their hall.": {
+   "hi": "चौक के उस पार छोटी कारें अपने हॉल की छत के नीचे खड़ी इंतज़ार कर रही हैं।"
+  },
+  "In the forested Himalaya a monastery usually stands on a levelled spur among the trees, with the nuns' houses below it.": {
+   "hi": "जंगलों वाले हिमालय में मठ आम तौर पर पेड़ों के बीच, पहाड़ की धार को समतल करके बनाया जाता है, और उसके नीचे भिक्षुणियों के घर होते हैं।"
+  },
+  "Nuns usually sit in facing rows down the length of the hall.": {
+   "hi": "भिक्षुणियाँ आम तौर पर हॉल की लंबाई में आमने-सामने की कतारों में बैठती हैं।"
+  },
+  "Old buildings in this region are usually built of granite, split into long beams and pillars.": {
+   "hi": "इस इलाके की पुरानी इमारतें आम तौर पर इस सामग्री से बनी होती हैं: ग्रेनाइट, जिसे चीरकर लंबे शहतीर और खंभे बनाए जाते हैं।"
+  },
+  "The model shows the sort of old hall that often survives in this region, built of laterite and sandstone blocks.": {
+   "hi": "मॉडल में वैसा पुराना हॉल दिखाया गया है जैसा इस इलाके में अक्सर बचा रह जाता है, और जो इस सामग्री से बना होता है: लैटेराइट और बलुआ पत्थर के चौकोर टुकड़े।"
+  },
+  "The tiger and lions drawn here are shown because this sight's own name or description mentions them.": {
+   "hi": "यहाँ बाघ और शेर दिखाने की वजह यह है कि इस जगह के अपने नाम या विवरण में इनका ज़िक्र है।"
+  },
+  "The tiger and elephants drawn here are shown because this sight's own name or description mentions them.": {
+   "hi": "यहाँ बाघ और हाथी दिखाने की वजह यह है कि इस जगह के अपने नाम या विवरण में इनका ज़िक्र है।"
+  },
+  "The model shows a typical footbridge of this region, not this one.": {
+   "hi": "इस मॉडल में इस इलाके का एक आम नमूना दिखाया गया है: पैदल पुल। यह हूबहू यही जगह नहीं है।"
+  },
+  "Across the square a helter-skelter tower stands with its slide wound round it.": {
+   "hi": "चौक के उस पार घुमावदार फिसलपट्टी की एक मीनार खड़ी है, जिसके चारों ओर उसकी फिसलपट्टी लिपटी है।"
+  },
+  "The lions drawn here are shown because this sight's own name or description mentions them.": {
+   "hi": "यहाँ शेर दिखाने की वजह यह है कि इस जगह के अपने नाम या विवरण में इनका ज़िक्र है।"
+  },
+  "The elephants, rhinos and tiger drawn here are shown because this sight's own name or description mentions them.": {
+   "hi": "यहाँ हाथी, गैंडे और बाघ दिखाने की वजह यह है कि इस जगह के अपने नाम या विवरण में इनका ज़िक्र है।"
+  },
+  "Old buildings in this region are usually built of laterite and sandstone blocks.": {
+   "hi": "इस इलाके की पुरानी इमारतें आम तौर पर इस सामग्री से बनी होती हैं: लैटेराइट और बलुआ पत्थर के चौकोर टुकड़े।"
+  },
+  "The model shows the sort of old hall that often survives in this region, built of rough stone, often tied together with bands of timber.": {
+   "hi": "मॉडल में वैसा पुराना हॉल दिखाया गया है जैसा इस इलाके में अक्सर बचा रह जाता है, और जो इस सामग्री से बना होता है: अनगढ़ पत्थर, जिसे अक्सर लकड़ी की पट्टियों से आपस में बाँधा जाता है।"
+  },
+  "The model shows a typical cable-stayed bridge of this region, not this one.": {
+   "hi": "इस मॉडल में इस इलाके का एक आम नमूना दिखाया गया है: केबल पुल। यह हूबहू यही जगह नहीं है।"
+  },
+  "The deer and tiger drawn here are shown because this sight's own name or description mentions them.": {
+   "hi": "यहाँ हिरण और बाघ दिखाने की वजह यह है कि इस जगह के अपने नाम या विवरण में इनका ज़िक्र है।"
+  },
+  "Old buildings in this region are usually built of rough stone, often tied together with bands of timber.": {
+   "hi": "इस इलाके की पुरानी इमारतें आम तौर पर इस सामग्री से बनी होती हैं: अनगढ़ पत्थर, जिसे अक्सर लकड़ी की पट्टियों से आपस में बाँधा जाता है।"
+  },
+  "The model shows a typical arched aqueduct of this region, not this one.": {
+   "hi": "इस मॉडल में इस इलाके का एक आम नमूना दिखाया गया है: मेहराबदार जलसेतु। यह हूबहू यही जगह नहीं है।"
+  },
+  "The model shows a typical megalithic stone bridge of this region, not this one.": {
+   "hi": "इस मॉडल में इस इलाके का एक आम नमूना दिखाया गया है: विशाल शिलाओं का पुल। यह हूबहू यही जगह नहीं है।"
+  },
+  "The model shows a typical sea bridge of this region, not this one.": {
+   "hi": "इस मॉडल में इस इलाके का एक आम नमूना दिखाया गया है: समुद्री पुल। यह हूबहू यही जगह नहीं है।"
+  },
+  "The tiger, lions, deer and elephants drawn here are shown because this sight's own name or description mentions them.": {
+   "hi": "यहाँ बाघ, शेर, हिरण और हाथी दिखाने की वजह यह है कि इस जगह के अपने नाम या विवरण में इनका ज़िक्र है।"
+  },
+  "The elephants and tiger drawn here are shown because this sight's own name or description mentions them.": {
+   "hi": "यहाँ हाथी और बाघ दिखाने की वजह यह है कि इस जगह के अपने नाम या विवरण में इनका ज़िक्र है।"
+  },
+  "The model shows a typical spring pool (kund) of this region, not this one.": {
+   "hi": "इस मॉडल में इस इलाके का एक आम नमूना दिखाया गया है: सोते का कुंड। यह हूबहू यही जगह नहीं है।"
+  },
+  "In the high, dry Himalaya a monastery usually crowns a rock above its village, with the nuns' houses stacked below the temples.": {
+   "hi": "ऊँचे, सूखे हिमालय में मठ आम तौर पर अपने गाँव के ऊपर किसी चट्टान की चोटी पर बना होता है, और मंदिरों के नीचे भिक्षुणियों के घर एक के ऊपर एक बने होते हैं।"
+  },
+  "The deer and lions drawn here are shown because this sight's own name or description mentions them.": {
+   "hi": "यहाँ हिरण और शेर दिखाने की वजह यह है कि इस जगह के अपने नाम या विवरण में इनका ज़िक्र है।"
+  },
+  "Old buildings in this region are usually built of rough stone and rammed earth, with walls that lean inwards.": {
+   "hi": "इस इलाके की पुरानी इमारतें आम तौर पर इस सामग्री से बनी होती हैं: अनगढ़ पत्थर और कूटकर जमाई गई मिट्टी, और इनसे बनी दीवारें भीतर की ओर झुकी होती हैं।"
+  },
+  "The rhinos drawn here are shown because this sight's own name or description mentions them.": {
+   "hi": "यहाँ गैंडे दिखाने की वजह यह है कि इस जगह के अपने नाम या विवरण में इनका ज़िक्र है।"
+  }
+ }
+}

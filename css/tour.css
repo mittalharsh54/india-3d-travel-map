@@ -53,7 +53,7 @@
 #walk #compass::after{top:15px;width:0;height:0;background:none;border:solid transparent;border-width:0 4.5px 15px;border-bottom-color:#fff;translate:-50% 0}
 /* the bottom: the stick and the hint stand on the bar */
 #walk #wdock{position:absolute;left:50%;translate:-50%;bottom:max(14px,env(safe-area-inset-bottom));width:min(760px,100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));display:grid;grid-template-columns:minmax(0,1fr);gap:8px}   /* one column that may shrink: the bar is never wider than the window, whatever the name of the next stop */
-#walk #wbot,#walk #wbar,#walk #wcap,#walk #wend{min-width:0}
+#walk #wbot,#walk #wbar,#walk #wline,#walk #wcap,#walk #wend{min-width:0}
 #walk #wabove{display:grid;grid-template-columns:minmax(0,1fr);align-items:end;justify-items:center;min-height:0}
 #walk #joy{position:relative;left:auto;bottom:auto;grid-area:1/1;justify-self:start;width:96px;height:96px;opacity:.5;transition:opacity .3s}
 #walk #joy i{width:38px;height:38px;margin:-19px}#walk #joy.used{opacity:1}
@@ -67,7 +67,11 @@
 #walk #wbot{position:relative;left:auto;translate:none;bottom:auto;width:auto;background:var(--bar);border-radius:16px;padding:12px 14px 14px}
 #walk #wseg{display:none;gap:4px;margin:0 0 8px}#walk #wseg i{display:block;flex:1;height:4px;border-radius:2px;background:#ffffff38;overflow:hidden}#walk #wseg u{display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
 #walk #wprog{display:none;font-size:13.5px;font-weight:600;color:#ffc2d9;line-height:1.3;margin-bottom:1px}
-#walk #wcap{position:relative;margin-bottom:10px}
+#walk #wline{display:flex;align-items:flex-end;gap:10px;margin-bottom:10px}
+#walk #wcap{position:relative;flex:1 1 0}
+/* the sound switch stands over the tour button, at the right-hand end of the bar; on phones it is the loudspeaker alone */
+#walk #wsnd{flex:none;display:flex;align-items:center;justify-content:center;gap:7px;min-width:46px;min-height:46px;padding:0 14px;border-radius:11px;background:var(--chip);color:#fff;font-size:15px;font-weight:600;white-space:nowrap}#walk #wsnd:hover{background:var(--chip2)}
+#walk #wsnd svg{flex:none;width:22px;height:22px}#walk #wsnd[aria-pressed=true]{background:#fff;color:#0b2a33}
 #walk #wtext{min-height:0;margin:0}
 #walk #wtext b{display:block;font-size:17px;font-weight:700;line-height:1.25}
 #walk #wtext span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:var(--dim);font-size:15px;line-height:1.38}
@@ -152,6 +156,7 @@ body.in #toast{top:70px;bottom:auto;width:max-content;text-align:center}
 #walk #whead{display:contents}#walk #wname{grid-column:2;grid-row:1;align-self:center;font-size:19.5px}#walk #wsub{grid-column:1/-1;grid-row:2;font-size:14px;margin:0;padding:0 3px}
 #walk #woptb{padding:0 12px 0 9px;gap:6px}
 #walk #wdock{bottom:max(10px,env(safe-area-inset-bottom));width:calc(100vw - 20px - env(safe-area-inset-left) - env(safe-area-inset-right))}#walk #wbot{padding:10px 12px 12px}
+#walk #wsnd{padding:0}#walk #wsnd span{display:none}
 #walk #wtext b{font-size:16.5px}#walk #wtext span{font-size:14.5px;-webkit-line-clamp:2}
 #walk #wstops button{width:44px}#walk #wtour{padding:0 8px}
 #walk #wbot:is([data-mode=tour],[data-mode=paused]) #wtour{padding:0 12px}#walk #wprev,#walk #wfwd{width:46px}#walk #wpause{padding:0 8px}
@@ -169,7 +174,7 @@ body.in #toast{top:104px}
 @media(max-width:349px){
 #walk #woptb{width:44px;padding:0}#walk #woptb span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #walk #wsub .wst{display:none}
-#walk #wbot{padding:8px 10px 10px}#walk #wcap{margin-bottom:8px}
+#walk #wbot{padding:8px 10px 10px}#walk #wline{margin-bottom:8px}
 #walk #wbot[data-mode=free] #wtext span{-webkit-line-clamp:1}
 #walk #wstops{padding-top:0}#walk #wstops::before{display:none}
 #walk #wtour{padding:0 6px;font-size:15px}#walk #wbot[data-mode=free] #wtour::before{content:'';display:inline-block;margin-right:5px;border:solid transparent;border-width:5.5px 0 5.5px 9px;border-left-color:currentColor}
@@ -184,8 +189,8 @@ body.in #toast{top:104px}
 #walk #whint.cd{padding:6px 14px;font-size:16px}#walk #whint.cd b{width:26px;height:26px;font-size:15px}
 #walk #wbot:is([data-mode=tour],[data-mode=paused]){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
 #walk #wbot:is([data-mode=tour],[data-mode=paused]) #wseg{margin:0}#walk #wprog{grid-column:2;grid-row:1;margin:0;line-height:1.2;white-space:nowrap}
-#walk #wbot:is([data-mode=tour],[data-mode=paused]) :is(#wcap,#wbar){grid-column:1/-1}#walk #wbot:is([data-mode=tour],[data-mode=paused]) #wcap{margin-top:5px}
-#walk #wcap{margin-bottom:8px}#walk #wtext{min-height:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14.5px;line-height:1.38}
+#walk #wbot:is([data-mode=tour],[data-mode=paused]) :is(#wline,#wbar){grid-column:1/-1}#walk #wbot:is([data-mode=tour],[data-mode=paused]) #wline{margin-top:5px}
+#walk #wline{margin-bottom:8px}#walk #wtext{min-height:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14.5px;line-height:1.38}
 #walk #wtext b{display:inline;font-size:15.5px;margin-right:7px}#walk #wtext span{display:inline;font-size:14.5px}
 #walk #wtext.open{display:block;max-height:40vh;overflow:auto;padding-bottom:26px}#walk #wtext.open span{display:inline;max-height:none;overflow:visible}
 #walk #wbar>button,#walk #wstops button{min-height:44px}#walk #wstops button{width:44px}

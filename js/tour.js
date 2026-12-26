@@ -217,7 +217,8 @@ export function init(a) {
   $('woptb').onclick = () => opt(!$('wopt').classList.contains('open')); $('woptx').onclick = () => opt(false); $('wshot').onclick = snap;
   $('wmoreb').onclick = () => { const o = $('wtext').classList.toggle('open'); $('wmoreb').firstChild.textContent = o ? 'Less' : 'More'; $('wmoreb').setAttribute('aria-expanded', String(o)); };
   // the automatic start is called off by any touch, click or key
-  $('walk').addEventListener('pointerdown', uncount, true); addEventListener('keydown', e => { if (cd && api.inside() && !['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) uncount(); }, true);
+  const sndKey = e => !!e.target?.closest?.('#wsnd');   // turning the sound on or off does not call off the tour that is about to start
+  $('walk').addEventListener('pointerdown', e => { if (!sndKey(e)) uncount(e); }, true); addEventListener('keydown', e => { if (cd && !sndKey(e) && api.inside() && !['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) uncount(); }, true);
   $('stage').addEventListener('pointerdown', e => { if (api.inside() && !$('walk').hidden && $('wopt').classList.contains('open')) { opt(false); e.stopImmediatePropagation(); } }, true);   // the tap that closes Options is not also a step: it never reaches the engine
   $('wmonth').addEventListener('change', () => { leg = null; gen++; if (mode === 'tour') pause(); ways = new Map(); });   // the scene is built again for the month
   $('wpano').addEventListener('click', () => { uncount(); if (mode === 'tour') pause(); });
