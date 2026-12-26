@@ -1668,7 +1668,19 @@
   "File:Pahalgham(the valley of shepherds).jpg",
   "File:Ranakpur-Adinath-Jaintempel-18-Westseite-2018-gje.jpg",
   "File:Srirangam1.jpg",
-  "File:Srisailam-temple-entrance.jpg"
+  "File:Srisailam-temple-entrance.jpg",
+  "File:Khatu Shyam Ji - panoramio.jpg",
+  "File:Sonamarg \"Meadow of Gold\" (14592437483).jpg",
+  "File:Bada Imamabada.jpg",
+  "File:007 Viharas, Chaitya and Pillar (33536804462).jpg",
+  "File:Padmanabhaswamy Temple.jpg",
+  "File:Landscapes of Western Ghats from Mullayyanagiri Betta.jpg",
+  "File:Dilwara temple at mount abu.jpg",
+  "File:Gangotri temple.jpg",
+  "File:Boating in Dawki.jpg",
+  "File:Paddy fields at Ziro, Arunachal Pradesh, India (edit).jpg",
+  "File:Patni top (15).JPG",
+  "File:Baidyanath temple and temple complex, Deoghar 01.jpg"
  ],
  "caption": [
   {
@@ -2210,6 +2222,66 @@
    "id": "srisailam",
    "title": "File:Srisailam-temple-entrance.jpg",
    "cap": "A gateway tower of Srisailam Temple"
+  },
+  {
+   "id": "khatushyam",
+   "title": "File:Khatu Shyam Ji - panoramio.jpg",
+   "cap": "The temple in Khatu town dressed in red and gold, November 2008"
+  },
+  {
+   "id": "sonamarg",
+   "title": "File:Sonamarg \"Meadow of Gold\" (14592437483).jpg",
+   "cap": "Horses grazing in the meadows of Sonamarg below snowy peaks"
+  },
+  {
+   "id": "lucknow",
+   "title": "File:Bada Imamabada.jpg",
+   "cap": "The Bara Imambara and its garden, Lucknow"
+  },
+  {
+   "id": "lonavala",
+   "title": "File:007 Viharas, Chaitya and Pillar (33536804462).jpg",
+   "cap": "The rock-cut front of the Karla Caves near Lonavala"
+  },
+  {
+   "id": "padmanabhaswamy",
+   "title": "File:Padmanabhaswamy Temple.jpg",
+   "cap": "The gateway tower of Padmanabhaswamy Temple across the temple tank"
+  },
+  {
+   "id": "chikmagalur",
+   "title": "File:Landscapes of Western Ghats from Mullayyanagiri Betta.jpg",
+   "cap": "Forested hills of the Western Ghats on the way up Mullayanagiri"
+  },
+  {
+   "id": "mountabu",
+   "title": "File:Dilwara temple at mount abu.jpg",
+   "cap": "A marble spire of the Dilwara Temples, Mount Abu"
+  },
+  {
+   "id": "gangotri",
+   "title": "File:Gangotri temple.jpg",
+   "cap": "Gangotri Temple"
+  },
+  {
+   "id": "dawki",
+   "title": "File:Boating in Dawki.jpg",
+   "cap": "A rowing boat on the clear Umngot River at Dawki"
+  },
+  {
+   "id": "ziro",
+   "title": "File:Paddy fields at Ziro, Arunachal Pradesh, India (edit).jpg",
+   "cap": "Rice fields at Ziro, Arunachal Pradesh"
+  },
+  {
+   "id": "patnitop",
+   "title": "File:Patni top (15).JPG",
+   "cap": "Tall conifer forest at Patnitop"
+  },
+  {
+   "id": "deoghar",
+   "title": "File:Baidyanath temple and temple complex, Deoghar 01.jpg",
+   "cap": "The spire of Baidyanath Temple, Deoghar"
   }
  ],
  "cover": [
