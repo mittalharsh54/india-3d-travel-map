@@ -157,7 +157,7 @@ CHECKS.deeplink = async () => {
 CHECKS.restored = async () => {
   const p = await page({ init: `window.INTRO = 'force'; window.claude = { hot: { data: { F: { q: 'fort' }, sel: '', tab: 'explore' } } };` });
   try {
-    await p.pg.waitForTimeout(1500); const r = await p.T(() => ({ rec: __rec, ev: __ev.length, on: __t.on(), all: APP.map.P.length, q: document.getElementById('q').value, shown: APP.map.shown, done: APP.map.introDone })), vis = r.rec.filter(f => f.full >= 0 && f.op > 0);
+    await p.pg.waitForFunction(() => window.APP?.map?.shown, null, { timeout: 20000 }).catch(() => { }); await p.pg.waitForTimeout(1500); const r = await p.T(() => ({ rec: __rec, ev: __ev.length, on: __t.on(), all: APP.map.P.length, q: document.getElementById('q').value, shown: APP.map.shown, done: APP.map.introDone })), vis = r.rec.filter(f => f.full >= 0 && f.op > 0);
     ok(r.q === 'fort' && r.on > 0 && r.on < r.all, 'the handed-over search is back', `"${r.q}": ${r.on} of ${r.all} landmarks`); ok(r.shown && r.done && !r.ev && r.rec.every(f => f.ph !== 1), 'no sequence is played'); ok(vis.length && vis[0].up === r.on, 'the landmarks stand on the first frame that shows', vis[0]);
     clean(p, 'handed-over session');
   } finally { await p.close(); }
