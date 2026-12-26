@@ -1656,7 +1656,17 @@
   "File:Sabarimala temple during Periyar butterfly survey at Sabarimala, 2014 (5).jpg",
   "File:Sannidhanam sabarimala.jpg",
   "File:Havelock Island, Radhanagar Beach, tropical bliss, Andaman Islands.jpg",
-  "File:RadhaNagar Beach, Havelock Island, Andaman & Nicobar Islands.jpg"
+  "File:RadhaNagar Beach, Havelock Island, Andaman & Nicobar Islands.jpg",
+  "File:Diskit Gompa 2.jpg",
+  "File:Khajjiar.jpg",
+  "File:Yamunotri temple and ashram.jpg",
+  "File:Mathura Temple-Mathura-India0002.JPG",
+  "File:Saputara lake seen from ropeway station, 2006-10-25.jpg",
+  "File:Trimbakeshwar nj.jpg",
+  "File:Auli hill station.jpg",
+  "File:Kasol mountain view.jpg",
+  "File:Pahalgham(the valley of shepherds).jpg",
+  "File:Ranakpur-Adinath-Jaintempel-18-Westseite-2018-gje.jpg"
  ],
  "caption": [
   {
@@ -2138,6 +2148,56 @@
    "id": "radhanagar",
    "title": "File:RadhaNagar Beach, Havelock Island, Andaman & Nicobar Islands.jpg",
    "cap": "Radhanagar Beach, Havelock Island"
+  },
+  {
+   "id": "nubra",
+   "title": "File:Diskit Gompa 2.jpg",
+   "cap": "Diskit Monastery above the Nubra Valley"
+  },
+  {
+   "id": "dalhousie",
+   "title": "File:Khajjiar.jpg",
+   "cap": "The meadow at Khajjiar"
+  },
+  {
+   "id": "yamunotri",
+   "title": "File:Yamunotri temple and ashram.jpg",
+   "cap": "Yamunotri Temple"
+  },
+  {
+   "id": "mathura",
+   "title": "File:Mathura Temple-Mathura-India0002.JPG",
+   "cap": "A Krishna temple in Mathura"
+  },
+  {
+   "id": "saputara",
+   "title": "File:Saputara lake seen from ropeway station, 2006-10-25.jpg",
+   "cap": "The lake at Saputara"
+  },
+  {
+   "id": "trimbakeshwar",
+   "title": "File:Trimbakeshwar nj.jpg",
+   "cap": "Trimbakeshwar"
+  },
+  {
+   "id": "auli",
+   "title": "File:Auli hill station.jpg",
+   "cap": "Auli"
+  },
+  {
+   "id": "kasol",
+   "title": "File:Kasol mountain view.jpg",
+   "cap": "Mountains at Kasol"
+  },
+  {
+   "id": "pahalgam",
+   "title": "File:Pahalgham(the valley of shepherds).jpg",
+   "cap": "The valley at Pahalgam"
+  },
+  {
+   "id": "ranakpur",
+   "title": "File:Ranakpur-Adinath-Jaintempel-18-Westseite-2018-gje.jpg",
+   "cap": "Ranakpur Jain Temple from the west"
   }
  ],
  "cover": [
