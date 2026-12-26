@@ -433,3 +433,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## On your own server
+
+On a Debian or Ubuntu server that already runs nginx and certbot, point an address at the server, log in as root and run:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mittalharsh54/india-3d-travel-map/main/deploy/vps.sh -o india-map.sh && bash india-map.sh india.example.com
+```
+
+It adds one nginx site with HTTPS, touches no other site, and fetches the newest `main` every five minutes. `bash india-map.sh --remove` takes the site off again.
