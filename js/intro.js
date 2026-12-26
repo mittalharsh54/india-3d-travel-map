@@ -15,7 +15,7 @@ export const sheet = (() => {
   const card = () => !$('card').hidden && !$('explore').hidden;
   const inset = () => { const i = h('i', { style: 'position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden' }); document.body.append(i); sab = i.offsetHeight || 0; i.remove(); };
   // tall leaves the time bar and 8 px under it; peek is the handle, the tabs, the search field and its two buttons on every screen, so nothing is cut by the foot of the screen
-  const H = s => s === 'tall' ? Math.max(200, innerHeight - 74) : s === 'half' ? Math.min(H('tall'), Math.max(H('peek') + 90, Math.round(innerHeight * (card() && innerHeight > 640 ? .54 : .5) /* a place's card gets a little more than a list */))) : (!card() && (innerWidth < 561 || innerHeight > 520) ? 212 : 160) + sab;   /* the search field, and under it "Themed tours" and "Surprise me"; a place's card or a tour has neither */
+  const H = s => s === 'tall' ? Math.max(200, innerHeight - 74) : s === 'half' ? Math.min(H('tall'), Math.max(H('peek') + 90, Math.round(innerHeight * (card() && innerHeight > 520 ? .6 : .5) /* a place's card gets more than a list, so that its photo is seen and not only a strip of it */))) : (!card() && (innerWidth < 561 || innerHeight > 520) ? 212 : 160) + sab;   /* the search field, and under it "Themed tours" and "Surprise me"; a place's card or a tour has neither */
   const emit = () => { for (const f of subs) try { f(!!drag?.moved); } catch (e) { console.error(e); } };
   function apply() {
     const ph = phone(); P.classList.toggle('up', ph && st !== 'peek'); P.classList.toggle('tall', ph && st === 'tall'); G.setAttribute('aria-expanded', st !== 'peek');
