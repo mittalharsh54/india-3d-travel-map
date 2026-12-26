@@ -14,7 +14,7 @@ export const KLABEL = ['', '', 'Good with children', 'Children love it'];
 export const SACRED = new Set(('varanasi kashi ayodhya sarnath lotus akshardham amritsar pushkar mountabu vaishno hemis spiti dharamshala rishikesh haridwar kedarnath badrinath bodhgaya nalanda '
   + 'konark puri kamakhya majuli tawang unakoti khajuraho sanchi ujjain elephanta ajanta ellora shirdi somnath dwarka oldgoa badami gokarna tirupati lepakshi mahabalipuram '
   + 'meenakshi thanjavur rameswaram kanyakumari sabarimala kurukshetra taj humayun golgumbaz fatehpur qutub charminar cellular '
-  + 'nubra gangotri yamunotri mathura ranakpur trimbakeshwar omkareshwar deoghar pelling srisailam murudeshwar padmanabhaswamy srirangam lucknow').split(' '));
+  + 'nubra gangotri yamunotri mathura ranakpur trimbakeshwar omkareshwar deoghar pelling srisailam murudeshwar padmanabhaswamy srirangam lucknow khatushyam').split(' '));
 export const KIDS = {
   taj: [2, 'Wide gardens, fountains and a building children know from pictures.', '', 'A long walk from the gate with little shade. Go at opening time.'],
   agrafort: [2, 'Big courtyards, ramps and palace rooms to explore, with a view of the Taj.', '', 'Low parapets on the river side. Hold hands near the edges.'],
@@ -163,4 +163,5 @@ export const KIDS = {
   murudeshwar: [2, 'A giant Shiva statue, a lift up the temple tower and a beach beside it.', '', 'Strong currents. Ask on the beach where it is safe to bathe.'],
   padmanabhaswamy: [1, 'A grand temple with a tall tower beside a wide tank.', '', 'By temple tradition, only Hindus may enter. Men wear a mundu and women a sari or long skirt.'],
   srirangam: [2, 'Rows of painted towers and long pillared halls.', '', 'Paving is hot at midday. Some inner parts are for Hindus only.'],
+  khatushyam: [1, 'A white marble temple with music, flags and a bathing pond near by.', '', 'Very crowded during the Falgun fair in February or March, and on Ekadashi days.'],
 };

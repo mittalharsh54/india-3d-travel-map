@@ -2,7 +2,7 @@
 // drawn on the map once you zoom in, found by search and can be added to a trip. They carry facts and links, and
 // "Step inside" opens a typical model of that kind of place on the real land around it (js/gen), never a likeness
 // of the sight itself. The list itself is js/local.js, loaded after the map is up.
-import { $, h, icon, link, put, sec, km, ICON, sheetMode, thumb } from './dom.js';
+import { $, h, icon, link, put, sec, km, ICON, sheetMode, thumb, nameHit } from './dom.js';
 import { askBox } from './ask.js';
 // The town a part of the map is named after ("Local sights around Jaipur"): the nearest of the cities the trip planner knows (js/cities.js), or else the nearest headline place.
 let CITY = null; import('./cities.js').then(m => { CITY = m.CITY_LIST; }, () => { });
@@ -59,7 +59,16 @@ export function around(lat, lon, rad, keep = i => !twin.has(i)) {
 }
 const best = (lat, lon, rad) => around(lat, lon, rad).sort((x, y) => RK[y[0]] * (1 - .45 * y[1] / rad) - RK[x[0]] * (1 - .45 * x[1] / rad));
 export const bestNear = (lat, lon, rad, skip) => L ? best(lat, lon, rad).find(([i]) => !skip?.(i)) : undefined;   // [row, km] of the best-known sight within rad km that skip() does not rule out
-export function search(q, max = 24) { q = q.trim().toLowerCase(); if (!L || q.length < 3) return []; const out = []; for (let i = 0; i < L.length; i++) { if (twin.has(i)) continue; const n = L[i][NAME].toLowerCase(), at = n.indexOf(q); if (at >= 0) out.push([i, (at === 0 ? 2 : n[at - 1] === ' ' ? 1 : 0) * 1e6 + RK[i]]); } return out.sort((a, b) => b[1] - a[1]).slice(0, max).map(x => x[0]); }
+// The names that hold what was typed, then those that hold all its words in any order, then the sights whose town or text names it. Only when there is none of these (and `strict` is off: no main place carries the word either) come the names that sound like it, and at last those with a letter or two wrong. search.close: the result is one of the first kinds.
+let heard = ['', []], city = null;
+// What was typed may name a sight and its city ("siddhivinayak mumbai"): { rest, at: [towns] } from the page, which knows the cities.
+export function inTown(c) { city = c; }
+export function search(q, max = 24, strict = false) { q = q.trim().toLowerCase(); if (!L || q.length < 3) { search.close = false; return []; } const hk = q + strict + !!city; if (heard[0] === hk) { search.close = heard[2]; return heard[1].slice(0, max); } let out = [];
+  for (let i = 0; i < L.length; i++) { if (twin.has(i)) continue; const n = L[i][NAME].toLowerCase(), at = n.indexOf(q); if (at >= 0) out.push([i, (at === 0 ? 4 : n[at - 1] === ' ' ? 3 : 2) * 1e6 + RK[i]]); else if (nameHit(n, q) || city && nameHit(n, city.rest) && city.at.some(c => Math.hypot(c.lat - L[i][LAT], (c.lon - L[i][LON]) * .92) < .4)) out.push([i, 1e6 + RK[i]]); else if (q.length > 3 && ` ${L[i][DESC]} ${L[i][AT]}`.toLowerCase().includes(' ' + q)) out.push([i, RK[i]]); }
+  const close = out.length > 0; for (const lv of strict || q.length < 4 ? [] : [1, 2]) if (!out.length) for (let i = 0; i < L.length; i++) if (!twin.has(i) && nameHit(L[i][NAME], q, lv)) out.push([i, RK[i]]);
+  search.close = close; heard = [hk, out.sort((a, b) => b[1] - a[1]).map(x => x[0]), close]; return heard[1].slice(0, max); }
+// The sights a search has found are always marked on the map, however many better known ones stand around them.
+let found = []; export function mark(I = []) { if (I.join() === found.join()) return; found = I.slice(0, 8); key = gkey = ''; }
 // Four small territories that the outlines in assets/india.json miss: Diu has no ring of its own, the Lakshadweep islands have one (at Minicoy), and the
 // rings of Mahe and Yanam do not hold their towns. Two more boxes stand for the village of Dadra, which has no ring, and for the north of Daman, which its
 // seven-point ring cuts off. Tested before the outlines, and the rings of the small territories before those of the states around them; the same rule as
@@ -178,6 +187,7 @@ export function frame(now) {
     /* The sights are looked up again only when the map has moved or zoomed. A camera that merely turns sorts the same sights into dots again, and the dots are built anew only when that sorting comes out differently. */
     if (force || gk !== gkey) { gkey = gk; const c = centre(), R = best(c.lat, c.lon, radius()), spot = new Map(), G = Gc = [];
     for (const [i] of R) { const q = L[i][LAT] + ',' + L[i][LON]; let g = spot.get(q); if (!g) { if (G.length >= 34) continue; spot.set(q, g = []); G.push(g); } g.push(i); }   // the 34 best-known positions; every sight on one of them is counted
+    for (const i of [...found].reverse()) { const at = G.findIndex(g => g.includes(i)), g = at < 0 ? [i] : G.splice(at, 1)[0]; G.unshift([i, ...g.filter(j => j !== i)]); }
     if (cur >= 0 && !G.some(g => g.includes(cur))) G.push([cur]);
     if (areaBtn) { const tn = R.length ? townNear(c.lat, c.lon, Math.max(45, radius())) : ''; areaBtn.lastChild.textContent = R.length ? (tn ? `Local sights around ${tn}` : 'Local sights here') : 'No local sights here'; } }
     const G = Gc;

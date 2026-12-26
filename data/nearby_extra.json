@@ -214,14 +214,16 @@
 ["Bhukund Bhairavnath Temple",30.7352,79.0669,"worship",62,"Temple of Bhairavnath, held to be the guardian of Kedarnath","",0,"","","","",0,"Kedarnath","d"],
 ["Malikappuram Temple",9.4375,77.0805,"worship",64,"Shrine of Malikappurath Amma beside the Sabarimala temple","",0,"","","","",0,"Sabarimala","d"],
 ["Kaal Bhairav Temple",25.3108,83.0106,"worship",74,"Kaal Bhairav is a fierce form of Shiva, revered as the guardian (Kotwal) of Kashi","",0,"Kaal Bhairav Mandir, Varanasi","","","",0,"Varanasi","d"],
-["Mullayanagiri",13.391,75.7214,"view",70,"The highest peak in Karnataka, with a small temple at the top","",3695181,"Mullayyanagiri","","","",0,"","d"]
-],
+["Mullayanagiri",13.391,75.7214,"view",70,"The highest peak in Karnataka, with a small temple at the top","",3695181,"Mullayyanagiri","","","",0,"","d"],
+["Kovalam Beach", 8.4004, 76.9787, "beach", 80, "Beach resort about 13 km from the centre of Thiruvananthapuram", "", 1785641, "Kovalam", "", "", "", 0, "", "d"],
+["Jeen Mata Temple", 27.4442, 75.1945, "worship", 70, "Temple of the goddess Jeen Mata, about 29 km from Sikar", "", 6172898, "Jeenmata", "", "", "", 0, "", "d"],
+["Tarkarli Beach", 16.0565, 73.4688, "beach", 70, "Konkan beach near Malvan, known for scuba diving and snorkelling outside the monsoon", "", 12431913, "Tarkarli", "", "", "", 0, "", "d"]],
 "change":{
 "L2985076":{"s":75,"n":"Lodhi Gardens","d":"City park around tombs of the 15th and 16th centuries"},
 "L4693773":{"s":72,"n":"Agrasen ki Baoli"},
 "L2426584":{"s":78},
 "L31.3638,75.1446":{"s":50},
-"L3634500":{"s":72},
+"L3634500":{"s":72}, "L2620389": {"s": 78, "n": "Simhachalam Temple", "d": "Hill temple of Varaha Narasimha, a form of Vishnu, at Visakhapatnam"}, "L8671219": {"s": 80, "n": "Hemkund Sahib", "k": "worship", "d": "Gurdwara beside a high glacial lake, devoted to Guru Gobind Singh"}, "L7275290": {"s": 78, "n": "Vithoba Temple, Pandharpur", "d": "Temple of Vithoba, a form of Vishnu, and Rakhumai"}, "L3764808": {"s": 74, "d": "Temple of Hanuman in Salasar, Churu district, where the image has a beard and moustache"}, "L12447476": {"s": 74, "d": "Temple of Hanuman in the Dausa district, off the road between Jaipur and Agra"},
 "L7504030":{"s":66,"d":"Temple of Shrinathji in Nathdwara, north of Udaipur"},
 "L3321537":{"s":64,"n":"Sajjangarh, Monsoon Palace","d":"Hilltop palace above Udaipur, known for its sunset view"},
 "L5269474":{"s":55},
@@ -308,7 +310,7 @@
 "L20.7384,71.0082":{"s":50},
 "L3521265":{"s":66,"n":"Netaji Subhas Chandra Bose Island (Ross Island)","d":"Island with colonial ruins, now named Netaji Subhas Chandra Bose Island","k":"monument"}
 },
-"hide":["L24908589","L24906782","L24907458","L1929511","L2304639","L6394892","L97946837"],
+"hide":["L24908589","L24906782","L24907458","L1929511","L2304639","L6394892","L97946837","L27.6119,75.1397~5"],
 "picks":{
 "vaishno":["L33.0308,74.9490","L139499839","L2668323","L4855911","L7403509","L7415513","L7145131","L130301775","L7499404"],
 "taj":["L200311","L6394892","L688281","L3630572","L16609019"],
@@ -337,7 +339,7 @@
 "corbett":["L2233977","L2721642","L2669058","L1923840","L27832","L12063668","L5210076"],
 "nainital":["L135083051","L29.3461,79.5519","L4901799","L6981208","L3634952","L1923840","L2669058","L588817","L2721642"],
 "mussoorie":["L30.4389,78.0744","L30.4667,78.0951","L2237091","L4122030","L199528","L5268925","L6360738","L7288488","L2689560","L12063668","L5210076","L27832"],
-"valleyflowers":["L5555551","L8671219","L33263223","L12446313","L5589924","L2773350","L1026878","L3545462","L123987347","L123989540","L5619707","L2669054","L65284239","L5104884"],
+"valleyflowers":["L8671219","L5555551","L8671219","L33263223","L12446313","L5589924","L2773350","L1026878","L3545462","L123987347","L123989540","L5619707","L2669054","L65284239","L5104884"],
 "bodhgaya":["L24.6905,84.9818","L251329","L24.7774,85.0093","L7935996","L863683","L24934619"],
 "nalanda":["L2308343","L24934619","L863683","L19595682","L251329","L7935996"],
 "darjeeling":["L7157413","L16901632","L2483862","L1025634","L30675313","L500877","L3195916","L7161579","L3065077","L27.2510,88.7750","L16005882","L499714","L3635042"],
@@ -455,6 +457,7 @@
 "srisailam":["L16.0833,78.8667~5","L16.0833,78.8667~4","L16.0833,78.8667~6","L34927808","L3895706","L6744121"],
 "chikmagalur":["L3695181","L114712215","L13.3167,75.7833~2","L37304","L3536486","L3536222","L3517561"],
 "murudeshwar":["L10751334","L14.2302,74.4943","L5102354","L14.2616,74.4321","L119085590"],
-"padmanabhaswamy":["L3525397","L3530048","L3525242","L7785508","L3529661","L7938011","L18395643"],
-"srirangam":["L3519381","L7876632","L10951668","L7917554","L6378366","L56118401"]
+"padmanabhaswamy":["L1785641","L3525397","L3530048","L3525242","L7785508","L3529661","L7938011","L18395643"],
+"srirangam":["L3519381","L7876632","L10951668","L7917554","L6378366","L56118401"],
+"khatushyam":["L6172898","L3764808","L5673931","L24939855","L6505177","L1141317"]
 }}

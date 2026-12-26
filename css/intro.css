@@ -231,3 +231,15 @@ body.in #north,body[data-sheet=tall] #north{visibility:hidden}
 @media(max-width:560px),(max-width:760px) and (min-height:521px),(max-width:900px) and (orientation:portrait){#north{right:10px;top:74px;bottom:auto}}
 
 .nearh{margin:10px 0 2px;font-size:15px;font-weight:650;color:var(--ink)}#nearmain{margin-bottom:6px}.near.local img.lk.pic{object-fit:cover}
+/* ---- a search on the phone sheet ---- */
+/* at its lowest the sheet keeps the first result in sight: the two buttons under the field make room for it */
+body[data-sheet=peek] #finder.typing .srow>button{display:none}
+body[data-sheet=peek] #finder.typing~*{margin-top:0}
+/* ---- the time slider ---- drawn by the page itself: newer iPhones draw a white pill on a black line, which hid how far the day had gone */
+#hour{-webkit-appearance:none;appearance:none;background:none}
+#hour::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--v,0%),var(--line) var(--v,0%))}
+#hour::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}#hour::-moz-range-progress{height:6px;border-radius:3px;background:var(--acc)}
+#hour::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border:3px solid var(--panel);border-radius:50%;background:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+#hour::-moz-range-thumb{width:14px;height:14px;border:3px solid var(--panel);border-radius:50%;background:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+#hour:dir(rtl)::-webkit-slider-runnable-track{background:linear-gradient(270deg,var(--acc) var(--v,0%),var(--line) var(--v,0%))}
+@media(forced-colors:active){#hour{-webkit-appearance:auto;appearance:auto}}

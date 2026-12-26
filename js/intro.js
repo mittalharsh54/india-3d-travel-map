@@ -12,10 +12,10 @@ const session = { get(k) { try { return sessionStorage.getItem('india3d.' + k); 
 // and none of this applies.
 export const sheet = (() => {
   const P = $('panel'), G = $('grip'), subs = [], ORDER = ['peek', 'half', 'tall']; let st = 'peek', drag = null, live = 0, dir = 1, swallow = false, sab = 0;
-  const card = () => !$('card').hidden && !$('explore').hidden;
+  const card = () => !$('card').hidden && !$('explore').hidden, typed = () => !$('explore').hidden && !$('finder').hidden && !!$('q').value.trim();   /* typed: a search is on. Its first result then stays in sight even when the sheet is at its lowest */
   const inset = () => { const i = h('i', { style: 'position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden' }); document.body.append(i); sab = i.offsetHeight || 0; i.remove(); };
   // tall leaves the time bar and 8 px under it; peek is the handle, the tabs, the search field and its two buttons on every screen, so nothing is cut by the foot of the screen
-  const H = s => s === 'tall' ? Math.max(200, innerHeight - 74) : s === 'half' ? Math.min(H('tall'), Math.max(H('peek') + 90, Math.round(innerHeight * (card() && innerHeight > 520 ? .6 : .5) /* a place's card gets more than a list, so that its photo is seen and not only a strip of it */))) : (!card() && (innerWidth < 561 || innerHeight > 520) ? 212 : 160) + sab;   /* the search field, and under it "Themed tours" and "Surprise me"; a place's card or a tour has neither */
+  const H = s => s === 'tall' ? Math.max(200, innerHeight - 74) : s === 'half' ? Math.min(H('tall'), Math.max(H('peek') + 90, Math.round(innerHeight * (card() && innerHeight > 520 ? .6 : .5) /* a place's card gets more than a list, so that its photo is seen and not only a strip of it */))) : (typed() ? Math.min(344, Math.round(innerHeight * .5)) : !card() && (innerWidth < 561 || innerHeight > 520) ? 212 : 160) + sab;   /* the search field, and under it "Themed tours" and "Surprise me"; a place's card or a tour has neither */
   const emit = () => { for (const f of subs) try { f(!!drag?.moved); } catch (e) { console.error(e); } };
   function apply() {
     const ph = phone(); P.classList.toggle('up', ph && st !== 'peek'); P.classList.toggle('tall', ph && st === 'tall'); G.setAttribute('aria-expanded', st !== 'peek');
@@ -37,7 +37,7 @@ export const sheet = (() => {
   G.onkeydown = e => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); step(e.key === 'ArrowUp' ? 1 : -1); } };
   // at peek, what is tapped needs room: the tabs open to half, a field that brings up the keyboard opens the sheet fully
   $('tabs').addEventListener('click', () => { if (phone() && st === 'peek') set('half'); });
-  P.addEventListener('focusin', e => { if (phone() && st === 'peek' && e.target.matches?.('input:not([type=checkbox]),textarea,select')) set(matchMedia('(pointer:coarse)').matches ? 'tall' : 'half' /* a mouse brings no keyboard on the screen: the map stays in view */); });
+  P.addEventListener('focusin', e => { if (phone() && (st === 'peek' && e.target.matches?.('input:not([type=checkbox]),textarea,select') || st === 'half' && e.target.id === 'q' && matchMedia('(pointer:coarse)').matches /* the keyboard would cover the results */)) set(matchMedia('(pointer:coarse)').matches ? 'tall' : 'half' /* a mouse brings no keyboard on the screen: the map stays in view */); });
   // with a mouse: the wheel over the resting sheet opens it, and at the top of an open list lowers it again (one step for one turn of the wheel)
   /* a row that scrolls sideways (the kinds of place) moves under the wheel until it is at its end; only then does the wheel go on to the list */
   for (const id of ['chiprow', 'cats']) $(id)?.addEventListener('wheel', e => { const r = e.currentTarget; if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || r.scrollWidth <= r.clientWidth + 4 || getComputedStyle(r).overflowX === 'visible') return; const d = e.deltaY; if (d > 0 ? r.scrollLeft >= r.scrollWidth - r.clientWidth - 2 : r.scrollLeft <= 0) return; e.preventDefault(); r.scrollLeft += d; }, { passive: false });

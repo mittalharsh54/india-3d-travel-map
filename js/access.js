@@ -152,4 +152,5 @@ export const ACCESS = {
   murudeshwar: {"air":["Mangaluru International Airport","IXE","Mangaluru",12.955,74.887,134],"rail":["Murdeshwar","MRDW",14.1,74.505,2,12],"rail2":["Madgaon","MAO",15.268,73.971,142,60]},
   padmanabhaswamy: {"air":["Thiruvananthapuram International Airport","TRV","Thiruvananthapuram",8.482,76.92,3],"rail":["Thiruvananthapuram Central","TVC",8.487,76.951,1,95]},
   srirangam: {"air":["Tiruchirappalli International Airport","TRZ","Tiruchirappalli",10.763,78.718,11],"rail":["Srirangam","SRGM",10.858,78.696,1,22],"rail2":["Tiruchirappalli","TPJ",10.794,78.685,8,98]},
+  khatushyam: {"air":["Jaipur International Airport","JAI","Jaipur",26.824,75.812,72],"rail":["Ringas Junction","RGS",27.373,75.564,16,28],"rail2":["Phulera Junction","FL",26.873,75.245,57,61]},
 };

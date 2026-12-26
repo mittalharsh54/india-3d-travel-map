@@ -166,6 +166,7 @@ SKIP = {
     'mathura':      'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
     'lucknow':      'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
     'ranakpur':     'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'khatushyam':   'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
     'saputara':     'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
     'lonavala':     'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
     'trimbakeshwar':'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
