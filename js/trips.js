@@ -19,7 +19,7 @@ export function library(a) {
     // called on every change of the open trip; false when the browser refused to keep it
     sync() { if (!trip.sid) return true; const L = read(), r = L.find(x => x.id === trip.sid); if (!r) { delete trip.sid; return true; } /* deleted in another tab */ r.trip = body(trip); return write(L); },
     // saves the open trip, or gives a saved one another name; returns the name it got, or null when it could not be kept
-    keep(name) { const L = read(), r = L.find(x => x.id === trip.sid), was = trip.name, n = free(tidy(name) || lib.suggest(), r?.id); trip.name = n; if (r) r.trip = body(trip); else L.unshift({ id: trip.sid = newId(L), trip: body(trip) }); if (write(L)) return n; trip.name = was; if (!r) delete trip.sid; return null; },
+    keep(name) { globalThis.STAT?.('save'); const L = read(), r = L.find(x => x.id === trip.sid), was = trip.name, n = free(tidy(name) || lib.suggest(), r?.id); trip.name = n; if (r) r.trip = body(trip); else L.unshift({ id: trip.sid = newId(L), trip: body(trip) }); if (write(L)) return n; trip.name = was; if (!r) delete trip.sid; return null; },
     rename(id, name) { if (id === trip.sid) return lib.keep(name); const L = read(), r = L.find(x => x.id === id); if (!r) return null; r.trip.name = free(tidy(name) || title(r), id); return write(L) ? r.trip.name : null; },
     copy(id) { const L = read(), i = L.findIndex(x => x.id === id); if (i < 0) return null; const t = body(L[i].trip); t.name = free(title(L[i])); L.splice(i + 1, 0, { id: newId(L), trip: t }); return write(L) ? t.name : null; },
     // before another trip takes the planner: { ok, name } name is set when the open trip had to be saved first

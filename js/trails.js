@@ -103,7 +103,7 @@ function addAll() {
 }
 // A tour starts with the sheet at half on a phone: the card under the map that it flies over.
 function start(t, e) {
-  if (!api || !t) return; guard = e?.detail ? { t: e.timeStamp + 600, x: e.clientX, y: e.clientY, n: e.detail } : null; if (phone() && sheet.state !== 'half') sheet.set('half'); T = t; i = 0; away = false; go(0); if (!T) return; bar.focus({ preventScroll: true });
+  if (!api || !t) return; globalThis.STAT?.('tour', t.id); guard = e?.detail ? { t: e.timeStamp + 600, x: e.clientX, y: e.clientY, n: e.detail } : null; if (phone() && sheet.state !== 'half') sheet.set('half'); T = t; i = 0; away = false; go(0); if (!T) return; bar.focus({ preventScroll: true });
   if (t.note && getComputedStyle($('trnote')).display === 'none') api.toast(t.note);   // no room for the note in the bar (a short phone, see css/trails.css): it is said once
 }
 // how: 'bar' (its Close button or Escape: the place card stays open) or 'card' (the card was closed, so the list is back)

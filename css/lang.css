@@ -74,3 +74,6 @@ html.tr #plan .acts.go .btn{white-space:normal;max-width:100%;line-height:1.2}
 #langask[data-busy] .langs{opacity:.55}#langask .langwait{margin:0;height:14px;line-height:14px}#langask .langlater{margin:4px 0 0;font-size:14px;color:var(--mut)}
 @media(max-width:560px){#langask{padding:20px 16px calc(18px + env(safe-area-inset-bottom))}#langask .langs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#langask .langs button{min-height:56px}#langask .langs button:first-child{grid-column:1/-1}}
 @media(max-height:520px){#langask .langs{grid-template-columns:repeat(4,minmax(0,1fr))}#langask .langs button:first-child{grid-column:auto}#langask .langs button{min-height:48px}#langask .langhi{margin-bottom:8px}}
+/* the question about counting visits (js/stats.js): both answers look alike */
+#consent{width:min(460px,100vw - 28px)}#consent h2{margin:0 0 10px;font-size:25px;outline:0}#consent p{margin:0 0 10px;line-height:1.5}#consent .cbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}#consent .cbtns .btn{min-height:48px;justify-content:center;text-align:center}
+#consent .cpick{display:grid;gap:5px;margin-top:12px;font-weight:600}#consent .cpick select{width:100%;min-height:46px;font-weight:400}
