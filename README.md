@@ -474,7 +474,7 @@ city, return visits, and the age group, gender and travel company they choose to
     bash /srv/india-3d-travel-map/deploy/stats.sh --password    # a new password
     bash /srv/india-3d-travel-map/deploy/stats.sh --remove      # switch it off
 
-Without permission a visit is one anonymous row. Internet addresses, names, e-mails and exact positions are never stored; an answer of "Under 18"
+Visitors are never interrupted: the permission is a button under "How it works". Without permission a visit is one anonymous row. Internet addresses, names, e-mails and exact positions are never stored; an answer of "Under 18"
 withdraws the permission and deletes the row; "Stop and delete my data" is under "How it works". Browsers that send Global Privacy Control or Do Not
 Track are treated as a no. The service runs without rights of its own, cannot reach the internet, and is reached only through nginx.
 Locations: [IP Geolocation by DB-IP](https://db-ip.com), CC BY 4.0. Without the server part the page asks nothing (`js/stats.js`).

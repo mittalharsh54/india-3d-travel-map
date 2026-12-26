@@ -1,7 +1,7 @@
 // Visitor statistics for the copy of the map on its own web address (deploy/stats.py on the same server answers /api/hit).
 // Every visit is counted without a name. Only after Allow does a random number stay on this device, so that a return visit is
-// recognised, and only then does the server keep an approximate country, state and city. Without the server part nothing is
-// asked and nothing is sent again. The hosted Claude page has no server part and never loads this file.
+// recognised, and only then does the server keep an approximate country, state and city. The question never opens by itself:
+// it is behind a button under "How it works". Without the server part nothing is sent again. The hosted Claude page has no server part and never loads this file.
 import { h, store } from './dom.js'; import * as L10N from './i18n.js';
 const URL_ = '/api/hit', EVERY = 25000, hex = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
 const tabKey = () => { try { let k = sessionStorage.getItem('india3d.visit'); if (!k) sessionStorage.setItem('india3d.visit', k = hex()); return k; } catch { return hex(); } };
@@ -39,13 +39,9 @@ function choice() { const p = document.getElementById('privacynow'), b = documen
   p.textContent = closed() ? 'Your browser asks sites not to track you, so we save nothing that could recognise you.' : y ? 'You have allowed us to recognise your visits.' : 'We do not recognise your visits.';
   b.hidden = closed(); b.textContent = y ? 'Stop and delete my data' : 'Change my choice';
   b.onclick = async () => { if (allowed()) { b.disabled = true; const ok = await refuse(); b.disabled = false; choice(); if (!ok) p.textContent = 'Your data could not be deleted just now. Please try again.'; } else { document.getElementById('about')?.close(); store.set('stats', null); await dialog(); choice(); } }; }
-export async function start(ready) {
+export async function start() {
   if (!globalThis.crypto?.getRandomValues) return; key = tabKey(); on = true; globalThis.STAT = stat;
   if (!await send()) { on = false; return; }   // no server part here
   document.getElementById('privacybox')?.removeAttribute('hidden'); choice(); document.getElementById('about')?.addEventListener('toggle', choice);
   document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(timer); navigator.sendBeacon?.(URL_, message({ bye: true })); } else send(); });
-  L10N.onChange(l => stat('lang', l)); await ready;
-  if (store.get('stats') || closed()) return;
-  const free = () => !document.hidden && !document.querySelector('dialog[open]') && !document.body.classList.contains('in');
-  for (let i = 0; i < 400 && !free(); i++) await new Promise(r => setTimeout(r, 1500));
-  if (free() && !store.get('stats')) { await dialog(); choice(); } }
+  L10N.onChange(l => stat('lang', l)); }

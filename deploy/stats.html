@@ -17,7 +17,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 <div class="tiles" id="tiles"></div><section><h2 id="nowh">On the map now</h2><div class="scroll" id="now"></div></section>
 <div class="grid" id="grid"></div>
 <section style="margin-top:12px"><h2>Take the data with you</h2><p class="csv"><a href="visitors.csv" download>Visitors (CSV)</a><a href="visits.csv" download>Visits (CSV)</a><a href="activity.csv" download>Activity (CSV)</a></p>
-<p class="note">Location and returning visits are known only for people who pressed Allow; age, gender and travel company only for those who chose to answer. City is a guess from the network and is often a nearby larger city, above all on mobile data. Days are in Indian time. IP Geolocation by <a href="https://db-ip.com" style="color:inherit">DB-IP</a>.</p></section>
+<p class="note">Location and returning visits are known only for people who chose to allow it under "How it works" on the map; age, gender and travel company only for those who chose to answer. City is a guess from the network and is often a nearby larger city, above all on mobile data. Days are in Indian time. IP Geolocation by <a href="https://db-ip.com" style="color:inherit">DB-IP</a>.</p></section>
 </main><script type="module">
 const $=i=>document.getElementById(i),E=(t,a={},...k)=>{const e=document.createElement(t);for(const n in a)n==='style'?e.style.cssText=a[n]:n.startsWith('on')?e[n]=a[n]:e.setAttribute(n,a[n]);e.append(...k.filter(x=>x!=null));return e};
 let P={};import('/js/places.js').then(m=>{for(const p of m.PLACES)P[p.id]=p.n;draw()}).catch(()=>{});
