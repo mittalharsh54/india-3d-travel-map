@@ -257,7 +257,7 @@ page that declares it may not be shareable by public link; the viewer is dragged
 (files and removals together) and 64 MiB. That is why small things are packed: the list pictures of the 121 places
 are cut from five sheets (`assets/thumbs/s/<k>.jpg`, mapped by `js/thumbs.js`), the terrain of the 121 places sits
 eight to a file (`assets/terrain/<k>.png`, mapped by `assets/terrain.json`), and the terrain of the local sights
-256 to a file (`assets/lt`). The page as built holds up to 512 files, the most one version may have. Count before adding any (`find . -type f` over the
+512 to a file (`assets/lt`). The page as built holds up to 512 files, the most one version may have. Count before adding any (`find . -type f` over the
 page's folders), and put a new per-place asset into a pack rather than into files of its own.
 
 ## Settings

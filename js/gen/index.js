@@ -419,7 +419,7 @@ let MORE = null; const more = () => MORE ||= import('../local_more.js').then(m =
 // seed: what the invented fine relief is drawn from. placeFor passes the sight's own seed, so the land stays the same when the list is baked anew.
 export async function demOf(i, seed = i * 7919 + 13) {
   const J = await ltIndex(); if (!J.ok || !(i >= 0)) return { dem: null, ok: false };
-  const own = i >= J.count, B = own ? await more() : await chunk(J.keyed ? `${Math.floor(i / J.chunk)}.${J.coords}` : Math.floor(i / J.chunk), J.ext === 'png' ? 'png' : 'bin'), o = (own ? i - J.count : i % J.chunk) * J.bytes; if (!B || B.length < o + J.bytes) return { dem: null, ok: false };
+  const own = i >= J.count, B = own ? await more() : await chunk(J.keyed ? `${Math.floor(i / J.chunk)}${J.chunk === 256 ? '' : '-' + J.chunk}.${J.coords}` : Math.floor(i / J.chunk), J.ext === 'png' ? 'png' : 'bin'), o = (own ? i - J.count : i % J.chunk) * J.bytes; if (!B || B.length < o + J.bytes) return { dem: null, ok: false };
   const lo = (B[o] | B[o + 1] << 8) << 16 >> 16, span = B[o + 2] | B[o + 3] << 8, c = new Float32Array(289); for (let q = 0; q < 289; q++) c[q] = lo + B[o + 4 + q] / 255 * span;
   return { dem: upsample(c, seed, lo <= -2), ok: true };
 }

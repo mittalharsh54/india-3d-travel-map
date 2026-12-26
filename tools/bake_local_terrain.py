@@ -34,7 +34,7 @@ from PIL import Image
 from scipy.ndimage import binary_dilation, gaussian_filter, map_coordinates, uniform_filter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-Z, G, R, CHUNK = 10, 17, 4800, 256
+Z, G, R, CHUNK = 10, 17, 4800, 512
 N = 2 ** Z
 
 
@@ -126,7 +126,7 @@ def main():
     for k in range(0, len(P), CHUNK):
         part = packed[k:k + CHUNK]          # not "rows": that is the function above, and a local of that name hides it in all of main()
         # the file name carries the checksum of the list, so a browser can never pair the files of an older bake with a newer list
-        Image.frombytes('L', (size, len(part)), b''.join(part)).save(f'{out}/{k // CHUNK}.{key}.png', optimize=True)
+        Image.frombytes('L', (size, len(part)), b''.join(part)).save(f'{out}/{k // CHUNK}-{CHUNK}.{key}.png', optimize=True)
     json.dump({'count': len(P), 'chunk': CHUNK, 'grid': G, 'half': R, 'bytes': size, 'ext': 'png', 'coords': key, 'keyed': 1,
                'source': 'Terrain Tiles on AWS (terrarium, zoom 10), 600 m between samples'}, open(f'{out}/index.json', 'w'), separators=(',', ':'))
     spans = sorted(int.from_bytes(p[2:4], 'little') for p in packed)
