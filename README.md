@@ -114,9 +114,9 @@ How the page handles what the list does not know:
 ## Real photographs and 360° photographs
 
 `js/photos.js` lists the freely licensed photographs on Wikimedia Commons chosen for the places, with author and
-licence for each. **233 photographs and two 360° photographs are bundled** (`assets/photos`, long side 1280 px;
-`assets/pano`, 4096 x 2048). 143 of the 148 places have photographs. The other 5 have none that passed or could be
-fetched yet, and link out to Commons, Street View and Google Maps instead.
+licence for each. **238 photographs and two 360° photographs are bundled** (`assets/photos`, long side 1280 px;
+`assets/pano`, 4096 x 2048). All 148 places have photographs, and each also
+links out to Commons, Street View and Google Maps.
 
 How they were chosen: candidates were picked from metadata; titles, captions and credits were read; then **every
 downloaded picture was looked at** twice by independent checkers (does it show the place and is it a good picture;
@@ -125,7 +125,7 @@ Anything doubtful was left out: 212 files in all (`data/photo_review.json`). 68 
 looking at the picture, where the uploader's text was wrong, unclear or a file number. In one 360° photograph
 (Hemis) the lowest part of the view is covered, because it showed the photographer and a signature
 (`tools/pano_cover.py`); in the other (Gateway of India) one passer-by's face is blurred. The viewer says so with the
-credit. The 52 pictures added later were looked at once, not twice. Most files are CC BY-SA: keep the credits.
+credit. The 57 pictures added later were looked at once, not twice. Most files are CC BY-SA: keep the credits.
 
 To download them again (Wikimedia asks automated downloads to carry a contact address; it is read from the
 environment and written nowhere):
@@ -310,7 +310,7 @@ Each script says in its header what it reads and needs. All use open data and no
 
 | Script | Writes | From |
 |---|---|---|
-| `tools/bake_relief.py` | `assets/hd/` (the ground in 12 sharp pieces, loaded when the map is close) and `assets/relief.jpg` | Terrain Tiles on AWS, Natural Earth |
+| `tools/fetch_ground.py`, then `tools/bake_ground.py` with level 1, 2 and 3, then `tools/ground_index.mjs` | `assets/relief.jpg` (all of India) and the sharp ground pictures loaded when the map is close: `assets/hd/` (8,192 px across the map), `assets/hd2/` (16,384 px), `assets/hd3/` (32,768 px, about 100 m to a pixel); `js/ground.js` lists them | ESA WorldCover Sentinel-2 composite 2021, Copernicus DEM GLO-90, Terrain Tiles on AWS, Natural Earth, DataMeet state boundaries |
 | `tools/bake_map.py` | `assets/relief.jpg`, `height.png`, `india.json` | Terrain Tiles on AWS, Natural Earth, DataMeet state boundaries |
 | `tools/bake_terrain.py`, then `tools/pack_terrain.py` | `data/terrain/<id>.png`, then `assets/terrain/<k>.png` and the file and row of each place in `assets/terrain.json` | Terrain Tiles on AWS: 97 x 97 heights round each place; the second step packs eight places to a file and reads every row back |
 | `tools/bake_climate.py` | `js/climate.js` | NASA POWER, NOAA GHCN-Daily |
@@ -387,6 +387,10 @@ turn when two renders are already running on the machine.
 ## Credits and licences
 
 - Vande Bharat travel times: Wikipedia, [Vande Bharat Express](https://en.wikipedia.org/wiki/Vande_Bharat_Express), CC BY-SA 4.0.
+- Satellite images of the ground: © [ESA WorldCover](https://esa-worldcover.org/) project 2021, contains modified Copernicus Sentinel
+  data (2021) processed by ESA WorldCover consortium, CC BY 4.0.
+- Mountain heights on the map: Copernicus WorldDEM-90, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under
+  COPERNICUS by the European Union and ESA; all rights reserved.
 - Elevation: [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/). Land colour, coast, rivers:
   [Natural Earth](https://www.naturalearthdata.com/) (public domain).
 - State boundaries and railway stations: [DataMeet](https://github.com/datameet), CC BY 4.0.
@@ -405,7 +409,7 @@ turn when two renders are already running on the machine.
 - A local sight's walk-through shows a typical place of its kind, not the sight. The kind is read from the row's own
   words by rules, so now and then it is wrong or too plain; the land is real only at 600 m detail; sights of one kind
   in one region look alike.
-- Five headline places have no bundled picture, and no local sight has one:
+- No local sight has a bundled photograph:
   the picture on a local sight's dot and card shows the typical model of its kind, and says so.
 - The ten translations were made and checked by Claude, not by native speakers. Local sights' own names and
   descriptions, city names and photo credits stay in English.

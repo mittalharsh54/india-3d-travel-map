@@ -1,0 +1,6 @@
+// Writes js/ground.js: which sharp ground pictures there are. Usage: node tools/ground_index.mjs [output file] [assets directory]
+import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), out = process.argv[2] || path.join(root, 'js/ground.js'), assets = process.argv[3] || path.join(root, 'assets'), L = {}, E = {};
+for (const l of [1, 2, 3]) { const d = path.join(assets, `hd${l > 1 ? l : ''}`); if (!fs.existsSync(d)) continue; const rows = {}; for (const f of fs.readdirSync(d)) { const m = /^(\d+)-(\d+)\.(webp|avif)$/.exec(f); if (m) E[l] = m[3], (rows[m[2]] ||= []).push(+m[1]); } L[l] = Object.entries(rows).sort((a, b) => a[0] - b[0]).map(([j, X]) => `${j}:${X.sort((a, b) => a - b).join()}`).join(' '); }
+fs.writeFileSync(out, `// Made by tools/ground_index.mjs: the sharp ground pictures there are, by level, as "row:columns".\nconst L = ${JSON.stringify(L)};\nexport const EXT = ${JSON.stringify(E)};\nexport const GROUND = new Set(Object.entries(L).flatMap(([l, t]) => t.split(' ').flatMap(r => { const [j, X] = r.split(':'); return X.split(',').map(i => \`\${l}/\${i}-\${j}\`); })));\n`);
+console.log(Object.entries(L).map(([l, t]) => `level ${l}: ${t.split(' ').reduce((n, r) => n + r.split(',').length, 0)}`).join(', '));

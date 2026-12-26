@@ -1680,7 +1680,13 @@
   "File:Boating in Dawki.jpg",
   "File:Paddy fields at Ziro, Arunachal Pradesh, India (edit).jpg",
   "File:Patni top (15).JPG",
-  "File:Baidyanath temple and temple complex, Deoghar 01.jpg"
+  "File:Baidyanath temple and temple complex, Deoghar 01.jpg",
+  "File:Murudeshwara Temple.jpg",
+  "File:Omkareshwar.JPG",
+  "File:Pachmarhi valley Madhya Pradesh INDIA.jpg",
+  "File:Khecheopalri Lake from the view point, West Sikkim 01.jpg",
+  "File:Sanadhi Mandir.jpg",
+  "File:Main Shrine of Pemangytse Gompa with prayer flags.jpg"
  ],
  "caption": [
   {
@@ -2282,6 +2288,31 @@
    "id": "deoghar",
    "title": "File:Baidyanath temple and temple complex, Deoghar 01.jpg",
    "cap": "The spire of Baidyanath Temple, Deoghar"
+  },
+  {
+   "id": "murudeshwar",
+   "title": "File:Murudeshwara Temple.jpg",
+   "cap": "The tall gateway tower of Murudeshwar Temple"
+  },
+  {
+   "id": "omkareshwar",
+   "title": "File:Omkareshwar.JPG",
+   "cap": "Omkareshwar Temple and its ghats across the Narmada"
+  },
+  {
+   "id": "pachmarhi",
+   "title": "File:Pachmarhi valley Madhya Pradesh INDIA.jpg",
+   "cap": "Sandstone cliffs above a forested valley at Pachmarhi"
+  },
+  {
+   "id": "shirdi",
+   "title": "File:Sanadhi Mandir.jpg",
+   "cap": "The Samadhi Mandir at Shirdi"
+  },
+  {
+   "id": "pelling",
+   "title": "File:Main Shrine of Pemangytse Gompa with prayer flags.jpg",
+   "cap": "Pemayangtse Monastery and its prayer flags"
   }
  ],
  "cover": [
@@ -2312,6 +2343,16 @@
   {
    "title": "File:Srisailam-temple-entrance.jpg",
    "f": "assets/photos/srisailam-1.jpg",
+   "note": "cropped"
+  },
+  {
+   "title": "File:Murudeshwara Temple.jpg",
+   "f": "assets/photos/murudeshwar-1.jpg",
+   "note": "cropped"
+  },
+  {
+   "title": "File:Main Shrine of Pemangytse Gompa with prayer flags.jpg",
+   "f": "assets/photos/pelling-1.jpg",
    "note": "cropped"
   }
  ],

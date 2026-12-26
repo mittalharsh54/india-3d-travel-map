@@ -36,7 +36,7 @@ const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--ena
 async function page(o = {}) {
   const cx = await browser.newContext({ viewport: { width: o.w || 1280, height: o.h || 800 }, deviceScaleFactor: 1, hasTouch: !!o.touch, isMobile: !!o.touch, reducedMotion: o.reduced ? 'reduce' : 'no-preference' });
   await cx.addInitScript(() => { try { localStorage.getItem('india3d.lang') || localStorage.setItem('india3d.lang', '"en"'); } catch { } });   // not the first-visit language box
-  const pg = await cx.newPage(), errs = [], mine = u => (o.abort || []).some(r => r.test(u));
+  const pg = await cx.newPage(), errs = [], mine = u => (o.abort || []).some(r => r.test(u)); await pg.route('**/api/hit', r => r.fulfill({ status: 204, body: '' }));
   pg.on('console', m => { if (m.type() !== 'error') return; const u = m.location()?.url || '', t = m.text(); if (mine(u)) return; if (/assets\/photos\//.test(u)) return void notes.add('not found, and not part of the opening: ' + u.replace(base, '')); errs.push(t.slice(0, 240) + (u ? '  <' + u.replace(base, '') + '>' : '')); });
   pg.on('pageerror', e => errs.push('page error: ' + e.message));
   await pg.addInitScript(INIT + (o.init || ''));
@@ -148,7 +148,7 @@ CHECKS.deeplink = async () => {
   // any other link into the page (a local sight, say) gets no sequence either
   const q = await page({ hash: '#local=no-such-sight', init: `window.INTRO = 'force';` });
   try {
-    await q.pg.waitForTimeout(1500); const r = await q.T(() => ({ rec: __rec, ev: __ev.length, on: __t.on(), shown: APP.map.shown, done: APP.map.introDone })), vis = r.rec.filter(f => f.full >= 0 && f.op > 0);
+    await q.pg.waitForFunction(() => window.APP?.map?.shown, null, { timeout: 20000 }).catch(() => { }); await q.pg.waitForTimeout(1500); const r = await q.T(() => ({ rec: __rec, ev: __ev.length, on: __t.on(), shown: APP.map.shown, done: APP.map.introDone })), vis = r.rec.filter(f => f.full >= 0 && f.op > 0);
     ok(r.shown && r.done && !r.ev && r.rec.every(f => f.ph !== 1) && vis.length && vis[0].up === r.on, 'a link of another kind (#local=...) gets no sequence either', vis[0]); clean(q, 'other deep link');
   } finally { await q.close(); }
 };
