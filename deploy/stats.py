@@ -115,6 +115,7 @@ create index if not exists event_at on event(at); create index if not exists eve
 os.makedirs(os.path.dirname(DB), exist_ok=True)
 lock = threading.Lock(); db = sqlite3.connect(DB, check_same_thread=False, isolation_level=None)
 db.executescript('pragma journal_mode=wal; pragma synchronous=normal; pragma secure_delete=on;' + SCHEMA)
+for col in {'browser', 'zone', 'speaks', 'size', 'net'} - {r[1] for r in db.execute('pragma table_info(visit)')}: db.execute(f'alter table visit add column {col} text')   # a database from before these were kept
 live = {}                                     # key of a visit -> what it does right now; in memory only
 rate, fails = {}, {}                          # address -> recent use; in memory only, forgotten within minutes
 
