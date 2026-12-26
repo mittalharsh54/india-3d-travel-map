@@ -44,7 +44,7 @@ const cut = (s, n) => s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)).
 fs.rmSync(root + 'places', { recursive: true, force: true });
 for (const p of PLACES) {
   const ph = PHOTOS[p.id]?.pics?.[0], f = FEES[p.id], a = ACCESS[p.id], c = CLIMATE[p.id], o = OBS[p.id], hi = o?.hi || c?.hi, lo = o?.lo || c?.lo, rain = o?.rain || c?.rain, holy = SACRED.has(p.id), best = months(p.best), path = `/places/${p.id}/`;
-  const img = ph ? [ph.f, ph.w, ph.h] : ['site/preview.jpg', 1200, 630], hours = p.hrs[1] - p.hrs[0] >= 24 ? 'Open all day' : `${clock(p.hrs[0])} to ${clock(p.hrs[1])}`, off = p.off == null ? '' : `, closed on ${DAY[p.off]}`;
+  const img = ph ? [ph.f, ph.w, ph.h] : ['site/preview.jpg?v=2', 1200, 630], hours = p.hrs[1] - p.hrs[0] >= 24 ? 'Open all day' : `${clock(p.hrs[0])} to ${clock(p.hrs[1])}`, off = p.off == null ? '' : `, closed on ${DAY[p.off]}`;
   const near = PLACES.filter(q => q !== p).map(q => [q, km(p, q)]).sort((x, y) => x[1] - y[1]).slice(0, 5), R = Object.values(RULES).filter(r => !r.kids && r.places?.includes(p.id));
   const desc = cut(`${p.n} in 3D: walk through it online. Best time to visit: ${best}. ${dot(p.d)}`, 160);
   const body = `<h1>${e(p.n)}</h1>
@@ -71,8 +71,8 @@ ${f.free ? '<p>Entry is free.</p>' : ''}${f.rows?.length ? `<div class="wrap"><t
   fs.mkdirSync(root + 'places/' + p.id, { recursive: true }); fs.writeFileSync(root + `places/${p.id}/index.html`, page({ title: `${p.n}: 3D virtual tour, best time and visitor guide`, desc, path, img, ld }, body));
 }
 const ST = [...new Set(PLACES.map(p => p.st))].sort();
-fs.writeFileSync(root + 'places/index.html', page({ title: `${PLACES.length} places in India to walk through in 3D`, desc: `Visitor guides and free 3D virtual tours of ${PLACES.length} places across India: forts, temples, beaches, mountains and wildlife parks, listed by state.`, path: '/places/', img: ['site/preview.jpg', 1200, 630] },
-  `<h1>Places in India to walk through in 3D</h1>\n<p class="sub">${PLACES.length} places, by state and union territory</p>\n<p><a class="go" href="/">Open the 3D map</a></p>\n` + ST.map(s => `<h2>${e(s)}</h2>\n<ul class="cols">${PLACES.filter(p => p.st === s).map(p => `<li><a href="/places/${p.id}/">${e(p.n)}</a></li>`).join('')}</ul>`).join('\n')));
+fs.writeFileSync(root + 'places/index.html', page({ title: 'Places in India to walk through in 3D', desc: `Visitor guides and free 3D virtual tours of places across India: forts, temples, beaches, mountains and wildlife parks, listed by state.`, path: '/places/', img: ['site/preview.jpg?v=2', 1200, 630] },
+  `<h1>Places in India to walk through in 3D</h1>\n<p class="sub">By state and union territory</p>\n<p><a class="go" href="/">Open the 3D map</a></p>\n` + ST.map(s => `<h2>${e(s)}</h2>\n<ul class="cols">${PLACES.filter(p => p.st === s).map(p => `<li><a href="/places/${p.id}/">${e(p.n)}</a></li>`).join('')}</ul>`).join('\n')));
 fs.writeFileSync(root + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/places/', ...PLACES.map(p => `/places/${p.id}/`)].map(u => `<url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(root + 'robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(root + 'manifest.json', JSON.stringify({ name: 'India 3D travel map', short_name: 'India 3D', description: 'Walk through places across India in 3D and plan a trip.', id: '/', start_url: '/', scope: '/', display: 'standalone', background_color: '#a9cfd3', theme_color: '#c4125a', icons: [['icon-192.png', 192, 'any'], ['icon-512.png', 512, 'any'], ['icon-mask-512.png', 512, 'maskable']].map(([f, s, purpose]) => ({ src: '/site/' + f, sizes: `${s}x${s}`, type: 'image/png', purpose })) }, null, 1) + '\n');
