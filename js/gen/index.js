@@ -413,11 +413,13 @@ export function upsample(c, seed = 1, sea = true) {
   return out;
 }
 export const flatDem = h => new Float32Array(9409).fill(Math.max(LAND, h || 0));
+// the added sights of js/local_more.js come after those of js/local.js and carry their land with them
+let MORE = null; const more = () => MORE ||= import('../local_more.js').then(m => Uint8Array.from(atob(m.LAND), c => c.charCodeAt(0)), () => null);
 // Async: { dem, ok } for row i. ok is false when the terrain files do not belong to the loaded list or a file is missing: the caller then shows flat land and says so.
 // seed: what the invented fine relief is drawn from. placeFor passes the sight's own seed, so the land stays the same when the list is baked anew.
 export async function demOf(i, seed = i * 7919 + 13) {
-  const J = await ltIndex(); if (!J.ok || !(i >= 0 && i < J.count)) return { dem: null, ok: false };
-  const B = await chunk(J.keyed ? `${Math.floor(i / J.chunk)}.${J.coords}` : Math.floor(i / J.chunk), J.ext === 'png' ? 'png' : 'bin'), o = (i % J.chunk) * J.bytes; if (!B || B.length < o + J.bytes) return { dem: null, ok: false };
+  const J = await ltIndex(); if (!J.ok || !(i >= 0)) return { dem: null, ok: false };
+  const own = i >= J.count, B = own ? await more() : await chunk(J.keyed ? `${Math.floor(i / J.chunk)}.${J.coords}` : Math.floor(i / J.chunk), J.ext === 'png' ? 'png' : 'bin'), o = (own ? i - J.count : i % J.chunk) * J.bytes; if (!B || B.length < o + J.bytes) return { dem: null, ok: false };
   const lo = (B[o] | B[o + 1] << 8) << 16 >> 16, span = B[o + 2] | B[o + 3] << 8, c = new Float32Array(289); for (let q = 0; q < 289; q++) c[q] = lo + B[o + 4 + q] / 255 * span;
   return { dem: upsample(c, seed, lo <= -2), ok: true };
 }

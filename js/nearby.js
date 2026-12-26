@@ -16,20 +16,39 @@ export const ready = () => !!L, meta = () => META, count = () => L ? L.length : 
 const kindOf = r => KINDS[r[KIND]] || KINDS.other, ll = r => ({ lat: r[LAT], lon: r[LON] });
 let RK = [], IDS = [], APX = new Set();   // RK: order used in lists; IDS: one id per row; APX: rows whose map position is shared with another row
 export const idOf = i => IDS[i];
+// Places that belong to one visit: [sight, why]. The customs are told as customs (sources: the Wikipedia articles on these temples, and the tourism and temple pages that repeat them).
+const WITH = {
+  vaishno: [['L33.0308,74.9490', 'By tradition the pilgrimage to Vaishno Devi is complete only after a visit to Bhairavnath Temple. Visit it on the way back from the shrine, on foot or by cable car.'], ['L139499839', 'This cave shrine is on the walk from Katra, about halfway up.']],
+  varanasi: [['L25.3108,83.0106', 'By tradition a visit to Kashi is complete only with the blessing of Kaal Bhairav, the guardian of the city.']],
+  ayodhya: [['L5651372', 'By custom many pilgrims visit Hanuman Garhi first, and then Ram Mandir.']],
+  tirupati: [['L48731552', 'By tradition Varahaswamy is visited first, before Lord Venkateswara.'], ['L13.6096,79.4498', 'The temple of the goddess Padmavathi is below the hills, at Tiruchanur.']],
+  puri: [['L5451747', 'By local tradition the pilgrimage to Puri is complete only after a visit to Sakhigopal Temple.']],
+  dwarka: [['L24931006', 'By local tradition the pilgrimage to Dwarka is complete only after prayers at the temple of Rukmini Devi.']],
+  badrinath: [['L30.7424,79.4960~5', 'Many pilgrims bathe in these hot springs before they enter the temple.']],
+  kedarnath: [['L30.7352,79.0669', 'Bhairavnath is held to be the guardian of Kedarnath, and his temple is close by.']],
+  ujjain: [['L15646113', 'Kal Bhairav is held to be the guardian of Ujjain.']],
+  haridwar: [['L6751543', 'Pilgrims often visit Mansa Devi and Chandi Devi on the same trip. Both have a ropeway.'], ['L5071047', '']],
+  sabarimala: [['L9.4375,77.0805', 'This shrine stands beside the main temple and is part of the visit.'], ['L9.4711,76.7650', 'Many pilgrims also visit this mosque in Erumely, which is dedicated to Vavar.']]
+}; WITH.kashi = WITH.varanasi;
+let PICKS = {};
 // ---- loading and lookups ----
 export async function load(app) {
-  A = app; const m = await import('./local.js'); L = m.LOCAL; META = m.LOCAL_META || {};
+  A = app; const m = await import('./local.js'); META = m.LOCAL_META || {};
+  // js/local_more.js: well-known sights that the open data left out, and better scores, names and kinds for some that it holds. The added rows come last, so the land files stay matched to the others by row number.
+  const x = await import('./local_more.js').catch(() => null), hide = new Set(x?.HIDE || []); L = x ? m.LOCAL.concat(x.ADD) : m.LOCAL; PICKS = x?.PICKS || {};
   L.forEach((r, i) => { const k = cellOf(Math.floor(r[LAT] * 4), Math.floor(r[LON] * 4)); let g = GRID.get(k); if (!g) GRID.set(k, g = []); g.push(i); });
   // The score in the data follows how famous the linked Wikidata item is, which pushes courts, universities and company sites to the top:
   // rows of kind 'other' are moved down the lists, and so are rows without a description.
-  RK = L.map(r => r[SCORE] - (r[KIND] === 'other' ? 22 : 0) - (r[DESC] ? 0 : 6));
   const seen = new Map(), co = new Map(); for (const r of L) { const k = r[LAT] + ',' + r[LON]; co.set(k, (co.get(k) || 0) + 1); }
   IDS = L.map(r => { if (r[QID]) return 'L' + r[QID]; const k = `${r[LAT].toFixed(4)},${r[LON].toFixed(4)}`, n = (seen.get(k) || 0) + 1; seen.set(k, n); return 'L' + k + (n > 1 ? '~' + n : ''); });
+  if (x) IDS.forEach((id, i) => { const c = x.CHANGE[id], r = L[i]; if (c) { r[SCORE] = c.s; if (c.n) r[NAME] = c.n; if (c.d) r[DESC] = c.d; if (c.k) r[KIND] = c.k; } });
+  RK = L.map(r => r[SCORE] - (r[KIND] === 'other' ? 22 : 0) - (r[DESC] ? 0 : 6));
   APX = new Set(); L.forEach((r, i) => { if (co.get(r[LAT] + ',' + r[LON]) > 1) APX.add(i); });
   // rows that are really one of the headline places are dropped from every list, so nothing is shown twice: the same Wikidata item, or the same
   // full name within 2.5 km. The names are compared whole: "Mysore Zoo" is not Mysore Palace, and "Ooty Lake" is not Ooty.
   const Q = new Map(Object.entries(app.qids || {}).map(([id, q]) => [+String(q).replace(/^Q/i, ''), id])), P = app.PLACES.map(p => [p, norm(p.n.replace(/,.*/, ''))]); twin = new Map();
-  L.forEach((r, i) => { if (r[QID] && Q.has(+r[QID])) { twin.set(i, Q.get(+r[QID])); return; } const n = norm(r[NAME]); if (!n) return; for (const [p, pn] of P) if (Math.abs(p.lat - r[LAT]) < .03 && Math.abs(p.lon - r[LON]) < .03 && pn && n === pn && km(p, ll(r)) < 2.5) { twin.set(i, p.id); break; } });
+  IDS.forEach((id, i) => { if (hide.has(id)) twin.set(i, ''); });   // a sight whose position in the source is wrong
+  L.forEach((r, i) => { if (twin.has(i)) return; if (r[QID] && Q.has(+r[QID])) { twin.set(i, Q.get(+r[QID])); return; } const n = norm(r[NAME]); if (!n) return; for (const [p, pn] of P) if (Math.abs(p.lat - r[LAT]) < .03 && Math.abs(p.lon - r[LON]) < .03 && pn && n === pn && km(p, ll(r)) < 2.5) { twin.set(i, p.id); break; } });
   return L.length;
 }
 let twin = new Map();
@@ -69,12 +88,22 @@ export const picNote = () => h('p', { class: 'note' }, 'The pictures show typica
 const credit = () => h('p', { class: 'note' }, 'Local sights come from ', link('https://en.wikivoyage.org/wiki/India', 'Wikivoyage'), ' (CC BY-SA) and ', link('https://www.wikidata.org/', 'Wikidata'), ' (CC0), written by volunteers. Opening times, access and permits have not been checked, and some may have closed or moved.');
 export const rows = (I, from = {}) => h('ul', { class: 'near local' }, I.map(i => row(i, null, from)));
 // the "worth visiting nearby" section of a headline place card
+// It opens with the sights people know: those of PICKS close by, the best known of the other rows, the PICKS further off, and then the rest. The other order is plain distance, with the
+// nameless passes, tanks and hills of the open data after everything else.
 export function nearBox(p) {
-  if (!L) return null; let rad = 25, R = best(p.lat, p.lon, rad); if (R.length < 6) { rad = 60; R = best(p.lat, p.lon, rad); }
-  const from = { place: p.id }, n = R.length, first = 8, N = [...R].sort((a, b) => a[1] - b[1]), list = h('ul', { class: 'near local' }); let byNear = true, shown = first;   /* two orders of one list: nearest first (as it opens), or best known first */
-  const fill = () => put(list, (byNear ? N : R).slice(0, shown).map(([i, d]) => row(i, d, from))), sw = h('div', { class: 'seg2', role: 'group', 'aria-label': 'Order of the list' }, ['Nearest', 'Best known'].map((t, j) => h('button', { type: 'button', 'aria-pressed': String(!j), on: { click: () => { byNear = !j; [...sw.children].forEach((b, q) => b.setAttribute('aria-pressed', String(q === j))); fill(); } } }, t)));
+  if (!L) return null; const minor = i => RK[i] < 12, plain = i => norm(L[i][NAME].replace(/,.*|\(.*/g, '').replace(/\b(temple|mandir|fort|lake|beach)\b/gi, '')), pick = (PICKS[p.id] || []).map(find).filter(i => i >= 0 && !twin.has(i)).map(i => [i, km(p, ll(L[i]))]), has = new Set(pick.map(x => x[0]));
+  let rad = 25, R = best(p.lat, p.lon, rad); if (R.filter(([i]) => !minor(i)).length < 6) { rad = 60; R = best(p.lat, p.lon, rad); }
+  const from = { place: p.id }, rest = R.filter(([i]) => !has.has(i)), top = rest.filter(([i]) => RK[i] >= 55).slice(0, 6), far = pick.filter(x => x[1] > 15),
+    // one place that the open data lists twice is shown once
+    B = [...pick.filter(x => x[1] <= 15), ...top, ...far, ...rest.filter(x => !top.includes(x))].filter(([i], j, A) => { const n = plain(i); return !A.slice(0, j).some(([o]) => plain(o) === n && km(ll(L[o]), ll(L[i])) < 4); }), n = B.length, first = Math.max(8, Math.min(12, pick.length + top.length)), N = [...B].sort((a, b) => minor(a[0]) - minor(b[0]) || a[1] - b[1]), list = h('ul', { class: 'near local' }); let byNear = false, shown = first;   /* two orders of one list */
+  const fill = () => put(list, (byNear ? N : B).slice(0, shown).map(([i, d]) => row(i, d, from))), sw = h('div', { class: 'seg2', role: 'group', 'aria-label': 'Order of the list' }, ['Best known', 'Nearest'].map((t, j) => h('button', { type: 'button', 'aria-pressed': String(!j), on: { click: () => { byNear = !!j; [...sw.children].forEach((b, q) => b.setAttribute('aria-pressed', String(q === j))); fill(); } } }, t)));
   const more = n > first ? h('button', { type: 'button', class: 'btn w', id: 'nearmore', on: { click: e => { shown = 60; fill(); e.currentTarget.remove(); } } }, `Show ${Math.min(n, 60) - first} more`) : null; fill();
-  return sec('nearbox', 'Local sights nearby', n ? `${n} within ${rad} km in a straight line` : `Nothing listed within ${rad} km`, n ? [h('p', { class: 'note' }, `Distances are straight lines from ${p.n.replace(/,.*/, '')}. By road it can be much further.`), picNote(), n > 2 ? sw : null, list, more, credit()] : h('p', { class: 'note' }, 'No local sights are listed near here in the open data this map uses.'));
+  return sec('nearbox', 'Local sights nearby', pick.length > 1 ? B.slice(0, 2).map(([i]) => L[i][NAME]).join(', ') + ' and more' : n ? `${n} within ${rad} km in a straight line` : `Nothing listed within ${rad} km`, n ? [h('p', { class: 'note' }, `Distances are straight lines from ${p.n.replace(/,.*/, '')}. By road it can be much further.`), picNote(), n > 2 ? sw : null, list, more, credit()] : h('p', { class: 'note' }, 'No local sights are listed near here in the open data this map uses.'));
+}
+// Near the top of the card of a place of pilgrimage: the shrines that belong to the same visit, and why.
+export function withBox(p) {
+  const W = L && (WITH[p.id] || []).map(([id, why]) => [find(id), why]).filter(([i]) => i >= 0); if (!W?.length) return null;
+  return h('section', { class: 'withbox', id: 'withbox', 'aria-labelledby': 'withname' }, h('h3', { id: 'withname' }, 'Visit together'), W.map(([i, why]) => [why ? h('p', null, why) : null, h('ul', { class: 'near local' }, row(i, km(p, ll(L[i])), { place: p.id }))]).flat());
 }
 // ---- the picture of a sight: the tile, in one sheet of pictures (js/local_thumbs.js), of the typical model that "Step inside" builds for it. Never a picture of the sight itself. ----
 let TH = null; const sheet = () => TH ||= import('./local_thumbs.js').then(m => m.LOCAL_THUMBS, () => null);
@@ -157,8 +186,8 @@ export function frame(now) {
     for (const o of LB) if (Q.filter(q => q.lo === o).length < 2) for (const q of Q) if (q.lo === o) q.lo = null;
     for (const q of Q) if (q.lo) { const c = CL.find(c => c.lab === q.lo); if (c) { c.g.push(...q.g); c.n++; } else CL.push({ x: q.lo.lx, y: q.lo.ly + q.lo.lh / 2 + 23, g: [...q.g], n: 1, on: false, lab: q.lo }); }
     for (const q of Q) if (!q.lo) { const c = q.on ? null : CL.find(c => !c.on && Math.hypot(c.x - q.sx, c.y - q.sy) < (c.lab ? thr + 10 : thr)); if (c) { c.g.push(...q.g); c.n++; } else CL.push({ x: q.sx, y: q.sy, g: [...q.g], n: 1, on: q.on }); }
-    const sg = CL.map(c => (c.on ? '*' : '') + (c.lab ? '^' + c.lab.p.id : '') + c.g.join('.')).join('|'); if (force || sg !== sig) { sig = sg; view = CL.map(c => c.g); heat(-1); marks.forEach(e => e.remove()); marks = CL.map(c => { const g = c.g, clu = c.n > 1, on = c.on, i = on ? cur : g[0], r = L[i], n = g.length, name = clu ? `${n} sights close together` : n < 2 ? r[NAME] : on ? `${r[NAME]} and ${n - 1} more` : `${n} sights${r[AT] && g.every(j => L[j][AT] === r[AT]) ? ` in or around ${r[AT]}` : ' at this point'}`,
-      e = h('button', { type: 'button', class: 'lm' + (on ? ' cur' : '') + (clu ? ' clu' : n > 1 ? ' many' : ''), 'aria-label': clu ? `${name}: zoom in` : n > 1 ? `${name}: open the list` : `${r[NAME]}, ${kindOf(r)[0].toLowerCase()}`, on: { click: ev => { const j = ev.detail ? nearest(ev) : -1; heat(-1); act(j >= 0 ? j : marks.indexOf(e)); }, pointermove: ev => { if (ev.pointerType !== 'touch') heat(nearest(ev)); }, pointerleave: ev => { if (!ev.relatedTarget?.closest?.('.lm')) heat(-1); }, focus: () => { if (e.matches(':focus-visible')) peek(e, g, name); }, blur: () => peek() } }, h('i', null, clu ? String(n) : null), h('span', { 'data-notr': clu || n < 2 } /* a sight's own name stays as it is written */, clu ? [h('b', null, r[NAME]), ` +${n - 1}`] : name)); e._clu = clu; e._o = c.lab || null; e._p = [m.X(r[LON]), 0, m.Z(r[LAT])]; e._p[1] = m.h(e._p[0], e._p[2]); e._n = name; e._w = clu ? Math.min(136, width(r[NAME])) + width(` +${n - 1}`) + 6 : Math.min(170, width(name)) + 4; layer.append(e); return e; }); } }
+    const sg = CL.map(c => (c.on ? '*' : '') + (c.lab ? '^' + c.lab.p.id : '') + c.g.join('.')).join('|'); if (force || sg !== sig) { sig = sg; view = CL.map(c => c.g); heat(-1); const old = new Map(marks.map(e => [e._sg, e])); /* a dot that stays keeps its element, so it does not blink while the map moves */ const now1 = CL.map(c => { const g = c.g, clu = c.n > 1, on = c.on, sg1 = `${+on}${+clu}|${on ? cur : ''}|${g.join('.')}`, was = old.get(sg1); if (was) { old.delete(sg1); was._o = c.lab || null; return was; } const i = on ? cur : g[0], r = L[i], n = g.length, name = clu ? `${n} sights close together` : n < 2 ? r[NAME] : on ? `${r[NAME]} and ${n - 1} more` : `${n} sights${r[AT] && g.every(j => L[j][AT] === r[AT]) ? ` in or around ${r[AT]}` : ' at this point'}`,
+      e = h('button', { type: 'button', class: 'lm' + (on ? ' cur' : '') + (clu ? ' clu' : n > 1 ? ' many' : ''), 'aria-label': clu ? `${name}: zoom in` : n > 1 ? `${name}: open the list` : `${r[NAME]}, ${kindOf(r)[0].toLowerCase()}`, on: { click: ev => { const j = ev.detail ? nearest(ev) : -1; heat(-1); act(j >= 0 ? j : marks.indexOf(e)); }, pointermove: ev => { if (ev.pointerType !== 'touch') heat(nearest(ev)); }, pointerleave: ev => { if (!ev.relatedTarget?.closest?.('.lm')) heat(-1); }, focus: () => { if (e.matches(':focus-visible')) peek(e, g, name); }, blur: () => peek() } }, h('i', null, clu ? String(n) : null), h('span', { 'data-notr': clu || n < 2 } /* a sight's own name stays as it is written */, clu ? [h('b', null, r[NAME]), ` +${n - 1}`] : name)); e._clu = clu; e._o = c.lab || null; e._p = [m.X(r[LON]), 0, m.Z(r[LAT])]; e._p[1] = m.h(e._p[0], e._p[2]); e._n = name; e._w = clu ? Math.min(136, width(r[NAME])) + width(` +${n - 1}`) + 6 : Math.min(170, width(name)) + 4; e._sg = sg1; layer.append(e); return e; }); old.forEach(e => e.remove()); marks = now1; } }
   const v = frame.v ||= new A.T.Vector3(), w = layer.clientWidth, hh = layer.clientHeight, pad = m.pad || [0, 0], HL = [];   // HL: the labels of the landmarks. A dot that would sit on one waits until the map is closer, so the label stays readable; the sight is still in the lists and in search.
   for (const o of m.P || []) if (o.show) HL.push([o.lx - o.w / 2, o.ly - o.lh / 2, o.lx + o.w / 2, o.ly + o.lh / 2]);
   const KP = m.keeps || [], inK = (x, y, g) => KP.some(q => x > q[0] - g && x < q[2] + g && y > q[1] - g && y < q[3] + g);   /* the buttons that float over the map (js/intro.js fence): a dot under one could not be pressed, so it is not drawn there */

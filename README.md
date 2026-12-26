@@ -13,7 +13,11 @@ An interactive 3D map of India for choosing places, stepping inside them and pla
   and every one of them can be stepped inside as well: not a model of the sight itself, which nobody has surveyed,
   but a **typical place of its kind** (a typical hill fort, lake, Kerala church) built by the page on the real lie
   of the land there, and labelled as such everywhere.
-  Each has its name by its dot and a picture card (a picture of the typical model). Sights too close together to tell
+  About 300 well-known ones that the open data lacked or ranked low (Patnitop, Ardhkuwari, Sasan Gir) come from
+  `data/nearby_extra.json`, built into `js/local_more.js` by `tools/bake_local_more.py`, and head the list of each place.
+- **"Visit together"** on places of pilgrimage: the shrine that tradition joins to the visit, such as Bhairavnath
+  Temple with Vaishno Devi, told as a custom and not as a rule (`WITH` in `js/nearby.js`).
+- Each local sight has its name by its dot and a picture card (a picture of the typical model). Sights too close together to tell
   apart share a numbered dot with the best-known name and how many more there are; a press comes closer or lists them.
 - **Stepping inside is one tap.** A guided tour of the four stops starts by itself (the first three times, and
   never where the device asks for reduced motion), walks from stop to stop and reads the words; any touch hands the

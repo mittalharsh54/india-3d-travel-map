@@ -104,6 +104,7 @@ body.in #lmarks,body.in #areabtn{visibility:hidden}
 .near.local{margin:0}.near.local button{display:grid;grid-template-columns:34px 1fr;gap:0 10px;align-items:start;width:calc(100% + 16px);margin:0 -8px;padding:8px;border-radius:12px;text-align:left}.near.local button:hover{background:var(--soft)}.near.local b{grid-column:2;font-weight:600;line-height:1.25}.near.local small{grid-column:2;color:var(--mut);font-size:14px}.near.local span{grid-column:2;font-size:14.5px;line-height:1.35;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lk{grid-row:1/4;width:34px;height:34px;border-radius:10px;background:var(--tint);color:var(--acc2);display:grid;place-items:center;font-style:normal;flex:none}.lk svg{width:20px;height:20px}
 .kindline{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--mut);margin:4px 0 6px}.ctop.flat{position:static;margin:0 0 6px;padding:0;background:none}
+.withbox{margin:12px 0;padding:12px 14px 6px;border-radius:14px;border:1px solid var(--line);background:var(--tint)}.withbox h3{font:600 16px/1.3 var(--body);margin:0 0 4px}.withbox p{margin:4px 0 2px}
 #nearmore{margin:6px 0 4px}#lmore h3{font:600 16px/1.3 var(--body);margin:14px 0 4px}#lmore:empty{display:none}
 /* plan */
 .day .hub{font-size:14px;color:var(--mut)}
