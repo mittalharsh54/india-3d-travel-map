@@ -36,7 +36,7 @@ export function sunTimes(lat, lon, y, m, d) { const doy = r0((Date.UTC(y, m - 1,
 // ---- children ----
 // no: what makes a visit demanding with a toddler or small child. It is a caution, never a ban: the wording must not read as "not allowed". care: things to watch. by: 'view' is this map's judgement,
 // 'calc' is worked out from height or climate, 'rule' is a published rule with a source.
-const TOLD = { spiti: 4100, kedarnath: 3580, pangong: 4250 };   // the height its description gives (the climate table has the height of its grid point)
+const TOLD = { spiti: 4100, kedarnath: 3580, pangong: 4250, patnitop: 2024, pahalgam: 2200, yamunotri: 3290, auli: 2800, pachmarhi: 1067 };   // the height its description gives (the climate table has the height of its grid point)
 export function family(id, m) { const k = own(KIDS, id), c = clim(id), no = [], care = [];
   if (k?.[2]) no.push({ t: k[2], by: 'view' });
   if (c?.alt >= 3000) no.push({ t: `This place stands at ${num(TOLD[id] || c.alt)} m, where the air is thin. Climb slowly, rest often, keep everyone warm, and ask a doctor before you travel with a baby or a very young child.`, by: 'calc' });
@@ -48,7 +48,7 @@ export function family(id, m) { const k = own(KIDS, id), c = clim(id), no = [], 
   return { k: k?.[0] ?? null, why: k?.[1] || '', no, care, rules }; }
 // The rating to show, or '' : only good words are shown, and none at all for a place of worship, a resting place or a memorial.
 export const sacred = id => SACRED.has(id);
-const DARSHAN = p => /^(kashi|ayodhya|badrinath|kedarnath|puri|kamakhya|ujjain|shirdi|somnath|dwarka|tirupati|rameswaram|sabarimala)$/.test(p.id);   // temples people visit for darshan
+const DARSHAN = p => /^(kashi|ayodhya|badrinath|kedarnath|puri|kamakhya|ujjain|shirdi|somnath|dwarka|tirupati|rameswaram|sabarimala|gangotri|yamunotri|trimbakeshwar|omkareshwar|deoghar|srisailam|murudeshwar|padmanabhaswamy|srirangam)$/.test(p.id);   // temples people visit for darshan
 export const kidLabel = id => sacred(id) ? '' : KLABEL[family(id).k] || '';
 export const cautionTag = id => !sacred(id) && !toddlerOK(id);
 export const toddlerOK = (id) => !family(id).no.length;

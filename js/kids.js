@@ -13,7 +13,8 @@ export const KLABEL = ['', '', 'Good with children', 'Children love it'];
 // sign: the card gives calm "Tips for families" instead, worded as help for a family that is coming, not as a judgement.
 export const SACRED = new Set(('varanasi kashi ayodhya sarnath lotus akshardham amritsar pushkar mountabu vaishno hemis spiti dharamshala rishikesh haridwar kedarnath badrinath bodhgaya nalanda '
   + 'konark puri kamakhya majuli tawang unakoti khajuraho sanchi ujjain elephanta ajanta ellora shirdi somnath dwarka oldgoa badami gokarna tirupati lepakshi mahabalipuram '
-  + 'meenakshi thanjavur rameswaram kanyakumari sabarimala kurukshetra taj humayun golgumbaz fatehpur qutub charminar cellular').split(' '));
+  + 'meenakshi thanjavur rameswaram kanyakumari sabarimala kurukshetra taj humayun golgumbaz fatehpur qutub charminar cellular '
+  + 'nubra gangotri yamunotri mathura ranakpur trimbakeshwar omkareshwar deoghar pelling srisailam murudeshwar padmanabhaswamy srirangam lucknow').split(' '));
 export const KIDS = {
   taj: [2, 'Wide gardens, fountains and a building children know from pictures.', '', 'A long walk from the gate with little shade. Go at opening time.'],
   agrafort: [2, 'Big courtyards, ramps and palace rooms to explore, with a view of the Taj.', '', 'Low parapets on the river side. Hold hands near the edges.'],
@@ -136,4 +137,30 @@ export const KIDS = {
   radhanagar: [3, 'A long, gently shelving beach of soft sand, with forest behind it.', '', 'Reached by ferry from Port Blair.'],
   cellular: [1, 'A national memorial to the freedom fighters once imprisoned here, with an evening sound and light show.', '', 'The story of what the freedom fighters suffered here may upset young children.'],
   lakshadweep: [3, 'A shallow turquoise lagoon for snorkelling over coral.', '', 'Remote: boats and small planes only, and medical help is far away.'],
+  patnitop: [3, 'Meadows to run in, a cable car, pony rides and snow in winter.', '', 'Roads can close after heavy snow. Carry warm, dry clothes.'],
+  pahalgam: [3, 'River banks, meadows and pony rides in a green valley.', '', 'Some meadows may be closed for safety. Ask locally before you set out.'],
+  sonamarg: [2, 'Snow, streams and pony rides in a wide mountain valley.', '', 'Weather changes fast. Carry warm clothes even in summer.'],
+  nubra: [1, 'Sand dunes and two-humped camels at Hunder, below a monastery on a hill.', 'Many hours by road over a very high pass, with no hospital nearby.', 'Rest in Leh for at least two days before you come here.'],
+  dalhousie: [3, 'A wide green meadow to run in, pony rides and forest walks.', '', 'Crowded in June. The hill roads have many bends.'],
+  kasol: [2, 'A pine forest by the river, and hot springs a short drive away at Manikaran.', '', 'Keep well back from the river. The current is strong.'],
+  auli: [3, 'Snow play and easy ski slopes in winter, open meadows in summer.', '', 'Very cold in winter. Check the road and the lifts before you go.'],
+  gangotri: [1, 'The river Ganga near its source, in a high mountain valley reached by road.', '', 'Long mountain drive with landslide delays in the rains.'],
+  yamunotri: [0, 'A mountain temple beside hot springs, reached by a steep walk.', 'The walk is steep and high, and the weather can change fast.', 'Long mountain drive with landslide delays in the rains.'],
+  mathura: [2, 'Boat rides, evening lamps on the river and colourful temples.', '', 'Very crowded at Holi and Janmashtami. Monkeys snatch glasses and phones.'],
+  lucknow: [2, 'A maze of narrow passages that older children enjoy with a guide.', '', 'The maze is dark, with open edges. Stay together.'],
+  ranakpur: [1, 'Jain temples with marble carving as fine as lace, visited quietly.', '', 'Visitors who are not Jain are usually let in from noon. Leave leather items outside.'],
+  saputara: [3, 'Boating on the lake, a ropeway and cool hill air.', '', 'Fog on the hill roads in the monsoon.'],
+  lonavala: [2, 'Caves to explore, green valleys and chikki sweets.', '', 'The steps are slippery in the rain. Stay out of streams and falls.'],
+  trimbakeshwar: [1, 'One of the twelve jyotirlinga shrines of Shiva.', '', 'Queues are long on Mondays and during Shravan.'],
+  omkareshwar: [1, 'One of the twelve jyotirlinga shrines of Shiva, on a river island.', '', 'The river is deep. Use a life jacket on the boats.'],
+  pachmarhi: [2, 'Waterfalls, caves and jeep rides through the forest.', '', 'Many steps down to the falls, and slippery rocks.'],
+  deoghar: [1, 'One of the twelve jyotirlinga shrines of Shiva.', 'Shravan, in July and August, brings very large crowds.', ''],
+  pelling: [1, 'A hilltop monastery, with palace ruins in the forest and big mountain views.', '', 'Long mountain drive with landslide delays in the rains.'],
+  dawki: [2, 'A boat ride over water so clear that you can see the river bed.', '', 'Ask for life jackets. The water is muddy in the monsoon.'],
+  ziro: [2, 'Rice fields, pine hills and quiet villages to walk through.', '', 'The hill road up takes many hours. Ask before you take photos of people.'],
+  srisailam: [1, 'One of the twelve jyotirlinga shrines of Shiva.', '', 'The forest road is closed at night. Check the hours before you start.'],
+  chikmagalur: [2, 'Coffee estates, waterfalls and easy hill walks.', '', 'Leeches on forest paths in the rains.'],
+  murudeshwar: [2, 'A giant Shiva statue, a lift up the temple tower and a beach beside it.', '', 'Strong currents. Ask on the beach where it is safe to bathe.'],
+  padmanabhaswamy: [1, 'A grand temple with a tall tower beside a wide tank.', '', 'By temple tradition, only Hindus may enter. Men wear a mundu and women a sari or long skirt.'],
+  srirangam: [2, 'Rows of painted towers and long pillared halls.', '', 'Paving is hot at midday. Some inner parts are for Hindus only.'],
 };

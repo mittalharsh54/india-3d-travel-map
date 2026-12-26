@@ -2,7 +2,7 @@
 
 An interactive 3D map of India for choosing places, stepping inside them and planning a trip.
 
-- **121 headline places** in every state and union territory, each with a walk-through 3D scene on real terrain,
+- **147 headline places** in every state and union territory, each with a walk-through 3D scene on real terrain,
   an estimate of how busy it is hour by hour, a visitor guide (climate by month, what to pack, tickets, how to get
   there, permits, tips), real photographs where freely licensed ones were found, advice for visits with children.
   Places of worship, resting places and memorials (`SACRED` in `js/kids.js`) never carry a children's rating or a
@@ -61,7 +61,7 @@ Then open `http://localhost:8123`. Any static web server or host works the same 
 |---|---|
 | "≈ N there now", busy levels | **Estimated.** India has no public live counter for its tourist places. The last published yearly count for a place is spread over months, weekdays and opening hours with assumed patterns (`js/crowd.js`). Each place links the source of its count (`js/footfall.js`). Where only a town, district, state or monument-circle total exists, it is shown as context and never turned into a number for the place. |
 | "People exploring this map now" | **Live**, but only when the page runs as a shared Claude artifact: it counts people who have the page open. |
-| Walk-through scenes of the 121 places | **Models, not scans.** Simplified 3D reconstructions from each place's known layout and style (`js/scenes.js`), standing on real elevation data. |
+| Walk-through scenes of the 147 places | **Models, not scans.** Simplified 3D reconstructions from each place's known layout and style (`js/scenes.js`), standing on real elevation data. |
 | Step inside a local sight | **A typical model, not a likeness.** The row is sorted into a kind of place from its own name and description (`js/gen/index.js`); a faith is shown only where those words name it, otherwise a plain place of worship or visitor site stands in. The buildings follow the region's usual style and are generated in the browser (`js/gen/`). The land is real but coarse: one height every 600 m (`assets/lt`). The first stop reads out the row's own description with its source; nothing else said inside is a fact about that sight. Where the description speaks of ruin or abandonment and the model shows a whole building, the note inside says so. Weather is borrowed from the nearest headline place within 120 km and 400 m of height, and says so; where there is none, a clear day is shown. The people are there for scale: no visitor estimate exists for these sights. Animals other than birds appear only where the row's own text names them. |
 | Photographs and 360° photographs | **Real**, from Wikimedia Commons, each with its author and licence on screen. See below for how they were chosen. |
 | Weather in the walk-through | **Typical, not forecast.** The month's climate averages are turned into clear sky, cloud, rain, snow or mist with a rule of thumb (`typical()` in `js/guide.js`). Sound is synthesised in the browser; the guide's lines were prepared in advance with a computer voice trained on Indian speakers (see The guide's voice). |
@@ -114,7 +114,7 @@ How the page handles what the list does not know:
 ## Real photographs and 360° photographs
 
 `js/photos.js` lists the freely licensed photographs on Wikimedia Commons chosen for the places, with author and
-licence for each. **181 photographs and two 360° photographs are bundled**, for 105 of the 121 places
+licence for each. **181 photographs and two 360° photographs are bundled**, for 105 of the 147 places
 (`assets/photos`, long side 1280 px; `assets/pano`, 4096 x 2048): 104 have photographs, and the Gateway of India has
 only its 360° photograph. The other 16 places have none that passed, and link out to Commons, Street View and Google
 Maps instead.
@@ -165,7 +165,7 @@ more for words that nobody says (English jargon spelled in local letters, word-f
 towards places of worship; the Hindi by two readers. All of them were Claude: **no native speaker has read them.** Treat
 them as a careful machine translation, and tell us where one reads wrong.
 
-**What is translated.** The page's own controls and messages; the names and descriptions of the 121 headline places; the
+**What is translated.** The page's own controls and messages; the names and descriptions of the 147 headline places; the
 visitor guide on each card (tickets, hours, families, how to get there); the guide's lines in the walk-throughs; and the
 sentences of the typical models of local sights. `js/lang/index.js` says how much of each part a language has. A text
 without a translation stays in English.
@@ -207,9 +207,10 @@ The guide is read aloud only when the visitor turns sound on.
 **The recordings.** The guide's lines were prepared in advance with [Indic-TTS](https://github.com/AI4Bharat/Indic-TTS)
 by AI4Bharat at IIT Madras (MIT licence, copyright 2023 AI4Bharat): a computer voice trained on recordings of Indian
 speakers, one female voice for each language. **It is not a live person**, and nobody has listened to every line: a
-sample of clips was checked with speech recognition. In English and Hindi the recordings cover the 121 headline places
+sample of clips was checked with speech recognition. In English and Hindi the recordings cover the first 121 headline places
 and the sentences of the typical models of local sights; in Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Odia and
-Malayalam the headline places. There is no Urdu voice in that project.
+Malayalam the first 121 headline places. The 26 places added in December 2026 (from `patnitop` on in `js/places.js`) have no recording yet: the
+device reads them. There is no Urdu voice in that project.
 
 A version of the page may hold 256 MiB, so `pack` stores each line without the silence at its end (`js/sound.js` waits instead) and leaves out
 the rarest lines of local sights (`data/voice_use.json` counts how many of the 21,500 sights speak each); those stops are read by the next voice.
@@ -222,7 +223,7 @@ that is reworded in the code simply has no recording until it is made again:
 
 ```
 node tools/voice_units.mjs WORK                       # the lines; spoken forms (numbers in words) from data/i18n/spoken
-python tools/bake_voice.py say WORK MODELS hi head    # one MP3 a line; head: the 121 places, gen: the typical models
+python tools/bake_voice.py say WORK MODELS hi head    # one MP3 a line; head: the headline places, gen: the typical models
 python tools/bake_voice.py pack WORK assets/voice
 ```
 
@@ -235,7 +236,7 @@ Options in a walk-through lets the visitor pick another voice; the choice is rem
 ## On its own web address
 
 `index.html` carries a description, a link preview (`site/preview.jpg`), icons and `manifest.json`, so the map can be added to a
-phone's home screen (it still needs the internet). `places/` holds one plain page for each of the 121 places, for search engines and
+phone's home screen (it still needs the internet). `places/` holds one plain page for each of the 147 places, for search engines and
 for readers without 3D; `sitemap.xml` lists them. They name `india.addrawtech.com`: change `SITE` in `tools/build_pages.mjs` and the
 addresses in `index.html` for another one. The hosted Claude artifact does not use these parts: `node tools/artifact_index.mjs <file>`
 writes its `index.html` without them.
@@ -254,8 +255,8 @@ Looking around a 360° photograph by moving the phone would need `motion`. It is
 page that declares it may not be shareable by public link; the viewer is dragged with a finger instead.
 
 **Limits of a hosted page.** One version may hold at most 512 files, and one upload may name at most 256 paths
-(files and removals together) and 64 MiB. That is why small things are packed: the list pictures of the 121 places
-are cut from five sheets (`assets/thumbs/s/<k>.jpg`, mapped by `js/thumbs.js`), the terrain of the 121 places sits
+(files and removals together) and 64 MiB. That is why small things are packed: the list pictures of the 147 places
+are cut from six sheets (`assets/thumbs/s/<k>.jpg`, mapped by `js/thumbs.js`), the terrain of the 147 places sits
 eight to a file (`assets/terrain/<k>.png`, mapped by `assets/terrain.json`), and the terrain of the local sights
 512 to a file (`assets/lt`). The page as built holds up to 512 files, the most one version may have. Count before adding any (`find . -type f` over the
 page's folders), and put a new per-place asset into a pack rather than into files of its own.
@@ -281,7 +282,7 @@ js/walk.js       walk-through engine (light, weather, people)
 js/tour.js       the walk-through screen: guided tour, way-finding on foot, Options, Save a picture
 js/trails.js     the ten themed tours
 js/scenes.js     42 scene builders          js/kit.js    building blocks for them
-js/places.js     the 121 places             js/crowd.js  the visitor estimate
+js/places.js     the 147 places             js/crowd.js  the visitor estimate
 js/people.js     the visitors in the walk-throughs (figures from assets/people.json)
 js/guide.js      visitor guide sections     js/trip.js   routing, schedule, budget, exports
 js/nearby.js     local-sights layer         js/pano.js   360° viewer and photo gallery
@@ -342,7 +343,7 @@ its builder.
 
 Checks (all but the first three need Playwright and the local server):
 
-- `node tools/check_scenes.mjs` builds every scene of the 121 places and reports broken geometry.
+- `node tools/check_scenes.mjs` builds every scene of the 147 places and reports broken geometry.
 - `node tools/check_people.mjs` checks the people of the walk-throughs (`--file` for the part without a browser).
 - `node tools/check_trips.mjs` checks saved trips and the email text (`--logic` for the part without a browser).
 - `node tools/check_trip.mjs` checks the visitor model against the published counts and plans the ready-made routes.

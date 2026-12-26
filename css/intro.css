@@ -229,3 +229,5 @@ body[data-sheet=peek] .srow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gr
 #north{position:fixed;right:18px;bottom:172px;z-index:2;width:48px;height:48px;padding:0;border-radius:50%;background:var(--panel);color:var(--ink);box-shadow:var(--sh);display:grid;place-items:center}#north[hidden]{display:none}#north svg{grid-area:1/1;width:44px;height:44px}#north .n{fill:#d97757}#north .s{fill:var(--mut)}#north span{position:absolute;right:-3px;top:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:var(--panel);font-size:12px;font-weight:700;line-height:18px;text-align:center}
 body.in #north,body[data-sheet=tall] #north{visibility:hidden}
 @media(max-width:560px),(max-width:760px) and (min-height:521px),(max-width:900px) and (orientation:portrait){#north{right:10px;top:74px;bottom:auto}}
+
+.nearh{margin:10px 0 2px;font-size:15px;font-weight:650;color:var(--ink)}#nearmain{margin-bottom:6px}.near.local img.lk.pic{object-fit:cover}

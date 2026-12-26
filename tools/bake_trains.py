@@ -20,7 +20,7 @@ def km(a, b, c, d):
 J = json.loads(subprocess.check_output(['node', '-e', "Promise.all([import('./js/access.js'),import('./js/cities.js'),import('./js/places.js')]).then(([a,c,p])=>console.log(JSON.stringify({a:a.ACCESS,c:c.CITY_LIST.map(r=>[r[0],r[2],r[3]]),p:p.PLACES.map(p=>[p.id,p.lat,p.lon])})))"], cwd=ROOT))
 names = {s[1]: s[0] for e in J['a'].values() for s in (e.get('rail'), e.get('rail2')) if s}
 names.update({'ST': 'Surat', 'CSTM': 'Mumbai CSMT', 'BCT': 'Mumbai Central', 'NDLS': 'New Delhi', 'HWH': 'Howrah Junction', 'MAS': 'Chennai Central', 'SBC': 'KSR Bengaluru', 'BPL': 'Bhopal Junction', 'MAO': 'Madgaon', 'ALD': 'Prayagraj Junction', 'MGS': 'Pt. Deen Dayal Upadhyaya Junction', 'JHS': 'Virangana Lakshmibai Jhansi Junction', 'HBJ': 'Rani Kamalapati'})
-HAND = [['SINA', 'Srinagar', 34.021, 74.810, 'SVDK', 3.25], ['EKNR', 'Ekta Nagar', 21.880, 73.692, 'BRC', 1.75], ['SANG', 'Sairang', 23.807, 92.657, 'SCL', 4.5], ['SANG', 'Sairang', 23.807, 92.657, 'GHY', 13]]
+HAND = [['SINA', 'Srinagar', 34.021, 74.810, 'SVDK', 3.25], ['EKNR', 'Ekta Nagar', 21.880, 73.692, 'BRC', 1.75], ['SANG', 'Sairang', 23.807, 92.657, 'SCL', 4.5], ['SANG', 'Sairang', 23.807, 92.657, 'GHY', 13], ['NHLN', 'Naharlagun', 27.10, 93.69, 'GHY', 7]]
 # Katra opened in 2014, but the timetable file holds none of its trains: two well-known ones, so that Katra and Srinagar can be reached
 LINK = [('SVDK', 'NDLS', 11.5), ('SVDK', 'JAT', 2)]
 

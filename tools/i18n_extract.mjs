@@ -10,7 +10,7 @@
 //   kind KG  a short word (a month, a day, a unit) that may also be translated on its own inside a date or a range
 // The parts follow how the page is used, so that the most visible text can be translated first:
 //   ui      the controls, labels and messages of the page itself
-//   places  the 121 headline places: names, descriptions, the stops of their walk-throughs
+//   places  the 147 headline places: names, descriptions, the stops of their walk-throughs
 //   guide   what a visitor needs to know about them: fees, children, how to get there, visitor counts, climate
 //   gen     the sentences of the typical models that local sights get (the packs in js/gen; what such a model is called,
 //           its label, is on the sight's card too and so goes to ui)

@@ -3,7 +3,7 @@
 names and descriptions for some that it has, and the sights shown first beside each headline place. The land of the added sights is kept in the same file, one 293 byte row a sight as in assets/lt.
 
 usage:  python3 tools/bake_local_more.py <folder for elevation tiles>      needs numpy, scipy, Pillow and node"""
-import base64, glob, json, os, subprocess, sys, tempfile
+import base64, glob, json, os, re, subprocess, sys, tempfile
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as t:
     open(f'{t}/package.json', 'w').write('{"type":"module"}')
     open(f'{t}/local.js', 'w', encoding='utf-8').write(f'export const LOCAL = {js(D["add"])};')
     subprocess.run([sys.executable, f'{ROOT}/tools/bake_local_terrain.py', os.path.abspath(sys.argv[1]), f'{t}/local.js', f'{t}/lt'], check=True)
-    land = b''.join(Image.open(f).tobytes() for f in sorted(glob.glob(f'{t}/lt/*.png'), key=lambda f: int(os.path.basename(f).split('.')[0])))
+    land = b''.join(Image.open(f).tobytes() for f in sorted(glob.glob(f'{t}/lt/*.png'), key=lambda f: int(re.split('[.-]', os.path.basename(f))[0])))
 assert len(land) == 293 * len(D['add'])
 with open(f'{ROOT}/js/local_more.js', 'w', encoding='utf-8') as f:
     f.write('// Built by tools/bake_local_more.py from data/nearby_extra.json: do not edit by hand. The rows are laid out as in js/local.js.\n')

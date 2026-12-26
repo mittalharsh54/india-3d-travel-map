@@ -44,7 +44,7 @@ Method
 
 Needs: python3 with requests, and node (to read js/places.js and js/climate.js).
 Run:   python3 -I tools/bake_climate_obs.py [cache dir] [--search] [--verify]
-         --search   also ask the API, for each place, which articles within 30 km carry a weather box (121 requests),
+         --search   also ask the API, for each place, which articles within 30 km carry a weather box (one request a place),
                     and list any that the mapping does not use
          --verify   also compare every table kept with the same page as it stood 180, 540 and 900 days before today
                     (about 180 requests)
@@ -154,6 +154,32 @@ ARTICLE = {
 }
 # Places left out, with the reason. "nearest" names what the --search step found within 30 km.
 SKIP = {
+    'patnitop':     'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'pahalgam':     'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'sonamarg':     'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'nubra':        'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'dalhousie':    'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'kasol':        'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'auli':         'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'gangotri':     'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'yamunotri':    'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'mathura':      'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'lucknow':      'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'ranakpur':     'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'saputara':     'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'lonavala':     'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'trimbakeshwar':'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'omkareshwar':  'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'pachmarhi':    'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'deoghar':      'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'pelling':      'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'dawki':        'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'ziro':         'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'srisailam':    'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'chikmagalur':  'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'murudeshwar':  'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'padmanabhaswamy':'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
+    'srirangam':    'added in December 2026: its weather table has not been looked up yet, so the modelled estimate is shown',
     'fatehpur':      "Bharatpur (23 km, IMD): its monthly highs and lows average 0.8 and 0.7 C above the table's own yearly means, so one or the other is wrong; Agra is 36 km away",
     'samdunes':      'no weather box within 30 km (Jaisalmer is 40 km away)',
     'kumbhalgarh':   'no weather box within 30 km',
