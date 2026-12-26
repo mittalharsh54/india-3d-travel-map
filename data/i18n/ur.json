@@ -1082,9 +1082,9 @@
  "Clear water over white sand.": "سفید ریت پر شفاف پانی۔",
  "Cleft": "شگاف",
  "Click the ground to walk there, drag to look. Keys: W A S D or arrows, 1 to 4 for the stops.": "جہاں جانا ہو وہاں زمین پر ماؤس کا بٹن دبائیں، کھینچ کر اِدھر اُدھر دیکھیں۔ کی بورڈ: چلنے کے لیے W A S D یا تیر والے بٹن، پڑاؤ کے لیے 1 سے 4۔",
- "Click to come closer": "قریب سے دیکھنے کے لیے دبائیں",
- "Click to open": "کھولنے کے لیے دبائیں",
- "Click to open the list": "فہرست کھولنے کے لیے دبائیں",
+ "Click to come closer": "قریب سے دیکھیں",
+ "Click to open": "مزید جانیں",
+ "Click to open the list": "فہرست دیکھیں",
  "Cliff edge": "چٹان کا کنارہ",
  "Cliff line": "چٹانوں کی قطار",
  "Cliff path": "چٹان کے کنارے کا راستہ",
@@ -5259,7 +5259,7 @@
  "{0}. {1}° by day, {2}": "{0}۔ دن میں {1}°، {2}",
  "{0}: about {1}": "{0}: تقریباً {1}",
  "{0}: closed": "{0}: بند",
- "{0}: open the list": "{0}: فہرست کھولیں",
+ "{0}: open the list": "{0}: فہرست دیکھیں",
  "{0}: tour closed": "{0}: سیر بند کر دی گئی",
  "{0}: zoom in": "{0}: نقشہ بڑا کریں",
  "{0}: {1}°C by day, {2}°C at night, {3}": "{0}: دن میں {1}°C، رات میں {2}°C، {3}",
@@ -5549,5 +5549,10 @@
  "Kal Bhairav is held to be the guardian of Ujjain.": "کال بھیرو کو اُجین کا محافظ مانا جاتا ہے۔",
  "Pilgrims often visit Mansa Devi and Chandi Devi on the same trip. Both have a ropeway.": "عقیدت مند اکثر ایک ہی سفر میں منسا دیوی اور چنڈی دیوی دونوں کے درشن کرتے ہیں۔ دونوں جگہ روپ وے ہے۔",
  "This shrine stands beside the main temple and is part of the visit.": "یہ مندر بڑے مندر کے پاس ہی ہے اور درشن کا حصہ ہے۔",
- "Many pilgrims also visit this mosque in Erumely, which is dedicated to Vavar.": "بہت سے عقیدت مند ایرومیلی کی اس مسجد میں بھی جاتے ہیں، جو واور کے نام سے منسوب ہے۔"
+ "Many pilgrims also visit this mosque in Erumely, which is dedicated to Vavar.": "بہت سے عقیدت مند ایرومیلی کی اس مسجد میں بھی جاتے ہیں، جو واور کے نام سے منسوب ہے۔",
+ "Other famous places": "دوسری مشہور جگہیں",
+ "Drag to move, pinch to zoom, twist two fingers to turn": "انگلی سے کھسکائیں، دو انگلیوں سے چھوٹا بڑا کریں، دونوں انگلیاں گول گھما کر نقشہ گھمائیں",
+ "Drag to move, scroll to zoom, hold the right button and drag to turn": "ماؤس سے پکڑ کر کھسکائیں، پہیہ گھما کر چھوٹا بڑا کریں، دایاں بٹن دبا کر نقشہ گھمائیں",
+ "Turn the map back to north": "نقشے میں شمال کو دوبارہ اوپر لائیں",
+ "Nearby places": "آس پاس کی جگہیں"
 }

@@ -310,6 +310,7 @@ Each script says in its header what it reads and needs. All use open data and no
 
 | Script | Writes | From |
 |---|---|---|
+| `tools/bake_relief.py` | `assets/hd/` (the ground in 12 sharp pieces, loaded when the map is close) and `assets/relief.jpg` | Terrain Tiles on AWS, Natural Earth |
 | `tools/bake_map.py` | `assets/relief.jpg`, `height.png`, `india.json` | Terrain Tiles on AWS, Natural Earth, DataMeet state boundaries |
 | `tools/bake_terrain.py`, then `tools/pack_terrain.py` | `data/terrain/<id>.png`, then `assets/terrain/<k>.png` and the file and row of each place in `assets/terrain.json` | Terrain Tiles on AWS: 97 x 97 heights round each place; the second step packs eight places to a file and reads every row back |
 | `tools/bake_climate.py` | `js/climate.js` | NASA POWER, NOAA GHCN-Daily |

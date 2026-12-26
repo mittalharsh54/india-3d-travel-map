@@ -1082,9 +1082,9 @@
  "Clear water over white sand.": "తెల్లని ఇసుకపై స్వచ్ఛమైన నీరు.",
  "Cleft": "కొండ చీలిక",
  "Click the ground to walk there, drag to look. Keys: W A S D or arrows, 1 to 4 for the stops.": "నడవాలంటే నేలపై నొక్కండి, చుట్టూ చూడాలంటే పట్టుకుని లాగండి. కీలు: నడవడానికి W A S D లేదా బాణం గుర్తులు, ఒక్కో చోటికి వెళ్లడానికి 1 నుంచి 4.",
- "Click to come closer": "దగ్గరగా చూడటానికి నొక్కండి",
- "Click to open": "తెరవడానికి నొక్కండి",
- "Click to open the list": "జాబితా తెరవడానికి నొక్కండి",
+ "Click to come closer": "దగ్గరగా చూడండి",
+ "Click to open": "మరిన్ని వివరాలు చూడండి",
+ "Click to open the list": "జాబితా చూడండి",
  "Cliff edge": "కొండ చరియ అంచు",
  "Cliff line": "కొండ చరియ వరుస",
  "Cliff path": "కొండ చరియ దారి",
@@ -5259,7 +5259,7 @@
  "{0}. {1}° by day, {2}": "{0}. పగలు {1}°, {2}",
  "{0}: about {1}": "{0}: సుమారు {1}",
  "{0}: closed": "{0}: మూసి ఉంది",
- "{0}: open the list": "{0}: జాబితా తెరవండి",
+ "{0}: open the list": "{0}: జాబితా చూడండి",
  "{0}: tour closed": "{0}: టూర్ మూసేశాం",
  "{0}: zoom in": "{0}: పెద్దది చేసి చూడండి",
  "{0}: {1}°C by day, {2}°C at night, {3}": "{0}: పగలు {1}°C, రాత్రి {2}°C, {3}",
@@ -5549,5 +5549,10 @@
  "Kal Bhairav is held to be the guardian of Ujjain.": "కాలభైరవుడిని ఉజ్జయిని రక్షకుడిగా భావిస్తారు.",
  "Pilgrims often visit Mansa Devi and Chandi Devi on the same trip. Both have a ropeway.": "భక్తులు తరచుగా ఒకే యాత్రలో మానసా దేవి, చండీ దేవి ఆలయాలు రెండూ దర్శించుకుంటారు. రెండింటికీ రోప్‌వే ఉంది.",
  "This shrine stands beside the main temple and is part of the visit.": "ఈ ఆలయం ప్రధాన ఆలయం పక్కనే ఉంది, దర్శనంలో భాగం.",
- "Many pilgrims also visit this mosque in Erumely, which is dedicated to Vavar.": "చాలా మంది భక్తులు ఎరుమేలిలో వావర్‌కు అంకితమైన ఈ మసీదుకు కూడా వెళ్తారు."
+ "Many pilgrims also visit this mosque in Erumely, which is dedicated to Vavar.": "చాలా మంది భక్తులు ఎరుమేలిలో వావర్‌కు అంకితమైన ఈ మసీదుకు కూడా వెళ్తారు.",
+ "Other famous places": "ఇతర ప్రసిద్ధ ప్రదేశాలు",
+ "Drag to move, pinch to zoom, twist two fingers to turn": "వేలితో జరపండి, రెండు వేళ్లతో పెద్దది లేదా చిన్నది చేయండి, రెండు వేళ్లను గుండ్రంగా తిప్పి మ్యాప్‌ను తిప్పండి",
+ "Drag to move, scroll to zoom, hold the right button and drag to turn": "మౌస్‌తో పట్టుకుని జరపండి, చక్రం తిప్పి పెద్దది లేదా చిన్నది చేయండి, కుడి బటన్ నొక్కి మ్యాప్‌ను తిప్పండి",
+ "Turn the map back to north": "మ్యాప్‌లో ఉత్తరం మళ్లీ పైకి తీసుకురండి",
+ "Nearby places": "దగ్గర్లోని ప్రదేశాలు"
 }

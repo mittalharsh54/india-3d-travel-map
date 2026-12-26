@@ -1082,9 +1082,9 @@
  "Clear water over white sand.": "पांढऱ्या वाळूवर नितळ पाणी.",
  "Cleft": "खडकातील भेग",
  "Click the ground to walk there, drag to look. Keys: W A S D or arrows, 1 to 4 for the stops.": "जिथे जायचे तिथे जमिनीवर माउस दाबा, सगळीकडे पाहण्यासाठी माउस दाबून ओढा. कीबोर्डवर: चालण्यासाठी W A S D किंवा बाणांची बटणे, थांब्यांसाठी 1 ते 4.",
- "Click to come closer": "जवळ जाण्यासाठी दाबा",
- "Click to open": "उघडण्यासाठी दाबा",
- "Click to open the list": "यादी उघडण्यासाठी दाबा",
+ "Click to come closer": "जवळून पाहा",
+ "Click to open": "अधिक माहिती पाहा",
+ "Click to open the list": "यादी पाहा",
  "Cliff edge": "कड्याचा काठ",
  "Cliff line": "कड्याची रांग",
  "Cliff path": "कड्यावरची वाट",
@@ -5259,7 +5259,7 @@
  "{0}. {1}° by day, {2}": "{0}. दिवसा {1}°, {2}",
  "{0}: about {1}": "{0}: सुमारे {1}",
  "{0}: closed": "{0}: बंद",
- "{0}: open the list": "{0}: यादी उघडा",
+ "{0}: open the list": "{0}: यादी पाहा",
  "{0}: tour closed": "{0}: सहल बंद केली",
  "{0}: zoom in": "{0}: जवळून पाहा",
  "{0}: {1}°C by day, {2}°C at night, {3}": "{0}: दिवसा {1}°C, रात्री {2}°C, {3}",
@@ -5549,5 +5549,10 @@
  "Kal Bhairav is held to be the guardian of Ujjain.": "काळभैरव हे उज्जैनचे रक्षक मानले जातात.",
  "Pilgrims often visit Mansa Devi and Chandi Devi on the same trip. Both have a ropeway.": "भाविक अनेकदा एकाच यात्रेत मनसा देवी आणि चंडी देवी या दोन्हींचे दर्शन घेतात. दोन्ही ठिकाणी रोपवे आहे.",
  "This shrine stands beside the main temple and is part of the visit.": "हे मंदिर मुख्य मंदिराच्या शेजारीच आहे आणि दर्शनाचा भाग आहे.",
- "Many pilgrims also visit this mosque in Erumely, which is dedicated to Vavar.": "अनेक भाविक एरुमेली येथील या मशिदीलाही भेट देतात. ती वावर यांना समर्पित आहे."
+ "Many pilgrims also visit this mosque in Erumely, which is dedicated to Vavar.": "अनेक भाविक एरुमेली येथील या मशिदीलाही भेट देतात. ती वावर यांना समर्पित आहे.",
+ "Other famous places": "इतर प्रसिद्ध ठिकाणे",
+ "Drag to move, pinch to zoom, twist two fingers to turn": "बोटाने सरकवा, दोन बोटांनी लहान-मोठे करा, दोन्ही बोटे गोल फिरवून नकाशा फिरवा",
+ "Drag to move, scroll to zoom, hold the right button and drag to turn": "माउसने पकडून सरकवा, चाक फिरवून लहान-मोठे करा, उजवे बटण दाबून नकाशा फिरवा",
+ "Turn the map back to north": "नकाशात उत्तर दिशा पुन्हा वर आणा",
+ "Nearby places": "जवळपासची ठिकाणे"
 }

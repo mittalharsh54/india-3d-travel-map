@@ -116,6 +116,7 @@ export function opening(map, o = {}) {
   // -- the state under the pointer, or under a tap on empty land --
   const SN = $('stname');
   if (SN) { const nm = h('b'), ct = h('span'); SN.append(nm, ct);
+    { const N = $('north'), v = N.firstElementChild; map.fx.turned = a => { const on = Math.abs(a) > .06; if (N.hidden === on) N.hidden = !on; if (on) v.style.transform = `rotate(${a}rad)`; }; }   // the compass is there only while north is not up
     map.fx.state = (s, x, y) => { if (!s || x == null || !map.coarse && (x < (map.pad[0] || 0) + 12 || x > innerWidth - 12 || y < 12 || y > innerHeight - 12) /* the pointer is leaving the map */) { SN.hidden = true; return; } nm.textContent = s.n; ct.textContent = s.places ? `${s.places} place${s.places > 1 ? 's' : ''}` : ''; SN.hidden = false; const w = SN.offsetWidth, hh = SN.offsetHeight;
       // never over the time bar: under it where it lies at the top, above it where it lies at the foot
       const tb = $('timebar').getBoundingClientRect(), up = tb.height && tb.top < innerHeight / 2, lo = up ? tb.bottom + 6 : 6, hi = (tb.height && !up ? tb.top : innerHeight) - hh - 6, x0 = (map.pad[0] || 0) + 6;
@@ -127,7 +128,7 @@ export function opening(map, o = {}) {
   return map.intro({ plain: !!o.plain || window.INTRO === 'off', short: !first, force: window.INTRO === 'force' }).then(whole => {
     store.set('intro', 1);
     // one line on how to move, worded for the input in use; it goes with the first input and does not come back in this session
-    const tell = () => { EV.forEach(k => removeEventListener(k, cut, opt)); if (touched || session.get('hint') || !map.on) return done(); session.set('hint'); say(map.coarse ? 'Drag to move, pinch to zoom, tap a place' : 'Drag to move, scroll to zoom, click a place', innerHeight <= 520 ? 6000 : first ? 20000 : 9000); EV.forEach(k => addEventListener(k, quiet, opt)); };
+    const tell = () => { EV.forEach(k => removeEventListener(k, cut, opt)); if (touched || session.get('hint') || !map.on) return done(); session.set('hint'); say(map.coarse ? 'Drag to move, pinch to zoom, twist two fingers to turn' : 'Drag to move, scroll to zoom, hold the right button and drag to turn', innerHeight <= 520 ? 6000 : first ? 20000 : 9000); EV.forEach(k => addEventListener(k, quiet, opt)); };
     setTimeout(() => { if (document.hidden) document.addEventListener('visibilitychange', tell, { once: true }); else tell(); }, whole ? 150 : 600);   // a page that was opened in a background tab keeps the hint until it is looked at
     return whole;
   });

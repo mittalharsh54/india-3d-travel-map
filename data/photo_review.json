@@ -1628,7 +1628,35 @@
   "File:Reiek.JPG",
   "File:View from Reiek top.jpg",
   "File:Front View of Cellular Jail, Port Blair.JPG",
-  "File:Sea off Bangaram island, Lakshadweep.jpg"
+  "File:Sea off Bangaram island, Lakshadweep.jpg",
+  "File:Ganga Dwar, Gateway of Corridor of Kashi Vishwanath Temple, Varanasi 2.webp",
+  "File:Shri Ram Janambhoomi Mandir, Ayodhya Dham.jpg",
+  "File:Shri Ram Janambhoomi Mandir.jpg",
+  "File:Lahori Gate (Red Fort), Delhi, India (2017).jpg",
+  "File:20191203 Naubat Khana, Red Fort, Delhi 0453 6340 DxO.jpg",
+  "File:Ram Jhula bridge, Rishikesh and nearby views - during LGFC - VOF 2019 (15).jpg",
+  "File:Ram Jhula footbridge - Rishikesh.jpg",
+  "File:Clock tower in Haridwar WTK20150925-DSC 4543.jpg",
+  "File:View of river Ganga from the foot bridge in Haridwar ghat.jpg",
+  "File:Kedarnath Temple in 2014.jpg",
+  "File:Darjeeling with the Himalayas and the Kangchenjunga in the backdrop.jpg",
+  "File:Kangchenjunga view from Darjeeling.jpg",
+  "File:A home on Loktak Lake Moirang Manipur India.jpg",
+  "File:4 Loktak lake Manipur India.jpg",
+  "File:Gate way india view.jpg",
+  "File:Gate way of India, Mumbai structure.jpg",
+  "File:White salt desert at Rann of Kutch.jpg",
+  "File:Rann of Kutch - White Desert.jpg",
+  "File:Ramanathaswamy Temple, Rameshwaram, Tamil Nadu.jpg",
+  "File:View of the south Gopuram from Ramanathaswamy temple.jpg",
+  "File:Pillar Rocks, Kodaikanal Hills.jpg",
+  "File:Kodaikanal Hills as seen from Roadside.jpg",
+  "File:Houseboat on Alleppey backwaters (Kerala, India 2023) (52704577484).jpg",
+  "File:Alleppey Boat houses.jpg",
+  "File:Sabarimala temple during Periyar butterfly survey at Sabarimala, 2014 (5).jpg",
+  "File:Sannidhanam sabarimala.jpg",
+  "File:Havelock Island, Radhanagar Beach, tropical bliss, Andaman Islands.jpg",
+  "File:RadhaNagar Beach, Havelock Island, Andaman & Nicobar Islands.jpg"
  ],
  "caption": [
   {
@@ -1970,6 +1998,146 @@
    "id": "cellular",
    "title": "File:Front View of Cellular Jail, Port Blair.JPG",
    "cap": "Front view of the Cellular Jail, Port Blair"
+  },
+  {
+   "id": "kashi",
+   "title": "File:Ganga Dwar, Gateway of Corridor of Kashi Vishwanath Temple, Varanasi 2.webp",
+   "cap": "Ganga Dwar, the gate between the ghats and the Kashi Vishwanath temple"
+  },
+  {
+   "id": "ayodhya",
+   "title": "File:Shri Ram Janambhoomi Mandir, Ayodhya Dham.jpg",
+   "cap": "Shri Ram Janmabhoomi Mandir, November 2025"
+  },
+  {
+   "id": "ayodhya",
+   "title": "File:Shri Ram Janambhoomi Mandir.jpg",
+   "cap": "A gathering at Shri Ram Janmabhoomi Mandir, November 2025"
+  },
+  {
+   "id": "redfort",
+   "title": "File:Lahori Gate (Red Fort), Delhi, India (2017).jpg",
+   "cap": "Lahori Gate, Red Fort"
+  },
+  {
+   "id": "redfort",
+   "title": "File:20191203 Naubat Khana, Red Fort, Delhi 0453 6340 DxO.jpg",
+   "cap": "Naubat Khana, Red Fort"
+  },
+  {
+   "id": "rishikesh",
+   "title": "File:Ram Jhula bridge, Rishikesh and nearby views - during LGFC - VOF 2019 (15).jpg",
+   "cap": "Ram Jhula bridge and the Ganga, Rishikesh"
+  },
+  {
+   "id": "rishikesh",
+   "title": "File:Ram Jhula footbridge - Rishikesh.jpg",
+   "cap": "Ram Jhula footbridge, Rishikesh"
+  },
+  {
+   "id": "haridwar",
+   "title": "File:Clock tower in Haridwar WTK20150925-DSC 4543.jpg",
+   "cap": "Clock tower at Har Ki Pauri, Haridwar"
+  },
+  {
+   "id": "haridwar",
+   "title": "File:View of river Ganga from the foot bridge in Haridwar ghat.jpg",
+   "cap": "The Ganga from the footbridge, Haridwar"
+  },
+  {
+   "id": "kedarnath",
+   "title": "File:Kedarnath Temple in 2014.jpg",
+   "cap": "Kedarnath Temple in 2014, the year after the flood"
+  },
+  {
+   "id": "darjeeling",
+   "title": "File:Darjeeling with the Himalayas and the Kangchenjunga in the backdrop.jpg",
+   "cap": "Darjeeling with Kangchenjunga behind"
+  },
+  {
+   "id": "darjeeling",
+   "title": "File:Kangchenjunga view from Darjeeling.jpg",
+   "cap": "Kangchenjunga seen from Darjeeling"
+  },
+  {
+   "id": "loktak",
+   "title": "File:A home on Loktak Lake Moirang Manipur India.jpg",
+   "cap": "A home on Loktak Lake, Moirang"
+  },
+  {
+   "id": "loktak",
+   "title": "File:4 Loktak lake Manipur India.jpg",
+   "cap": "Loktak Lake, Manipur"
+  },
+  {
+   "id": "gateway",
+   "title": "File:Gate way india view.jpg",
+   "cap": "Gateway of India, Mumbai"
+  },
+  {
+   "id": "gateway",
+   "title": "File:Gate way of India, Mumbai structure.jpg",
+   "cap": "Gateway of India, Mumbai"
+  },
+  {
+   "id": "rann",
+   "title": "File:White salt desert at Rann of Kutch.jpg",
+   "cap": "White salt desert, Rann of Kutch"
+  },
+  {
+   "id": "rann",
+   "title": "File:Rann of Kutch - White Desert.jpg",
+   "cap": "Rann of Kutch"
+  },
+  {
+   "id": "rameswaram",
+   "title": "File:Ramanathaswamy Temple, Rameshwaram, Tamil Nadu.jpg",
+   "cap": "Ramanathaswamy Temple, Rameswaram"
+  },
+  {
+   "id": "rameswaram",
+   "title": "File:View of the south Gopuram from Ramanathaswamy temple.jpg",
+   "cap": "South gopuram of the Ramanathaswamy Temple"
+  },
+  {
+   "id": "kodaikanal",
+   "title": "File:Pillar Rocks, Kodaikanal Hills.jpg",
+   "cap": "Pillar Rocks, Kodaikanal"
+  },
+  {
+   "id": "kodaikanal",
+   "title": "File:Kodaikanal Hills as seen from Roadside.jpg",
+   "cap": "Kodaikanal hills seen from the road"
+  },
+  {
+   "id": "alleppey",
+   "title": "File:Houseboat on Alleppey backwaters (Kerala, India 2023) (52704577484).jpg",
+   "cap": "Houseboats on the Alappuzha backwaters"
+  },
+  {
+   "id": "alleppey",
+   "title": "File:Alleppey Boat houses.jpg",
+   "cap": "Houseboats at Alappuzha"
+  },
+  {
+   "id": "sabarimala",
+   "title": "File:Sabarimala temple during Periyar butterfly survey at Sabarimala, 2014 (5).jpg",
+   "cap": "Sabarimala temple, 2014"
+  },
+  {
+   "id": "sabarimala",
+   "title": "File:Sannidhanam sabarimala.jpg",
+   "cap": "Sannidhanam, Sabarimala"
+  },
+  {
+   "id": "radhanagar",
+   "title": "File:Havelock Island, Radhanagar Beach, tropical bliss, Andaman Islands.jpg",
+   "cap": "Radhanagar Beach, Havelock Island"
+  },
+  {
+   "id": "radhanagar",
+   "title": "File:RadhaNagar Beach, Havelock Island, Andaman & Nicobar Islands.jpg",
+   "cap": "Radhanagar Beach, Havelock Island"
   }
  ],
  "cover": [
@@ -1991,6 +2159,11 @@
     ]
    ],
    "note": "one passer-by's face is blurred"
+  },
+  {
+   "title": "File:Ganga Dwar, Gateway of Corridor of Kashi Vishwanath Temple, Varanasi 2.webp",
+   "f": "assets/photos/kashi-1.jpg",
+   "note": "cropped"
   }
  ],
  "credit": [

@@ -17,7 +17,7 @@ export function crowd(p, m, dow, h) {
   const lv = open ? (o / peak) * Math.min(1.25, mm / 1.2) * (WK[dow] / 1.2) : 0; const level = !open ? 0 : lv < .28 ? 1 : lv < .58 ? 2 : lv < .92 ? 3 : 4;
   return { n, day: day == null ? null : Math.round(day), open, level, lv: Math.min(1, lv), live: !!isLive, src, season: inSeason(p, m), closedDay: p.off === dow };
 }
-export const LEVEL = ['Closed', 'Quiet', 'Moderate', 'Busy', 'Very busy'], LCOL = ['#8f9ba0', '#f7bcd2', '#ea7aa5', '#cf2468', '#7a0c3f'];
+export const LEVEL = ['Closed', 'Quiet', 'Moderate', 'Busy', 'Very busy'], LCOL = ['#8f9ba0', '#f6d3c3', '#e8a084', '#cc5f3a', '#6e2812'];
 export const ist = (d = new Date()) => { const t = new Date(d.getTime() + 198e5); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(), dow: t.getUTCDay(), h: t.getUTCHours() + t.getUTCMinutes() / 60 }; };
 export const quietest = (p, m, dow) => { const [o, c] = p.hrs; let b = null; for (let h = Math.max(5, Math.ceil(o)); h <= Math.min(20, c - p.stay * .6); h += .5) { const v = crowd(p, m, dow, h + .25); if (v.open && (!b || v.lv < b.v - .001)) b = { h, v: v.lv }; } return b?.h; };
 export const fmt = n => n == null ? '' : Math.round(n).toLocaleString('en-IN');

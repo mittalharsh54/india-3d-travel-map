@@ -1082,9 +1082,9 @@
  "Clear water over white sand.": "ଧଳା ବାଲି ଉପରେ ସ୍ୱଚ୍ଛ ପାଣି।",
  "Cleft": "ଫାଟ",
  "Click the ground to walk there, drag to look. Keys: W A S D or arrows, 1 to 4 for the stops.": "ଭୂଇଁରେ ଯେଉଁଠି ମାଉସ୍ ଦବାଇବେ, ସେଠାକୁ ଚାଲିଯିବେ। ଚାରିଆଡ଼େ ଦେଖିବାକୁ ଟାଣନ୍ତୁ। କିବୋର୍ଡ: ଚାଲିବାକୁ W A S D ବା ତୀର ବଟନ୍, ଜାଗାଗୁଡ଼ିକ ପାଇଁ 1ରୁ 4।",
- "Click to come closer": "ପାଖରୁ ଦେଖିବାକୁ ଦବାନ୍ତୁ",
- "Click to open": "ଖୋଲିବାକୁ ଦବାନ୍ତୁ",
- "Click to open the list": "ତାଲିକା ଖୋଲିବାକୁ ଦବାନ୍ତୁ",
+ "Click to come closer": "ପାଖରୁ ଦେଖନ୍ତୁ",
+ "Click to open": "ଅଧିକ ଜାଣନ୍ତୁ",
+ "Click to open the list": "ତାଲିକା ଦେଖନ୍ତୁ",
  "Cliff edge": "ଖାଡ଼ା ପାହାଡ଼ର ଧାର",
  "Cliff line": "ଖାଡ଼ା ପାହାଡ଼ ଧାଡ଼ି",
  "Cliff path": "ଖାଡ଼ା ପାହାଡ଼ ଧାରର ବାଟ",
@@ -5259,7 +5259,7 @@
  "{0}. {1}° by day, {2}": "{0}। ଦିନରେ {1}°, {2}",
  "{0}: about {1}": "{0}: ପ୍ରାୟ {1}",
  "{0}: closed": "{0}: ବନ୍ଦ",
- "{0}: open the list": "{0}: ତାଲିକା ଖୋଲନ୍ତୁ",
+ "{0}: open the list": "{0}: ତାଲିକା ଦେଖନ୍ତୁ",
  "{0}: tour closed": "{0}: ଭ୍ରମଣ ବନ୍ଦ ହେଲା",
  "{0}: zoom in": "{0}: ବଡ଼ କରି ଦେଖନ୍ତୁ",
  "{0}: {1}°C by day, {2}°C at night, {3}": "{0}: ଦିନରେ {1}°C, ରାତିରେ {2}°C, {3}",
@@ -5549,5 +5549,10 @@
  "Kal Bhairav is held to be the guardian of Ujjain.": "କାଳ ଭୈରବଙ୍କୁ ଉଜ୍ଜୟିନୀର ରକ୍ଷକ ବୋଲି ମାନାଯାଏ।",
  "Pilgrims often visit Mansa Devi and Chandi Devi on the same trip. Both have a ropeway.": "ଶ୍ରଦ୍ଧାଳୁମାନେ ପ୍ରାୟତଃ ଗୋଟିଏ ଯାତ୍ରାରେ ମନସା ଦେବୀ ଓ ଚଣ୍ଡୀ ଦେବୀ ଦର୍ଶନ କରନ୍ତି। ଉଭୟ ସ୍ଥାନରେ ରୋପୱେ ଅଛି।",
  "This shrine stands beside the main temple and is part of the visit.": "ଏହି ମନ୍ଦିର ମୁଖ୍ୟ ମନ୍ଦିର ପାଖରେ ଅଛି ଏବଂ ଦର୍ଶନର ଅଂଶ।",
- "Many pilgrims also visit this mosque in Erumely, which is dedicated to Vavar.": "ଅନେକ ଶ୍ରଦ୍ଧାଳୁ ଏରୁମେଲିର ଏହି ମସଜିଦକୁ ମଧ୍ୟ ଯାଆନ୍ତି, ଯାହା ୱାୱରଙ୍କୁ ସମର୍ପିତ।"
+ "Many pilgrims also visit this mosque in Erumely, which is dedicated to Vavar.": "ଅନେକ ଶ୍ରଦ୍ଧାଳୁ ଏରୁମେଲିର ଏହି ମସଜିଦକୁ ମଧ୍ୟ ଯାଆନ୍ତି, ଯାହା ୱାୱରଙ୍କୁ ସମର୍ପିତ।",
+ "Other famous places": "ଅନ୍ୟ ପ୍ରସିଦ୍ଧ ସ୍ଥାନ",
+ "Drag to move, pinch to zoom, twist two fingers to turn": "ଆଙ୍ଗୁଠିରେ ଘୁଞ୍ଚାନ୍ତୁ, ଦୁଇ ଆଙ୍ଗୁଠିରେ ଛୋଟ-ବଡ଼ କରନ୍ତୁ, ଦୁଇ ଆଙ୍ଗୁଠି ଘୁରାଇ ମାନଚିତ୍ର ଘୁରାନ୍ତୁ",
+ "Drag to move, scroll to zoom, hold the right button and drag to turn": "ମାଉସରେ ଧରି ଘୁଞ୍ଚାନ୍ତୁ, ଚକ ଘୁରାଇ ଛୋଟ-ବଡ଼ କରନ୍ତୁ, ଡାହାଣ ବଟନ ଦବାଇ ମାନଚିତ୍ର ଘୁରାନ୍ତୁ",
+ "Turn the map back to north": "ମାନଚିତ୍ରରେ ଉତ୍ତର ଦିଗକୁ ପୁଣି ଉପରକୁ ଆଣନ୍ତୁ",
+ "Nearby places": "ଆଖପାଖର ସ୍ଥାନ"
 }

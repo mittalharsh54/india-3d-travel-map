@@ -1082,9 +1082,9 @@
  "Clear water over white sand.": "ಬಿಳಿ ಮರಳಿನ ಮೇಲೆ ತಿಳಿ ನೀರು.",
  "Cleft": "ಬಂಡೆಯ ಸೀಳು",
  "Click the ground to walk there, drag to look. Keys: W A S D or arrows, 1 to 4 for the stops.": "ಹೋಗಬೇಕಾದ ಕಡೆ ನೆಲದ ಮೇಲೆ ಒತ್ತಿ; ಸುತ್ತಲೂ ನೋಡಲು ಎಳೆಯಿರಿ. ಕೀಗಳು: ನಡೆಯಲು W A S D ಅಥವಾ ಬಾಣದ ಗುರುತಿನವು, ಜಾಗಗಳಿಗೆ 1ರಿಂದ 4.",
- "Click to come closer": "ಹತ್ತಿರದಿಂದ ನೋಡಲು ಒತ್ತಿ",
- "Click to open": "ತೆರೆಯಲು ಒತ್ತಿ",
- "Click to open the list": "ಪಟ್ಟಿ ತೆರೆಯಲು ಒತ್ತಿ",
+ "Click to come closer": "ಹತ್ತಿರದಿಂದ ನೋಡಿ",
+ "Click to open": "ಹೆಚ್ಚಿನ ಮಾಹಿತಿ ನೋಡಿ",
+ "Click to open the list": "ಪಟ್ಟಿ ನೋಡಿ",
  "Cliff edge": "ಪ್ರಪಾತದ ಅಂಚು",
  "Cliff line": "ಬಂಡೆಗೋಡೆಯ ಸಾಲು",
  "Cliff path": "ಪ್ರಪಾತದ ಅಂಚಿನ ಹಾದಿ",
@@ -5259,7 +5259,7 @@
  "{0}. {1}° by day, {2}": "{0}. ಹಗಲಿನಲ್ಲಿ {1}°, {2}",
  "{0}: about {1}": "{0}: ಸುಮಾರು {1}",
  "{0}: closed": "{0}: ಮುಚ್ಚಿದೆ",
- "{0}: open the list": "{0}: ಪಟ್ಟಿ ತೆರೆಯಿರಿ",
+ "{0}: open the list": "{0}: ಪಟ್ಟಿ ನೋಡಿ",
  "{0}: tour closed": "{0}: ಪ್ರವಾಸ ಮುಚ್ಚಲಾಗಿದೆ",
  "{0}: zoom in": "{0}: ದೊಡ್ಡದು ಮಾಡಿ ನೋಡಿ",
  "{0}: {1}°C by day, {2}°C at night, {3}": "{0}: ಹಗಲು {1}°C, ರಾತ್ರಿ {2}°C, {3}",
@@ -5549,5 +5549,10 @@
  "Kal Bhairav is held to be the guardian of Ujjain.": "ಕಾಲಭೈರವನನ್ನು ಉಜ್ಜಯಿನಿಯ ರಕ್ಷಕನೆಂದು ನಂಬಲಾಗುತ್ತದೆ.",
  "Pilgrims often visit Mansa Devi and Chandi Devi on the same trip. Both have a ropeway.": "ಭಕ್ತರು ಸಾಮಾನ್ಯವಾಗಿ ಒಂದೇ ಯಾತ್ರೆಯಲ್ಲಿ ಮಾನಸಾ ದೇವಿ ಮತ್ತು ಚಂಡಿ ದೇವಿ ಎರಡರ ದರ್ಶನವನ್ನೂ ಮಾಡುತ್ತಾರೆ. ಎರಡೂ ಕಡೆ ರೋಪ್‌ವೇ ಇದೆ.",
  "This shrine stands beside the main temple and is part of the visit.": "ಈ ಗುಡಿ ಮುಖ್ಯ ದೇವಸ್ಥಾನದ ಪಕ್ಕದಲ್ಲೇ ಇದ್ದು, ದರ್ಶನದ ಭಾಗವಾಗಿದೆ.",
- "Many pilgrims also visit this mosque in Erumely, which is dedicated to Vavar.": "ಅನೇಕ ಭಕ್ತರು ಎರುಮೇಲಿಯಲ್ಲಿ ವಾವರ್‌ಗೆ ಅರ್ಪಿತವಾದ ಈ ಮಸೀದಿಗೂ ಹೋಗುತ್ತಾರೆ."
+ "Many pilgrims also visit this mosque in Erumely, which is dedicated to Vavar.": "ಅನೇಕ ಭಕ್ತರು ಎರುಮೇಲಿಯಲ್ಲಿ ವಾವರ್‌ಗೆ ಅರ್ಪಿತವಾದ ಈ ಮಸೀದಿಗೂ ಹೋಗುತ್ತಾರೆ.",
+ "Other famous places": "ಇತರ ಪ್ರಸಿದ್ಧ ಸ್ಥಳಗಳು",
+ "Drag to move, pinch to zoom, twist two fingers to turn": "ಬೆರಳಿನಿಂದ ಸರಿಸಿ, ಎರಡು ಬೆರಳಿನಿಂದ ದೊಡ್ಡದು ಅಥವಾ ಚಿಕ್ಕದು ಮಾಡಿ, ಎರಡೂ ಬೆರಳುಗಳನ್ನು ತಿರುಗಿಸಿ ನಕ್ಷೆ ತಿರುಗಿಸಿ",
+ "Drag to move, scroll to zoom, hold the right button and drag to turn": "ಮೌಸ್‌ನಿಂದ ಹಿಡಿದು ಸರಿಸಿ, ಚಕ್ರ ತಿರುಗಿಸಿ ದೊಡ್ಡದು ಅಥವಾ ಚಿಕ್ಕದು ಮಾಡಿ, ಬಲ ಬಟನ್ ಒತ್ತಿ ನಕ್ಷೆ ತಿರುಗಿಸಿ",
+ "Turn the map back to north": "ನಕ್ಷೆಯಲ್ಲಿ ಉತ್ತರ ದಿಕ್ಕನ್ನು ಮತ್ತೆ ಮೇಲೆ ತನ್ನಿ",
+ "Nearby places": "ಹತ್ತಿರದ ಸ್ಥಳಗಳು"
 }

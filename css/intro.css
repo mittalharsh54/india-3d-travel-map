@@ -45,7 +45,7 @@ body.in #maphint,body.in #preview,body.in #stname,body.in #legbtn{visibility:hid
 /* ---- the key: a button that says the crowds are estimates, and the box it opens ---- */
 /* On a wide screen the box is open when the page opens and folds into the button by itself (js/intro.js); everywhere else it opens from the button. */
 #legbtn{position:fixed;right:14px;top:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 15px 0 12px;border-radius:22px;background:var(--panel);color:var(--ink);font-size:14.5px;font-weight:600;white-space:nowrap;box-shadow:var(--sh)}
-#legbtn .kd{display:inline-flex;padding-left:4px}#legbtn .kd i{width:12px;height:12px;margin-left:-4px;border-radius:50%;border:1.5px solid var(--panel);background:#f7bcd2}#legbtn .kd i:nth-child(2){background:#cf2468}#legbtn .kd i:nth-child(3){background:#7a0c3f}
+#legbtn .kd{display:inline-flex;padding-left:4px}#legbtn .kd i{width:12px;height:12px;margin-left:-4px;border-radius:50%;border:1.5px solid var(--panel);background:#f6d3c3}#legbtn .kd i:nth-child(2){background:#cc5f3a}#legbtn .kd i:nth-child(3){background:#6e2812}
 #legbtn:hover{color:var(--acc)}#legbtn[aria-expanded=true]{background:var(--ink);color:var(--panel)}#legbtn[aria-expanded=true] .kd i{border-color:var(--ink)}
 #legend{display:none}
 #legend.open{display:block;right:14px;top:66px;z-index:4;max-width:min(100vw - var(--pw) - 28px,350px);max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);overflow:auto;padding:11px 14px 6px}
@@ -224,3 +224,8 @@ body[data-sheet=peek] .srow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gr
 /* beside an open card the planner's tab stands alone and is called My trip, so that it is not taken for "add this place" */
 .tp2{display:none}#panel:has(#explore:not([hidden]) #card:not([hidden])) #tab-plan .tp1{display:var(--tp1,inline)}#panel:has(#explore:not([hidden]) #card:not([hidden])) #tab-plan .tp2{display:var(--tp2,none)}
 @media(max-width:560px),(max-width:760px) and (min-height:521px),(max-width:900px) and (orientation:portrait){#panel{--tp1:none;--tp2:inline}}
+
+/* the compass: there only while the map is turned; a tap brings north back up */
+#north{position:fixed;right:18px;bottom:172px;z-index:2;width:48px;height:48px;padding:0;border-radius:50%;background:var(--panel);color:var(--ink);box-shadow:var(--sh);display:grid;place-items:center}#north[hidden]{display:none}#north svg{grid-area:1/1;width:44px;height:44px}#north .n{fill:#d97757}#north .s{fill:var(--mut)}#north span{position:absolute;right:-3px;top:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:var(--panel);font-size:12px;font-weight:700;line-height:18px;text-align:center}
+body.in #north,body[data-sheet=tall] #north{visibility:hidden}
+@media(max-width:560px),(max-width:760px) and (min-height:521px),(max-width:900px) and (orientation:portrait){#north{right:10px;top:74px;bottom:auto}}
