@@ -1,6 +1,6 @@
 // The guide's recorded lines: what the walk-throughs say, spoken in advance by Indic-TTS (AI4Bharat, IIT Madras; MIT licence), a voice
 // model trained on recordings of Indian speakers. Made by tools/bake_voice.py. assets/voice/index.json says where each line is:
-//   { units: [hash, ...], langs: { hi: { files: ['hi.mp3', ...], at: [file, start, bytes, file, start, bytes, ...] } } }
+//   { gap: seconds of silence to keep between two lines, units: [hash, ...], langs: { hi: { files: ['hi.mp3', ...], at: [file, start, bytes, file, start, bytes, ...] } } }
 // A line is one entry of the page's English texts, known by a hash of the English; at holds three numbers for each unit in the same
 // order, with 0 bytes where the language has no recording. Every line is a whole MP3 of its own, one after another in a few files, and
 // only the bytes of the line that is wanted are fetched where the server allows it.
@@ -8,7 +8,7 @@ const DIR = 'assets/voice/';
 export const hash = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h; };   // FNV-1a over UTF-16 code units, the same as in tools/voice_units.mjs
 export class Clips {
   constructor(get = (u, o) => fetch(u, o)) { this.get = get; this.pos = null; this.langs = {}; this.buf = new Map(); this.whole = new Map(); this.gate = new Map(); }
-  load() { return this.lp ||= (async () => { const r = await this.get(DIR + 'index.json'); if (!r.ok) throw new Error('no recordings'); const j = await r.json(); this.pos = new Map(j.units.map((h, i) => [h, i])); this.langs = j.langs; return true; })().catch(() => { this.lp = null; /* asked for again the next time */ return false; }); }
+  load() { return this.lp ||= (async () => { const r = await this.get(DIR + 'index.json'); if (!r.ok) throw new Error('no recordings'); const j = await r.json(); this.pos = new Map(j.units.map((h, i) => [h, i])); this.langs = j.langs; this.gap = j.gap || 0; return true; })().catch(() => { this.lp = null; /* asked for again the next time */ return false; }); }
   has(lang) { return !!this.langs[lang]; }
   unit(lang, en) { const i = this.pos?.get(hash(en)), L = this.langs[lang]; return i == null || !L || !L.at[i * 3 + 2] ? null : { file: L.files[L.at[i * 3]], from: L.at[i * 3 + 1], n: L.at[i * 3 + 2] }; }
   // The recordings that make up some English texts, in order; null unless every word of them is recorded.

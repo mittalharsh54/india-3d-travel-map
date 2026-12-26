@@ -72,7 +72,7 @@ export class Sound {
   duck(on) { if (this.ctx && this.out && this.on) this.out.gain.setTargetAtTime(on ? .45 : .9, this.ctx.currentTime, .25); }
   async play(plan, n, next) {
     this.talking = true; this.tk = performance.now(); const A = this.ctx, B = plan.map(u => this.clips.decoded(A, u)); for (const b of B) b.catch(() => { /* told below */ }); await B[0]; if (this.turn !== n) return; if (!await this.ready()) throw new Error(this.ctx.state); if (this.turn !== n) return; this.tk = performance.now(); this.duck(true);
-    for (const p of B) { const b = await p; if (this.turn !== n) return; await new Promise(ok => { const s = this.src = A.createBufferSource(); s.buffer = b; s.connect(this.vo); s.onended = ok; s.start(A.currentTime + .04); }); if (this.turn !== n) return; }
+    for (const [i, p] of B.entries()) { const b = await p; if (this.turn !== n) return; await new Promise(ok => { const s = this.src = A.createBufferSource(); s.buffer = b; s.connect(this.vo); s.onended = ok; s.start(A.currentTime + .04 + (i ? this.clips.gap || 0 : 0)); }); if (this.turn !== n) return; }
     this.talking = false; this.duck(false); if (next) for (const u of next) this.clips.decoded(A, u).catch(() => { /* it is fetched again when its turn comes */ });   // the next stop's lines are fetched ahead
   }
   read(text, c, lang, own) {

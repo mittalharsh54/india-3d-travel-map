@@ -84,8 +84,29 @@ def say(work, models, lang, part, workers=4):
         if done % 50 == 0: print(lang, part, k, done, 'of', len(todo), round(secs / 60, 1), 'min', flush=True)
     print(lang, part, k, 'done:', done, 'new,', len(todo), 'in its share,', round(secs / 60, 1), 'min spoken; signs the voice does not know:', {c: len(v) for c, v in lost.items()}, flush=True); os._exit(0)
 
-def pack(work, out):
+CUT = 10          # frames of silence (26 ms each) that a line is stored without: say() ends every line with .34 s of it, and js/sound.js waits that long instead
+def frames(b):    # where each frame of a 22,050 Hz MP3 begins
+    at, o = [], 0
+    while o + 4 <= len(b):
+        if b[o] != 0xff or b[o + 1] & 0xfe != 0xf2 or b[o + 2] >> 2 & 3 or not 0 < b[o + 2] >> 4 < 15: sys.exit('not a frame of the kind written here')
+        at.append(o); o += 72000 * (0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160)[b[o + 2] >> 4] // RATE + (b[o + 2] >> 1 & 1)
+    return at + [o]
+def tail(b):      # the line without its last frames, and without the first one if that only holds the encoder's notes
+    f = frames(b); return b[f[1] if b'Info' in b[:f[1]] or b'Xing' in b[:f[1]] else 0:f[-1 - CUT]]
+
+def pack(work, out, room=195e6):
+    """room: the bytes the recordings may take, as a version of the page may hold 256 MiB with everything in it"""
     os.makedirs(out, exist_ok=True); units = json.load(open(f'{work}/units.json')); langs = {}; used = []
+    uses = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../data/voice_use.json')))['uses']; there = sorted(os.listdir(f'{work}/clips')); size = {}
+    for u in units:
+        for l in there:
+            f = f"{work}/clips/{l}/{u['h']}.mp3"
+            if os.path.exists(f): size[u['h']] = size.get(u['h'], 0) + len(tail(open(f, 'rb').read()))
+    over = sum(size.values()) - room; rare = set()
+    for u in sorted((u for u in units if u['part'] == 'gen'), key=lambda u: uses.get(str(u['h']), 1e9)):
+        if over <= 0: break
+        rare.add(u['h']); over -= size.get(u['h'], 0); most = uses.get(str(u['h']))
+    if rare: print('left out to fit:', len(rare), 'lines of local sights, each spoken at', most, 'stops or fewer')
     pool = {'name': None, 'blob': bytearray(), 'k': 0}          # the lines of local sights: all languages share these files, as the page may hold only 512
     def save(fn, blob): open(f'{out}/{fn}', 'wb').write(blob); print(fn, round(len(blob) / 1e6, 1), 'MB')
     for l in sorted(os.listdir(f'{work}/clips')):
@@ -93,10 +114,10 @@ def pack(work, out):
         for part in ('head', 'gen'):
             for u in units:
                 f = f"{work}/clips/{l}/{u['h']}.mp3"
-                if u['part'] != part or not os.path.exists(f) or str(u['h']) not in text: continue
+                if u['part'] != part or u['h'] in rare or not os.path.exists(f) or str(u['h']) not in text: continue
                 raw = f[:-3] + 'raw'
                 if not os.path.exists(raw) or open(raw).read() != text[str(u['h'])]: old += 1; continue   # recorded from an earlier wording
-                b = open(f, 'rb').read()
+                b = tail(open(f, 'rb').read())
                 if part == 'head': blob, fn = head, files[0]
                 else:
                     if not pool['name'] or len(pool['blob']) + len(b) > 32e6:          # a file of the page may hold 32 MiB (33.5e6 bytes)
@@ -111,7 +132,7 @@ def pack(work, out):
         langs[l] = (files, at); used.append(set(at))
     if pool['name']: save(pool['name'], pool['blob'])
     keep = [u['h'] for u in units if any(u['h'] in s for s in used)]
-    json.dump({'about': "The guide's recorded lines: Indic-TTS by AI4Bharat (IIT Madras), MIT licence, a computer voice trained on recordings of Indian speakers. Written by tools/bake_voice.py; js/clips.js reads it.", 'units': keep, 'langs': {l: {'files': f, 'at': [n for h in keep for n in at.get(h, (0, 0, 0))]} for l, (f, at) in langs.items()}}, open(f'{out}/index.json', 'w'), separators=(',', ':'))
+    json.dump({'about': "The guide's recorded lines: Indic-TTS by AI4Bharat (IIT Madras), MIT licence, a computer voice trained on recordings of Indian speakers. Written by tools/bake_voice.py; js/clips.js reads it.", 'gap': round(CUT * 576 / RATE, 3), 'units': keep, 'langs': {l: {'files': f, 'at': [n for h in keep for n in at.get(h, (0, 0, 0))]} for l, (f, at) in langs.items()}}, open(f'{out}/index.json', 'w'), separators=(',', ':'))
     print('index.json', round(os.path.getsize(f'{out}/index.json') / 1e3), 'KB,', len(keep), 'lines,', {l: len(a) for l, (_, a) in langs.items()})
 
 if __name__ == '__main__':

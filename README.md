@@ -204,6 +204,10 @@ sample of clips was checked with speech recognition. In English and Hindi the re
 and the sentences of the typical models of local sights; in Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Odia and
 Malayalam the headline places. There is no Urdu voice in that project.
 
+A version of the page may hold 256 MiB, so `pack` stores each line without the silence at its end (`js/sound.js` waits instead) and leaves out
+the rarest lines of local sights (`data/voice_use.json` counts how many of the 21,500 sights speak each); those stops are read by the next voice.
+Sentences put together from templates are in `data/voice_extra.json`.
+
 They sit in `assets/voice`: one long MP3 a language for the headline places, `local1.mp3` and on for the
 local sights of all languages together, and `index.json`, which says where each line lies.
 `js/clips.js` fetches only the bytes of the lines it needs. A line is found by a hash of its English text, so a line
