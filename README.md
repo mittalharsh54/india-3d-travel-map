@@ -470,14 +470,15 @@ of its own per version and writes `version.txt`, so a phone that kept an old pag
 ### Visitor statistics (optional)
 
 `deploy/stats.py` counts visits on the map's own server and shows them on a password-protected page, `/stats/`: who is on the map now and what
-they do, visits by day and hour, places opened and stepped into, language, device, and for visitors who allow it approximate country, state and
-city, return visits, and the age group, gender and travel company they choose to give. The figures are kept in SQLite and can be downloaded as CSV.
+they do, visits by day and hour, places opened and stepped into, approximate country, state and city, language, device, browser, screen, connection,
+time zone, the site they came from and return visits. Visitors who choose to can add age group, gender and travel company. Kept in SQLite, CSV downloads.
 
     bash /srv/india-3d-travel-map/deploy/stats.sh               # set up (as root), or refresh the location file
     bash /srv/india-3d-travel-map/deploy/stats.sh --password    # a new password
     bash /srv/india-3d-travel-map/deploy/stats.sh --remove      # switch it off
 
-Visitors are never interrupted: the permission is a button under "How it works". Without permission a visit is one anonymous row. Internet addresses, names, e-mails and exact positions are never stored; an answer of "Under 18"
+Visitors are never interrupted; what is counted is written under "How it works", with a button to be recognised or to stop. A visit is one row
+without a name that no other visit is linked to. Internet addresses, names, e-mails and exact positions are never stored; an answer of "Under 18"
 withdraws the permission and deletes the row; "Stop and delete my data" is under "How it works". Browsers that send Global Privacy Control or Do Not
-Track are treated as a no. The service runs without rights of its own, cannot reach the internet, and is reached only through nginx.
+Track are counted without a place, device details or source. The service runs without rights of its own, cannot reach the internet, and is reached only through nginx.
 Locations: [IP Geolocation by DB-IP](https://db-ip.com), CC BY 4.0. Without the server part the page asks nothing (`js/stats.js`).

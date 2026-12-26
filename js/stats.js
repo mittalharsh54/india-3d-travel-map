@@ -1,17 +1,20 @@
 // Visitor statistics for the copy of the map on its own web address (deploy/stats.py on the same server answers /api/hit).
-// Every visit is counted without a name. Only after Allow does a random number stay on this device, so that a return visit is
-// recognised, and only then does the server keep an approximate country, state and city. The question never opens by itself:
+// Every visit is counted without a name, with what the browser tells any site and a rough place (deploy/stats.py lists it). Only after
+// Allow does a random number stay on this device, so that a return visit is recognised. The question never opens by itself:
 // it is behind a button under "How it works". Without the server part nothing is sent again. The hosted Claude page has no server part and never loads this file.
 import { h, store } from './dom.js'; import * as L10N from './i18n.js';
 const URL_ = '/api/hit', EVERY = 25000, hex = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
 const tabKey = () => { try { let k = sessionStorage.getItem('india3d.visit'); if (!k) sessionStorage.setItem('india3d.visit', k = hex()); return k; } catch { return hex(); } };
 const closed = () => navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';   // the browser already says no: not asked, treated as no
+const before = store.get('lang') != null;   // a language was chosen here on an earlier visit: the map is not new to this device
+const info = () => { const c = navigator.connection, w = Math.min(screen.width, screen.height); let z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { }
+  return { zone: z, speaks: (navigator.language || '').split('-').slice(0, 2).join('-'), size: w < 380 ? 'small' : w < 600 ? 'medium' : 'large', net: c ? (/wifi|ethernet/.test(c.type) ? c.type : c.effectiveType) || '' : '' }; };
 let key = '', on = false, Q = [], last = '', timer = 0, about = null;
 const allowed = () => !closed() && store.get('stats') === 'yes' && /^[0-9a-f]{32}$/.test(store.get('visitor') || '');
 const device = () => { const m = Math.min(screen.width, screen.height); return !matchMedia('(pointer:coarse)').matches ? 'computer' : m < 600 ? 'phone' : 'tablet'; };
 const from = () => { try { const u = new URL(document.referrer); return u.host && u.host !== location.host ? u.hostname : ''; } catch { return ''; } };
 const idle = () => !document.body.classList.contains('in') && document.getElementById('card')?.hidden && document.getElementById('plan')?.hidden;
-const message = more => { const m = { s: key, l: L10N.current(), d: device(), e: Q.splice(0, 20), ...more }; if (allowed()) { m.v = store.get('visitor'); m.r = from(); if (about) m.about = about; } if (idle()) m.at = 'map'; return JSON.stringify(m); };
+const message = more => { const m = { s: key, l: L10N.current(), d: device(), e: Q.splice(0, 20), ...more }; if (allowed()) { m.v = store.get('visitor'); if (about) m.about = about; } if (!closed()) { m.i = info(); m.r = from(); m.b = before; } if (idle()) m.at = 'map'; return JSON.stringify(m); };
 async function send(more = {}) { if (!on) return false; clearTimeout(timer);
   try { const r = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: message(more), keepalive: true }); if (r.status === 404 || r.status === 405 || r.status === 403) on = false; else if (r.ok && more.v === undefined) about = null; return r.status === 204; }
   catch { return false; } finally { clearTimeout(timer); if (on && !document.hidden) timer = setTimeout(send, EVERY); } }
@@ -24,7 +27,7 @@ function dialog() {
   return new Promise(done => { if (document.getElementById('consent')) return done();
     const d = h('dialog', { id: 'consent', 'aria-labelledby': 'consenth' }), shut = () => { d.close(); };
     const first = [h('h2', { id: 'consenth', tabindex: -1, autofocus: true }, 'Help us improve this map?'),
-      h('p', null, 'If you allow it, we save which places you open, your language, your type of device and your approximate city, and recognise your next visit.'),
+      h('p', null, 'If you allow it, we recognise your next visits and save the answers you give.'),
       h('p', null, 'We never save your name, email or exact location. You can change this any time under “How it works”.'),
       h('div', { class: 'cbtns' }, h('button', { type: 'button', class: 'btn', on: { click: () => { store.set('stats', 'no'); shut(); } } }, 'No, thanks'), h('button', { type: 'button', class: 'btn', on: { click: () => { agree(); send(); d.replaceChildren(...second); d.querySelector('select').focus(); } } }, 'Yes, allow'))];
     const second = [h('h2', { id: 'consenth' }, 'A little about you'), h('p', null, 'This is optional. It helps us plan for the people who use the map.'),

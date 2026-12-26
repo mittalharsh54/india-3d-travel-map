@@ -3,11 +3,13 @@
 Runs beside nginx on the map's own server (set up by deploy/stats.sh). Python's standard library only; SQLite for storage.
 
 What is kept, and when:
-  - A visitor who has not answered, or said no: one anonymous row a visit (language, phone or computer, what was opened, how long).
-    Nothing is left on their device, no place is worked out from their address, and two visits cannot be linked.
-  - A visitor who pressed Allow: also a random number that recognises the next visit, the approximate country, state and city,
-    the site they came from, and age group, gender and travel company if they chose to say so.
-  - Never: the internet address, a name, an e-mail, an exact position, or anything typed into the map.
+  - Every visit: one row without a name: language, phone or computer, system, browser, screen size, kind of connection, time zone, the
+    language of the device, approximate country, state and city, the site it came from, whether the map was used here before (yes or no),
+    what was opened and for how long. Nothing in it links one visit to another. The map says so under "How it works".
+  - A browser that asks not to be tracked (Global Privacy Control, Do Not Track): the same row without place, device details and source.
+  - A visitor who pressed Allow there: also a random number that recognises the next visit, and age group, gender and travel company
+    if they chose to say so.
+  - Never: the internet address, a name, an e-mail, an exact position, anything typed into the map, or a guess at age or gender.
   - "Under 18" as an answer takes the consent back and deletes the row: children are not followed.
 POST /api/hit   from the map          GET /stats/   the owner's page (name "owner" and the password from deploy/stats.sh)
 """
@@ -104,7 +106,8 @@ SCHEMA = """
 create table if not exists visitor(id text primary key, first int, last int, visits int default 1, lang text, device text,
   country text, state text, city text, age text, gender text, company text);
 create table if not exists visit(id integer primary key, key text unique, visitor text, start int, last int, secs int default 0,
-  lang text, device text, os text, country text, state text, city text, ref text, back int default 0);
+  lang text, device text, os text, country text, state text, city text, ref text, back int default 0,
+  browser text, zone text, speaks text, size text, net text);
 create table if not exists event(at int, visit int, kind text, val text);
 create index if not exists visit_start on visit(start); create index if not exists visit_visitor on visit(visitor);
 create index if not exists event_at on event(at); create index if not exists event_visit on event(visit);
@@ -130,12 +133,22 @@ def system(ua):
     return 'Other'
 
 
+def browser(ua):
+    for k, n in (('SamsungBrowser', 'Samsung Internet'), ('Edg', 'Edge'), ('OPR/', 'Opera'), ('UCBrowser', 'UC Browser'), ('Instagram', 'Inside Instagram'), ('FBAN', 'Inside Facebook'), ('FBAV', 'Inside Facebook'),
+                 ('Firefox', 'Firefox'), ('FxiOS', 'Firefox'), ('CriOS', 'Chrome'), ('; wv)', 'Inside another app'), ('Chrome', 'Chrome'), ('Safari', 'Safari')):
+        if k in ua: return n
+    return 'Other'
+
+
+INFO = {'zone': r'[A-Za-z_]{2,20}(/[A-Za-z_+-]{2,30}){0,2}', 'speaks': r'[a-z]{2,3}(-[A-Za-z]{2,4})?', 'size': r'small|medium|large', 'net': r'slow-2g|2g|3g|4g|wifi|ethernet'}
+
+
 def forget(vid):
     db.execute('delete from event where visit in (select id from visit where visitor=?)', (vid,))
     db.execute('delete from visit where visitor=?', (vid,)); db.execute('delete from visitor where id=?', (vid,))
 
 
-def hit(m, ip, ua):
+def hit(m, ip, ua, private=False):
     now = int(time.time()); key = m.get('s')
     if not isinstance(key, str) or not ID.match(key): return 400
     one = lambda n, ok, d='': m[n] if isinstance(m.get(n), str) and m[n] in ok else d
@@ -151,12 +164,16 @@ def hit(m, ip, ua):
         try:
             if not row:
                 db.execute('insert into visit(key,start,last,lang,device,os) values(?,?,?,?,?,?)', (key, now, now, lang, dev, system(ua)))
+                if not private:
+                    i = m.get('i') if isinstance(m.get('i'), dict) else {}; f = [i[k] if isinstance(i.get(k), str) and re.fullmatch(r, i[k]) else '' for k, r in INFO.items()]
+                    ref = m.get('r') if isinstance(m.get('r'), str) and re.match(r'^[a-z0-9.-]{3,60}$', m['r']) else ''
+                    db.execute('update visit set country=?,state=?,city=?,ref=?,back=?,browser=?,zone=?,speaks=?,size=?,net=? where key=?', (*where(ip), ref, 1 if m.get('b') is True else 0, browser(ua), *f, key))
                 row = db.execute('select id, visitor, last, start from visit where key=?', (key,)).fetchone()
             n, had, last, start = row
             if vid and not had:                                        # allowed just now, or on an earlier visit
-                c, s, t = where(ip); ref = m.get('r') if isinstance(m.get('r'), str) and re.match(r'^[a-z0-9.-]{3,60}$', m['r']) else ''
+                c, s, t = where(ip)
                 old = db.execute('select 1 from visitor where id=?', (vid,)).fetchone()
-                db.execute('update visit set visitor=?,country=?,state=?,city=?,ref=?,back=? where id=?', (vid, c, s, t, ref, 1 if old else 0, n))
+                db.execute('update visit set visitor=?,back=max(back,?) where id=?', (vid, 1 if old else 0, n))
                 if old: db.execute('update visitor set last=?,visits=visits+1,lang=?,device=?,country=?,state=?,city=? where id=?', (now, lang, dev, c, s, t, vid))
                 else: db.execute('insert into visitor(id,first,last,lang,device,country,state,city) values(?,?,?,?,?,?,?,?)', (vid, start, now, lang, dev, c, s, t))
             gap = now - last
@@ -194,7 +211,7 @@ def report(days):
         now_on = []
         for k, L in sorted(live.items(), key=lambda x: -x[1]['since'])[:200]:
             r = db.execute('select lang,device,os,country,state,city,back,start from visit where id=?', (L['n'],)).fetchone()
-            if r: now_on.append(dict(zip(('lang', 'device', 'os', 'country', 'state', 'city', 'back', 'start'), r), do=L['do'], val=L['val'], ok=bool(L.get('vid'))))
+            if r: now_on.append(dict(zip(('lang', 'device', 'os', 'country', 'state', 'city', 'back', 'start'), r), do=L['do'], val=L['val'], ok=bool(r[3])))
         hours = [0] * 24
         for h, c in q("select ((start+19800)/3600)%24, count(*) from visit where start>=? group by 1", since): hours[h] = c
         return dict(at=now, live=now_on, since=since, first=one('select min(start) from visit'), location=[g.built for g in GEOS][:1],
@@ -203,7 +220,8 @@ def report(days):
             back=one('select count(*) from visit where start>=? and back=1', since), secs=one('select avg(secs) from visit where start>=? and secs>0', since),
             stepped=one("select count(distinct visit) from event where kind='step' and at>=?", since), planned=one("select count(distinct visit) from event where kind in('plan','add') and at>=?", since),
             days=q('select (start+19800)/86400, count(*) from visit where start>=? group by 1 order by 1', since), hours=hours,
-            lang=top('lang'), device=top('device'), os=top('os'), country=top('country', extra='and visitor is not null'),
+            lang=top('lang'), device=top('device'), os=top('os'), country=top('country'), browser=top('browser', extra='and browser is not null'), zone=top('zone', extra="and zone<>''"),
+            speaks=top('speaks', extra="and speaks<>''"), size=top('size', extra="and size<>''"), net=top('net', extra="and net<>''"),
             state=top('state', extra="and country='IN'"), city=top("city||', '||state", extra="and country='IN' and city<>''"), ref=top('ref', extra="and ref<>''"),
             age=top('age', 'visitor', 'last>=?', 'and age is not null'), gender=top('gender', 'visitor', 'last>=?', 'and gender is not null'), company=top('company', 'visitor', 'last>=?', 'and company is not null'),
             place=ev('place'), step=ev('step'), add=ev('add'), local=ev('local'), tour=ev('tour'))
@@ -212,8 +230,8 @@ def report(days):
 TABLES = {  # what can be taken away as a spreadsheet; the random numbers that recognise a visitor are replaced by row numbers
     'visitors': ("select rowid,datetime(first+19800,'unixepoch'),datetime(last+19800,'unixepoch'),visits,lang,device,country,state,city,age,gender,company from visitor order by first",
                  'visitor,first_seen_ist,last_seen_ist,visits,language,device,country,state,city,age_group,gender,travels_with'),
-    'visits': ("select v.id,(select rowid from visitor where id=v.visitor),datetime(start+19800,'unixepoch'),secs,lang,device,os,country,state,city,ref,back from visit v order by v.id",
-               'visit,visitor,start_ist,seconds,language,device,system,country,state,city,came_from,returning'),
+    'visits': ("select v.id,(select rowid from visitor where id=v.visitor),datetime(start+19800,'unixepoch'),secs,lang,device,os,browser,size,net,speaks,zone,country,state,city,ref,back from visit v order by v.id",
+               'visit,visitor,start_ist,seconds,map_language,device,system,browser,screen,connection,device_language,time_zone,country,state,city,came_from,returning'),
     'activity': ("select visit,datetime(at+19800,'unixepoch'),kind,val from event order by at", 'visit,time_ist,what,which')}
 
 
@@ -245,7 +263,7 @@ class H(http.server.BaseHTTPRequestHandler):
         if not allowed(rate, self.ip(), 240, 60): return self.out(429)      # many phones share one address in India, so not too few
         try: m = json.loads(self.rfile.read(int(n))); assert isinstance(m, dict)
         except Exception: return self.out(400)
-        self.out(hit(m, self.ip(), self.headers.get('User-Agent', '')))
+        self.out(hit(m, self.ip(), self.headers.get('User-Agent', ''), self.headers.get('Sec-GPC') == '1' or self.headers.get('DNT') == '1'))
 
     def do_GET(self):
         u = urllib.parse.urlsplit(self.path); a = dict(urllib.parse.parse_qsl(u.query))
@@ -266,7 +284,7 @@ class H(http.server.BaseHTTPRequestHandler):
         if t:
             sql, cols = TABLES[t[1]]; f = io.StringIO(); w = csv.writer(f); w.writerow(cols.split(','))
             with lock: rows = db.execute(sql).fetchall()
-            w.writerows([["'" + c if isinstance(c, str) and c[:1] in '=+-@' else c for c in r] for r in rows])
+            w.writerows([["'" + c if isinstance(c, str) and c and c[0] in '=+-@' else c for c in r] for r in rows])
             return self.out(200, ('\ufeff' + f.getvalue()).encode(), 'text/csv; charset=utf-8', Content_Disposition=f'attachment; filename="india-map-{t[1]}.csv"', **safe)
         self.out(404)
 
