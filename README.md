@@ -403,6 +403,9 @@ turn when two renders are already running on the machine.
 - Roads: [OSRM](https://project-osrm.org/) on data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
 - Local sights: [Wikivoyage](https://en.wikivoyage.org/), CC BY-SA 4.0, and [Wikidata](https://www.wikidata.org/), CC0.
 - Photographs: [Wikimedia Commons](https://commons.wikimedia.org/), each under its own licence, credited where shown.
+- Stone, soil, rock and grass surfaces in the walk-throughs: [Poly Haven](https://polyhaven.com/), CC0, taken from Wikimedia Commons: Seaworn Sandstone Brick
+  (Dimitrios Savva), Rock Surface and Stone Pavers (Amal Kumar), Dirt (Charlotte Baglioni), Cliff Side (Dario Barresi, James Ray Cock and Jenelle
+  van Heerden), Aerial Grass Rock (Rob Tuytel). Made ready with `tools/bake_surfaces.py`. The carvings are drawn by `tools/bake_ornament.py`.
 - 3D: [three.js](https://threejs.org/), MIT. Type: Mukta and Rozha One (Google Fonts, SIL Open Font License).
 
 ## Known limits
