@@ -131,7 +131,8 @@ html.tr #list :is(.rin,.radd),html.tr .near.local :is(.rin,.radd){gap:4px;paddin
 @media(max-width:560px),(max-width:760px) and (min-height:521px),(max-width:900px) and (orientation:portrait){   /* the sheet layout: SHEETQ in js/dom.js */
 :root{--pw:0px;--mx:50%}
 #timebar{left:10px}#stopfollow,#areabtn,#load{left:50%}
-#maphint{max-width:calc(100vw - 24px)}#areabtn{max-width:calc(100vw - 24px)}#legend.open{max-width:calc(100vw - 20px)}
+#maphint{max-width:calc(100vw - 24px)}#areabtn{left:10px;right:auto;translate:none;max-width:calc(100vw - 116px)}#areabtn span{white-space:normal;text-align:start;line-height:1.2;font-size:14.5px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}   /* beside the zoom buttons, never under them */
+#legend.open{max-width:calc(100vw - 20px)}
 #stage::after{background:radial-gradient(ellipse 100% 62% at 50% 44%,#0000 62%,#0b2a3320 100%)}
 body.night #stage::after{background:radial-gradient(ellipse 100% 62% at 50% 44%,#0000 40%,#020a12a8 100%)}
 /* The sheet has three heights, set by js/intro.js: peek (handle, tabs, search), half and tall. Until the script runs it is at peek. */
@@ -244,3 +245,5 @@ body[data-sheet=peek] #finder.typing~*{margin-top:0}
 #hour:dir(rtl)::-webkit-slider-runnable-track{background:linear-gradient(270deg,var(--acc) var(--v,0%),var(--line) var(--v,0%))}
 @media(forced-colors:active){#hour{-webkit-appearance:auto;appearance:auto}}
 body.tight:not(.in) #legbtn>span:last-child{display:none}body.tight:not(.in) #legbtn{min-width:48px;padding-inline:12px;justify-content:center}   /* little map over a raised sheet (js/app.js) */
+/* a phone on its side: the hint and the button of the local sights stand beside the zoom buttons, never over them */
+@media(max-height:520px) and (min-width:561px){#maphint,#areabtn{max-width:calc(100vw - var(--pw) - 216px)}}

@@ -17,7 +17,7 @@ html[lang=gu]{--body:Mukta,'Noto Sans Gujarati',system-ui,sans-serif;--disp:'Roz
 html[lang=kn]{--body:Mukta,'Noto Sans Kannada',system-ui,sans-serif;--disp:'Rozha One','Noto Serif Kannada','Noto Sans Kannada',serif}
 html[lang=or]{--body:Mukta,'Noto Sans Oriya',system-ui,sans-serif;--disp:'Rozha One','Noto Serif Oriya','Noto Sans Oriya',serif}
 html[lang=ml]{--body:Mukta,'Noto Sans Malayalam',system-ui,sans-serif;--disp:'Rozha One','Noto Serif Malayalam','Noto Sans Malayalam',serif}
-html[lang=ur]{--body:Mukta,'Noto Naskh Arabic',system-ui,sans-serif;--disp:'Rozha One','Noto Naskh Arabic',serif}
+html[lang=ur]{--body:Mukta,Vazirmatn,system-ui,sans-serif;--disp:'Rozha One',Vazirmatn,serif}
 /* No script of India has capitals or wants its letters spaced out */
 html.tr *{letter-spacing:0!important;text-transform:none!important}
 /* Urdu runs right to left: each text takes its own direction and starts at its own edge, while the page keeps its layout */

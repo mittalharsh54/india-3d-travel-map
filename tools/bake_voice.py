@@ -1,8 +1,9 @@
 """Records the guide's lines with Indic-TTS (AI4Bharat, IIT Madras; MIT licence; https://github.com/AI4Bharat/Indic-TTS).
 
   1. node tools/voice_units.mjs WORK                       the lines, language by language
-  2. python tools/bake_voice.py say  WORK MODELS hi head   one MP3 a line in WORK/clips/hi (part: head | gen); lines already there are kept
-  3. python tools/bake_voice.py pack WORK OUT              OUT/<language>.mp3, OUT/<language>_local.mp3 and OUT/index.json (see js/clips.js)
+  2. python tools/bake_voice.py say  WORK MODELS hi head   one MP3 a line in WORK/clips/hi (part: head | more | gen); lines already there are kept
+  3. python tools/bake_voice.py pack WORK OUT [bytes] [parts]   OUT/<language>.mp3 (headline places), OUT/<language>_more1.mp3 ... (the longer texts of their stops),
+     OUT/local1.mp3 ... (typical models) and OUT/index.json (see js/clips.js). bytes: the room there is (the rarest lines of local sights stay out if need be); parts: head,more,gen
 
 MODELS holds the unpacked checkpoints of the project's release "v1-checkpoints-release": MODELS/hi/fastpitch, MODELS/hi/hifigan ...
 (the optimiser's state and the discriminator in them can be dropped to save memory).
@@ -15,9 +16,9 @@ def english(t):
     """Numbers, units and signs written out the way a guide says them."""
     from num2words import num2words as nw
     year = lambda n: nw(n, to='year')
-    dec = {'1570s': 'fifteen seventies', '1440s': 'fourteen forties', '1890s': 'eighteen nineties', '1530s': 'fifteen thirties', '1930s': 'nineteen thirties', '1960s': 'nineteen sixties', '1600s': 'sixteen hundreds', '1800s': 'eighteen hundreds'}
-    for a, b in {'Baháʼí': 'Bahai', 'façade': 'facade', 'Façade': 'Facade', 'Crêpes': 'Crepes', 'ॐ': 'Om', 'UNESCO': 'Unesco', 'MG Marg': 'M G Marg', 'St Francis': 'Saint Francis', '₹50 note': 'fifty rupee note', ' BCE': ' B C E', ' CE': ' C E', '1–10 December': 'first to tenth of December', 'on 15 August': 'on the fifteenth of August', 'A 72.5 m ': 'A seventy-two point five metre ', 'A 42 m ': 'A forty-two metre ', '2-foot-gauge': 'two foot gauge', 'on 1–10 December': 'from the first to the tenth of December', '950–1050': 'nine fifty to ten fifty', '7th–8th': 'seventh to eighth', ' × ': ' by '}.items(): t = t.replace(a, b)
-    t = re.sub(r'\b(\d{4}s)\b', lambda m: dec[m[1]], t)
+    dec = lambda y: year(y) + 's' if y % 100 == 0 else re.sub(r'y$', 'ies', year(y))     # 1600s: sixteen hundreds; 1570s: fifteen seventies
+    for a, b in {'°C': ' degrees Celsius', 'Baháʼí': 'Bahai', 'façade': 'facade', 'Façade': 'Facade', 'Crêpes': 'Crepes', 'ॐ': 'Om', 'UNESCO': 'Unesco', 'MG Marg': 'M G Marg', 'St Francis': 'Saint Francis', '₹50 note': 'fifty rupee note', ' BCE': ' B C E', ' CE': ' C E', '1–10 December': 'first to tenth of December', 'on 15 August': 'on the fifteenth of August', 'A 72.5 m ': 'A seventy-two point five metre ', 'A 42 m ': 'A forty-two metre ', '2-foot-gauge': 'two foot gauge', 'on 1–10 December': 'from the first to the tenth of December', '950–1050': 'nine fifty to ten fifty', '7th–8th': 'seventh to eighth', ' × ': ' by '}.items(): t = t.replace(a, b)
+    t = re.sub(r'\b(\d{4}s)\b', lambda m: dec(int(m[1][:-1])), t)
     t = re.sub(r'(\d+(?:,\d{3})*(?:\.\d+)?)[\s-](km|m|ft|foot)\b(?!\w)', lambda m: m[1] + (' foot' if m[2] == 'foot' else {'km': ' kilometres', 'm': ' metres', 'ft': ' feet'}[m[2]]), t)
     t = re.sub(r'\b(\d+)(st|nd|rd|th)\b', lambda m: nw(int(m[1]), to='ordinal'), t)
     t = re.sub(r'\b\d{1,3}(?:,\d{3})+\b', lambda m: nw(int(m[0].replace(',', ''))).replace(',', ''), t)
@@ -94,9 +95,8 @@ def frames(b):    # where each frame of a 22,050 Hz MP3 begins
 def tail(b):      # the line without its last frames, and without the first one if that only holds the encoder's notes
     f = frames(b); return b[f[1] if b'Info' in b[:f[1]] or b'Xing' in b[:f[1]] else 0:f[-1 - CUT]]
 
-def pack(work, out, room=195e6):
-    """room: the bytes the recordings may take, as a version of the page may hold 256 MiB with everything in it"""
-    os.makedirs(out, exist_ok=True); units = json.load(open(f'{work}/units.json')); langs = {}; used = []
+def pack(work, out, room=4e9, parts='head,more,gen'):
+    os.makedirs(out, exist_ok=True); room = float(room); parts = parts.split(','); units = [u for u in json.load(open(f'{work}/units.json')) if u['part'] in parts]; langs = {}; used = []
     uses = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../data/voice_use.json')))['uses']; there = sorted(os.listdir(f'{work}/clips')); size = {}
     for u in units:
         for l in there:
@@ -107,11 +107,13 @@ def pack(work, out, room=195e6):
         if over <= 0: break
         rare.add(u['h']); over -= size.get(u['h'], 0); most = uses.get(str(u['h']))
     if rare: print('left out to fit:', len(rare), 'lines of local sights, each spoken at', most, 'stops or fewer')
+    for f in os.listdir(out):
+        if re.fullmatch(r'(..|.._more\d+|local\d+)\.mp3', f): os.remove(f'{out}/{f}')      # the files of the last time
     pool = {'name': None, 'blob': bytearray(), 'k': 0}          # the lines of local sights: all languages share these files, as the page may hold only 512
     def save(fn, blob): open(f'{out}/{fn}', 'wb').write(blob); print(fn, round(len(blob) / 1e6, 1), 'MB')
     for l in sorted(os.listdir(f'{work}/clips')):
-        text = {str(u['h']): english(u['en']) for u in units} if l == 'en' else json.load(open(f'{work}/say_{l}.json')); files, at, old = [f'{l}.mp3'], {}, 0; head = bytearray()
-        for part in ('head', 'gen'):
+        text = {str(u['h']): english(u['en']) for u in units} if l == 'en' else json.load(open(f'{work}/say_{l}.json')); files, at, old = [f'{l}.mp3'], {}, 0; head = bytearray(); long = bytearray(); nl = 1
+        for part in ('head', 'more', 'gen'):
             for u in units:
                 f = f"{work}/clips/{l}/{u['h']}.mp3"
                 if u['part'] != part or u['h'] in rare or not os.path.exists(f) or str(u['h']) not in text: continue
@@ -119,6 +121,10 @@ def pack(work, out, room=195e6):
                 if not os.path.exists(raw) or open(raw).read() != text[str(u['h'])]: old += 1; continue   # recorded from an earlier wording
                 b = tail(open(f, 'rb').read())
                 if part == 'head': blob, fn = head, files[0]
+                elif part == 'more':
+                    if len(long) + len(b) > 32e6: save(f'{l}_more{nl}.mp3', long); nl += 1; long = bytearray()
+                    blob, fn = long, f'{l}_more{nl}.mp3'
+                    if fn not in files: files.append(fn)
                 else:
                     if not pool['name'] or len(pool['blob']) + len(b) > 32e6:          # a file of the page may hold 32 MiB (33.5e6 bytes)
                         if pool['name']: save(pool['name'], pool['blob'])
@@ -128,6 +134,7 @@ def pack(work, out, room=195e6):
                 at[u['h']] = (files.index(fn), len(blob), len(b)); blob += b
         if len(head) > 32e6: sys.exit(f'{l}: the lines of the headline places do not fit in one file')
         save(files[0], head)
+        if long: save(f'{l}_more{nl}.mp3', long)
         if old: print(l, 'left out:', old, 'recordings of an earlier wording')
         langs[l] = (files, at); used.append(set(at))
     if pool['name']: save(pool['name'], pool['blob'])

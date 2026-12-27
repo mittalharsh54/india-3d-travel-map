@@ -158,7 +158,7 @@ async function bring(t, code, set) { const M = t.more ||= {}, first = !M[set]; M
   if (first && lang === code) { fill(t); walk(document.body); } return true; }
 // The letters of each script: Mukta and Rozha One, which the page loads anyway, carry Devanagari (Hindi, Marathi); the other scripts get a
 // Noto family from Google Fonts the first time their language is chosen (css/lang.css names them), and the device's own font until it arrives
-const FONTS = { bn: ['Noto Sans Bengali', 'Noto Serif Bengali'], te: ['Noto Sans Telugu', 'Noto Serif Telugu'], ta: ['Noto Sans Tamil', 'Noto Serif Tamil'], gu: ['Noto Sans Gujarati', 'Noto Serif Gujarati'], kn: ['Noto Sans Kannada', 'Noto Serif Kannada'], or: ['Noto Sans Oriya', 'Noto Serif Oriya'], ml: ['Noto Sans Malayalam', 'Noto Serif Malayalam'], ur: ['Noto Naskh Arabic'] };
+const FONTS = { bn: ['Noto Sans Bengali', 'Noto Serif Bengali'], te: ['Noto Sans Telugu', 'Noto Serif Telugu'], ta: ['Noto Sans Tamil', 'Noto Serif Tamil'], gu: ['Noto Sans Gujarati', 'Noto Serif Gujarati'], kn: ['Noto Sans Kannada', 'Noto Serif Kannada'], or: ['Noto Sans Oriya', 'Noto Serif Oriya'], ml: ['Noto Sans Malayalam', 'Noto Serif Malayalam'], ur: ['Vazirmatn'] };
 function fonts(code) { const f = FONTS[code]; if (!f || document.getElementById('lf-' + code)) return; const l = document.createElement('link'); l.id = 'lf-' + code; l.rel = 'stylesheet';
   l.href = 'https://fonts.googleapis.com/css2?family=' + f[0].replace(/ /g, '+') + ':wght@400;500;600;700' + (f[1] ? '&family=' + f[1].replace(/ /g, '+') + ':wght@700' : '') + '&display=swap'; document.head.append(l); }
 // The languages the page offers: English, and each language whose own controls are translated nearly in full (js/lang/index.js says how far each has got)

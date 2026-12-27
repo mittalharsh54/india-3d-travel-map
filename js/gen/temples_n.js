@@ -168,9 +168,7 @@ function garland(M, x0, x1, y, z, sag, n) { for (let i = 0; i <= n; i++) { const
 function bell(M, x, y, z, s = 1) { M.post(x, y - .5 * s, z, .012, .5 * s, '#5a4a30', .012, 4); M.lathe(x, y - .5 * s - .3 * s, z, [[.17 * s, 0], [.15 * s, .05 * s], [.1 * s, .2 * s], [.05 * s, .28 * s], [.02 * s, .3 * s]], 8, BRASS); }
 // a seated stone bull on a pedestal, facing -z (towards the sanctum). Only where the row's own words name Shiva.
 function bull(M, k, x, y, z, s, c) {
-  const L = lt(c, .12); M.box(x, y, z, 1.25 * s, .22 * s, 2.3 * s, L); const b = y + .22 * s;
-  M.ball(x, b + .46 * s, z + .1 * s, .5 * s, .46 * s, .92 * s, c); M.ball(x, b + .92 * s, z - .42 * s, .26 * s, .22 * s, .3 * s, c); M.ball(x, b + .92 * s, z - .92 * s, .25 * s, .3 * s, .3 * s, c); M.ball(x, b + .78 * s, z - 1.2 * s, .17 * s, .17 * s, .24 * s, c);
-  for (const e of [-1, 1]) { M.post(x + e * .14 * s, b + 1.14 * s, z - .88 * s, .05 * s, .26 * s, dk(c, .2), .012, 6); M.box(x + e * .3 * s, b + .98 * s, z - .84 * s, .16 * s, .08 * s, .1 * s, c); M.box(x + e * .3 * s, b, z - .82 * s, .17 * s, .15 * s, .56 * s, c); }
+  M.box(x, y, z, 1.25 * s, .22 * s, 2.3 * s, lt(c, .12)); k.stone('bull', x, y + .21 * s, z, .47 * s, PI, c);
   k.block(x, z, 1.25 * s, 2.3 * s, y, y + 1.4 * s);
 }
 // a cell or hall whose walls are t thick, with a doorway dw by dh in its +z wall: the inside is drawn too, and the walls stop the visitor.

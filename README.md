@@ -168,7 +168,8 @@ towards places of worship; the Hindi by two readers. All of them were Claude: **
 them as a careful machine translation, and tell us where one reads wrong.
 
 **What is translated.** The page's own controls and messages; the names and descriptions of the 171 headline places; the
-visitor guide on each card (tickets, hours, families, how to get there); the guide's lines in the walk-throughs; and the
+visitor guide on each card (tickets, hours, families, how to get there); the guide's lines in the walk-throughs, with the
+full text of every stop (since December 2026 in all ten languages); and the
 sentences of the typical models of local sights. `js/lang/index.js` says how much of each part a language has. A text
 without a translation stays in English.
 
@@ -426,8 +427,8 @@ turn when two renders are already running on the machine.
 - Fees and rules come from search-result text and can be out of date.
 - The parts that need Claude (asking about a place, a trip from one sentence, the Claude voice, the count of people,
   saving files) have not been tried inside the hosted page by anyone but the visitor.
-- Tested in headless Chromium at nine emulated screen sizes, with touch simulated. Not tested on real phones,
-  Safari or Firefox.
+- Tested in headless Chromium at nine emulated screen sizes with touch simulated, and in WebKitGTK, which shares its engine
+  with Safari, at phone, sideways and tablet sizes. Not tested by us on a real phone, in Safari itself or in Firefox.
 
 ## The people
 

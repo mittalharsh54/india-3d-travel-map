@@ -150,6 +150,14 @@ function finish() {
 function caption(b, t, m) { api.say(b, t, m); fit(); }
 // A long caption (the description of a local sight) folds to a few lines, with "More" to read it all.
 function fit() { const E = $('wtext'), s = E.lastElementChild; E.classList.remove('open', 'long'); if (s) { const h0 = E.offsetHeight; E.classList.add('all'); /* measured: the words as folded against the words in full (css/tour.css), which holds however the browser folds them */ const h1 = E.offsetHeight; E.classList.remove('all'); if (h1 > h0 + 2) E.classList.add('long'); } $('wmoreb').firstChild.textContent = 'More'; $('wmoreb').setAttribute('aria-expanded', 'false'); }
+// Does the longest word of a name stand wider than its box, or the name in more lines than are shown? whole(): its letters get smaller until neither is so.
+const tight = n => { const c = n.style.cssText, room = n.clientWidth; n.style.cssText += ';display:block;position:absolute;overflow-wrap:normal;width:min-content;max-width:none;flex:none'; const need = Math.ceil(n.getBoundingClientRect().width); n.style.cssText = c + ';overflow-wrap:normal'; const cut = n.scrollHeight > n.clientHeight + 3; n.style.cssText = c; return room > 0 && need > room || cut; };
+export function whole(n, least = 13) { n.style.fontSize = ''; for (let f = parseFloat(getComputedStyle(n).fontSize) - 1; tight(n) && f >= least; f--) n.style.fontSize = f + 'px'; }
+// The head of the walk on a narrow phone: no word of the place's name is broken. The word on the Options button goes first, then the letters get a little smaller; the real photo stands clear of the line under the name.
+function head() {
+  const W = $('walk'), n = $('wname'); if (W.hidden) return; W.classList.remove('slim'); n.style.fontSize = ''; if (tight(n)) W.classList.add('slim'); whole(n);
+  const r = $('wreal'), y = $('wsub').getBoundingClientRect().bottom + 7; r.style.top = ''; if (!r.hidden && y > r.getBoundingClientRect().top) r.style.top = y + 'px';
+}
 function paint() {
   const W = walk(), on = touring(), held = mode === 'paused', A = document.activeElement, had = !!A && $('wbot').contains(A), was = $('wbot').dataset.mode; $('wbot').dataset.mode = mode; if (was !== mode && !$('wtext').classList.contains('open')) fit(); /* on the narrowest phones the words fold to one line or two by the mode (css/tour.css), so "More" is worked out again */ const slim = innerWidth < 350; $('wtour').textContent = on ? (slim ? 'Stop' : 'Stop the tour') : (slim ? 'Tour' : 'Guided tour'); $('wtour').setAttribute('aria-label', on ? 'Stop the tour' : 'Guided tour');   /* on the narrowest phones the short word keeps the button on the row of the other controls */
   [...$('wstops').children].forEach((b, j) => b.setAttribute('aria-pressed', String(W?.stop === j))); strip(W?.stop);
@@ -161,7 +169,7 @@ function paint() {
 }
 // The row of numbers: the one of the stop the visitor stands at is kept in sight, and the row says whether more follow.
 function strip(i) { const E = $('wstops'), b = E.children[i]; if (b && E.scrollWidth > E.clientWidth + 4) E.scrollTo({ left: b.offsetLeft - E.offsetLeft - E.clientWidth / 2 + b.offsetWidth / 2, behavior: reduced() ? 'auto' : 'smooth' }); edge(); }
-function edge() { const E = $('wstops'); E.classList.toggle('many', E.scrollWidth > E.clientWidth + 4); E.classList.toggle('end', E.scrollLeft + E.clientWidth > E.scrollWidth - 8); }
+function edge() { $('wstops').style.setProperty('--sx', $('wstops').scrollLeft + 'px'); const E = $('wstops'); E.classList.toggle('many', E.scrollWidth > E.clientWidth + 4); E.classList.toggle('end', E.scrollLeft + E.clientWidth > E.scrollWidth - 8); }
 function bars() { const S = $('wseg').children; for (let j = 0; j < S.length; j++) S[j].firstChild.style.transform = `scaleX(${j < ti ? 1 : j > ti ? 0 : frac.toFixed(3)})`; }
 const hush = () => { $('whint').classList.remove('on'); hintEnd = 0; };
 // how to walk, said once in a session
@@ -227,6 +235,8 @@ export function init(a) {
   $('wpano').addEventListener('click', () => { uncount(); if (mode === 'tour') pause(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { uncount(); if (mode === 'tour') pause(); } });
   addEventListener('resize', () => { if (api.inside()) { paint(); if (!$('wtext').classList.contains('open')) fit(); if ($('wopt').classList.contains('open')) under(); } });
+  let due = 0; const again = () => { due ||= requestAnimationFrame(() => { due = 0; if (!api.inside()) return; head(); if (!$('wtext').classList.contains('open')) fit(); }); }, MO = new MutationObserver(again); for (const i of ['wtext', 'wname', 'wsub']) MO.observe($(i), { childList: true, characterData: true, subtree: true });   // measured again once the words stand there in the visitor's language
+  document.fonts?.addEventListener?.('loadingdone', again); addEventListener('resize', again);
   const J = $('joy'), rest = () => { clearTimeout(J._t); J._t = setTimeout(() => J.classList.remove('used'), 1800); };   // the stick is faint until it is used
   J.addEventListener('pointerdown', () => { clearTimeout(J._t); J.classList.add('used'); }); J.addEventListener('pointerup', rest); J.addEventListener('pointercancel', rest);
 }
