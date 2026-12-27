@@ -6,10 +6,15 @@ export const ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a)))
 const C = c => new T.Color(c), black = () => { const t = new T.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); t.needsUpdate = true; return t; };
 export const NX = 12, NY = 16;   // the squares of the finest level, the same for ground pictures and heights
 // metres to map units: hills are lifted more than high mountains, so that both the Ghats and the Himalaya read; India stands a little above its neighbours; the sea lies flat
-const SEA = -.02, rise = (m, k) => m <= 0 ? SEA : .06 + .0031 * Math.pow(m, .75) + .16 * ss(.1, .9, k);
+const TOP = 7.2 /* what 8,000 m come to in the view of all India: the one number to change for taller or lower mountains */, SEA = -.02, rise = (m, k) => m <= 0 ? SEA : .06 + TOP * Math.pow(m / 8000, .9) + .16 * ss(.1, .9, k);
+const SNOW = rise(4900, 1), WHITE = rise(5700, 1);
 const read = d => { const m = (d[0] * 256 + d[1]) / 4 - 6000; return m; };
 // a picture of heights (tools/bake_world.py) as numbers: y in map units and the share of India
 export function heights(im) { const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' }); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, w, h).data, y = new Float32Array(w * h), k = new Float32Array(w * h); for (let i = 0; i < w * h; i++) { k[i] = d[i * 4 + 2] / 255; y[i] = rise((d[i * 4] * 256 + d[i * 4 + 1]) / 4 - 6000, k[i]); } return { w, h, y, k }; }
+// Drawn this tall, a high range would be all needles: its peaks and gorges keep only a part of their difference from the land around them, the range itself its full height.
+const KEEP = .35, LOW1 = rise(250, 1), HIGH1 = rise(1300, 1);
+export function broad(G, r) { const { w, h } = G, n = w * h; let a = G.y, b = new Float32Array(n); for (let p = 0; p < 2; p++) { const t = new Float32Array(n); for (let j = 0; j < h; j++) { let s = 0, o = j * w; for (let i = -r; i <= r; i++) s += a[o + Math.min(w - 1, Math.max(0, i))]; for (let i = 0; i < w; i++) { t[o + i] = s / (2 * r + 1); s += a[o + Math.min(w - 1, i + r + 1)] - a[o + Math.max(0, i - r)]; } } const s = new Float32Array(w); for (let j = -r; j <= r; j++) for (let i = 0, o = Math.min(h - 1, Math.max(0, j)) * w; i < w; i++) s[i] += t[o + i]; for (let j = 0; j < h; j++) { const o = j * w, d = Math.min(h - 1, j + r + 1) * w, c = Math.max(0, j - r) * w; for (let i = 0; i < w; i++) { b[o + i] = s[i] / (2 * r + 1); s[i] += t[d + i] - t[c + i]; } } a = b; if (!p) b = new Float32Array(n); } return { w, h, y: a }; }
+export function soften(G, B, u0 = 0, v0 = 0, du = 1, dv = 1) { const { w, h, y } = G; for (let j = 0, o = 0; j < h; j++) for (let i = 0; i < w; i++, o++) { const c = y[o]; if (c > LOW1) y[o] = c + (1 - KEEP) * ss(LOW1, HIGH1, c) * (sample(B, u0 + i / (w - 1) * du, v0 + j / (h - 1) * dv) - c); } }
 export const sample = (G, u, v) => { const { w, h, y } = G, a = Math.min(w - 1.001, Math.max(0, u * (w - 1))), b = Math.min(h - 1.001, Math.max(0, v * (h - 1))), i = a | 0, j = b | 0, p = a - i, q = b - j, o = j * w + i; return (y[o] * (1 - p) + y[o + 1] * p) * (1 - q) + (y[o + w] * (1 - p) + y[o + w + 1] * p) * q; };
 const hf = (G, two) => { const n = G.w * G.h, a = new Uint16Array(n * (two ? 2 : 1)), f = T.DataUtils.toHalfFloat; for (let i = 0; i < n; i++) if (two) { a[i * 2] = f(G.y[i]); a[i * 2 + 1] = f(G.k[i]); } else a[i] = f(G.y[i]); const t = new T.DataTexture(a, G.w, G.h, two ? T.RGFormat : T.RedFormat, T.HalfFloatType); t.minFilter = t.magFilter = T.LinearFilter; t.unpackAlignment = 2; t.needsUpdate = true; return t; };
 // One small tile of noise for everything that drifts: red and alpha are cloud, coarse and fine; green and blue the slopes of small waves.
@@ -32,7 +37,7 @@ gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
 }` })); this.sky.frustumCulled = false; this.sky.renderOrder = -10;
   }
-  setHeights(G) { this.G = G; this.u.uHt.value = hf(G, true); this.tx = new T.Vector2(1 / G.w, 1 / G.h); }
+  setHeights(G) { this.B = broad(G, Math.round(G.w * .006)); soften(G, this.B); this.G = G; this.u.uHt.value = hf(G, true); this.tx = new T.Vector2(1 / G.w, 1 / G.h); }
   // o.out: the land and sea round the map, flat; o.fine: a square of finer heights, { tex, w, h, x0, z0, dx, dz, mix }
   paint(m, o = {}) {
     const { u, W, H, G } = this, F = o.fine; m.defines = { ...m.defines, ...(o.out ? { OUT: '' } : {}), ...(F ? { FINE: '' } : {}), ...(this.low ? { LOW: '' } : {}) };
@@ -82,7 +87,7 @@ vec2 f=(vWp.xz-uFr.xy)/uFr.zw;vec2 uv=(f*(uFw-1.)+.5)/uFw;n=normalize(mix(n,slop
 #ifndef LOW
 {vec2 e=3.5/vec2(${G.w}.,${G.h}.);float c=hh;ao=clamp((texture2D(uHt,q+e).r+texture2D(uHt,q-e).r+texture2D(uHt,q+vec2(e.x,-e.y)).r+texture2D(uHt,q-vec2(e.x,-e.y)).r)*.25-c,-.3,.5);}
 #endif
-float sn=ind*(1.-wat);if(sn>.5&&hh>1.8){sn*=smoothstep(2.08,2.30,hh+(texture2D(uNo,vWp.xz*.35).a-.5)*.55)*smoothstep(.12,.36,n.y);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.86,.94),sn*.9);}   // lasting snow, from about 5,000 m
+float sn=ind*(1.-wat);if(sn>.5&&hh>${rise(4100, 1).toFixed(3)}){sn*=smoothstep(0.,1.,(hh-${SNOW.toFixed(3)})*${(1 / (WHITE - SNOW)).toFixed(3)}+(texture2D(uNo,vWp.xz*.35).a-.5)*2.5)*smoothstep(.06,.22,n.y);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.86,.94),sn*.9);}   // lasting snow, from about 4,900 m
 n.xz*=uVz;normal=normalize((viewMatrix*vec4(normalize(n),0.)).xyz);diffuseColor.rgb*=1.-ao*.75*(1.-wat);}
 #endif`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>
@@ -115,7 +120,7 @@ ${this.low ? 'float den(vec2 p){return texture2D(uNo,p/88.+uT*vec2(.0011,.0004))
 void main(){vec2 q=w.xz/uWH+.5;float i=0.;if(q.x>0.&&q.y>0.&&q.x<1.&&q.y<1.)i=max(texture2D(uHt,q).g,texture2D(uHt,q,4.).g);float d=den(w.xz),a=smoothstep(.55,.78,d${this.low ? '' : '+texture2D(uNo,w.xz/9.).a*.12-.06'});if(a<.004)discard;float l=clamp(.55+(d-den(w.xz+normalize(uSd.xz+1e-4)*2.6))*5.5,0.,1.);vec3 c=mix(mix(uHz,uSky,.30)*1.02,vec3(1.04)*mix(vec3(1.),uSu,.35),smoothstep(0.,.8,l))*mix(1.,.10,uNi);
 gl_FragColor=vec4(mix(c,uHz,hazeAt(w)),a*uO*(1.-.80*i));
 #include <colorspace_fragment>
-}` })); m.position.y = 5.5; m.renderOrder = 6; m.frustumCulled = false; return m;
+}` })); m.position.y = 7.6; m.renderOrder = 6; m.frustumCulled = false; return m;
   }
   // for a computer that cannot keep up: the plainer painting that phones get
   plain() { if (this.low) return; this.low = true; for (const m of this.mats) { m.defines.LOW = ''; m.needsUpdate = true; } }
@@ -139,7 +144,7 @@ export class Fine {
   }
   fetch(s) { const im = new Image(); im.onload = () => (im.decode ? im.decode().catch(() => { }) : Promise.resolve()).then(() => { s.im = im; s.st = 2; }); im.onerror = () => { s.st = 9; }; im.src = `assets/ht/${s.k}.webp`; }
   build(s) {
-    const M = this.M, [i, j] = s.k.split('-').map(Number), G = s.G = heights(s.im); s.im = null; const [nx, ny] = this.n, dx = 100 / NX, dz = M.H / NY, x0 = -50 + i * dx, z0 = -M.H / 2 + j * dz, N = nx + 3, R = ny + 3, P = new Float32Array(N * R * 3), Y = new Float32Array(N * R), U = new Float32Array(N * R * 2), Q = new Float32Array(N * R * 3), I = new Uint32Array((N - 1) * (R - 1) * 6);
+    const M = this.M, [i, j] = s.k.split('-').map(Number), G = s.G = heights(s.im); s.im = null; const [nx, ny] = this.n, dx = 100 / NX, dz = M.H / NY, x0 = -50 + i * dx, z0 = -M.H / 2 + j * dz, N = nx + 3, R = ny + 3, P = new Float32Array(N * R * 3), Y = new Float32Array(N * R), U = new Float32Array(N * R * 2), Q = new Float32Array(N * R * 3), I = new Uint32Array((N - 1) * (R - 1) * 6); soften(G, this.look.B, i / NX, j / NY, 1 / NX, 1 / NY);
     // one row more on each side hangs down a little: it hides the seam to the coarser land
     for (let b = 0, o = 0; b < R; b++) for (let a = 0; a < N; a++, o++) { const u = Math.min(1, Math.max(0, (a - 1) / nx)), v = Math.min(1, Math.max(0, (b - 1) / ny)), edge = !a || !b || a === N - 1 || b === R - 1, x = x0 + u * dx, z = z0 + v * dz, d = edge ? .35 : 0; P[o * 3] = x; P[o * 3 + 1] = M.edge(sample(G, u, v), x, z) - d; P[o * 3 + 2] = z; Y[o] = M.h0(x, z) - d; U[o * 2] = x / 100 + .5; U[o * 2 + 1] = .5 - z / M.H; Q[o * 3 + 1] = 1; }
     for (let b = 0, o = 0; b < R - 1; b++) for (let a = 0; a < N - 1; a++) { const p = b * N + a; I[o++] = p; I[o++] = p + N; I[o++] = p + 1; I[o++] = p + 1; I[o++] = p + N; I[o++] = p + N + 1; }
