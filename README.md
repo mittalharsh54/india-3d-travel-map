@@ -210,10 +210,14 @@ The guide is read aloud only when the visitor turns sound on.
 **The recordings.** The guide's lines were prepared in advance with [Indic-TTS](https://github.com/AI4Bharat/Indic-TTS)
 by AI4Bharat at IIT Madras (MIT licence, copyright 2023 AI4Bharat): a computer voice trained on recordings of Indian
 speakers, one female voice for each language. **It is not a live person**, and nobody has listened to every line: a
-sample of clips was checked with speech recognition. In English and Hindi the recordings cover the first 121 headline places
-and the sentences of the typical models of local sights; in Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Odia and
-Malayalam the first 121 headline places. The 50 places added in December 2026 (from `patnitop` on in `js/places.js`) have no recording yet: the
-device reads them. There is no Urdu voice in that project.
+sample of clips was checked with speech recognition.
+
+- Every language with recordings: the names and the lines of the headline places (`head`). `python tools/bake_voice.py add` prints how
+  many lines each language has; `js/sound.js` finds out line by line, so a language may be ahead of another.
+- English and Hindi also: the sentences of the typical models of local sights (`gen`).
+- The full texts of the stops ("more") are recorded language by language after that; until then the device reads them.
+
+There is no Urdu voice in that project.
 
 A version of the page may hold 256 MiB, so `pack` stores each line without the silence at its end (`js/sound.js` waits instead) and leaves out
 the rarest lines of local sights (`data/voice_use.json` counts how many of the 21,500 sights speak each); those stops are read by the next voice.
@@ -227,7 +231,8 @@ that is reworded in the code simply has no recording until it is made again:
 ```
 node tools/voice_units.mjs WORK                       # the lines; spoken forms (numbers in words) from data/i18n/spoken
 python tools/bake_voice.py say WORK MODELS hi head    # one MP3 a line; head: the headline places, gen: the typical models
-python tools/bake_voice.py pack WORK assets/voice
+python tools/bake_voice.py add WORK assets/voice head  # new lines go into new files (hi_2.mp3 ...); what is there stays as it is
+python tools/bake_voice.py pack WORK OUT [bytes] [parts]  # everything afresh, in the room there is (for the Claude page)
 ```
 
 **Lines without a recording** (`js/sound.js`, checked by `node tools/check_voice.mjs` with made-up device voices) are read

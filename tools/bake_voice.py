@@ -4,6 +4,7 @@
   2. python tools/bake_voice.py say  WORK MODELS hi head   one MP3 a line in WORK/clips/hi (part: head | more | gen); lines already there are kept
   3. python tools/bake_voice.py pack WORK OUT [bytes] [parts]   OUT/<language>.mp3 (headline places), OUT/<language>_more1.mp3 ... (the longer texts of their stops),
      OUT/local1.mp3 ... (typical models) and OUT/index.json (see js/clips.js). bytes: the room there is (the rarest lines of local sights stay out if need be); parts: head,more,gen
+  4. python tools/bake_voice.py add WORK OUT [parts] [languages]   only what is new, in further files (hi_2.mp3 ...); the files that are there stay as they are
 
 MODELS holds the unpacked checkpoints of the project's release "v1-checkpoints-release": MODELS/hi/fastpitch, MODELS/hi/hifigan ...
 (the optimiser's state and the discriminator in them can be dropped to save memory).
@@ -142,6 +143,33 @@ def pack(work, out, room=4e9, parts='head,more,gen'):
     json.dump({'about': "The guide's recorded lines: Indic-TTS by AI4Bharat (IIT Madras), MIT licence, a computer voice trained on recordings of Indian speakers. Written by tools/bake_voice.py; js/clips.js reads it.", 'gap': round(CUT * 576 / RATE, 3), 'units': keep, 'langs': {l: {'files': f, 'at': [n for h in keep for n in at.get(h, (0, 0, 0))]} for l, (f, at) in langs.items()}}, open(f'{out}/index.json', 'w'), separators=(',', ':'))
     print('index.json', round(os.path.getsize(f'{out}/index.json') / 1e3), 'KB,', len(keep), 'lines,', {l: len(a) for l, (_, a) in langs.items()})
 
+def add(work, out, parts='head,more', only=''):
+    """Puts what is new into further files (hi_2.mp3 ...) and leaves the files that are there as they are, so an update carries only the new lines."""
+    j = json.load(open(f'{out}/index.json')); at = {h: i for i, h in enumerate(j['units'])}; units = json.load(open(f'{work}/units.json')); parts = parts.split(',')
+    for u in units:
+        if u['h'] not in at: at[u['h']] = len(j['units']); j['units'].append(u['h'])
+    for l in sorted(os.listdir(f'{work}/clips')):
+        if only and l not in only.split(','): continue
+        text = {str(u['h']): english(u['en']) for u in units} if l == 'en' else json.load(open(f'{work}/say_{l}.json'))
+        L = j['langs'].setdefault(l, {'files': [], 'at': []}); there = [open(f'{out}/{f}', 'rb').read() for f in L['files']]
+        k = 1 + max([1] + [int(m[1]) for f in L['files'] if (m := re.fullmatch(l + r'_(\d+)\.mp3', f))]); blob = bytearray(); kept = new = old = 0; name = f'{l}_{k}.mp3'; no = -1
+        L['at'] += [0] * (3 * len(j['units']) - len(L['at']))
+        for u in sorted(units, key=lambda u: ('head', 'more', 'gen').index(u['part'])):
+            i = 3 * at[u['h']]; f = f"{work}/clips/{l}/{u['h']}.mp3"; raw = f[:-3] + 'raw'
+            if not os.path.exists(f): continue
+            if not os.path.exists(raw) or open(raw).read() != text.get(str(u['h'])): old += L['at'][i + 2] > 0; L['at'][i:i + 3] = [0, 0, 0]; continue      # recorded from an earlier wording
+            b = tail(open(f, 'rb').read()); q, o, n = L['at'][i:i + 3]
+            if n and there[q][o:o + n] == b: kept += 1; continue
+            if not n and u['part'] not in parts: continue
+            if len(blob) + len(b) > 32e6: open(f'{out}/{name}', 'wb').write(blob); k += 1; name = f'{l}_{k}.mp3'; blob = bytearray(); no = -1
+            if no < 0: no = len(L['files']); L['files'].append(name)
+            L['at'][i:i + 3] = [no, len(blob), len(b)]; blob += b; new += 1
+        if blob: open(f'{out}/{name}', 'wb').write(blob)
+        print(l, 'kept', kept, 'new', new, 'of an earlier wording', old, L['files'][-1], round(len(blob) / 1e6, 1), 'MB')
+    for L in j['langs'].values(): L['at'] += [0] * (3 * len(j['units']) - len(L['at']))
+    json.dump(j, open(f'{out}/index.json', 'w'), separators=(',', ':'))
+    print('index.json', round(os.path.getsize(f'{out}/index.json') / 1e3), 'KB')
+
 if __name__ == '__main__':
     a = sys.argv[1:]
-    say(*a[1:]) if a and a[0] == 'say' else pack(*a[1:]) if a and a[0] == 'pack' else print(__doc__)
+    say(*a[1:]) if a and a[0] == 'say' else pack(*a[1:]) if a and a[0] == 'pack' else add(*a[1:]) if a and a[0] == 'add' else print(__doc__)
