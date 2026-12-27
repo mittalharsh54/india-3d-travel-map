@@ -2,7 +2,6 @@
  "gateway": {
   "src": [
    "https://en.wikipedia.org/wiki/Gateway_of_India",
-   "https://en.wikipedia.org/wiki/Taj_Mahal_Palace_Hotel",
    "https://en.wikipedia.org/wiki/Elephanta_Caves"
   ],
   "see": [
@@ -115,12 +114,417 @@
    [
     "Valley view",
     "Waterfalls appear in the monsoon.",
-    "This is the edge at Tiger’s Leap, a drop of more than 650 metres. Across the valley you can look for Duke’s Nose, a pointed rock popular with climbers. From June to September clouds often hide everything."
+    "This is the edge at Tiger’s Leap, a drop of more than 650 metres. Across the valley you can look for Duke’s Nose, a pointed rock popular with climbers. The hills are greenest in the rainy months, from June to September."
    ],
    [
     "Roasted corn and chikki",
     "A small stall sells hot corn near the edge of the hill.",
     "Lonavala is known all over India for chikki, a hard sweet. In the rain, people also love smoked corn, vada pav and hot ginger tea. Eat, enjoy the view, and please take your rubbish back with you."
+   ]
+  ]
+ },
+ "ajanta": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Ajanta_Caves"
+  ],
+  "see": [
+   [
+    "Gorge path",
+    "The caves curve above the Waghora stream.",
+    "Thirty caves stand in a wall of rock about 75 metres high. The river bends here like the letter U. In the rains you can hear waterfalls from outside the caves. Buddhist monks came here to spend the monsoon months."
+   ],
+   [
+    "Cave with the sun window",
+    "A great horseshoe window lets light into a prayer hall.",
+    "The oldest caves were begun around the second century BCE. The richest ones, like this one, were cut about 600 years later. Look closely at the front. Figures of the Buddha and small arches cover almost all of the stone."
+   ],
+   [
+    "Prayer hall",
+    "A stupa stands beneath a ribbed roof.",
+    "The ribs in the stone roof copy the beams of older wooden halls. Worshippers walked around the stupa. In the later halls a large image of the Buddha is carved in front of it."
+   ],
+   [
+    "Monastery front",
+    "Behind these pillars is one of the largest monasteries of Ajanta.",
+    "Such a cave is called a vihara, a home for monks. Teams of workers cut the rock, carved the pillars and painted the walls at the same time. The verandah was painted too."
+   ],
+   [
+    "Pillared hall",
+    "Monks lived in the side cells.",
+    "The square hall has rows of pillars on every side and small dark rooms behind them. At the back is a shrine of the Buddha. Speak softly and give your eyes a few minutes to get used to the light."
+   ],
+   [
+    "Wall paintings",
+    "Princes, court ladies and animals fill the walls in soft earth colours.",
+    "Caves 1, 2, 16 and 17 hold the largest group of ancient Indian wall paintings that is left. Many show the past lives of the Buddha. Please do not touch the walls, because the colours are very old."
+   ],
+   [
+    "The river bend",
+    "The stream turns round a green hill below the caves.",
+    "The oldest caves lie near the middle of the curve. Long ago a carved gateway with an elephant on each side led up from the river. Look along the cliff and count the cave mouths."
+   ],
+   [
+    "Viewpoint",
+    "Where the caves were spotted again in 1819.",
+    "From this hill you see the whole horseshoe at once. A British officer, John Smith, came here on a tiger hunt. A young shepherd showed him the door of Cave 10, hidden in the jungle. People of the villages had always known the place."
+   ]
+  ]
+ },
+ "ellora": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Ellora_Caves"
+  ],
+  "see": [
+   [
+    "Cliff line",
+    "34 caves run along the slope.",
+    "Twelve are Buddhist, seventeen are Hindu and five are Jain. They were cut close to one another over about 400 years. In front of you is a Buddhist monastery with three floors, all cut out of the hill."
+   ],
+   [
+    "Kailasa front",
+    "Carved from the top down.",
+    "This low gateway hides one of the largest works ever cut from a single rock. King Krishna the First of the Rashtrakutas had it made in the 8th century. It is Cave 16, and it is dedicated to Shiva."
+   ],
+   [
+    "The great court",
+    "Two tall stone pillars and two elephants stand in front of the temple.",
+    "The court is about 82 metres long and 46 metres wide. Nothing here was built up. Workers cut away about 200,000 tonnes of rock and left the temple standing. The pavilion in the middle belongs to Nandi, the bull of Shiva."
+   ],
+   [
+    "Elephants and gallery",
+    "A row of stone elephants seems to carry the whole temple.",
+    "Walk along the foot of the temple. Then look at the gallery cut under the cliff, with large scenes of the gods between its pillars. Long rows of small carvings tell the stories of the Ramayana and the Mahabharata."
+   ],
+   [
+    "Rock hall",
+    "Pillars left standing as the rock was cut away.",
+    "Sixteen pillars hold up the flat roof. The small shrine at the end keeps the linga of Shiva. Look at the ceiling and the windows, and remember that all of it is one piece of stone."
+   ],
+   [
+    "Carpenter’s Cave",
+    "A seated Buddha, about 4.5 metres high, teaches in front of a stupa.",
+    "This is Cave 10, made around the year 650. The stone roof is cut to look like wooden beams, and so people call it the Carpenter’s Cave. There are 28 pillars along the hall."
+   ],
+   [
+    "Clifftop",
+    "Look down into the Kailasa court.",
+    "From here you understand how it was done. The sculptors began at the top and worked down, so a mistake could not be put right. Keep behind the railing, because the drop is about 30 metres."
+   ]
+  ]
+ },
+ "shirdi": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Shirdi",
+   "https://en.wikipedia.org/wiki/Sai_Baba_of_Shirdi"
+  ],
+  "see": [
+   [
+    "Queue hall",
+    "Book darshan online to save time.",
+    "Pilgrims wait here before they enter the temple. Shirdi receives tens of thousands of visitors a day. On festival days there are many more."
+   ],
+   [
+    "Golden spire",
+    "The outside of the spire is covered with gold.",
+    "Sai Baba came to this village as a young man in the 1850s and stayed for the rest of his life. He died in October 1918. His remains were placed in this building, then called Buti Wada."
+   ],
+   [
+    "Inside",
+    "Four aartis are held each day.",
+    "An aarti is a prayer with songs and lamps. The first is before sunrise and the last is late at night. People of every faith are welcome here."
+   ],
+   [
+    "Samadhi Mandir",
+    "The marble murti of Sai Baba above his samadhi.",
+    "The samadhi is the resting place in front of you, covered with cloth and flowers. The real murti is of Italian marble and wears a golden crown. Out of respect this model shows only flowers in its place."
+   ],
+   [
+    "Dwarkamai",
+    "The old mosque where he lived.",
+    "Sai Baba gave this mosque a Hindu name. He kept a sacred fire here and gave its ash, called udi, to his guests. Hindus and Muslims came to him, and he taught faith and patience."
+   ],
+   [
+    "Chavadi",
+    "Each Thursday a palanquin is carried from the temple to this small house.",
+    "The procession goes from the Samadhi Mandir to Dwarkamai, then to the Chavadi, and back again. The palanquin is decorated with flowers."
+   ],
+   [
+    "Neem tree",
+    "Under a neem tree he sat in silence for years.",
+    "When he was young, Sai Baba lived under a neem tree for four to five years and spent long hours in meditation. Later he moved to the old mosque. There is also a garden called Lendi Baug, which he is believed to have cared for."
+   ]
+  ]
+ },
+ "trimbakeshwar": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Trimbakeshwar_Shiva_Temple",
+   "https://en.wikipedia.org/wiki/Trimbak"
+  ],
+  "see": [
+   [
+    "Temple approach",
+    "The Brahmagiri hill rises behind the town.",
+    "Trimbak lies about 28 kilometres from Nashik. Pilgrims come here from all over India, because this is one of the twelve jyotirlingas, the most sacred shrines of Shiva."
+   ],
+   [
+    "Nandi",
+    "The bull Nandi rests in his own pavilion and looks toward the door.",
+    "Nandi is the bull of Shiva, and so he faces his lord. The low roofs of the temple rise in many small steps, one above the other, like a bell."
+   ],
+   [
+    "Main spire",
+    "Built of dark stone.",
+    "The stone is black basalt, the rock of these hills. An older temple here was destroyed in 1690. The Maratha Peshwa Balaji Baji Rao built this one in the 18th century."
+   ],
+   [
+    "Sanctum",
+    "The linga here has three small faces.",
+    "They stand for Brahma, Vishnu and Shiva. The faces lie low in a hollow and are often covered by a crown set with jewels. Look in quietly from the hall."
+   ],
+   [
+    "Kushavarta",
+    "A holy tank where pilgrims bathe.",
+    "Hindus believe that the river Godavari starts from this tank. The Kumbh Mela of the Nashik district was first held here in Trimbak, and many pilgrims still come to bathe."
+   ],
+   [
+    "Family record books",
+    "Priests here keep the family records of pilgrims in long books.",
+    "When a family comes on pilgrimage, the priests write down names and dates. Many Hindu families can find their forefathers in the books of Trimbak."
+   ],
+   [
+    "Brahmagiri hill",
+    "This hill of black rock is 1,295 metres high.",
+    "The Godavari, one of the great rivers of India, begins near here. Tradition says that the sage Gautama prayed on this hill, and the river came down to clean his home."
+   ]
+  ]
+ },
+ "tuljapur": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Tulja_Bhavani_Temple",
+   "https://en.wikipedia.org/wiki/Tuljapur"
+  ],
+  "see": [
+   [
+    "Stone gate",
+    "Steps lead down to the temple through great stone gates.",
+    "The main gate carries the name of Sardar Nimbalkar. Two other gates are named after Shahaji and Jijabai, the parents of Shivaji. Stalls near the gate sell flowers and coconuts for the goddess."
+   ],
+   [
+    "Steps to the court",
+    "From the top of the stairs you see the spire of the temple.",
+    "Tuljapur stands on a hill of the Balaghat range, about 650 metres above the sea. During the Navaratri festival huge crowds come here, and many people walk long distances."
+   ],
+   [
+    "Courtyard",
+    "Pilgrims wash at the Kallol tank before darshan.",
+    "The tank lies on the left at the foot of the stairs. Its water is holy for the pilgrims, and they take a short dip before they go in to see the goddess."
+   ],
+   [
+    "Gomukh",
+    "Holy water runs from a stone cow’s mouth into a small basin.",
+    "The name Gomukh means the mouth of a cow. This is the second holy bathing place at the foot of the stairs, on the right side."
+   ],
+   [
+    "Temple front",
+    "The temple is said to date from the 12th century.",
+    "A chief named Maradadeva of the Kadamba family is said to have built it. In front there is a pit for the holy fire. The temple is one of the four great shrines of the goddess in Maharashtra."
+   ],
+   [
+    "Sanctum",
+    "The image of Bhavani is of black stone.",
+    "It is about 90 centimetres tall and has eight arms. Bhavani was the family goddess of Shivaji, and he is said to have come here often to ask for her blessing. Bow quietly and move on with the line."
+   ]
+  ]
+ },
+ "kolhapur": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Mahalakshmi_Temple,_Kolhapur",
+   "https://en.wikivoyage.org/wiki/Kolhapur"
+  ],
+  "see": [
+   [
+    "Temple approach",
+    "Shops around the temple sell saris, silver and flowers.",
+    "People here also call the goddess Ambabai. The city of Kolhapur lies on the river Panchganga, and pilgrims come from all over India to see her temple."
+   ],
+   [
+    "Market street",
+    "Kolhapur is known for leather sandals, necklaces and jaggery.",
+    "The sandals are called Kolhapuri chappal. The traditional gold necklace is called saaj. The city also loves hot spices and wrestling."
+   ],
+   [
+    "Garuda hall",
+    "Musicians sing for the goddess in this hall.",
+    "The Garuda Mandap was built in 1838. In the Navaratri festival it is full of lights and flowers, and well known singers and musicians perform here."
+   ],
+   [
+    "Carved front",
+    "Dark stone walls are covered with carved figures.",
+    "The Chalukya kings began the temple in the 7th century, and later kings made it more beautiful. The walls step in and out, so that light and shadow play on the figures."
+   ],
+   [
+    "Sanctum",
+    "The stone image of the goddess wears fine jewels.",
+    "Mahalakshmi brings good fortune, and she is the wife of Vishnu. The image is about 90 centimetres tall and carved in black stone. In her hands she holds a fruit, a mace, a shield and a bowl."
+   ],
+   [
+    "Courtyard",
+    "On a few evenings each year the setting sun lights up the image. This is the Kirnotsav.",
+    "The word means festival of the rays. From the courtyard you see the pale spires with their red and gold tops. Stone lamp towers stand at the sides."
+   ]
+  ]
+ },
+ "mahabaleshwar": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Mahabaleshwar",
+   "https://en.wikipedia.org/wiki/Krishna_River",
+   "https://en.wikivoyage.org/wiki/Mahabaleshwar"
+  ],
+  "see": [
+   [
+    "Strawberry rows",
+    "Picking is from winter to spring.",
+    "About 85 percent of India’s strawberries grow in these hills. The British first brought the plants here for their gardens. Now the Mahabaleshwar strawberry has its own protected name."
+   ],
+   [
+    "Farm shop",
+    "Jam, mulberries and cream.",
+    "Many farms sell what they grow right beside the road. Try fresh strawberries first, and take a jar of jam home. The cool air of the plateau is good for the fruit."
+   ],
+   [
+    "Valley road",
+    "Points named after British officers.",
+    "There are about 25 viewpoints around the town. Arthur’s Seat is named after Arthur Malet, and Lodwick Point after an officer who climbed the hill in 1824. In 1829 this town became the summer capital of Bombay."
+   ],
+   [
+    "Venna Lake",
+    "People made this lake in 1842 to keep the water of the springs.",
+    "You can hire a rowing boat here, and there are horses to ride along the shore. The Venna river begins at this lake. Food stalls stand near the water."
+   ],
+   [
+    "Temple of the five rivers",
+    "This temple in the old village honours the springs of five rivers.",
+    "It is called Panchaganga. The five are Krishna, Koyna, Venna, Savitri and Gayatri. The Krishna is the longest of them. It flows across four states to the Bay of Bengal."
+   ],
+   [
+    "Arthur’s Seat",
+    "A sheer drop to the Savitri valley.",
+    "Stand at the rail and look over one ridge after another. The river Savitri runs down on this side to the Arabian Sea."
+   ]
+  ]
+ },
+ "goabeach": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Palolem_Beach",
+   "https://en.wikivoyage.org/wiki/Palolem"
+  ],
+  "see": [
+   [
+    "Beach path",
+    "Palms right down to the sand.",
+    "Palolem lies near the southern end of Goa. The path ends, and suddenly the whole bay is in front of you. The beach is about a mile long and curves like a new moon."
+   ],
+   [
+    "Shoreline",
+    "Calm, shallow water most of the season.",
+    "High rocky land at both ends keeps big waves away. The sea bed slopes so gently that you can walk far out from the beach. The island is to your right, and you can reach it on foot at low tide."
+   ],
+   [
+    "Beach shack",
+    "Fish thali in the shade.",
+    "A thali is a full meal on one plate, with rice, curry and small dishes. The shacks stand right on the sand. The sunbeds and umbrellas in front are for the guests."
+   ],
+   [
+    "Beach huts",
+    "Simple wooden huts in bright colours stand under the palms.",
+    "Many visitors sleep here, only a few steps from the sea. Palolem has two sides. In the busy season it is full of life, and the beaches nearby are much quieter."
+   ],
+   [
+    "Fishing boats",
+    "Local fishermen pull their painted boats up on the sand.",
+    "The long pole at the side keeps the narrow boat steady in the waves. Boat owners also take visitors out to look for dolphins. Sunrise and sunset are the best times for that."
+   ],
+   [
+    "Headland",
+    "Butterfly Beach is a boat ride away.",
+    "From these rocks you see the whole curve of the bay. Butterfly Beach lies farther north, behind the island. Be careful on the rocks, because they can be slippery."
+   ]
+  ]
+ },
+ "oldgoa": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Basilica_of_Bom_Jesus",
+   "https://en.wikipedia.org/wiki/S%C3%A9_Cathedral",
+   "https://en.wikivoyage.org/wiki/Old_Goa"
+  ],
+  "see": [
+   [
+    "Church square",
+    "The Sé Cathedral stands opposite.",
+    "Old Goa was once the capital of Portuguese India. The great churches are still here, and together they are a World Heritage Site. The best way to see them is slowly, on foot."
+   ],
+   [
+    "Laterite front",
+    "Left without its old plaster.",
+    "This is the Basilica of Bom Jesus. The name means Good Jesus. Building began in 1594, and the church was opened for prayer in 1605. Today you see the bare red-brown stone and its carved front."
+   ],
+   [
+    "Gilded altar",
+    "The relics rest in a silver casket.",
+    "The tall altar shines with gold and has a statue of Saint Ignatius of Loyola. The relics of Saint Francis Xavier are in the chapel on the right. People come here to pray, so please speak softly."
+   ],
+   [
+    "Saint Francis Xavier",
+    "The silver casket stands high on a base of coloured marble.",
+    "Francis Xavier was a missionary of the 16th century. About once in ten years the casket is carried down, and pilgrims come from many countries."
+   ],
+   [
+    "Cloister side",
+    "A small modern art gallery.",
+    "Next to the church is a quiet courtyard with arches all around. Paintings hang in the gallery, and the garden is a good place to rest."
+   ],
+   [
+    "The long side wall",
+    "Thick stone supports hold up the wall of the church.",
+    "They lean against the wall like strong shoulders. Rain and heat are hard on the bare stone, and experts say that the building needs care."
+   ],
+   [
+    "Sé Cathedral",
+    "Only one of its two towers is left, and it holds the Golden Bell.",
+    "The other tower fell in 1776. Work began in 1562, and the church was finished in 1619. The bell got its name from its rich sound and is said to be the largest in Goa."
+   ]
+  ]
+ },
+ "dudhsagar": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Dudhsagar_Falls",
+   "https://en.wikivoyage.org/wiki/Dudhsagar_Falls"
+  ],
+  "see": [
+   [
+    "Jungle path",
+    "Jeeps run from Kulem after the monsoon.",
+    "The road to the falls is rough and crosses rivers. This forest is protected, and it is home to deer, wild dogs, giant squirrels and about 200 kinds of birds."
+   ],
+   [
+    "Four tiers",
+    "The name means sea of milk.",
+    "The water falls about 310 metres in four steps and turns white like milk. It is strongest from June to September. An old story tells of a princess who poured out her jug of milk to hide while she bathed."
+   ],
+   [
+    "Pool",
+    "Life jackets are compulsory.",
+    "The water is cool and fresh. Diving is forbidden, because there are rocks below and nobody can see how deep it is. Stay near the edge and listen to the guards."
+   ],
+   [
+    "Monkeys",
+    "Monkeys come down the slopes to look at the visitors.",
+    "Two kinds live here, the bonnet macaque and the langur. Please do not feed them, because it is against the rules. Keep food and bags closed."
+   ],
+   [
+    "Rail bridge",
+    "Trains pass right in front.",
+    "From the train you get one of the best views of the falls. People may not get on or off here, and walking along the track is forbidden because it is dangerous."
    ]
   ]
  }

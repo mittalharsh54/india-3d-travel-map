@@ -90,7 +90,7 @@
    [
     "Cliff steps",
     "Four caves, one above another.",
-    "Badami was once called Vatapi, and it was the capital of the early Chalukya kings. They cut these temples into soft red sandstone from the 6th century on. The path climbs in steps, so carry water and watch out for monkeys."
+    "Badami was once called Vatapi, and it was the capital of the early Chalukya kings. They cut these temples into soft red sandstone from the 6th century on. The path climbs in steps, so carry water and take your time."
    ],
    [
     "Cave front",
@@ -179,12 +179,12 @@
    [
     "Four streams",
     "Each has its own name.",
-    "The tall straight one on the left is Raja, the king. Roarer runs into it halfway down. Rocket shoots down in jets, and Rani, the queen, spreads gently over the rock like a veil."
+    "Raja, the king, falls straight down in one piece. Roarer runs into it halfway down. Rocket shoots down in jets, and Rani, the queen, spreads gently over the rock like a veil."
    ],
    [
     "Head of the stairs",
     "About 1,400 steps lead from here to the bottom of the valley.",
-    "The walk down is easy, but the way back up is hard work. Wear shoes that grip, carry water, and keep to the steps, for the rock is wet. In heavy rain the way may be closed."
+    "The walk down is easy, but the way back up is hard work. Wear shoes that grip, carry water, and keep to the steps, for the rock is wet."
    ],
    [
     "Pool",
@@ -195,6 +195,327 @@
     "Far rim",
     "A second view from the bungalow side.",
     "The old British bungalow stands close to the top of the falls. From here you see the water leap over the edge and fall away below you. It is reached from the Siddapur side of the river."
+   ]
+  ]
+ },
+ "coorg": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Kodagu_district",
+   "https://en.wikipedia.org/wiki/Abbey_Falls",
+   "https://en.wikivoyage.org/wiki/Madikeri"
+  ],
+  "see": [
+   [
+    "Coffee rows",
+    "Grown in the shade of tall trees.",
+    "Kodagu, which the British called Coorg, grows more coffee than any other district in India. The bushes like cool shade, so tall trees are left standing above them. Look for the red berries. Each one holds the coffee beans."
+   ],
+   [
+    "Estate road",
+    "Pepper vines climb the trunks.",
+    "The same trees do two jobs here. They give shade to the coffee, and they hold up the pepper vines. No district in India grows more black pepper. Cardamom, honey and oranges come from these hills too."
+   ],
+   [
+    "Estate house",
+    "Fresh filter coffee.",
+    "After the picking, the berries lie in the sun in front of the house until they are dry. Many estates now have rooms for guests. Sit on the veranda and taste the coffee where it was grown."
+   ],
+   [
+    "Abbey Falls",
+    "A hanging bridge faces the water between two coffee estates.",
+    "The falls lie about 8 kilometres from Madikeri. They were once called Jessi Falls, after the daughter of a British officer. Come in or just after the rains, when the water is strongest. Bathing is not allowed."
+   ],
+   [
+    "Dubare elephant camp",
+    "Elephants stand in the cool water of the Kaveri.",
+    "The Forest Department keeps and trains elephants here, on the edge of Dubare forest. The Kaveri is a holy river, and it begins at Talakaveri in these same hills. Visitors cross the river to reach the camp."
+   ],
+   [
+    "Raja’s Seat",
+    "Sunset over the valley.",
+    "The story says that the kings of Kodagu came here to watch the sun go down. Today it is a flower garden in the town of Madikeri. Come early or late in the day, when mist lies between the hills."
+   ]
+  ]
+ },
+ "chikmagalur": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Chikmagalur",
+   "https://en.wikipedia.org/wiki/Mullayyanagiri",
+   "https://en.wikipedia.org/wiki/Baba_Budangiri"
+  ],
+  "see": [
+   [
+    "Coffee rows",
+    "Coffee grows in the shade of tall trees.",
+    "These hills have some of the oldest and largest coffee gardens in India. The town of Chikmagalur lies at about 1,090 metres, so the air is mild. Look for the red berries between the dark leaves."
+   ],
+   [
+    "Estate road",
+    "Baba Budan is said to have brought coffee here.",
+    "He was a Sufi saint. People say that he carried coffee from the port of Mokha in Yemen to these hills. The range is named after him, and both Hindus and Muslims honour the place."
+   ],
+   [
+    "Estate house",
+    "Many estates take in guests.",
+    "The coffee dries in the sun on the wide yard in front of the house. Workers turn it over again and again. Ask for a cup, and ask your hosts to show you the way from the berry to the roasted bean."
+   ],
+   [
+    "Hill lake",
+    "The green hills are mirrored in a quiet lake.",
+    "Small lakes lie among these hills. One of them, Galikere, is reached on foot from the Baba Budangiri side. The whole range curves like a new moon, and its old name, Chandra Drona, comes from that shape."
+   ],
+   [
+    "Steps to the top",
+    "A long stair climbs the grassy slope of Mullayanagiri.",
+    "There are 464 steps of stone and concrete. Before they were built, people came up by a trail called Sarpadari, and trekkers still love it. Walk slowly, and bring a jacket against the wind."
+   ],
+   [
+    "Summit temple",
+    "A small temple stands on the highest peak of Karnataka.",
+    "It is dedicated to a holy man named Mullappa Swamy, and the mountain has its name from him. He is believed to have meditated in caves just below the top. Please keep quiet near the door."
+   ],
+   [
+    "Hill view",
+    "Mullayanagiri rises to about 1,925 m.",
+    "From the top you look down on forest, coffee and grassy ridges. A famous walk leads along the range to Baba Budangiri. The kurinji flower opens on these hills only once in twelve years."
+   ]
+  ]
+ },
+ "gokarna": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Gokarna,_Karnataka",
+   "https://en.wikivoyage.org/wiki/Gokarna"
+  ],
+  "see": [
+   [
+    "Temple tank",
+    "Striped walls and old tiled houses stand round the holy water.",
+    "Gokarna is an old town of pilgrims. The name means cow’s ear. In one legend Shiva came out of the ear of a cow here. Walk round the tank quietly, for people come to it to pray."
+   ],
+   [
+    "Mahabaleshwar temple",
+    "The most sacred shrine of the town belongs to Shiva.",
+    "The temple is said to go back to the 4th century. In the legend, Ravana carried a holy linga here, and Ganesha tricked him into putting it down. It could never be lifted again. Take off your shoes before you enter."
+   ],
+   [
+    "Cliff path",
+    "Links Kudle, Om and Half Moon beaches.",
+    "From one beach to the next you walk about 20 minutes over the red rock. Kudle looks to the west, so it is good for the sunset. In the rains the path is slippery, and it is better to stay away."
+   ],
+   [
+    "Om Beach",
+    "Two curves make the shape of ॐ.",
+    "Two round bays meet at a point of dark rocks. Together they look like the holy sign Om, and so the beach has its name. The currents can be strong. Ask people here before you swim."
+   ],
+   [
+    "Beach café",
+    "Hammocks and lime soda.",
+    "Simple cafés with roofs of palm leaves stand right on the sand. Order fresh fish, or just something cold, and lie down for an hour. Some of them have huts where you can stay for the night."
+   ],
+   [
+    "Headland",
+    "Watch for dolphins.",
+    "Red cliffs fall into the blue sea here. Dolphins are sometimes seen from the boats, though nobody can promise them. In the dry season boats also go on to Half Moon Beach and Paradise Beach."
+   ]
+  ]
+ },
+ "charminar": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Charminar",
+   "https://en.wikipedia.org/wiki/Laad_Bazaar",
+   "https://en.wikipedia.org/wiki/Makkah_Masjid,_Hyderabad"
+  ],
+  "see": [
+   [
+    "Bazaar street",
+    "Shops and stalls lead straight to the four towers.",
+    "The city of Hyderabad was planned around this building, with Charminar in the middle. In its great days the market here had about 14,000 shops. Pearls are sold in the street called Pathargatti."
+   ],
+   [
+    "Laad Bazaar",
+    "Bangles at Laad Bazaar.",
+    "This street west of Charminar is about one kilometre long. Laad means lacquer, and the bangles are made of it and set with small shining stones. People come here to shop for weddings. Look also for pearls and saris."
+   ],
+   [
+    "Four arches",
+    "Each faces one of the four roads.",
+    "The name means four minarets. Muhammad Quli Qutb Shah built Charminar in 1591. Many believe he did it to give thanks at the end of a plague. Each side is 20 metres long, and the clocks were added in 1889."
+   ],
+   [
+    "Inside the arches",
+    "Spiral stairs climb the minarets.",
+    "Stand in the middle and look up into the vault. It carries two galleries, one above the other, and on the roof there is a mosque. Winding stairs with 149 steps lead to the upper floor."
+   ],
+   [
+    "Upper gallery",
+    "From here you look straight down the old royal streets.",
+    "When it was new, you could see the four corners of the city from here, through the four arches. The minarets are 56 metres high. For almost 400 years nothing in Hyderabad was taller."
+   ],
+   [
+    "Mecca Masjid side",
+    "The great mosque is steps away.",
+    "Work began in 1617, and it was finished in 1694. Bricks made with earth from Mecca are set in the middle arch, and so it has its name. Up to 10,000 people can pray here. Dress modestly and keep your voice low."
+   ]
+  ]
+ },
+ "golconda": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Golconda"
+  ],
+  "see": [
+   [
+    "Fateh Darwaza",
+    "A clap here is heard at the hilltop.",
+    "The name means Gate of Victory. The army of Aurangzeb marched in here in 1687, after a siege of eight months. Look at the iron spikes on the doors. They were meant to stop elephants from pushing the gate open."
+   ],
+   [
+    "The clapping dome",
+    "Stand below the dome and clap your hands once.",
+    "The sound travels to the pavilion on the hill, almost a kilometre away. In this way the guards could warn the king of an attack. Wait until it is quiet, then try it."
+   ],
+   [
+    "Lower court",
+    "Ruined halls and gardens.",
+    "Here were store rooms, stables, halls and mosques. The wall round the whole fort is about 10 kilometres long, with 87 round bastions and eight gates. The name Golconda is thought to mean shepherd’s hill."
+   ],
+   [
+    "Royal rooms",
+    "Clay pipes once carried water up.",
+    "The Qutb Shahi kings lived here before they moved to Hyderabad in 1590. The famous Koh-i-Noor and Hope diamonds are said to have been kept in this fort. The mines lay in the country round about."
+   ],
+   [
+    "The way up",
+    "Stone steps climb between huge granite boulders.",
+    "The first fort on this hill had walls of mud. The kings then rebuilt it in granite over 62 years. Notice how the walls make use of the great rocks. Carry water and climb early, for there is little shade."
+   ],
+   [
+    "Bala Hisar",
+    "The top pavilion looks over Hyderabad.",
+    "The king held court up here, in the hall above the arches. Walk through to the shady side and feel the wind. An old temple of the goddess Jagadamba also stands in the fort, and many people visit it for the Bonalu festival."
+   ],
+   [
+    "Royal tombs in the distance",
+    "The round domes beyond the wall are the tombs of the kings.",
+    "The Qutb Shahi tombs stand in gardens about one kilometre north of the outer wall. Their style is Indo-Islamic, with much carved stone. Go there after the fort, late in the day, when the light is soft."
+   ]
+  ]
+ },
+ "murudeshwar": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Murdeshwar",
+   "https://en.wikivoyage.org/wiki/Murdeshwar"
+  ],
+  "see": [
+   [
+    "Main gate",
+    "The sea is on three sides.",
+    "The temple stands on Kanduka hill, on a tongue of land that runs out into the Arabian Sea. Fishing boats lie on the beaches left and right. There is a dress code for the temple, so dress modestly."
+   ],
+   [
+    "Gopuram",
+    "Twenty storeys, with a lift to the top.",
+    "The tower is called Raja Gopura. It was finished in 2008 and is about 76 metres tall, one of the tallest temple gates in the world. Two elephants of concrete, as large as life, stand guard at its foot."
+   ],
+   [
+    "Pillared hall",
+    "Leads to the shrine of Shiva.",
+    "Most of the temple is new, but the inner shrine is old and dark. The linga there is a rough rock in a hollow of the ground, lit by oil lamps. Devotees believe it is a piece of the holy Atma Linga of the legend."
+   ],
+   [
+    "The great Shiva",
+    "The seated god is 37 metres tall and holds a trident.",
+    "It took about two years to build this statue. It is placed so that the sun falls straight on it and makes it shine. A cave below it tells the story of the temple with statues."
+   ],
+   [
+    "Sea wall",
+    "The great statue looks out over the sea.",
+    "In the story, Ravana lost the Atma Linga at Gokarna. He was angry and threw away its wrappings. The cloth is believed to have fallen here. Stay for the evening, when the wind is cool and the waves turn gold."
+   ],
+   [
+    "Top of the tower",
+    "A lift takes you up to look down on Shiva and the sea.",
+    "From up here you see how the hill sits in the water like an island. Look for the fishing boats and for the long beaches. The statue looks quite different from here than from the ground."
+   ]
+  ]
+ },
+ "srisailam": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Mallikarjuna_Temple,_Srisailam",
+   "https://en.wikipedia.org/wiki/Srisailam_Dam",
+   "https://en.wikivoyage.org/wiki/Srisailam"
+  ],
+  "see": [
+   [
+    "Main gate",
+    "A stepped tower over the gate.",
+    "The temple has four such towers. The town lies deep in the forest of the Nallamala hills. The last part of the road has many sharp bends, so take your time."
+   ],
+   [
+    "Temple walls",
+    "High walls surround the temple.",
+    "They are about 8.5 metres high and look like the walls of a fort. Row above row of carved stones covers them. Walk along slowly and look for elephants, dancers and gods."
+   ],
+   [
+    "Pillared hall",
+    "Leads to both shrines.",
+    "Kings of Vijayanagara built the front hall in the 14th and 15th centuries. A huge Nandi, the bull of Shiva, rests among the carved pillars. He looks towards the shrine of his lord."
+   ],
+   [
+    "Shrine of Mallikarjuna",
+    "Shiva is worshipped here as the lord of the jasmine.",
+    "Mallika is the word for jasmine, the flower that was offered to him in the legend. The linga is one of the twelve Jyotirlingas, the lingas of light. This is thought to be the oldest part, from the 7th century."
+   ],
+   [
+    "Shrine of Bhramaramba",
+    "The goddess Parvati has her own shrine in the same yard.",
+    "It is counted among the Shakti Pithas, the holy seats of the goddess. Pilgrims come from far away, so be patient in the line."
+   ],
+   [
+    "Patala Ganga",
+    "The Krishna river runs far below.",
+    "A stairway of 852 steps goes down to the water, and a ropeway goes there too. Pilgrims bathe in the river. The great dam in the gorge is 143 metres high and was finished in 1980."
+   ]
+  ]
+ },
+ "lepakshi": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Veerabhadra_Temple,_Lepakshi"
+  ],
+  "see": [
+   [
+    "Nandi",
+    "A huge Nandi cut from one granite block.",
+    "He is about 6 metres high and 9 metres long. Look at the bells and garlands round his neck, all cut in stone. He rests some 200 metres from the temple and looks towards the serpent stone inside."
+   ],
+   [
+    "Gateway",
+    "Low granite halls on a rocky rise.",
+    "The hill is called Kurma Saila, because the rock has the shape of a tortoise. Two brothers, Virupanna and Viranna, built the temple around 1530. They served the king of Vijayanagara."
+   ],
+   [
+    "Painted hall",
+    "Look up, because the whole ceiling is covered with paintings.",
+    "The painters used colours from plants and stones on a red ground. They show stories from the Ramayana and the Mahabharata, with rich clothes and jewels. The lit doorway leads to Veerabhadra, a fierce form of Shiva."
+   ],
+   [
+    "Hanging pillar",
+    "Visitors pass a cloth beneath it.",
+    "The hall has many carved pillars, and one of them hardly touches the floor. It rests only on one side, so a thin cloth can be pulled through the gap. Try it gently, and do not push the pillar."
+   ],
+   [
+    "Serpent stone",
+    "A serpent with many hoods shades the linga of Shiva.",
+    "The coils and the hoods are cut from one great boulder. The black linga stands in the middle like a jewel. In the open air you can walk around and see how the snake is wound."
+   ],
+   [
+    "Unfinished hall",
+    "Carved pillars open to the sky.",
+    "The roof was never put on this hall, so the sun falls straight on the carvings. Gods, dancers and musicians look out from the stone. Go from pillar to pillar and look at the figures."
+   ],
+   [
+    "Long cloister",
+    "A shady walk of pillars runs inside the wall.",
+    "Two walls ring the temple, and the outer one has three gates. The wall has a row of rounded stones on top. Notice how cool the granite stays, even in the middle of the day."
    ]
   ]
  }

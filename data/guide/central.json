@@ -2,7 +2,8 @@
  "khajuraho": {
   "src": [
    "https://en.wikipedia.org/wiki/Khajuraho_Group_of_Monuments",
-   "https://en.wikipedia.org/wiki/Kandariya_Mahadeva_Temple"
+   "https://en.wikipedia.org/wiki/Kandariya_Mahadeva_Temple",
+   "https://en.wikipedia.org/wiki/Varaha_Temple,_Khajuraho"
   ],
   "see": [
    [
@@ -44,7 +45,8 @@
  },
  "sanchi": {
   "src": [
-   "https://en.wikipedia.org/wiki/Sanchi"
+   "https://en.wikipedia.org/wiki/Sanchi",
+   "https://en.wikipedia.org/wiki/Buddhist_Monuments_at_Sanchi"
   ],
   "see": [
    [
@@ -80,82 +82,557 @@
    [
     "Temple 17",
     "A small, early Gupta temple.",
-    "One plain room, a flat roof and a porch on four pillars: this is how free-standing stone temples began. It is about fifteen hundred years old. The tall pillars nearby belong to another ruined hall."
+    "One plain square room, a flat roof and a porch on four pillars. It was built in the early 5th century, and this simple plan became very important for later temples. The tall pillars nearby belong to another ruined hall."
    ]
   ]
  },
  "ujjain": {
-  "src": [],
+  "src": [
+   "https://en.wikipedia.org/wiki/Mahakaleshwar_Jyotirlinga",
+   "https://en.wikipedia.org/wiki/Ujjain"
+  ],
   "see": [
    [
     "Mahakal Lok",
-    "",
-    ""
+    "A corridor of sculpture opened in 2022.",
+    "Pilgrims reach the old temple along this wide walk. Tall pillars line both sides, and each one carries the trident of Shiva. Come after sunset if you can, when the lamps on the pillars are lit."
    ],
    [
-    "b",
-    "",
-    ""
+    "Wall of stories",
+    "Carved panels beside the walk show scenes from old stories.",
+    "Walk slowly along the wall and look at one panel after another. In the Shiva Purana, Shiva appears as a pillar of light with no end. The twelve jyotirlingas are the places where devotees believe that light appeared."
    ],
    [
-    "c",
-    "",
-    ""
+    "Main spire",
+    "Five levels, one of them below ground.",
+    "The salmon-coloured spire rises over white storeys with rows of pillars. The temple was destroyed in a raid in 1234 and 1235, and rebuilt in the 18th century, in the time of the Marathas. The river Shipra flows not far away."
    ],
    [
-    "d",
-    "",
-    ""
+    "Temple front",
+    "The storeys rise one above the other, each with its own shrine.",
+    "Omkareshwar Mahadev is worshipped above the main shrine. On the third storey is Nagchandreshwar, and that door opens on one day of the year only, on Nag Panchami. The great fair here is on Maha Shivaratri, when worship goes on all night."
    ],
    [
-    "e",
-    "",
-    ""
+    "Sanctum",
+    "The lingam faces south, which is rare.",
+    "Among the twelve jyotirlingas, only Mahakaleshwar faces south. The real sanctum lies below ground, and brass lamps light the way down. The bull Nandi sits outside and looks towards his lord."
    ],
    [
-    "f",
-    "",
-    ""
+    "Tank",
+    "The Kotiteerth pool beside the temple.",
+    "When raiders broke the temple, the lingam is believed to have been thrown into this pool. Today small shrines stand around the water. Sit on the steps for a moment, because the courtyard is quieter on this side."
    ]
   ]
  },
  "omkareshwar": {
-  "src": [],
+  "src": [
+   "https://en.wikipedia.org/wiki/Omkareshwar_Temple"
+  ],
   "see": [
    [
     "Main ghat",
-    "",
-    ""
+    "Pilgrims bathe in the Narmada first.",
+    "The island across the water is called Mandhata. It is about 4 kilometres long, and its shape is said to be like the sign Om. The white tower among the houses marks the temple of Omkareshwar, one of the twelve jyotirlingas."
    ],
    [
     "River steps",
-    "",
-    ""
+    "Boats cross to the island.",
+    "The Narmada is one of the most sacred rivers of India. You can cross by boat or on foot over the bridge. The last steps are wet and smooth, so hold on to someone when you go down."
    ],
    [
-    "Mam",
-    "",
-    ""
+    "Mamleshwar temple",
+    "An old stone temple of Shiva stands on this bank, facing the island.",
+    "Omkareshwar has two main temples, one on the island and one here. Mamleshwar, also called Amaleshwar, means the immortal lord. In the legend, Shiva was so pleased with the prayers of Vindhya that he appeared here in two forms."
    ],
    [
     "Footbridge",
-    "",
-    ""
+    "A bridge leads to the island.",
+    "Stop in the middle and look down at the boats with their cloth roofs. From here you see how the island is built: steps at the water, a wall of rock, then houses, and the temple above them all."
    ],
    [
     "White spire",
-    "",
-    ""
+    "The white tower of the temple rises above the houses on the rock.",
+    "Kings of the Paramara family are said to have built the temple in the 11th century. In the 18th century the Holkar queens rebuilt it. Gautama Bai began the work, and her daughter-in-law Ahilyabai finished it."
    ],
    [
-    "Hall",
-    "",
-    ""
+    "Pillared hall",
+    "Carved stone pillars lead to the shrine of the jyotirlinga.",
+    "The jyotirlinga is a round black stone. A white stone near it stands for Parvati. The name Omkareshwar means the lord of the sound Om. The hall is small, so let the line move and keep your flowers ready."
    ],
    [
-    "Cave",
-    "",
-    ""
+    "Cave below the temple",
+    "A small cave in the rock keeps the memory of Adi Shankara.",
+    "Adi Shankara, the great teacher, is said to have met his own teacher, Govinda Bhagavatpada, in a cave here. It lies just below the temple. An image of Shankara has been placed inside."
+   ]
+  ]
+ },
+ "gwalior": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Gwalior_Fort"
+  ],
+  "see": [
+   [
+    "Palace on the cliff",
+    "The long wall of Man Mandir stands right on the edge of the rock, with round towers and blue tiles.",
+    "The fort sits on a narrow ridge about two and a half kilometres long. The emperor Babur called it the pearl among the fortresses of Hind. Look first from below, because only from here do you see the whole wall."
+   ],
+   [
+    "Hathi Pol",
+    "The elephant gate.",
+    "This is the last of seven gates on the way up. A life-size stone elephant once stood here and gave the gate its name. Two round towers with domes guard it. The road is steep, so take your time."
+   ],
+   [
+    "Man Singh Palace",
+    "Look for the row of yellow tile ducks.",
+    "Raja Man Singh Tomar built this palace in the 15th century. People called it the Painted Palace, for its tiles in turquoise, green and yellow. The tiles run in bands around the towers, and many still keep their colour."
+   ],
+   [
+    "Carved courtyard",
+    "Inside, a small open court is lined with arches, balconies and tiles.",
+    "Man Singh built two of the six palaces of the fort. For his queen Mrignayani he built another one, the Gujari Mahal, which is now a museum. Stand in the middle and turn around slowly to see all four sides."
+   ],
+   [
+    "Underground rooms",
+    "Later used as a prison.",
+    "The emperor Akbar turned the fort into a prison for his political enemies, and later Mughal princes were held here too. The sixth Sikh Guru, Hargobind, was also kept in the fort. A gurdwara marks his memory."
+   ],
+   [
+    "Teli ka Mandir",
+    "The tall temple with a rounded roof is the oldest part of the fort.",
+    "It was built in the time of the king Mihira Bhoja and joins the styles of north and south India. The roof is shaped like a barrel. The twin Sas Bahu temples, built in 1092 and 1093, stand on the same hill."
+   ],
+   [
+    "Cliff wall",
+    "Jain colossi are cut into the rock below.",
+    "These are Jain tirthankaras, the great teachers. The caves date from the 15th century. The tallest figure shows Rishabhanatha and is more than 17 metres high. Many faces were damaged in the time of Babur, but the figures still stand."
+   ]
+  ]
+ },
+ "orchha": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Orchha_Fort_complex",
+   "https://en.wikipedia.org/wiki/Orchha",
+   "https://en.wikivoyage.org/wiki/Orchha"
+  ],
+  "see": [
+   [
+    "Bridge gate",
+    "A causeway crosses to the palaces.",
+    "The bridge from the town has 14 arches of granite. The palaces stand on an island between two rivers, the Betwa and the Jamni. Rudra Pratap Singh founded this capital of the Bundela kings in the early 16th century."
+   ],
+   [
+    "Jahangir Mahal",
+    "Built to welcome a Mughal emperor.",
+    "Bir Singh Deo built this palace for the emperor Jahangir, who was his guest for one night only. It is a perfect square with a round tower at each corner. Rajput balconies and Mughal domes meet here in one building."
+   ],
+   [
+    "Palace courtyard",
+    "Four levels of rooms and balconies look down on one open court.",
+    "Eight large domes stand on the roof, with smaller ones between them. A steep stairway leads up. From the top you see the temples and the Betwa. Watch your head and your step in the narrow stairs."
+   ],
+   [
+    "Painted rooms",
+    "Murals of gods and court life.",
+    "These paintings are in the Raja Mahal, where the kings and queens lived until 1783. From outside the palace looks plain, but inside there are gods, people and animals from old stories. Do not use a flash or touch the walls."
+   ],
+   [
+    "Chaturbhuj temple",
+    "A tall temple stands on a high stone platform above the town.",
+    "Queen Ganesh Kunwar had it built for an image of Rama from Ayodhya. The story says the image would not leave her palace. So Rama is worshipped there, in the Ram Raja temple, as king, and he receives a guard of honour every day."
+   ],
+   [
+    "River side",
+    "Cenotaphs line the Betwa.",
+    "These are memorials to the rulers of Orchha. There are 14 of them, close to the Kanchan Ghat. Each stands like a small palace with a tower on top. Come in the evening, when their shapes are mirrored in the river."
+   ]
+  ]
+ },
+ "maihar": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Maihar",
+   "https://en.wikivoyage.org/wiki/Maihar"
+  ],
+  "see": [
+   [
+    "Temple approach",
+    "There are 1,063 steps, and a ropeway too.",
+    "The temple of the goddess Sharda stands on Trikut hill, high above the town. Stalls at the foot sell flowers and coconuts for her. Climb early in the morning, before the stone gets hot, and rest on the landings."
+   ],
+   [
+    "Temple front",
+    "By tradition the warrior Alha is the first to worship here each day.",
+    "Alha and his brother Udal are heroes of old songs in this part of India. They are said to have found the goddess in the forest and to have called her Sharda Mai. Alha is said to have prayed here for twelve years."
+   ],
+   [
+    "Sanctum",
+    "Sharda is honoured as a form of Saraswati, goddess of learning.",
+    "Devotees believe that a necklace of the goddess Sati fell on this hill. Necklace is har and mother is mai, and people explain the name Maihar in this way. Ring a bell, move on slowly, and let others see too."
+   ],
+   [
+    "Hilltop",
+    "Allauddin Khan, the great sarod teacher, lived in Maihar.",
+    "Look over the ropeway and the plain. The musician taught Ravi Shankar here, and also his own son Ali Akbar Khan. His house in the town still stands. A cabin takes about five minutes to go down."
+   ],
+   [
+    "Lotus pond",
+    "A quiet pond with lotus flowers lies at the foot of the hill.",
+    "A pond near the temple carries the names of Alha and Udal, and beside it is a place where they are said to have wrestled. From here you see the whole hill with the temple on top."
+   ]
+  ]
+ },
+ "bhimbetka": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Bhimbetka_rock_shelters"
+  ],
+  "see": [
+   [
+    "Forest path",
+    "Hundreds of shelters lie across the hills.",
+    "More than 700 of them have been found here, and around 400 have paintings. The name is said to mean the resting place of Bhima, one of the five Pandava brothers. Carry water, because the rocks get warm."
+   ],
+   [
+    "Auditorium Cave",
+    "A great tunnel of rock.",
+    "It is the largest shelter here. Passages meet inside like a cross, and one big boulder is called the King’s Rock. Speak a word and listen to the hall. Wind and water shaped all this long before people came."
+   ],
+   [
+    "Zoo Rock",
+    "Elephants, barasingha, bison and deer walk across one wall.",
+    "People call this wall the Zoo Rock. The oldest pictures at Bhimbetka are dated to about 10,000 BCE, and people went on painting here for thousands of years. Do not touch them, because skin leaves oil on the stone."
+   ],
+   [
+    "Painted wall",
+    "Red and white animals, layer over layer.",
+    "Look for hunters with bows, a row of dancers, and men on horses. The scenes with riders come from a later time than the simple animals. The archaeologist V. S. Wakankar saw how important these rocks are and reported them in 1957."
+   ],
+   [
+    "Outcrop",
+    "Wind-carved towers of sandstone.",
+    "One rock here looks like a turtle that rests on a small base. Behind it the land falls away to a wide plain. The forest around belongs to the Ratapani sanctuary, and the site has been on the UNESCO list since 2003."
+   ]
+  ]
+ },
+ "pachmarhi": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Pachmarhi"
+  ],
+  "see": [
+   [
+    "Viewing deck",
+    "Bee Fall is the best known.",
+    "The name is said to come from the sound of the water, like a bee from far away. Pachmarhi lies about 1,067 metres high and is called the queen of the Satpura hills. The air is cooler here than on the plains."
+   ],
+   [
+    "Main drop",
+    "Strongest just after the monsoon.",
+    "The stream comes down the red sandstone in several steps. Rain and rivers cut these deep green valleys over a very long time. Look up at the cliffs, where trees grow out of the cracks."
+   ],
+   [
+    "Pool",
+    "Clear pools lie below the falls.",
+    "The stones around the water are smooth, so walk slowly and keep your shoes on. The forest around Pachmarhi belongs to a biosphere reserve named by UNESCO in 2009. Take your rubbish back up with you."
+   ],
+   [
+    "Pandav caves",
+    "The Pandav caves are close to the town.",
+    "Five rooms are cut into a low sandstone hill. Panch means five and marhi means huts or caves, and so the town got its name. The five Pandava brothers are said to have lived here during their exile."
+   ],
+   [
+    "Cave of Jatashankar",
+    "A cave in a deep ravine is honoured as a home of Shiva.",
+    "Dripping water has built pointed stones that grow up from the floor. Devotees see in them the matted hair of Shiva, and lamps burn beside a small lingam. The floor is wet, so go slowly."
+   ]
+  ]
+ },
+ "kanha": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Kanha_Tiger_Reserve",
+   "https://en.wikivoyage.org/wiki/Kanha_National_Park",
+   "https://en.wikipedia.org/wiki/Barasingha",
+   "https://en.wikipedia.org/wiki/Gaur"
+  ],
+  "see": [
+   [
+    "Safari track",
+    "Gates open around sunrise.",
+    "The drive begins between tall, straight sal trees. Kanha became a national park in 1955 and a tiger reserve in 1973. Early mornings are cold in an open jeep, so take a warm jacket. The park closes in the rainy months."
+   ],
+   [
+    "Meadow",
+    "Barasingha gather in winter.",
+    "The name means twelve horns, for the big antlers of the stags. The kind that lives on hard ground was almost lost, with only about 66 left in 1970. Kanha saved it, and now it is the mascot of the park."
+   ],
+   [
+    "Tiger country",
+    "Pugmarks show on the sandy road.",
+    "Your guide reads these round prints and listens for the alarm calls of deer and langurs. Then the jeep waits with its engine off. Nobody can promise you a tiger. Stay seated and speak very softly if one walks out."
+   ],
+   [
+    "Stream in the grassland",
+    "The Surpan flows through the open land in the middle of the park.",
+    "Gaur come here to drink. They are wild cattle with a dark coat and pale lower legs that look like socks. About 300 kinds of birds have been seen in Kanha, so keep your field glasses ready."
+   ],
+   [
+    "Lookout",
+    "Bamni Dadar is the sunset point.",
+    "From this high flat land you look out over forest and grass. Sambar, gaur and the small four-horned antelope live up here. When the sun goes down, the meadows turn gold and the valley grows quiet."
+   ]
+  ]
+ },
+ "bandhavgarh": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Bandhavgarh_National_Park",
+   "https://en.wikipedia.org/wiki/Bandhavgarh_Fort",
+   "https://en.wikivoyage.org/wiki/Bandhavgarh_National_Park",
+   "https://en.wikipedia.org/wiki/White_tiger",
+   "https://en.wikipedia.org/wiki/Bandhavgarh"
+  ],
+  "see": [
+   [
+    "Safari track",
+    "Tala is the oldest zone.",
+    "The park has three main zones, Tala, Magdhi and Khitauli. Your jeep follows a sandy road between bamboo and sal, and the cliff with the fort stands ahead. The kings of Rewa once came here to hunt."
+   ],
+   [
+    "Waterhole",
+    "Good odds here in April and May.",
+    "In the hot months water is hard to find, so the animals come to drink. In 2022, 135 tigers were counted in this park. Watch the deer: when they all look one way, look there too."
+   ],
+   [
+    "Tiger country",
+    "Look into the shade, not the open.",
+    "The stripes disappear between dry bamboo and shadow. In 1951 the king of Rewa caught a white tiger cub called Mohan in a forest not far away. All white tigers in zoos are said to come from him. Speak softly here."
+   ],
+   [
+    "Resting Vishnu",
+    "A long stone figure of Vishnu lies on the coils of a serpent.",
+    "It is called Shesh Shaiya and was made in the 10th century. The small river Charan Ganga is said to begin at the feet of the god. Water stands in front of the figure, and moss makes the stone green."
+   ],
+   [
+    "Old caves",
+    "People cut rooms into this rock a very long time ago.",
+    "There are many caves around the fort. Some have shrines and short lines of old Sanskrit writing. Look in from the door only, because animals may be resting inside, and stay close to your guide."
+   ],
+   [
+    "Fort hill",
+    "An ancient fort crowns the cliff.",
+    "The name means the fort of the brother, because Rama is said to have given it to his brother Lakshmana. The army of Akbar took it in 1597, after a siege of eight months. In 1618 the kings moved their capital to Rewa."
+   ]
+  ]
+ },
+ "chitrakote": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Chitrakote_Falls"
+  ],
+  "see": [
+   [
+    "Rim",
+    "The river runs brown and wide in the monsoon.",
+    "This is the Indravati, 38 kilometres from Jagdalpur. The falls are about 29 metres high and are called the widest in India. Stay behind the rail, because the rock at the edge is wet and smooth."
+   ],
+   [
+    "Horseshoe",
+    "Up to about 300 m across in flood.",
+    "From below you see the shape best: the water comes down in a wide bend of layered rock. That is why people call it the Niagara of India. In the dry months only a few separate streams are left."
+   ],
+   [
+    "Pool",
+    "Boats go close in the dry months.",
+    "Boatmen row visitors across the pool to the edge of the spray. You will get wet, so put your phone in a bag. When the river is high the boats stay on the shore."
+   ],
+   [
+    "Shrine and small caves",
+    "A little Shiva shrine and small caves stand on the left bank.",
+    "The hollows in the rock are called the caves of Parvati. Small lingas stand in them, and people have left iron tridents beside them. Step softly and leave the offerings as they are."
+   ],
+   [
+    "Sunset bank",
+    "Rainbows in the late light.",
+    "Between July and October the sun often paints a rainbow in the spray. Find a flat rock away from the edge and wait. When the light turns gold, the wet stone glows in brown and red."
+   ]
+  ]
+ },
+ "mathura": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Mathura",
+   "https://en.wikipedia.org/wiki/Vrindavan",
+   "https://en.wikivoyage.org/wiki/Mathura"
+  ],
+  "see": [
+   [
+    "Vishram Ghat",
+    "The evening aarti of the Yamuna is held here.",
+    "This is the best known ghat of Mathura, one of the seven holy cities of Hindus. Lamps are waved over the river to the sound of bells. Come a little early and find a place on the steps."
+   ],
+   [
+    "River steps",
+    "Steps lead down to the Yamuna.",
+    "Small lamps in leaf cups float on the water, and turtles come up close to the steps. Boatmen wait here to take you along the ghats. The lowest steps are wet, so please walk with care."
+   ],
+   [
+    "Riverside shrine",
+    "Krishna is said to have rested here.",
+    "Vishram means rest. The story says that Krishna came to this place after he had killed the cruel king Kamsa. Leave your shoes outside, and take a quiet moment before the lamps."
+   ],
+   [
+    "Boat view",
+    "Vrindavan is about 15 km upstream.",
+    "From the water you see the whole front of the ghat: arches, small domes and old houses. Vrindavan takes its name from holy basil and forest. There the days of Holi are celebrated for a week and more."
+   ],
+   [
+    "Market lane and Dwarkadhish",
+    "Sweet shops stand close to the temple of Dwarkadhish, built in 1814.",
+    "Try the peda, a soft round sweet made of milk that is a speciality of Mathura. The temple stands near the ghat, in the busy old town. Painted pillars and carved balconies look down on the street."
+   ],
+   [
+    "Krishna Janmasthan",
+    "A tall temple stands at the place honoured as the birthplace of Krishna.",
+    "For Krishna’s devotees this is one of the most sacred places of all. The greatest crowds come at Janmashtami, the night of his birth. There are security checks here, so ask first what you may take inside."
+   ]
+  ]
+ },
+ "lucknow": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Bara_Imambara",
+   "https://en.wikipedia.org/wiki/Rumi_Darwaza"
+  ],
+  "see": [
+   [
+    "Rumi Darwaza",
+    "A gate sixty feet high, with half a dome on top and stone buds around its rim.",
+    "Nawab Asaf-ud-Daula built it in 1784. Its model was a gate in Istanbul, so people also call it the Turkish Gate. It is made of thin bricks and lime, without marble or red stone. Look for the flowers in the plaster."
+   ],
+   [
+    "Garden avenue",
+    "The Rumi Darwaza stands just outside.",
+    "The Imambara was begun in a year of great famine, to give people work. It is said that the common people built by day, and that nobles took down a part of it at night, so that the work would last longer."
+   ],
+   [
+    "Main front",
+    "Arches and turrets in brick and lime plaster.",
+    "An imambara is a hall where Shia Muslims gather to mourn Imam Hussain. Kifayatullah, an architect from Delhi, won the competition to design it. Rows of small domes run along the roofs. Visitors take off their shoes before the hall."
+   ],
+   [
+    "Great hall",
+    "A vast vaulted hall for prayer and mourning.",
+    "The hall is 50 metres long, 16 metres wide and about 15 metres high, and not one beam holds up the ceiling. The Nawab lies buried here, and the architect is buried beside him. Speak softly, because sound travels far."
+   ],
+   [
+    "Bhool Bhulaiya",
+    "Narrow passages and doorways make a maze above the great hall.",
+    "The passages meet at 489 doorways that all look the same. The maze was not planned. It came about because the heavy building stands on marshy ground. Take a guide with you, and stay close together."
+   ],
+   [
+    "Asfi mosque",
+    "A large mosque with three domes and two tall minarets stands beside the court.",
+    "It belongs to the same complex as the Imambara and is still used for prayer. Look at it from the garden: broad steps, a row of arches, and above them the round domes. Please keep quiet at prayer time."
+   ],
+   [
+    "Stepwell",
+    "Rows of arches look down on the water of the old well, called the bowli.",
+    "The well has running water. Stand by the steps and look at the arches in the water. The storeys seem to go on below the surface. It is cool here, a good place to rest after the maze."
+   ]
+  ]
+ },
+ "vindhyachal": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Vindhyachal",
+   "https://en.wikipedia.org/wiki/Vindhyavasini"
+  ],
+  "see": [
+   [
+    "Temple approach",
+    "A new corridor is opening up the narrow lanes around the temple.",
+    "Stalls sell red cloth, flowers, bangles and sweets for the goddess. Vindhyachal lies 8 kilometres from Mirzapur and is one of the most visited Devi temples of Uttar Pradesh. Agree on the price of your offering before you take it."
+   ],
+   [
+    "Temple front",
+    "The Ganga flows a short walk away.",
+    "The temple is small, and the crowd is often large. In the nine nights of Navratri, in spring and in autumn, the whole town is lit up. On a normal weekday morning the line is much shorter."
+   ],
+   [
+    "Sanctum",
+    "Her name means the goddess who lives in the Vindhya hills.",
+    "In the story she was born in the house of Yashoda and Nanda, on the same night as Krishna. When Kamsa tried to kill her, she slipped out of his hands and rose into the sky. Then she made her home here."
+   ],
+   [
+    "Courtyard",
+    "Many pilgrims also visit Kali Khoh and Ashtabhuja, a round called the Trikon Parikrama.",
+    "The word means a round with three corners. Kali Khoh is a shrine of Kali in a cave, and Ashtabhuja stands on a small hill. People tie red threads to the old tree and ring the bells."
+   ],
+   [
+    "Ganga ghat",
+    "Behind the temple, wide steps go down to the river.",
+    "Many pilgrims bathe in the Ganga before they go to the goddess. Downstream lies Varanasi, about 65 kilometres from here, and upstream Prayagraj. Sit on the steps after your visit and let the busy lanes go quiet."
+   ]
+  ]
+ },
+ "sukhna": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Sukhna_Lake"
+  ],
+  "see": [
+   [
+    "Promenade",
+    "Joggers and walkers from dawn.",
+    "You are walking on top of a dam. It was built in 1958 across a seasonal stream from the Shivalik hills. Le Corbusier, who planned the city, asked for two things: no cars on this walk and no motorboats on the water."
+   ],
+   [
+    "Round tower",
+    "A concrete pier runs out to a round tower with curving ramps.",
+    "Straight concrete and a round tower: this is the plain style of Chandigarh. It is a favourite place for sunrise pictures. The gate on the pier is often shut, but the view along it is good from here too."
+   ],
+   [
+    "Rowing boat",
+    "Pedal and rowing boats for hire.",
+    "Take a slow boat and let the city grow quiet behind you. Everybody pedals or rows here, because motorboats were never meant for this lake. Wear your life jacket, and sit down before the boat leaves the jetty."
+   ],
+   [
+    "Boathouse",
+    "The city’s rowing club trains here.",
+    "The lake has a very long straight channel for rowing, and the Asian Rowing Championships were held here. The slim boats on the racks are called shells. Early in the morning you can watch the crews on the water."
+   ],
+   [
+    "Rock Garden figures",
+    "The Rock Garden is a short walk away.",
+    "Nek Chand made that garden to the west of the lake. This corner shows its spirit: rows of figures covered with broken tiles, stone walls and a small waterfall. Keep some time for the real one after your walk."
+   ],
+   [
+    "Birds and hills",
+    "The Shivalik hills rise behind the water, and winter brings many birds.",
+    "Ducks, storks and cranes come here in the cold months, and the lake is a protected wetland. In 2026 it was named a Ramsar site. Sit quietly on the steps, and let the birds come closer by themselves."
+   ]
+  ]
+ },
+ "kurukshetra": {
+  "src": [
+   "https://en.wikipedia.org/wiki/Brahma_Sarovar"
+  ],
+  "see": [
+   [
+    "Main steps",
+    "Broad red-stone ghats on every side.",
+    "This is Brahma Sarovar, one of the great bathing tanks of India. Devotees believe that Brahma began the creation of the universe at this spot. The scholar Al Beruni wrote about the tank about a thousand years ago."
+   ],
+   [
+    "Water’s edge",
+    "Pilgrims bathe here at solar eclipses.",
+    "On such days the steps fill from end to end. At the eclipse of March 2006 about one million people came. On other days it is quiet here, and in winter many birds rest on the water."
+   ],
+   [
+    "Shrine",
+    "A Shiva temple stands in the water.",
+    "A small bridge takes you across to it. In the Mahabharata, Duryodhana is said to have hidden under this water on the last day of the war. Walk once around the temple and look back at the long steps."
+   ],
+   [
+    "Far side",
+    "Quiet arcades for shade.",
+    "Red pillars and white arches run along the water. Sit here in the middle of the day. In winter, at the Gita festival, lamps float on the tank and the light moves on the water."
+   ],
+   [
+    "Bronze chariot",
+    "A great bronze shows Krishna driving the chariot of Arjuna.",
+    "Devotees believe that Krishna spoke the words of the Bhagavad Gita to Arjuna on this plain, just before the battle. Here the horses pull forward, and Arjuna stands behind Krishna. Walk around it to see all four horses."
    ]
   ]
  }
