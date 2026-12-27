@@ -215,7 +215,8 @@ sample of clips was checked with speech recognition.
 - Every language with recordings: the names and the lines of the headline places (`head`). `python tools/bake_voice.py add` prints how
   many lines each language has; `js/sound.js` finds out line by line, so a language may be ahead of another.
 - English and Hindi also: the sentences of the typical models of local sights (`gen`).
-- The full texts of the stops ("more") are recorded language by language after that; until then the device reads them.
+- The full texts of the stops ("more") are recorded language by language after that; until then the voice
+  reads the name and the line of the stop, and the longer text is read on the screen.
 
 There is no Urdu voice in that project.
 
