@@ -62,6 +62,9 @@ Then open `http://localhost:8123`. Any static web server or host works the same 
 | "≈ N there now", busy levels | **Estimated.** India has no public live counter for its tourist places. The last published yearly count for a place is spread over months, weekdays and opening hours with assumed patterns (`js/crowd.js`). Each place links the source of its count (`js/footfall.js`). Where only a town, district, state or monument-circle total exists, it is shown as context and never turned into a number for the place. |
 | "People exploring this map now" | **Live**, but only when the page runs as a shared Claude artifact: it counts people who have the page open. |
 | Walk-through scenes of the 171 places | **Models, not scans.** Simplified 3D reconstructions from each place's known layout and style (`js/scenes.js`), standing on real elevation data. |
+| Mountains on the map | Real heights (Terrain Tiles on AWS), **drawn taller than they are** so that they can be seen: the high Himalaya about twelve times and low hills more in the view of all India, less than half of that close up. The peaks of India wear snow from about 5,300 m up, by height and slope and not from a snow survey. |
+| Towns at night | **Not a photograph of lights.** They stand where ESA WorldCover 2021 shows built-up ground; how bright they are follows from how much is built there. |
+| Clouds, haze and waves on the map | Drawn, not today's weather. |
 | Step inside a local sight | **A typical model, not a likeness.** The row is sorted into a kind of place from its own name and description (`js/gen/index.js`); a faith is shown only where those words name it, otherwise a plain place of worship or visitor site stands in. The buildings follow the region's usual style and are generated in the browser (`js/gen/`). The land is real but coarse: one height every 600 m (`assets/lt`). The first stop reads out the row's own description with its source; nothing else said inside is a fact about that sight. Where the description speaks of ruin or abandonment and the model shows a whole building, the note inside says so. Weather is borrowed from the nearest headline place within 120 km and 400 m of height, and says so; where there is none, a clear day is shown. The people are there for scale: no visitor estimate exists for these sights. Animals other than birds appear only where the row's own text names them. |
 | Photographs and 360° photographs | **Real**, from Wikimedia Commons, each with its author and licence on screen. See below for how they were chosen. |
 | Weather in the walk-through | **Typical, not forecast.** The month's climate averages are turned into clear sky, cloud, rain, snow or mist with a rule of thumb (`typical()` in `js/guide.js`). Sound is synthesised in the browser; the guide's lines were prepared in advance with a computer voice trained on Indian speakers (see The guide's voice). |
@@ -285,7 +288,8 @@ page's folders), and put a new per-place asset into a pack rather than into file
 index.html, config.js
 css/app.css intro.css tour.css trails.css ask.css lang.css
 js/app.js        the page: finder, place card, planner, walk controls
-js/map.js        the 3D map of India        js/intro.js  the opening, hints, the phone sheet
+js/map.js        the 3D map of India        js/look.js      its light, water, clouds, towns at night and finer mountains (js/heights.js lists those)
+js/intro.js  the opening, hints, the phone sheet
 js/walk.js       walk-through engine (light, weather, people)
 js/tour.js       the walk-through screen: guided tour, way-finding on foot, Options, Save a picture
 js/trails.js     the ten themed tours
@@ -321,7 +325,8 @@ Each script says in its header what it reads and needs. All use open data and no
 | Script | Writes | From |
 |---|---|---|
 | `tools/fetch_ground.py`, then `tools/bake_ground.py` with level 1, 2 and 3, then `tools/ground_index.mjs` | `assets/relief.jpg` (all of India) and the sharp ground pictures loaded when the map is close: `assets/hd/` (8,192 px across the map), `assets/hd2/` (16,384 px), `assets/hd3/` (32,768 px, about 100 m to a pixel); `js/ground.js` lists them | ESA WorldCover Sentinel-2 composite 2021, Copernicus DEM GLO-90, Terrain Tiles on AWS, Natural Earth, DataMeet state boundaries |
-| `tools/bake_map.py` | `assets/relief.jpg`, `height.png`, `india.json` | Terrain Tiles on AWS, Natural Earth, DataMeet state boundaries |
+| `tools/bake_world.py`, then `tools/height_index.mjs` | `assets/height.webp` (heights of the whole map and the sea floor), `assets/ht/` (finer heights of the squares with hills, loaded when the map is close; `js/heights.js` lists them), `assets/world.webp` (the land and sea round the map), `assets/lights.webp` (the towns at night) | Terrain Tiles on AWS, Natural Earth land, DataMeet states, ESA WorldCover 2021 map (built-up ground) |
+| `tools/bake_map.py` | `assets/relief.jpg`, `india.json`, and `height.png`, which the map no longer reads | Terrain Tiles on AWS, Natural Earth, DataMeet state boundaries |
 | `tools/bake_terrain.py`, then `tools/pack_terrain.py` | `data/terrain/<id>.png`, then `assets/terrain/<k>.png` and the file and row of each place in `assets/terrain.json` | Terrain Tiles on AWS: 97 x 97 heights round each place; the second step packs eight places to a file and reads every row back |
 | `tools/bake_climate.py` | `js/climate.js` | NASA POWER, NOAA GHCN-Daily |
 | `tools/bake_climate_obs.py` | `js/climate_obs.js` | Wikipedia climate tables (IMD normals) |
