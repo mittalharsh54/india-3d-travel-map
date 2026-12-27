@@ -1,6 +1,6 @@
 // A small kit of parts for building places: walls, arches, domes, spires, trees, people, plus floors and colliders to walk on.
 import * as T from '../vendor/three.min.js';
-import { animal } from './animals.js';
+import { animal, isAnimal } from './animals.js';
 import { solidPlant, leafCard, crown, drawLeaves, rockGeo, tuft, bladeMat } from './flora.js';
 export const rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const col = c => new T.Color(c);
@@ -123,6 +123,7 @@ const geo = (key, f) => { if (!cache.has(key)) cache.set(key, f()); return cache
 
 // The national flag, drawn to its rule: 3 by 2, saffron, white and green in equal bands, the navy wheel of 24 spokes three quarters of the white band high.
 let TIR; function tiranga() { if (TIR || typeof document === 'undefined') return TIR; const c = document.createElement('canvas'); c.width = 384; c.height = 256; const x = c.getContext('2d'), h = 256 / 3; ['#ff9933', '#ffffff', '#138808'].forEach((f, i) => { x.fillStyle = f; x.fillRect(0, i * h, 384, h + 1); }); x.translate(192, 128); x.strokeStyle = x.fillStyle = '#000080'; x.lineWidth = 3; const R = h * .375; x.beginPath(); x.arc(0, 0, R - 1.5, 0, 7); x.stroke(); x.beginPath(); x.arc(0, 0, 5, 0, 7); x.fill(); x.lineWidth = 1.4; for (let i = 0; i < 24; i++) { x.rotate(Math.PI / 12); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, R - 2); x.stroke(); } TIR = new T.CanvasTexture(c); TIR.colorSpace = T.SRGBColorSpace; TIR.anisotropy = 4; return TIR; }
+const CARVED = {};   // the animals without their coats
 export class Kit {
   constructor(seed = 7) { this.b = {}; this.solids = []; this.floors = []; this.lights = []; this.inst = []; this.extra = []; this.anim = []; this.r = rnd(seed); this.ox = 0; this.oz = 0; }
   // add a geometry with position, scale, rotation, colour and material
@@ -239,10 +240,10 @@ export class Kit {
   light(x, y, z, c = '#ffb45e', i = 60, d = 30) { this.lights.push([x + this.ox, y, z + this.oz, c, i, d]); return this; }
   lamp(x, y, z) { this.ball(x, y, z, .12, .16, .12, '#ffcf6b', 'glow', 1); return this; }
   sign(x, z, t, ry = 0) { return this; }
-  scatter(kind, pts) { this.inst.push([kind, pts.map(p => [p[0] + this.ox, p[1], p[2] + this.oz, p[3] || 1, p[4] || 0])]); return this; }
+  scatter(kind, pts) { this.inst.push([kind, pts.map(p => [p[0] + this.ox, p[1], p[2] + this.oz, p[3] || 1, p[4] || 0, p[5]])]); return this; }
   ring(kind, n, r0, r1, o = {}) { const L = []; let g = 0; while (L.length < n && g++ < n * 20) { const a = this.r() * 6.283, d = Math.sqrt(r0 * r0 + this.r() * (r1 * r1 - r0 * r0)), x = Math.cos(a) * d + (o.x || 0), z = Math.sin(a) * d + (o.z || 0); if (o.ok && !o.ok(x, z)) continue; L.push([x, o.y ?? NaN, z, (o.s || 1) * (.75 + this.r() * .55), this.r() * 6.28]); } return this.scatter(kind, L); }
   // a model carved in one colour, for statues
-  stone(name, x, y, z, s, ry, c) { const t = new Kit(3); MODELS[name](t); for (const m in t.b) { const b = t.b[m], g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(b.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(b.n, 3)); g.setIndex(b.i); this.add(g, x, y, z, s, s, s, c, 'smooth', ry); } return this; }
+  stone(name, x, y, z, s, ry, c) { if (isAnimal(name)) { const a = animal(name), g = CARVED[name] ||= new T.BufferGeometry().setAttribute('position', a.attributes.position).setAttribute('normal', a.attributes.normal).setIndex(a.index); return this.add(g, x, y, z, s, s, s, c, 'smooth', ry); } const t = new Kit(3); MODELS[name](t); for (const m in t.b) { const b = t.b[m], g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(b.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(b.n, 3)); g.setIndex(b.i); this.add(g, x, y, z, s, s, s, c, 'smooth', ry); } return this; }
   build() {
     mats(); const G = new T.Group();
     for (const [m, B] of Object.entries(this.b)) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(B.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(B.n, 3)); g.setAttribute('color', new T.Float32BufferAttribute(B.c, 3)); g.setIndex(B.i); if (B.o) g.setAttribute('o', new T.Float32BufferAttribute(B.o, 3)); const q = new T.Mesh(g, MATS[m]); q.castShadow = m !== 'ground' && m !== 'pave' && m !== 'glow'; q.receiveShadow = m !== 'glow'; if (m === 'ground' || m === 'pave') q.renderOrder = 1; G.add(q); }
@@ -312,4 +313,4 @@ function cardGeo(n) {
 }
 const GRASS = () => tuft(LOWQ ? 15 : 34, 1.45, .34, ['#8d8443', '#6c7a36', '#7a7a3c', '#978a50'], 3, LOWQ ? .02 : .016);
 const CG = {}; export const cardsOf = n => n === 'grass' ? [CG[n] ||= GRASS(), 'blade'] : CARDS[n]?.[1] || n === 'pine' || n === 'palm' ? [CG[n] ||= cardGeo(n), n === 'pine' ? 'needle' : n === 'palm' ? 'frond' : 'clump'] : null;
-const MG = {}; export const model = n => MG[n] ||= animal(n) || part(MODELS[n]);
+const MG = {}; export { isAnimal }; export const model = n => MG[n] ||= animal(n) || part(MODELS[n]);
