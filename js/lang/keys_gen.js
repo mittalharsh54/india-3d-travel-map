@@ -821,7 +821,6 @@ export const K = ["The hills, plain or water beyond the site follow the real lan
 "A watchtower usually stands beside a clearing, a waterhole or a salt lick.",
 "Foresters and visitors watch from it at dawn and dusk, when the animals of a forest are most often on the move.",
 "cut into",
-"The cliff",
 "The verandah",
 "Most of the caves that people visit in western India were cut by hand.",
 "Many of the caves that people visit in India were cut by hand, and the model shows one of that kind.",

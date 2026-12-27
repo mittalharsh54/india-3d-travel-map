@@ -2,6 +2,12 @@
 // darkened where nearby surfaces block the sky (ambient occlusion), then the result is tone-mapped to the screen.
 import * as T from '../vendor/three.min.js';
 const VS = 'varying vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}', LIN = 'float lin(float d){return nf.x*nf.y/(nf.y-d*(nf.y-nf.x));}';
+// Phones draw straight to the screen, without the passes above. They get the same grading (a touch of contrast, cool shadows, warm lights) at the end of every
+// material instead, so a place has one look on every device. Worked out on square roots, close enough to the screen's own curve. The map of India is not tone-mapped and stays as it is.
+export const gradeLow = () => { const K = T.ShaderChunk; if (K.tonemapping_fragment.includes('GRADE')) return; K.tonemapping_fragment = `#if defined( TONE_MAPPING )
+	gl_FragColor.rgb = toneMapping( gl_FragColor.rgb );
+	{ /* GRADE */ vec3 g_=sqrt(max(gl_FragColor.rgb,vec3(0.)));float l_=dot(g_,vec3(.3,.59,.11));g_=mix(vec3(l_),g_,1.08);g_=mix(g_,g_*g_*(3.-2.*g_),.2);g_*=mix(vec3(.985,1.,1.02),vec3(1.02,1.003,.975),l_);gl_FragColor.rgb=g_*g_; }
+#endif`; };
 export class Post {
   static ok(r) { return r.capabilities.isWebGL2 !== false && (r.extensions.has('EXT_color_buffer_float') || r.extensions.has('EXT_color_buffer_half_float')); }
   constructor(r) {

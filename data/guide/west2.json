@@ -34,7 +34,7 @@
    [
     "Arrow Pillar",
     "A pillar with a globe on top and an arrow that points to the sea.",
-    "People call it Baan Stambh, which means arrow pillar. Its writing is said to tell that no land lies in a straight line from here to the South Pole."
+    "It is called the Arrow Pillar, or Baan Stambh. Baan means arrow, and stambh means pillar. Follow the arrow with your eyes, out over the Arabian Sea."
    ],
    [
     "Sea wall",
@@ -56,7 +56,7 @@
    ],
    [
     "Swarga Dwar",
-    "56 steps rise from the river.",
+    "More than 50 steps rise from the river.",
     "The name means the gate to heaven. Pilgrims come up this way after a bath in the river. Look above the gate, where the flag flies on the tall spire."
    ],
    [
@@ -384,9 +384,9 @@
     "Many bronze and iron cannons still stand along the paths. Soldiers lived in this fort for more than four hundred years. There are also gardens with neat paths. An old church and a chapel stand inside the walls."
    ],
    [
-    "Barracks",
-    "Vaulted rooms open to the sea wind.",
-    "Feel how thick these stone walls are. The fort is made of sandstone and lime. As late as 1960, about 350 Portuguese soldiers were still here."
+    "Vaulted rooms",
+    "Long rooms with round ceilings open to the sea wind.",
+    "Look how thick the stone walls are. Portuguese soldiers were kept in this fort until the very end. As late as 1960, about 350 of them were still here. India took over Diu in December 1961."
    ],
    [
     "Lookout on the upper fort",
@@ -726,7 +726,8 @@
  },
  "cellular": {
   "src": [
-   "https://en.wikipedia.org/wiki/Cellular_Jail"
+   "https://en.wikipedia.org/wiki/Cellular_Jail",
+   "https://en.wikivoyage.org/wiki/Port_Blair"
   ],
   "see": [
    [
@@ -756,12 +757,12 @@
    ],
    [
     "Flame in the yard",
-    "A flame burns in memory of the freedom fighters who were held here.",
+    "In this view a flame burns in the yard of the old jail.",
     "Batukeshwar Dutt, Savarkar and Sachindra Nath Sanyal were among the many prisoners. In the evening a sound and light show tells the story of the prisoners."
    ],
    [
     "Rooftop",
-    "The view is of Ross Island.",
+    "From the roof you see the sea and an island.",
     "The sea was the strongest wall of this jail. From 1942 to 1945 Japan held these islands, and the prison too. Today people come up here to look at the sea and to remember."
    ]
   ]

@@ -6,6 +6,8 @@
 // Run from the project folder after changing js/places.js, js/fees.js, js/photos.js or js/climate.js:   node tools/build_pages.mjs
 import fs from 'fs';
 const SITE = 'https://india.addrawtech.com', root = new URL('..', import.meta.url).pathname, js = f => import(root + 'js/' + f);
+// the full guide of each place, as the walk-through gives it (data/guide, tools/build_guides.mjs)
+const SEE = Object.assign({}, ...fs.readdirSync(root + 'data/guide').filter(f => f.endsWith('.json')).map(f => Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(root + 'data/guide/' + f, 'utf8'))).map(([k, v]) => [k, v.see]))));
 // the well-known sights near a place and the shrines that belong to the same visit: the lists of the card (js/local_more.js, WITH in js/nearby.js)
 const { ADD, CHANGE, PICKS } = await js('local_more.js'), { LOCAL } = await js('local.js'), SN = new Map(), CNT = new Map();
 for (const r of [...LOCAL, ...ADD]) { let k = 'L' + r[7]; if (!r[7]) { const c = `${r[1].toFixed(4)},${r[2].toFixed(4)}`, n = (CNT.get(c) || 0) + 1; CNT.set(c, n); k = 'L' + c + (n > 1 ? '~' + n : ''); } SN.set(k, CHANGE[k]?.n || r[0]); }
@@ -62,7 +64,7 @@ ${ph ? `<figure><img src="/${e(ph.f)}" width="${ph.w}" height="${ph.h}" alt="${e
 <h2>Plan your visit</h2>
 <dl><dt>Best months</dt><dd>${e(best[0].toUpperCase() + best.slice(1))}</dd><dt>Hours</dt><dd>${e(hours + off)}</dd>${p.opt.season ? `<dt>Season</dt><dd>Open ${e(months(p.opt.season))}</dd>` : ''}<dt>Time to allow</dt><dd>About ${p.stay} hour${p.stay === 1 ? '' : 's'}</dd>${a?.air ? `<dt>Nearest airport</dt><dd>${e(a.air[0])}, ${a.air[5]} km in a straight line</dd>` : ''}${a?.rail ? `<dt>Nearest main station</dt><dd>${e(a.rail[0])}, ${a.rail[4]} km in a straight line</dd>` : ''}</dl>
 <h2>What to see</h2>
-<ul>${p.see.map(([t, d]) => `<li><b>${e(t)}.</b> ${e(d)}</li>`).join('')}</ul>
+<ul>${(SEE[p.id] || p.see).map(([t, d, m]) => `<li><b>${e(t)}.</b> ${e(d)}${m ? ' ' + e(m) : ''}</li>`).join('')}</ul>
 ${f && (f.free || f.rows?.length) ? `<h2>${f.rows?.length ? 'Tickets and fares' : 'Entry'}</h2>
 ${f.free ? '<p>Entry is free.</p>' : ''}${f.rows?.length ? `<div class="wrap"><table><tbody>${f.rows.map(([k, v, u]) => `<tr><th scope="row">${e(k)}</th><td>${inr(v)}${u ? ' ' + e(u) : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}${[f.child && dot(f.child), f.note, f.season, f.closed && (/day/.test(f.closed.split(',')[0]) && !/ is | a /.test(f.closed.split(',')[0]) ? 'Closed: ' : '') + dot(f.closed), f.warn].filter(Boolean).map(t => `<p>${e(t)}</p>`).join('')}
 <p class="note">${url(f.url) ? `Source: <a href="${url(f.url)}">${e((f.src || 'source').replace(/\s*\([^)]*$/, ''))}</a>. ` : ''}Collected in December 2026 and not checked at the counter.</p>
