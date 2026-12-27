@@ -109,7 +109,7 @@ def pack(work, out, room=4e9, parts='head,more,gen'):
         rare.add(u['h']); over -= size.get(u['h'], 0); most = uses.get(str(u['h']))
     if rare: print('left out to fit:', len(rare), 'lines of local sights, each spoken at', most, 'stops or fewer')
     for f in os.listdir(out):
-        if re.fullmatch(r'(..|.._more\d+|local\d+)\.mp3', f): os.remove(f'{out}/{f}')      # the files of the last time
+        if re.fullmatch(r'(..|.._\d+|.._more\d+|local\d+)\.mp3', f): os.remove(f'{out}/{f}')      # the files of the last time
     pool = {'name': None, 'blob': bytearray(), 'k': 0}          # the lines of local sights: all languages share these files, as the page may hold only 512
     def save(fn, blob): open(f'{out}/{fn}', 'wb').write(blob); print(fn, round(len(blob) / 1e6, 1), 'MB')
     for l in sorted(os.listdir(f'{work}/clips')):
@@ -121,7 +121,9 @@ def pack(work, out, room=4e9, parts='head,more,gen'):
                 raw = f[:-3] + 'raw'
                 if not os.path.exists(raw) or open(raw).read() != text[str(u['h'])]: old += 1; continue   # recorded from an earlier wording
                 b = tail(open(f, 'rb').read())
-                if part == 'head': blob, fn = head, files[0]
+                if part == 'head':
+                    if len(head) + len(b) > 32e6: save(files[-1], head); files.append(f'{l}_{len(files) + 1}.mp3'); head = bytearray()
+                    blob, fn = head, files[-1]; first = fn
                 elif part == 'more':
                     if len(long) + len(b) > 32e6: save(f'{l}_more{nl}.mp3', long); nl += 1; long = bytearray()
                     blob, fn = long, f'{l}_more{nl}.mp3'
@@ -133,8 +135,7 @@ def pack(work, out, room=4e9, parts='head,more,gen'):
                     blob, fn = pool['blob'], pool['name']
                     if fn not in files: files.append(fn)
                 at[u['h']] = (files.index(fn), len(blob), len(b)); blob += b
-        if len(head) > 32e6: sys.exit(f'{l}: the lines of the headline places do not fit in one file')
-        save(files[0], head)
+        if head: save(first, head)
         if long: save(f'{l}_more{nl}.mp3', long)
         if old: print(l, 'left out:', old, 'recordings of an earlier wording')
         langs[l] = (files, at); used.append(set(at))
