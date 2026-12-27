@@ -21,7 +21,8 @@ const require = createRequire(import.meta.url), ROOT = path.resolve(path.dirname
 let acorn, walk; try { acorn = require('acorn'); walk = require('acorn-walk'); } catch { console.error('acorn and acorn-walk are needed: see the top of this file'); process.exit(2); }
 const PARTS = {
   ui: ['index.html', 'js/app.js', 'js/nearby.js', 'js/tour.js', 'js/walk.js', 'js/intro.js', 'js/trails.js', 'js/trip.js', 'js/crowd.js', 'js/pano.js', 'js/dom.js', 'js/map.js', 'js/sound.js', 'js/ask.js', 'js/trips.js', 'js/stats.js', 'js/scenes.js', 'js/gen/index.js', 'js/gen/common.js'],
-  places: ['js/places.js'],
+  places: ['js/places.js', 'js/guides.js'],
+  stops: ['js/guides_more.js'],
   guide: ['js/guide.js', 'js/fees.js', 'js/kids.js', 'js/access.js', 'js/footfall.js', 'js/climate.js'],
   gen: fs.readdirSync(path.join(ROOT, 'js/gen')).filter(f => f.endsWith('.js') && !/^(index|common)\.js$/.test(f)).sort().map(f => 'js/gen/' + f),
 };
@@ -50,7 +51,7 @@ const WORDS = new Set('a an the of to in on at by for from with and or not is ar
 // What js/ask.js sends to Claude is written for Claude, and stays in English
 const PROMPT = /^(You are a careful local guide|Place: \{0\}|Kind of place:|Background shown on the map|Opening hours as listed|Entry fee as listed|Today is \{0\}|The visitor's question|Search the web for anything|You cannot search the web here|How to answer:|Plan a trip in India for the visitor|The visitor wrote|Places, one per line|Possible starting cities|Rules: |Reply with JSON only|Write the answer in)/;
 const GLOSS = new Set(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'am', 'pm', 'to', 'and', 'or', 'lakh', 'crore', 'million', 'km', 'h', 'min', 'days', 'day', 'hours', 'hour', 'noon', 'midnight', 'January', 'February', 'March', 'April', 'June', 'July', 'August', 'September', 'October', 'November', 'December', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']);
-const out = { ui: new Map(), places: new Map(), guide: new Map(), gen: new Map() }, seen = new Map();
+const out = { ui: new Map(), places: new Map(), stops: new Map(), guide: new Map(), gen: new Map() }, seen = new Map();
 function add(part, en, kind, from, force, sibling) { if (force) { en = en.trim(); if (!/[A-Za-z]{2}/.test(en) || /[|?\\]/.test(en)) return; } else if (!en.trim() || noise(en.trim()) || !textish(en, sibling)) return; en = en.trim();
   if (kind === 'KP' && !/\{\d+\}/.test(en)) kind = 'K'; const first = seen.get(kind + en); if (first) { if (!first.from.includes(from)) first.from.push(from); return; } const e = { en, kind, from: [from] }; seen.set(kind + en, e); out[part].set(kind + en, e); }
 // ---- the code ----

@@ -18,7 +18,7 @@ const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-un
 const cx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, hasTouch: W < 800, isMobile: W < 800 }); await cx.addInitScript(() => { try { localStorage.getItem('india3d.lang') || localStorage.setItem('india3d.lang', '"en"'); } catch { } });   // not the first-visit language box
 const pg = await cx.newPage(), errs = [];
 pg.on('pageerror', e => errs.push(e.message));
-if (pseudo) for (const f of ['hi.js', 'gen_hi.js']) await pg.route('**/js/lang/' + f, r => r.fulfill({ body: fs.readFileSync(path.join(pseudo, f)), contentType: 'text/javascript' }));
+if (pseudo) for (const f of ['hi.js', 'gen_hi.js', 'stops_hi.js']) await pg.route('**/js/lang/' + f, r => r.fulfill({ body: fs.readFileSync(path.join(pseudo, f)), contentType: 'text/javascript' }));
 await pg.addInitScript(() => { window.INTRO = 'off'; window.TOUR = 'off'; });
 const T = (f, a) => pg.evaluate(f, a), wait = ms => pg.waitForTimeout(ms), found = new Map(), log = [];   // text → { where, state, n }
 // What is on screen and not covered. In the test table a covered text sits between brackets; with a real table, the engine's own list says what stayed English.

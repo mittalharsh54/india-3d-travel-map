@@ -1,0 +1,28 @@
+// Building parts shared by the places of js/detail: what the Kit (js/kit.js) does not have by itself. Every part is centred on x, z and stands on y.
+import * as T from '../../vendor/three.min.js';
+const PI = Math.PI;
+export const shade = (c, t) => '#' + new T.Color(c).lerp(new T.Color(t < 0 ? '#000000' : '#ffffff'), Math.abs(t)).getHexString();   // -1 black, 0 as it is, 1 white
+// Stepped pyramid roof of a temple hall (samvarana, pidha): n layers with shadow gaps, little bells at the corners, a ribbed stone and a gold pot on top.
+export function pyramid(k, x, y, z, w, d, h, c, o = {}) {
+  const n = o.n || Math.max(5, Math.round(h / .9)), t = h * .86 / n, top = o.top ?? .16;
+  for (let i = 0; i < n; i++) { const s = 1 - (1 - top) * Math.pow(i / n, o.pow || 1), W = w * s, D = d * s, Y = y + i * t; k.deco(x, Y, z, W, t * .55, D, c, 'wall'); k.deco(x, Y + t * .5, z, W * .93, t * .55, D * .93, shade(c, -.16), 'wall');
+    if (o.bells !== false && i % 2 === 0 && i < n - 1) { const m = Math.max(2, Math.round(W / (o.bs || 1.9))), r = Math.min(.42, t * .55); for (let j = 0; j <= m; j++) { const u = (j / m - .5) * W * .96; for (const e of [-1, 1]) { k.ball(x + u, Y + t * .62, z + e * D * .48, r, r * 1.1, r, c, 'smooth', 2); if (j && j < m) k.ball(x + e * W * .48, Y + t * .62, z + (j / m - .5) * D * .96, r, r * 1.1, r, c, 'smooth', 2); } } } }
+  const r = w * top * .42, Y = y + n * t; k.cyl(x, Y, z, r * .7, h * .05, c); k.ball(x, Y + h * .08, z, r, h * .045, r, c); pot(k, x, Y + h * .11, z, Math.max(.2, r * .5)); return k;
+}
+// The gold pot (kalasha) that ends a tower.
+export function pot(k, x, y, z, s, c = '#e2aa36') { k.cyl(x, y, z, s * .5, s * .3, c, 'gold', { s: 12 }); k.ball(x, y + s * .8, z, s, s * .72, s, c, 'gold'); k.cyl(x, y + s * 1.4, z, s * .4, s * .35, c, 'gold', { s: 12 }); k.cyl(x, y + s * 1.7, z, s * .34, s * 1.1, c, 'gold', { rt: .02, s: 10 }); return k; }
+// A nagara tower with half-towers leaning on its four sides (urushringa) and small ones at the corners, as at Khajuraho or Somnath.
+export function cluster(k, x, y, z, w, h, c, o = {}) {
+  k.shikhara(x, y, z, w * .74, h, c, { gold: 1, flag: o.flag, m: o.m }); for (let i = 0; i < 4; i++) { const a = i * PI / 2, sx = Math.sin(a), cz = Math.cos(a); if (o.skip === i) continue; k.shikhara(x + sx * w * .3, y, z + cz * w * .3, w * .46, h * .68, c, { m: o.m }); k.shikhara(x + sx * w * .43, y, z + cz * w * .43, w * .3, h * .44, c, { m: o.m }); }
+  for (const a of [-1, 1]) for (const b of [-1, 1]) { k.shikhara(x + a * w * .36, y, z + b * w * .36, w * .24, h * .4, c, { m: o.m }); if (o.rich) k.shikhara(x + a * w * .3, y + h * .3, z + b * w * .3, w * .18, h * .3, c, { m: o.m }); } return k;
+}
+// The curved tower of Odisha (rekha deul): nearly straight sides, rounded only at the shoulder, a huge ribbed disc on top.
+export function deul(k, x, y, z, w, h, c, o = {}) { const a = w / 2, R = []; for (const [u, v] of [[-1, .9], [-.9, 1], [-.6, 1], [-.56, 1.08], [-.24, 1.08], [-.2, 1.16], [.2, 1.16], [.24, 1.08], [.56, 1.08], [.6, 1], [.9, 1], [1, .9]]) R.push([u * a, v * a]); const ring = []; for (let i = 0; i < 4; i++) { const s = [0, 1, 0, -1][i], q = [1, 0, -1, 0][i]; R.slice(0, -1).forEach(([u, v]) => ring.push([u * q + v * s, -u * s + v * q])); } const pr = []; for (let i = 0; i <= 26; i++) { const t = i / 26, s = t < .7 ? 1 - .1 * t : .93 - .55 * Math.pow((t - .7) / .3, 2.4); pr.push([t * h, s]); if (i < 26) pr.push([(t + .72 / 26) * h, s * .985]); } k.loft(x, y, z, ring.reverse(), pr, c, o.m || 'orn', true, Math.max(1, w / 8)); k.cyl(x, y + h, z, a * .34, h * .03, c); k.ball(x, y + h * 1.055, z, a * .62, h * .036, a * .62, c); k.ball(x, y + h * 1.1, z, a * .34, h * .022, a * .34, c); pot(k, x, y + h * 1.12, z, a * .13); return k; }
+// Carved band: rows of figures, scrolls or elephants round a rectangular block.
+export function band(k, t, x, y, z, w, d, h, c) { k.orn(t, x, y, z + d / 2, w, h, c, 0); k.orn(t, x, y, z - d / 2, w, h, c, PI); k.orn(t, x + w / 2, y, z, d, h, c, PI / 2); k.orn(t, x - w / 2, y, z, d, h, c, -PI / 2); return k; }
+// Moulded plinth: steps out and in, with a band of figures and one of scrolls.
+export function plinth(k, x, y, z, w, d, h, c, o = {}) { k.box(x, y, z, w + 1.2, h * .16, d + 1.2, c, 'smooth', { solid: false }); k.box(x, y + h * .16, z, w + .5, h * .12, d + .5, shade(c, -.08), 'smooth', { solid: false }); k.box(x, y + h * .28, z, w, h * .56, d, c, 'smooth', { solid: o.solid ?? false }); band(k, o.t || 'figures', x, y + h * .32, z, w, d, h * .46, c); k.box(x, y + h * .84, z, w + .7, h * .16, d + .7, c, 'smooth', { solid: false }); k.floor(x, z, w + .7, d + .7, y + h); return k; }
+// A strip of cloth, marigold strings between two points.
+export function garland(k, x1, y1, z1, x2, y2, z2, sag = .6, c = '#f08a1c', n = 14) { for (let i = 0; i <= n; i++) { const t = i / n; k.ball(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t - Math.sin(t * PI) * sag, z1 + (z2 - z1) * t, .13, .13, .13, i % 3 ? c : '#f6c21c', 'smooth', 2); } return k; }
+// A low railing walkers cannot pass.
+export function rail(k, x1, z1, x2, z2, y = 0, h = 1, c = '#8a8f94', o = {}) { const L = Math.hypot(x2 - x1, z2 - z1), n = Math.max(1, Math.round(L / (o.s || 2))), a = Math.atan2(x2 - x1, z2 - z1); for (let i = 0; i <= n; i++) k.cyl(x1 + (x2 - x1) * i / n, y, z1 + (z2 - z1) * i / n, .045, h, c, 'smooth', { s: 6 }); for (const q of [.55, 1]) k.deco((x1 + x2) / 2, y + h * q - .03, (z1 + z2) / 2, .06, .06, L, c, 'smooth', a); if (o.solid !== false) { const m = Math.max(1, Math.ceil(L / 3)); for (let i = 0; i < m; i++) { const t = (i + .5) / m; k.block(x1 + (x2 - x1) * t, z1 + (z2 - z1) * t, Math.abs(x2 - x1) / m + .15, Math.abs(z2 - z1) / m + .15, y - .5, y + h); } } return k; }

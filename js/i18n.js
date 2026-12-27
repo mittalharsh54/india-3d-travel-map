@@ -150,9 +150,12 @@ export async function set(code) {
   if (code !== 'en') watch(); if (watching) walk(document.body); for (const f of listeners) { try { f(code); } catch { /* a listener's own trouble */ } } return lang;
 }
 // Brings in the sentences of the typical models for the language in force. Resolves to whether they are there: a language may not have them yet, and the walk-through of a local sight then stays in English.
-export async function models() { if (lang === 'en') return true; const code = lang, t = TABLES.get(code); if (!t?.gen) return false; if (t.parts.length > 1) return true;
-  t.more ||= Promise.all([import('./lang/keys_gen.js'), import(`./lang/gen_${code}.js`)]).then(([k, m]) => { t.parts.push([k, m.default]); }); try { await t.more; } catch { t.more = null; return false; }
-  if (lang === code) { fill(t); walk(document.body); } return true; }
+export async function models() { if (lang === 'en') return true; const code = lang, t = TABLES.get(code); if (!t?.gen) return false; 
+  return bring(t, code, 'gen'); }
+// Brings in what the guide says at the stops of the headline places (js/guides_more.js) for the language in force.
+export async function stops() { if (lang === 'en') return true; return bring(TABLES.get(lang), lang, 'stops'); }
+async function bring(t, code, set) { const M = t.more ||= {}, first = !M[set]; M[set] ||= Promise.all([import(`./lang/keys_${set}.js`), import(`./lang/${set}_${code}.js`)]).then(([k, m]) => { t.parts.push([k, m.default]); }); try { await M[set]; } catch { M[set] = null; return false; }
+  if (first && lang === code) { fill(t); walk(document.body); } return true; }
 // The letters of each script: Mukta and Rozha One, which the page loads anyway, carry Devanagari (Hindi, Marathi); the other scripts get a
 // Noto family from Google Fonts the first time their language is chosen (css/lang.css names them), and the device's own font until it arrives
 const FONTS = { bn: ['Noto Sans Bengali', 'Noto Serif Bengali'], te: ['Noto Sans Telugu', 'Noto Serif Telugu'], ta: ['Noto Sans Tamil', 'Noto Serif Tamil'], gu: ['Noto Sans Gujarati', 'Noto Serif Gujarati'], kn: ['Noto Sans Kannada', 'Noto Serif Kannada'], or: ['Noto Sans Oriya', 'Noto Serif Oriya'], ml: ['Noto Sans Malayalam', 'Noto Serif Malayalam'], ur: ['Noto Naskh Arabic'] };

@@ -19,7 +19,7 @@ An interactive 3D map of India for choosing places, stepping inside them and pla
   Temple with Vaishno Devi, told as a custom and not as a rule (`WITH` in `js/nearby.js`).
 - Each local sight has its name by its dot and a picture card (a picture of the typical model). Sights too close together to tell
   apart share a numbered dot with the best-known name and how many more there are; a press comes closer or lists them.
-- **Stepping inside is one tap.** A guided tour of the four stops starts by itself (the first three times, and
+- **Stepping inside is one tap.** A guided tour of all the stops of the place starts by itself (the first three times, and
   never where the device asks for reduced motion), walks from stop to stop and reads the words; any touch hands the
   walk to the visitor. Month, time of day, weather, sound and "Save a picture" are under Options.
 - **Themed tours**: ten ready-made tours of India (World Heritage, Rajasthan's forts, the Himalaya, the coast,

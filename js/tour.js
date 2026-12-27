@@ -88,7 +88,7 @@ function ahead(W, i) { if (reduced() || !W.s?.stops[i] || here(W) == null) retur
 function go(i, tour) {
   const W = walk(); if (!W?.on || !P?.see?.[i] || !W.s?.stops[i]) return; const g = ++gen; W.walkTo = null; dwell = null; frac = 0; leg = null;
   if (tour) { ti = i; mode = 'tour'; W.tour = true; }
-  caption(P.see[i][0], P.see[i][1]); paint();   // the words come first: the visitor reads where the walk is going
+  caption(...P.see[i]); paint();   // the words come first: the visitor reads where the walk is going
   if (reduced()) return jump(W, i, tour);       // no camera travel: the engine's own fade
   const w = wayTo(W, i); leg = { to: i, tour, way: w }; w.busy = true;
   const f = ms => {
@@ -113,7 +113,7 @@ function follow(W, t, dt) {
 }
 function arrive(W, i, tour) { leg = null; W.stop = i; if (tour && mode === 'tour') stay(W, i); paint(); ahead(W, tour ? i + 1 : (i + 1) % P.see.length); }
 // a stop lasts as long as its words take to read
-const stay = (W, i, ms) => { dwell = { t0: now(), ms: ms ?? (O.dwell != null ? O.dwell * 1000 : Math.min(17000, Math.max(6500, 4200 + 52 * (P.see[i][0].length + P.see[i][1].length)))) }; W.tour = true; };
+const stay = (W, i, ms) => { dwell = { t0: now(), ms: ms ?? (O.dwell != null ? O.dwell * 1000 : Math.min(26000, Math.max(6500, 4200 + 52 * P.see[i].join(' ').length))) }; W.tour = true; };
 // A visitor who wants to move but stands where the engine lets nobody stand is walked to the nearest free spot.
 function unstick(W, t) {
   const K = W.keys, f = (K.w || K.arrowup ? 1 : 0) - (K.s || K.arrowdown ? 1 : 0) - W.joy[1], s = (K.d ? 1 : 0) - (K.a ? 1 : 0) + W.joy[0]; let dx = 0, dz = 0;
@@ -135,7 +135,7 @@ function resume() {
 }
 function quit() { const W = walk(); mode = 'free'; leg = null; dwell = null; gen++; if (W) W.tour = false; recap(W); paint(); hint(); }
 // back to the words of the last stop reached, or of the place itself before the first one
-function recap(W) { const s = W?.stop != null && P?.see[W.stop]; if (s) caption(s[0], s[1]); else if (P) caption(P.gen ? P.see[0][1] : P.d); }
+function recap(W) { const s = W?.stop != null && P?.see[W.stop]; if (s) caption(...s); else if (P) caption(P.gen ? P.see[0][1] : P.d); }
 function finish() {
   const W = walk(); mode = 'end'; leg = null; dwell = null; gen++; if (W) W.tour = false; more = api.another?.() || null; $('wmore').hidden = !more; if (more) put($('wmore'), h('b', null, `Step inside ${more.n}`), h('span', null, more.sub));
   $('wprog').textContent = news ? news[1] : ''; news = null;   // a first visit is counted here, in the line above the last words, and not over the countdown
@@ -147,24 +147,27 @@ function finish() {
 }
 
 // ---- what the bar shows ----
-function caption(b, t) { api.say(b, t); fit(); }
+function caption(b, t, m) { api.say(b, t, m); fit(); }
 // A long caption (the description of a local sight) folds to a few lines, with "More" to read it all.
 function fit() { const E = $('wtext'), s = E.lastElementChild; E.classList.remove('open', 'long'); if (s) { const h0 = E.offsetHeight; E.classList.add('all'); /* measured: the words as folded against the words in full (css/tour.css), which holds however the browser folds them */ const h1 = E.offsetHeight; E.classList.remove('all'); if (h1 > h0 + 2) E.classList.add('long'); } $('wmoreb').firstChild.textContent = 'More'; $('wmoreb').setAttribute('aria-expanded', 'false'); }
 function paint() {
   const W = walk(), on = touring(), held = mode === 'paused', A = document.activeElement, had = !!A && $('wbot').contains(A), was = $('wbot').dataset.mode; $('wbot').dataset.mode = mode; if (was !== mode && !$('wtext').classList.contains('open')) fit(); /* on the narrowest phones the words fold to one line or two by the mode (css/tour.css), so "More" is worked out again */ const slim = innerWidth < 350; $('wtour').textContent = on ? (slim ? 'Stop' : 'Stop the tour') : (slim ? 'Tour' : 'Guided tour'); $('wtour').setAttribute('aria-label', on ? 'Stop the tour' : 'Guided tour');   /* on the narrowest phones the short word keeps the button on the row of the other controls */
-  [...$('wstops').children].forEach((b, j) => b.setAttribute('aria-pressed', String(W?.stop === j)));
+  [...$('wstops').children].forEach((b, j) => b.setAttribute('aria-pressed', String(W?.stop === j))); strip(W?.stop);
   const n = nextOf(W); $('wnextt').textContent = P?.see?.[n] ? `Next: ${P.see[n][0]}` : 'Next stop';
   if (on) { $('wprog').textContent = `${held ? 'Guided tour paused' : 'Guided tour'}, stop ${ti + 1} of ${P.see.length}`;
     $('wpauset').textContent = held ? (innerWidth >= 520 ? 'Resume guided tour' : 'Resume') : 'Pause'; $('wpause').setAttribute('aria-label', held ? 'Resume the guided tour' : 'Pause the guided tour'); $('wpausei').setAttribute('d', held ? PLAY : PAUSE); $('wpause').classList.toggle('go', held); $('wprev').disabled = ti === 0; bars(); }
   // a control that held the keyboard focus and is no longer there to use hands it to the main control of the bar as it is now
   if (had && (A.disabled || !A.getClientRects().length)) (mode === 'end' ? $('wfree') : on ? $('wpause') : $('wnext')).focus({ preventScroll: true });
 }
+// The row of numbers: the one of the stop the visitor stands at is kept in sight, and the row says whether more follow.
+function strip(i) { const E = $('wstops'), b = E.children[i]; if (b && E.scrollWidth > E.clientWidth + 4) E.scrollTo({ left: b.offsetLeft - E.offsetLeft - E.clientWidth / 2 + b.offsetWidth / 2, behavior: reduced() ? 'auto' : 'smooth' }); edge(); }
+function edge() { const E = $('wstops'); E.classList.toggle('many', E.scrollWidth > E.clientWidth + 4); E.classList.toggle('end', E.scrollLeft + E.clientWidth > E.scrollWidth - 8); }
 function bars() { const S = $('wseg').children; for (let j = 0; j < S.length; j++) S[j].firstChild.style.transform = `scaleX(${j < ti ? 1 : j > ti ? 0 : frac.toFixed(3)})`; }
 const hush = () => { $('whint').classList.remove('on'); hintEnd = 0; };
 // how to walk, said once in a session
 function hint() {
   if (cd || mode !== 'free' || !api.inside()) return; if (told) return void tell(); told = true; try { sessionStorage.setItem('india3d.walkhint', '1'); } catch { }
-  $('whint').textContent = coarse() ? 'Drag to look around. Use the joystick or tap the ground to walk.' : 'Click the ground to walk there, drag to look. Keys: W A S D or arrows, 1 to 4 for the stops.'; $('whint').className = 'on'; hintEnd = now() + (O.hint ?? 9) * 1000;
+  $('whint').textContent = coarse() ? 'Drag to look around. Use the joystick or tap the ground to walk.' : 'Click the ground to walk there, drag to look. Keys: W A S D or arrows, number keys for the stops.'; $('whint').className = 'on'; hintEnd = now() + (O.hint ?? 9) * 1000;
 }
 // A first visit to a headline place is counted in words, but never over the countdown or the hint: it waits (news) until the visitor walks alone
 // and the hint has gone, and is then said in the same chip; a guided tour that runs to its end says it in its last panel instead (finish()).
@@ -195,7 +198,7 @@ function label(x, w, hh, p) {
 }
 async function snap() {
   const W = walk(), p = P; if (!W?.scene || !W.on || !p) return; let c, said;
-  try { W.tick(0, W.uT.value); const s = W.r.domElement; c = document.createElement('canvas'); c.width = s.width; c.height = s.height; const x = c.getContext('2d'); x.drawImage(s, 0, 0); said = label(x, c.width, c.height, p); }   // one frame is drawn and read in the same task: the renderer does not keep its drawing buffer
+  try { if (W.hud) W.hud.visible = false; W.tick(0, W.uT.value); const s = W.r.domElement; c = document.createElement('canvas'); c.width = s.width; c.height = s.height; const x = c.getContext('2d'); x.drawImage(s, 0, 0); said = label(x, c.width, c.height, p); if (W.hud) W.hud.visible = true; }   // one frame is drawn and read in the same task: the renderer does not keep its drawing buffer
   catch (e) { console.error(e); return api.toast('The picture could not be made'); }
   const name = `${slug(p.n)}${p.gen ? '-typical-model' : '-3d-model'}.jpg`, blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .9)); if (!blob) return api.toast('The picture could not be made');
   shot = { name, w: c.width, h: c.height, caption: said, bytes: blob.size };
@@ -230,6 +233,7 @@ export function init(a) {
 // the scene of place p is on screen; at: the stop the visitor asked for, if any
 export function entered(p, at) {
   const W = walk(); P = p; mode = 'free'; leg = jumping = dwell = cd = news = null; ti = 0; frac = 0; gen++; ways = new Map(); more = null; if (W) { W.tour = false; if (at != null) W.stop = at; } hush(); opt(false);
+  $('wstops').onscroll = edge; $('wstops').scrollLeft = 0;
   put($('wstops'), p.see.map(([t], i) => h('button', { type: 'button', 'aria-pressed': 'false', 'aria-label': `Stop ${i + 1}: ${t}`, title: t, on: { click: () => walk()?.goStop(i) } }, String(i + 1))));
   paint(); last = now(); setTimeout(fit, 0);   // the first words are put in by js/app.js right after this
   if (at == null && auto()) { cd = { t0: 0, n: 0, s: -1 }; if (W) ahead(W, 0); } else hint();

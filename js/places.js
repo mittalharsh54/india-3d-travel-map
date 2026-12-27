@@ -1,7 +1,9 @@
 // Each place: id, name, Hindi name, state, [lat, lon], scene, category, best months, opening hours, weekly closing day (0=Sun),
 // typical hours spent, summary, and what to look for (matched to the stops of the walkthrough, in order).
+import { GUIDES } from './guides.js';
+// A place with a guide of its own (js/guides.js) takes its stops from there: [title, one line, what the guide adds].
 const P = (id, n, hi, st, ll, scene, cat, best, hrs, off, stay, d, see, opt) =>
-  ({ id, n, hi, st, lat: ll[0], lon: ll[1], scene, cat, best, hrs, off, stay, d, see, opt: opt || {} });
+  ({ id, n, hi, st, lat: ll[0], lon: ll[1], scene, cat, best, hrs, off, stay, d, see: GUIDES[id] || see, opt: opt || {} });
 const N = null;
 export const CATS = {
   monument: 'Monuments & forts', temple: 'Temples & faith', mountain: 'Mountains', beach: 'Beaches & islands',
