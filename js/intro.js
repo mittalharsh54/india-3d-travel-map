@@ -47,7 +47,9 @@ export const sheet = (() => {
   for (const id of ['explore', 'plan']) $(id)?.addEventListener('scroll', e => P.classList.toggle('scrolled', e.target.scrollTop > 2), { passive: true });
   $('tabs').addEventListener('click', () => setTimeout(() => P.classList.toggle('scrolled', ($('explore').hidden ? $('plan') : $('explore')).scrollTop > 2), 60));
   // the keyboard of a phone covers the foot of the page without resizing it: the lists get that much room at their end, so the last rows can be scrolled above the keys
-  const VV = window.visualViewport; if (VV) { const kb = () => { const k = Math.max(0, Math.round(innerHeight - VV.height - VV.offsetTop)); root.style.setProperty('--kb', (k > 80 ? k : 0) + 'px'); }; VV.addEventListener('resize', kb); kb(); }
+  const VV = window.visualViewport; if (VV) { const kb = () => { const k = Math.max(0, Math.round(innerHeight - VV.height - VV.offsetTop)); root.style.setProperty('--kb', (k > 80 ? k : 0) + 'px'); }; VV.addEventListener('resize', kb); kb();
+    // Touches do not enlarge the page (touch-action in css/app.css). Where a browser enlarged it all the same, it gives every touch back to the browser, the 3D view's too, until it is at its own size again: so it can always be made small again.
+    const pz = () => root.classList.toggle('pz', VV.scale > 1.02); VV.addEventListener('resize', pz); VV.addEventListener('scroll', pz); pz(); }
   // a place card that opens, or changes to another place, lifts a sheet that is at peek
   new MutationObserver(() => { if (phone() && st === 'half') { apply(); emit(); } }).observe($('card'), { attributes: true, attributeFilter: ['hidden'] });   // half is a little higher under a card
   new MutationObserver(m => { if (phone() && st === 'peek' && m.some(r => r.type === 'attributes')) { apply(); emit(); } if (phone() && st === 'peek' && card() && m.some(r => r.type === 'attributes' || r.addedNodes.length > 2)) set('half'); }).observe($('card'), { attributes: true, attributeFilter: ['hidden'], childList: true });

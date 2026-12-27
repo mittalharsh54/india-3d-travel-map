@@ -291,3 +291,5 @@ body:not([data-sheet=peek]):has(#explore:not([hidden]) #card:not([hidden])) #are
 }
 /* tips for families: calm, never a warning */
 .sign.soft{background:var(--soft);color:var(--ink)}.tag.kfam{background:var(--soft);color:var(--ink)}
+:where(*){touch-action:pan-x pan-y}   /* neither two quick taps nor two fingers enlarge the page itself: its fixed panels would fill the screen and the map would take the fingers that should make it small again. Text can be enlarged with the browser's own text size */
+html.pz,html.pz *{touch-action:pan-x pan-y pinch-zoom!important}   /* enlarged: every place on the screen moves the page and makes it small again (js/intro.js) */

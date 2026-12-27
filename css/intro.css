@@ -243,3 +243,4 @@ body[data-sheet=peek] #finder.typing~*{margin-top:0}
 #hour::-moz-range-thumb{width:14px;height:14px;border:3px solid var(--panel);border-radius:50%;background:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 #hour:dir(rtl)::-webkit-slider-runnable-track{background:linear-gradient(270deg,var(--acc) var(--v,0%),var(--line) var(--v,0%))}
 @media(forced-colors:active){#hour{-webkit-appearance:auto;appearance:auto}}
+body.tight:not(.in) #legbtn>span:last-child{display:none}body.tight:not(.in) #legbtn{min-width:48px;padding-inline:12px;justify-content:center}   /* little map over a raised sheet (js/app.js) */
