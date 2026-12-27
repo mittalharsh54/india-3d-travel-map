@@ -1686,7 +1686,26 @@
   "File:Pachmarhi valley Madhya Pradesh INDIA.jpg",
   "File:Khecheopalri Lake from the view point, West Sikkim 01.jpg",
   "File:Sanadhi Mandir.jpg",
-  "File:Main Shrine of Pemangytse Gompa with prayer flags.jpg"
+  "File:Main Shrine of Pemangytse Gompa with prayer flags.jpg",
+  "File:Entrance of the Karni Mata temple at Deshnoke near Bikaner.jpg",
+  "File:Salasar, rajisthan.jpg",
+  "File:Mehndipur balaji.jpg",
+  "File:Gogaji Gogamedi Dham.jpg",
+  "File:Ramdevra Jaisalmer.jpg",
+  "File:Tanot-Mata 20240206.jpg",
+  "File:JEEN MATA MONDAY 3-09-2012 (15).jpg",
+  "File:Osian, Sachiya Mata (2002) 01.jpg",
+  "File:Kailadevi Temple.jpg",
+  "File:Krishna (Shrinathji) and the Dancing Gopis. Pichhavai from the Temple of Nathdvara, Rajasthan, 19 sent. Staatlische Museen, Berlin..jpg",
+  "File:Dargah of moinuddin chishti.jpg",
+  "File:0081323 Arasuri Ambaji mandir, Shakti Peeth, north Gujarat 076.jpg",
+  "File:Pavagadh, Kalika Mata Temple (9840241633).jpg",
+  "File:Jawala Ji Temple.jpg",
+  "File:Naina Devi town, Bilaspur district 2015-09-25 Devyansh4.jpg",
+  "File:Alha Udal pond maihar.jpg",
+  "File:Indien2012 1215 Tuljapur Bhavani Temple Eingangstor.jpg",
+  "File:Mahalaxmi Temple, Kolhapur.jpg",
+  "File:Dakshineshwar Kolkata.jpg"
  ],
  "caption": [
   {
@@ -2313,6 +2332,101 @@
    "id": "pelling",
    "title": "File:Main Shrine of Pemangytse Gompa with prayer flags.jpg",
    "cap": "Pemayangtse Monastery and its prayer flags"
+  },
+  {
+   "id": "karnimata",
+   "title": "File:Entrance of the Karni Mata temple at Deshnoke near Bikaner.jpg",
+   "cap": "The carved marble gateway of Karni Mata Temple"
+  },
+  {
+   "id": "salasar",
+   "title": "File:Salasar, rajisthan.jpg",
+   "cap": "A tall Hanuman statue near Salasar Balaji"
+  },
+  {
+   "id": "mehandipur",
+   "title": "File:Mehndipur balaji.jpg",
+   "cap": "An evening crowd at Mehandipur Balaji"
+  },
+  {
+   "id": "gogamedi",
+   "title": "File:Gogaji Gogamedi Dham.jpg",
+   "cap": "The front of the Gogaji temple at Gogamedi"
+  },
+  {
+   "id": "ramdevra",
+   "title": "File:Ramdevra Jaisalmer.jpg",
+   "cap": "Ramsarovar lake at Ramdevra"
+  },
+  {
+   "id": "tanot",
+   "title": "File:Tanot-Mata 20240206.jpg",
+   "cap": "The goddess at Tanot Mata Temple, dressed with flowers"
+  },
+  {
+   "id": "jeenmata",
+   "title": "File:JEEN MATA MONDAY 3-09-2012 (15).jpg",
+   "cap": "Jeen Mata among green hills in the rainy season"
+  },
+  {
+   "id": "osian",
+   "title": "File:Osian, Sachiya Mata (2002) 01.jpg",
+   "cap": "The temple on its hill at Osian"
+  },
+  {
+   "id": "kailadevi",
+   "title": "File:Kailadevi Temple.jpg",
+   "cap": "The courtyard and front of Kaila Devi Temple"
+  },
+  {
+   "id": "nathdwara",
+   "title": "File:Krishna (Shrinathji) and the Dancing Gopis. Pichhavai from the Temple of Nathdvara, Rajasthan, 19 sent. Staatlische Museen, Berlin..jpg",
+   "cap": "Shrinathji on a cloth painting from Nathdwara, 19th century"
+  },
+  {
+   "id": "ajmer",
+   "title": "File:Dargah of moinuddin chishti.jpg",
+   "cap": "The white dome of the dargah, lit in the evening"
+  },
+  {
+   "id": "ambaji",
+   "title": "File:0081323 Arasuri Ambaji mandir, Shakti Peeth, north Gujarat 076.jpg",
+   "cap": "The golden spire and dome of Ambaji Temple"
+  },
+  {
+   "id": "pavagadh",
+   "title": "File:Pavagadh, Kalika Mata Temple (9840241633).jpg",
+   "cap": "Pavagadh hill with the temple on top, before the new spire was built"
+  },
+  {
+   "id": "jwalaji",
+   "title": "File:Jawala Ji Temple.jpg",
+   "cap": "The gilded domes of Jwala Ji Temple"
+  },
+  {
+   "id": "nainadevi",
+   "title": "File:Naina Devi town, Bilaspur district 2015-09-25 Devyansh4.jpg",
+   "cap": "The hilltop town of Naina Devi"
+  },
+  {
+   "id": "maihar",
+   "title": "File:Alha Udal pond maihar.jpg",
+   "cap": "The Alha Udal pond at Maihar"
+  },
+  {
+   "id": "tuljapur",
+   "title": "File:Indien2012 1215 Tuljapur Bhavani Temple Eingangstor.jpg",
+   "cap": "The stone gateway of Tulja Bhavani Temple"
+  },
+  {
+   "id": "kolhapur",
+   "title": "File:Mahalaxmi Temple, Kolhapur.jpg",
+   "cap": "Carved stone walls and spire of Mahalakshmi Temple"
+  },
+  {
+   "id": "dakshineswar",
+   "title": "File:Dakshineshwar Kolkata.jpg",
+   "cap": "The nine spires of Dakshineswar Kali Temple"
   }
  ],
  "cover": [
@@ -2353,6 +2467,46 @@
   {
    "title": "File:Main Shrine of Pemangytse Gompa with prayer flags.jpg",
    "f": "assets/photos/pelling-1.jpg",
+   "note": "cropped"
+  },
+  {
+   "title": "File:Salasar, rajisthan.jpg",
+   "f": "assets/photos/salasar-1.jpg",
+   "note": "cropped"
+  },
+  {
+   "title": "File:Mehndipur balaji.jpg",
+   "f": "assets/photos/mehandipur-1.jpg",
+   "note": "cropped"
+  },
+  {
+   "title": "File:Gogaji Gogamedi Dham.jpg",
+   "f": "assets/photos/gogamedi-1.jpg",
+   "note": "cropped"
+  },
+  {
+   "title": "File:Tanot-Mata 20240206.jpg",
+   "f": "assets/photos/tanot-1.jpg",
+   "note": "cropped"
+  },
+  {
+   "title": "File:0081323 Arasuri Ambaji mandir, Shakti Peeth, north Gujarat 076.jpg",
+   "f": "assets/photos/ambaji-1.jpg",
+   "note": "cropped"
+  },
+  {
+   "title": "File:Jawala Ji Temple.jpg",
+   "f": "assets/photos/jwalaji-1.jpg",
+   "note": "cropped"
+  },
+  {
+   "title": "File:Indien2012 1215 Tuljapur Bhavani Temple Eingangstor.jpg",
+   "f": "assets/photos/tuljapur-1.jpg",
+   "note": "cropped"
+  },
+  {
+   "title": "File:Dakshineshwar Kolkata.jpg",
+   "f": "assets/photos/dakshineswar-1.jpg",
    "note": "cropped"
   }
  ],

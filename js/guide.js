@@ -48,7 +48,7 @@ export function family(id, m) { const k = own(KIDS, id), c = clim(id), no = [], 
   return { k: k?.[0] ?? null, why: k?.[1] || '', no, care, rules }; }
 // The rating to show, or '' : only good words are shown, and none at all for a place of worship, a resting place or a memorial.
 export const sacred = id => SACRED.has(id);
-const DARSHAN = p => /^(kashi|ayodhya|badrinath|kedarnath|puri|kamakhya|ujjain|shirdi|somnath|dwarka|tirupati|rameswaram|sabarimala|gangotri|yamunotri|trimbakeshwar|omkareshwar|deoghar|srisailam|murudeshwar|padmanabhaswamy|srirangam|khatushyam)$/.test(p.id);   // temples people visit for darshan
+const DARSHAN = p => /^(kashi|ayodhya|badrinath|kedarnath|puri|kamakhya|ujjain|shirdi|somnath|dwarka|tirupati|rameswaram|sabarimala|gangotri|yamunotri|trimbakeshwar|omkareshwar|deoghar|srisailam|murudeshwar|padmanabhaswamy|srirangam|khatushyam|pallu|karnimata|salasar|mehandipur|gogamedi|ramdevra|tanot|jeenmata|osian|kailadevi|nathdwara|sanwaliya|ambaji|pavagadh|jwalaji|chintpurni|nainadevi|vindhyachal|maihar|tuljapur|kolhapur|dakshineswar)$/.test(p.id);   // temples people visit for darshan
 export const kidLabel = id => sacred(id) ? '' : KLABEL[family(id).k] || '';
 export const cautionTag = id => !sacred(id) && !toddlerOK(id);
 export const toddlerOK = (id) => !family(id).no.length;

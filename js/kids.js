@@ -14,7 +14,8 @@ export const KLABEL = ['', '', 'Good with children', 'Children love it'];
 export const SACRED = new Set(('varanasi kashi ayodhya sarnath lotus akshardham amritsar pushkar mountabu vaishno hemis spiti dharamshala rishikesh haridwar kedarnath badrinath bodhgaya nalanda '
   + 'konark puri kamakhya majuli tawang unakoti khajuraho sanchi ujjain elephanta ajanta ellora shirdi somnath dwarka oldgoa badami gokarna tirupati lepakshi mahabalipuram '
   + 'meenakshi thanjavur rameswaram kanyakumari sabarimala kurukshetra taj humayun golgumbaz fatehpur qutub charminar cellular '
-  + 'nubra gangotri yamunotri mathura ranakpur trimbakeshwar omkareshwar deoghar pelling srisailam murudeshwar padmanabhaswamy srirangam lucknow khatushyam').split(' '));
+  + 'nubra gangotri yamunotri mathura ranakpur trimbakeshwar omkareshwar deoghar pelling srisailam murudeshwar padmanabhaswamy srirangam lucknow khatushyam '
+  + 'pallu karnimata salasar mehandipur gogamedi ramdevra tanot jeenmata osian kailadevi nathdwara sanwaliya ajmer ambaji pavagadh jwalaji chintpurni nainadevi vindhyachal maihar tuljapur kolhapur dakshineswar').split(' '));
 export const KIDS = {
   taj: [2, 'Wide gardens, fountains and a building children know from pictures.', '', 'A long walk from the gate with little shade. Go at opening time.'],
   agrafort: [2, 'Big courtyards, ramps and palace rooms to explore, with a view of the Taj.', '', 'Low parapets on the river side. Hold hands near the edges.'],
@@ -164,4 +165,27 @@ export const KIDS = {
   padmanabhaswamy: [1, 'A grand temple with a tall tower beside a wide tank.', '', 'By temple tradition, only Hindus may enter. Men wear a mundu and women a sari or long skirt.'],
   srirangam: [2, 'Rows of painted towers and long pillared halls.', '', 'Paving is hot at midday. Some inner parts are for Hindus only.'],
   khatushyam: [1, 'A white marble temple with music, flags and a bathing pond near by.', '', 'Very crowded during the Falgun fair in February or March, and on Ekadashi days.'],
+  pallu: [1, 'A desert temple town with a fort mound, and big fairs in both Navratris.', '', 'Opening hours are not published online. Ask locally for the aarti times.'],
+  karnimata: [1, 'Hundreds of kabas run about the marble court and drink milk from wide bowls.', '', 'Walk slowly and look down, so that no kaba is stepped on.'],
+  salasar: [1, 'A busy temple town with red flags, bells and sweet shops.', '', 'Very crowded on Tuesdays, Saturdays and at fair time.'],
+  mehandipur: [1, 'A temple town between two hills, on the way from Jaipur to Agra.', '', 'Prayers here can be loud and full of feeling. Stay together in the crowd.'],
+  gogamedi: [1, 'A folk shrine with flags, drums and songs about Gogaji.', '', 'Very crowded and hot at fair time. Carry water.'],
+  ramdevra: [1, 'Bright cloth horses, songs and a lake near Pokhran.', '', 'Very crowded and hot at fair time. Carry water.'],
+  tanot: [1, 'A long desert drive, a temple cared for by soldiers and a small display about the war.', '', 'More than two hours each way from Jaisalmer, with few shops. Carry water, food and photo ID.'],
+  jeenmata: [1, 'A hill temple with an old legend of a sister and her brother.', '', 'Very crowded in both Navratris.'],
+  osian: [1, 'Carved arches and old temples, with sand dunes and camel rides near the town.', '', 'Many steps, and the stone is hot underfoot by midday.'],
+  kailadevi: [1, 'Songs and dancing for the goddess, and a river near by.', '', 'Very crowded at the Chaitra fair. Take care near the river.'],
+  nathdwara: [1, 'Krishna is woken, fed and put to bed here like a child, with music through the day.', '', 'The crowd moves fast when the doors open. Hold small children in your arms.'],
+  sanwaliya: [1, 'A large carved temple with wide courts and lights in the evening.', '', 'Very crowded on Ekadashi days and at the new moon.'],
+  ajmer: [1, 'Qawwali singing, rose petals and two giant cooking pots.', '', 'Everyone covers their head and takes off their shoes. The lanes are very crowded, most of all at the Urs.'],
+  ambaji: [1, 'A white and gold temple, and a ropeway up Gabbar hill.', '', 'Very crowded at Bhadarvi Poonam and in Navratri.'],
+  pavagadh: [1, 'A ropeway ride, a wide view and an old ruined city below.', '', 'There are about 250 steps after the ropeway, and long queues on Sundays and in Navratri.'],
+  jwalaji: [1, 'Small blue flames that burn from the rock without oil or wick.', '', 'Keep a safe distance from the flames. Very crowded in both Navratris.'],
+  chintpurni: [1, 'A hill town with sweet shops, bangles and toys along the way.', '', 'The queue can take hours at weekends and in Sawan.'],
+  nainadevi: [1, 'A ropeway ride up the hill, with a lake far below.', '', 'Very crowded in Sawan and Navratri. Stay on the marked path and follow the queue.'],
+  vindhyachal: [1, 'A riverside temple town with two more shrines in the hills close by.', '', 'Very crowded in both Navratris.'],
+  maihar: [1, 'A ropeway ride and a view over fields and hills.', '', '1,063 steps if you do not take the ropeway. Carry water.'],
+  tuljapur: [1, 'Great stone gates and stories of Shivaji Maharaj.', '', 'Steep stone steps. Very crowded in Navratri and on Tuesdays and Fridays.'],
+  kolhapur: [1, 'Dark stone walls full of carved figures, in the middle of a lively city.', '', 'Very crowded in both Navratris.'],
+  dakshineswar: [1, 'A river front with boats across to Belur Math, and a wide courtyard.', '', 'Bags and phones are left at a counter. The doors close for some hours in the afternoon.'],
 };

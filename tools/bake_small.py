@@ -12,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VW, VH, PX, PY, COLS, ROWS = 144, 108, 8, 2, 5, 5
 CW, CH, PER = VW + 2 * PX, VH + 2 * PY, COLS * ROWS
 ids = re.findall(r"^P\('([a-z0-9]+)'", open(f'{ROOT}/js/places.js', encoding='utf-8').read(), re.M)
+pos = {k: int(v) for k, v in re.findall(r'^\s*"([a-z0-9]+)": \{[^\n]*?"pics":\[\{"f":"[^"]+","w":\d+,"h":\d+,"pos":(\d+)', open(f'{ROOT}/js/photos.js', encoding='utf-8').read().split('export const PHOTO_CANDIDATES')[0], re.M)}   # which part of a tall picture must stay
 first = dict(re.findall(r'^\s*"([a-z0-9]+)": \{[^\n]*?"pics":\[\{"f":"([^"]+)"', open(f'{ROOT}/js/photos.js', encoding='utf-8').read().split('export const PHOTO_CANDIDATES')[0], re.M))
 cells, real = {}, 0
 for i in ids:
@@ -19,7 +20,7 @@ for i in ids:
     if not src: print('no picture for', i); continue
     real += 'photos' in src; im = Image.open(src).convert('RGB'); w, h = im.size; t = 4 / 3
     if w / h > t: x = int((w - h * t) / 2); im = im.crop((x, 0, w - x, h))
-    else: y = int((h - w / t) * .4); im = im.crop((0, y, w, y + int(w / t)))
+    else: y = int((h - w / t) * pos.get(i, 40) / 100); im = im.crop((0, y, w, y + int(w / t)))
     cells[i] = np.pad(np.asarray(im.resize((VW, VH), Image.LANCZOS)), ((PY, PY), (PX, PX), (0, 0)), mode='edge')
 have = [i for i in ids if i in cells]
 out = f'{ROOT}/assets/thumbs/s'; os.makedirs(out, exist_ok=True)
