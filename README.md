@@ -296,6 +296,7 @@ js/cities.js     the 517 cities a trip can start from (written by tools/bake_cit
 js/local_thumbs.js   which tile of assets/local_thumbs.webp pictures which kind of typical model
 js/sound.js      synthetic ambience and spoken guide      js/clips.js  the guide's recorded lines
 js/post.js people.js   contact shading, visitors
+js/flora.js      leaves, bark, rocks, lawns and pebbles      js/animals.js   the animals, one smooth skin each
 js/footfall.js climate.js climate_obs.js access.js fees.js kids.js local.js photos.js   data
 js/thumbs.js     where each place's small picture sits in the sheets (written by tools/bake_small.py)
 assets/          relief and height maps, state outlines, terrain of the places (terrain/, eight to a file) and of
