@@ -12,7 +12,7 @@ export default {
     mirrors: fly(96, 62, [[-45.5, -27.4, -54, 32, -18, 28.6], [-49, -25.5, -42.4, 32.6, -18, 29.4]], { even: true }),
   },
   cut: [['lake', 96], ['palace', 96], ['gate', 144], ['court', 96], ['hall', 96], ['mirrors', 96]],
-  caps: [[.1, 3.75, 'A *palace* above a *lake*', 140], [3.94, 7.6, '*Amber* Fort, near Jaipur', 130], [7.78, 13.3, 'In through *Suraj* *Pol*, the sun gate', 124], [13.54, 17.2, 'Across the *main* courtyard', 130], [17.38, 21, 'Now look *inside*', 140], [21.22, 24.8, 'Thousands of tiny *mirrors*', 130]],
+  caps: [[.1, 3.75, 'A *palace* above a *lake*', 124, 270], [3.94, 7.6, '*Amber* Fort, near Jaipur', 88, 1325], [7.78, 13.3, 'In through *Suraj* *Pol*, the sun gate', 100, 1215], [13.54, 17.2, 'Across the *main* courtyard', 100, 1215], [17.38, 21, 'Now look *inside*', 140], [21.22, 24.8, 'Thousands of tiny *mirrors*', 130]],
   voice: [[.5, 'en', 'A honey-coloured hill palace above Maota Lake, just outside Jaipur.'], [8.2, 'en', 'The sun gate, where armies returned.'], [13.7, 'en', 'Broad steps climb to the audience hall.'], [21.3, 'en', 'Walls set with thousands of tiny mirrors.']],
   end: ['Walk in yourself', 'Free 3D map of India, in your browser'], endFor: 3, cover: 5.5,
   music: { mood: 'bright', beat: .48, drums: 8, end: 52, key: 174.61, level: .42 },
