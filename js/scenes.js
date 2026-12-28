@@ -75,7 +75,7 @@ export const SCENES = {
     k.box(0, by, -36, 57, py - by, 57, W, 'smooth', { solid: false }); k.floor(0, -36, 57, 57, py); for (const x of [-18, 18]) k.block(x, -7.6, 21, .5, 0, py - .4); for (const s of [-1, 1]) k.block(s * 28.4, -36, .5, 57, 0, py - .4); k.block(0, -64.4, 57, .5, 0, py - .4);
     k.stairs(0, 3, 9, by, py, 11, I); for (const s of [-1, 1]) k.box(s * 5, by, -2.5, .6, 3, 11, W);
     for (let i = 0; i < 17; i++) { const x = -26 + i * 3.25; if (Math.abs(x) > 5.5) k.niche(x, by + .5, -7.5, 2.1, 4, 0, '#d8d0c2'); }
-    for (const x of [-27, 27]) for (const z of [-9, -63]) k.minaret(x, z, 2.5, 33, W, py, I);
+    for (const x of [-25.6, 25.6]) for (const z of [-10.4, -61.6]) { k.lean = [Math.sign(x) * .027, (z > -36 ? 1 : -1) * .027, py]; k.minaret(x, z, 2.5, 33, W, py, I); } k.lean = null;   // as in Agra, about two degrees away from the tomb
     // tomb: four sides with deep arches, open to the chamber
     const y = py, h = 20, a = 17.5, cz = -36;
     for (const [dx, dz, t] of [[0, 1, 0], [0, -1, 0], [1, 0, 1], [-1, 0, 1]]) {

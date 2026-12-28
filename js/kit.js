@@ -125,14 +125,14 @@ const geo = (key, f) => { if (!cache.has(key)) cache.set(key, f()); return cache
 let TIR; function tiranga() { if (TIR || typeof document === 'undefined') return TIR; const c = document.createElement('canvas'); c.width = 384; c.height = 256; const x = c.getContext('2d'), h = 256 / 3; ['#ff9933', '#ffffff', '#138808'].forEach((f, i) => { x.fillStyle = f; x.fillRect(0, i * h, 384, h + 1); }); x.translate(192, 128); x.strokeStyle = x.fillStyle = '#000080'; x.lineWidth = 3; const R = h * .375; x.beginPath(); x.arc(0, 0, R - 1.5, 0, 7); x.stroke(); x.beginPath(); x.arc(0, 0, 5, 0, 7); x.fill(); x.lineWidth = 1.4; for (let i = 0; i < 24; i++) { x.rotate(Math.PI / 12); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, R - 2); x.stroke(); } TIR = new T.CanvasTexture(c); TIR.colorSpace = T.SRGBColorSpace; TIR.anisotropy = 4; return TIR; }
 const CARVED = {};   // the animals without their coats
 export class Kit {
-  constructor(seed = 7) { this.b = {}; this.solids = []; this.floors = []; this.lights = []; this.inst = []; this.extra = []; this.anim = []; this.r = rnd(seed); this.ox = 0; this.oz = 0; }
+  constructor(seed = 7) { this.b = {}; this.solids = []; this.floors = []; this.lights = []; this.inst = []; this.extra = []; this.anim = []; this.r = rnd(seed); this.ox = 0; this.oz = 0; this.lean = null; /* [x, z, from height]: what is built while it is set leans that much for each metre up */ }
   // add a geometry with position, scale, rotation, colour and material
   add(g, x, y, z, sx = 1, sy = 1, sz = 1, c = '#ccc', m = 'smooth', ry = 0, rx = 0, rz = 0) {
     Q.setFromEuler(E.set(rx, ry, rz, 'YXZ')); M4.compose(new T.Vector3(x + this.ox, y, z + this.oz), Q, new T.Vector3(sx, sy, sz));
     const B = this.b[m] ||= { p: [], n: [], c: [], i: [], v: 0 }, P = g.attributes.position, N = g.attributes.normal, C = col(c), e = M4.elements;
     const nm = new T.Matrix3().getNormalMatrix(M4), v = new T.Vector3(), gc = g.attributes.color;
     for (let i = 0; i < P.count; i++) {
-      v.fromBufferAttribute(P, i).applyMatrix4(M4); B.p.push(v.x, v.y, v.z);
+      v.fromBufferAttribute(P, i).applyMatrix4(M4); if (this.lean) { v.x += (v.y - this.lean[2]) * this.lean[0]; v.z += (v.y - this.lean[2]) * this.lean[1]; } B.p.push(v.x, v.y, v.z);
       v.fromBufferAttribute(N, i).applyMatrix3(nm).normalize(); B.n.push(v.x, v.y, v.z);
       gc ? B.c.push(gc.getX(i) * C.r, gc.getY(i) * C.g, gc.getZ(i) * C.b) : B.c.push(C.r, C.g, C.b);
     }
@@ -206,7 +206,7 @@ export class Kit {
     if (m === 'orn') { const P = g.attributes.position, N = g.attributes.normal, U = new Float32Array(P.count * 2); for (let i = 0; i < P.count; i++) { const j = i - i % 3, ax = Math.abs(N.getX(j)) > Math.abs(N.getZ(j)); U[i * 2] = (ax ? P.getZ(i) : P.getX(i)) / us; U[i * 2 + 1] = P.getY(i) / us; } g.setAttribute('uv', new T.BufferAttribute(U, 2)); this.o = [ORN.net, 1, 1]; }
     this.add(g, x, y, z, 1, 1, 1, c, m); this.o = null; return this;
   }
-  chhatri(x, y, z, s, c, dc = c, n = 4) { this.deco(x, y, z, s * 1.25, s * .12, s * 1.25, c); for (let i = 0; i < n; i++) { const a = (i + .5) / n * 6.283; this.cyl(x + Math.cos(a) * s * .62, y + s * .12, z + Math.sin(a) * s * .62, s * .06, s * .85, c, 'smooth', { s: 8 }); } this.deco(x, y + s * .97, z, s * 1.55, s * .1, s * 1.55, c); return this.dome(x, y + s * 1.07, z, s * .55, dc, { h: 1, s: 16 }); }
+  chhatri(x, y, z, s, c, dc = c, n = 4) { const slab = (Y, w, h) => n > 4 ? this.cyl(x, Y, z, w * .54, h, c, 'smooth', { s: n, ry: Math.PI / n }) : this.deco(x, Y, z, w, h, w, c); slab(y, s * 1.25, s * .12); for (let i = 0; i < n; i++) { const a = (i + .5) / n * 6.283; this.cyl(x + Math.cos(a) * s * .62, y + s * .12, z + Math.sin(a) * s * .62, s * .06, s * .85, c, 'smooth', { s: 8 }); } slab(y + s * .97, s * 1.55, s * .1); return this.dome(x, y + s * 1.07, z, s * (n > 4 ? .68 : .55), dc, { h: 1, s: 16 }); }
   minaret(x, z, r, h, c, y = 0, bands) { this.cyl(x, y, z, r, h, c, 'wall', { rt: r * .72, s: 20, solid: true }); for (const t of [.33, .64, .97]) { const q = r * (1 - .28 * t); this.cyl(x, y + h * t, z, q * 1.05, r * .3, bands || c, 'smooth', { rt: q * 1.5, s: 20 }); this.cyl(x, y + h * t + r * .3, z, q * 1.5, r * .22, bands || c, 'smooth', { s: 20 }); } return this.chhatri(x, y + h + r * .3, z, r * 1.25, c, c, 8); }
   // curved north-Indian spire
   shikhara(x, y, z, w, h, c, o = {}) {
