@@ -5,6 +5,7 @@
   3. python tools/bake_voice.py pack WORK OUT [bytes] [parts]   OUT/<language>.mp3 (headline places), OUT/<language>_more1.mp3 ... (the longer texts of their stops),
      OUT/local1.mp3 ... (typical models) and OUT/index.json (see js/clips.js). bytes: the room there is (the rarest lines of local sights stay out if need be); parts: head,more,gen
   4. python tools/bake_voice.py add WORK OUT [parts] [languages]   only what is new, in further files (hi_2.mp3 ...); the files that are there stay as they are
+  5. python tools/bake_voice.py renew WORK OUT <language>   the language's lines recorded anew take the place of all its old ones, in files with new names (a browser may still hold the old)
 
 MODELS holds the unpacked checkpoints of the project's release "v1-checkpoints-release": MODELS/hi/fastpitch, MODELS/hi/hifigan ...
 (the optimiser's state and the discriminator in them can be dropped to save memory).
@@ -12,6 +13,10 @@ Needs coqui-tts, torch, torchcodec, soundfile, num2words, numpy and ffmpeg. The 
 """
 import json, os, re, subprocess, sys, unicodedata
 RATE, KBPS = 22050, 32
+# Left alone the voices are flat: Odia, Malayalam and English rise and fall by only 6 to 8 semitones within a line. So the melody each model plans is widened, by the more the
+# flatter the voice is (now 10 to 13 semitones everywhere), the pace is a twentieth quicker, and the tone is made a little brighter and more even.
+LIVELY = dict(en=1.7, hi=1.35, bn=1.35, mr=1.7, te=1.35, ta=1.35, gu=1.7, kn=1.35, ml=2.1, **{'or': 1.7}); LIFT, PACE = .1, .95
+TONE = 'highpass=f=70,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=.9:g=3,treble=g=3:f=6500,acompressor=threshold=.09:ratio=2.2:attack=8:release=120:makeup=1.3,alimiter=limit=.95:level=0'
 
 def english(t):
     """Numbers, units and signs written out the way a guide says them."""
@@ -63,6 +68,9 @@ def say(work, models, lang, part, workers=4):
     def quick(c):          # the vocoder in 16-bit floats: half as long again as fast on a processor that has them
         with torch.autocast('cpu', dtype=torch.bfloat16): return run(c).float()
     S.vocoder_model.model_g.inference = quick
+    P = S.tts_model.pitch_predictor; plan_ = P.forward; S.tts_model.length_scale = PACE
+    def wider(*a, **q): o = plan_(*a, **q); m = o.mean(); return m + (o - m) * LIVELY[lang] + LIFT
+    P.forward = wider
     ch = S.tts_config['characters']; vocab = set(ch['characters'] + ch['punctuations']); lost, secs, done = {}, 0, 0
     every = len(todo); kids = []
     for k in range(int(workers)):          # the voice is loaded once and shared: each worker is a fork that takes its share of the lines
@@ -81,7 +89,7 @@ def say(work, models, lang, part, workers=4):
             w = np.asarray(S.tts(b if re.search(r'[.!?]$', b) else b + '.', speaker_name='female', split_sentences=False), 'float32'); a = np.abs(w); on = np.where(a > .012 * max(a.max(), 1e-6))[0]
             w = w[max(0, on[0] - int(.02 * RATE)):on[-1] + int(.09 * RATE)] if len(on) else w; w[-200:] *= np.linspace(1, 0, min(200, len(w)))[-len(w[-200:]):]; wav += [w, np.zeros(int((.42 if i < len(bits) - 1 else .34) * RATE), 'float32')]
         w = np.concatenate(wav); loud = np.sqrt(np.mean(w[np.abs(w) > .02 * np.abs(w).max()] ** 2)); w = w * (.13 / max(loud, 1e-6)); w = np.tanh(w * 1.05) / 1.05 if np.abs(w).max() > .95 else w
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', 'highpass=f=70', '-c:a', 'libmp3lame', '-b:a', f'{KBPS}k', '-map_metadata', '-1', '-id3v2_version', '0', '-write_id3v1', '0', f], input=w.tobytes(), check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', TONE, '-c:a', 'libmp3lame', '-b:a', f'{KBPS}k', '-map_metadata', '-1', '-id3v2_version', '0', '-write_id3v1', '0', f], input=w.tobytes(), check=True)
         open(src, 'w').write(t); open(f"{out}/{u['h']}.raw", 'w').write(text[str(u['h'])]); secs += len(w) / RATE; done += 1
         if done % 50 == 0: print(lang, part, k, done, 'of', len(todo), round(secs / 60, 1), 'min', flush=True)
     print(lang, part, k, 'done:', done, 'new,', len(todo), 'in its share,', round(secs / 60, 1), 'min spoken; signs the voice does not know:', {c: len(v) for c, v in lost.items()}, flush=True); os._exit(0)
@@ -171,6 +179,17 @@ def add(work, out, parts='head,more', only=''):
     json.dump(j, open(f'{out}/index.json', 'w'), separators=(',', ':'))
     print('index.json', round(os.path.getsize(f'{out}/index.json') / 1e3), 'KB')
 
+def renew(work, out, lang):
+    """One language recorded anew: nothing is changed unless every line it has now is there again."""
+    j = json.load(open(f'{out}/index.json')); L = j['langs'][lang]; old = {h for i, h in enumerate(j['units']) if i * 3 + 2 < len(L['at']) and L['at'][i * 3 + 2]}
+    miss = [h for h in old if not os.path.exists(f'{work}/clips/{lang}/{h}.mp3')]
+    if miss: sys.exit(f'{lang}: {len(miss)} of {len(old)} lines are not recorded yet')
+    was = set(L['files']); L['at'] = [0] * len(L['at']); json.dump(j, open(f'{out}/index.json', 'w'), separators=(',', ':')); add(work, out, 'head,more,gen', lang)
+    j = json.load(open(f'{out}/index.json')); L = j['langs'][lang]; used = sorted({L['at'][i] for i in range(0, len(L['at']), 3) if L['at'][i + 2]}); to = {a: b for b, a in enumerate(used)}
+    for i in range(0, len(L['at']), 3): L['at'][i] = to[L['at'][i]] if L['at'][i + 2] else 0
+    L['files'] = [L['files'][a] for a in used]; json.dump(j, open(f'{out}/index.json', 'w'), separators=(',', ':'))
+    for f in was - {f for q in j['langs'].values() for f in q['files']}: os.remove(f'{out}/{f}'); print('gone:', f)
+
 if __name__ == '__main__':
     a = sys.argv[1:]
-    say(*a[1:]) if a and a[0] == 'say' else pack(*a[1:]) if a and a[0] == 'pack' else add(*a[1:]) if a and a[0] == 'add' else print(__doc__)
+    say(*a[1:]) if a and a[0] == 'say' else pack(*a[1:]) if a and a[0] == 'pack' else add(*a[1:]) if a and a[0] == 'add' else renew(*a[1:]) if a and a[0] == 'renew' else print(__doc__)
