@@ -14,4 +14,5 @@ export default {
   caps: [[.2, 3.6, 'I built a 3D map of India'], [4, 7.8, 'Pick a place'], [8.4, 12.4, 'Step inside'], [13, 17.4, 'Look around'], [18, 24.4, 'Palaces, ruins, mountain lakes'], [25, 28.6, 'Then plan the whole trip', 72, 330]],
   voice: [[2.4, 'en', 'Shah Jahan’s white marble tomb for Mumtaz Mahal, finished in the mid-1600s on the bank of the Yamuna.'], [9, 'en', 'This red sandstone gate hides the tomb until you walk through its arch.'], [13.9, 'en', 'Halfway to the tomb, a raised marble tank mirrors the dome.']],
   label: [[8, 25]], end: ['Walk through India', 'Free, in your browser. No sign-up.', 'Made with Claude'], cover: 15,
+  music: { mood: 'bright', beat: .4925, drums: 16, end: 58 },
 };

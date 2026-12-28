@@ -10,4 +10,5 @@ export default {
   caps: [[.2, 2.5, 'Look closely at these towers'], [2.7, 5.2, 'They are not straight'], [5.5, 10, 'They lean outward, away from the tomb'], [10.4, 13.6, 'Each one is more than 40 metres tall'], [13.8, 18, 'If one ever fell, it would fall away from the tomb'], [18.6, 22, 'Did you know this about the Taj Mahal?']],
   voice: [[2, 'en', 'Four minarets lean very slightly outward, away from the tomb.'], [10.2, 'en', 'Each minaret is more than 40 metres tall. If one ever fell, it would fall away from the tomb and not onto it. Visitors cover their shoes before they step on the marble.']],
   end: ['Stand under them yourself', 'Free 3D map of India, in your browser'], cover: 7.5,
+  music: { mood: 'calm', beat: .66, drums: 8, end: 34, key: 138.59, level: .34 },
 };

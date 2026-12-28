@@ -1,18 +1,20 @@
 // Upright videos (1080 x 1920, 25 pictures a second) of the map, for YouTube Shorts and X. The guide's own recorded lines speak in them.
 //   node tools/video.mjs shot tools/video/day1-launch.mjs OUT gate      record one shot, picture by picture, into OUT/<video>/gate/
 //   node tools/video.mjs peek tools/video/day1-launch.mjs OUT gate      first, middle and last picture only: look at these before recording
-//   node tools/video.mjs join tools/video/day1-launch.mjs OUT           captions, voice and soft sound: OUT/<video>.mp4 and its cover OUT/<video>.jpg
+//   node tools/video.mjs join tools/video/day1-launch.mjs OUT           captions, voice and music: OUT/<video>.mp4 and its cover OUT/<video>.jpg
+//   node tools/video.mjs sound tools/video/day1-launch.mjs OUT          the voice and the music again, under pictures that are joined already
 // The map must be served from the project's folder at http://127.0.0.1:8140 (python3 -m http.server 8140 --bind 127.0.0.1). Needs playwright and ffmpeg.
 // A video is a file that exports: name; shots: { id: { n: pictures, walk | map | page ... } }; cut: [[shot, pictures used], ...];
-//   caps: [[from s, to s, text, letter size, how far down], ...] (with the last one it stands on a dark plate, for shots of the app; capTop and pill do so for the whole film); voice: [[at s, language, English line as in js/places.js or js/guides_more.js], ...]; label: [[from s, to s], ...] ("3D model"); end: [lines of the last card]; cover: seconds
+//   caps: [[from s, to s, text, letter size, how far down], ...] (with the last one it stands on a dark plate, for shots of the app; capTop and pill do so for the whole film); voice: [[at s, language, English line as in js/places.js or js/guides_more.js], ...]; label: [[from s, to s], ...] ("3D model"); end: [lines of the last card]; cover: seconds;
+//   music: { mood, beat, drums, end, key, level } for tools/music.mjs: choose beat so that the drums come in on a cut and the last chord falls on the last card
 //   walk: place id, path: [[x, z, look x, look y, look z], ...] in metres (the stops of the place's scene are such points), hour, fov, people
 //   map:  { from: [place id | 'home', distance (for 'home': 1 fits all of India), tilt, turn], go: [[picture, place id | 'home', distance, tilt, turn, seconds], ...] }
 //   page: { hash, lang, before(page), tick(page, i) }: the app itself, as on a phone
-import { createRequire } from 'module'; import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process'; import { pathToFileURL } from 'url';
+import { createRequire } from 'module'; import fs from 'fs'; import path from 'path'; import { execFileSync, spawnSync } from 'child_process'; import { pathToFileURL } from 'url';
 const { chromium } = createRequire(import.meta.url)(process.env.NODE_PATH ? process.env.NODE_PATH.split(':')[0] + '/playwright' : 'playwright');
 const [what, spec, OUT, id] = process.argv.slice(2), V = (await import(pathToFileURL(path.resolve(spec)))).default, FPS = 25, W = 1080, H = 1920, U = process.env.MAP || 'http://127.0.0.1:8140/', D = path.join(OUT, V.name); fs.mkdirSync(D, { recursive: true });
 const launch = () => chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-if (what === 'join') await join(); else await shot(what === 'peek');
+if (what === 'join' || what === 'sound') await join(what === 'sound'); else await shot(what === 'peek');
 
 async function shot(peek) {
   const o = V.shots[id], dir = path.join(D, peek ? 'peek-' + id : id), want = i => !peek || i === 0 || i === o.n - 1 || i === o.n >> 1; fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
@@ -46,7 +48,7 @@ async function shot(peek) {
   console.log(V.name, id, o.n, 'pictures', Math.round((Date.now() - t0) / 1000), 's'); await b.close();
 }
 
-async function join() {
+async function join(sound) {
   const { hash } = await import(pathToFileURL(path.resolve('js/clips.js'))), X = JSON.parse(fs.readFileSync('assets/voice/index.json')), pos = new Map(X.units.map((h, i) => [h, i])), F = .32, ff = a => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...a], { stdio: ['ignore', 'pipe', 'inherit'] }), dur = f => +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]);
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'), FONT = `<meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;700&family=Mukta+Malar:wght@700&family=Mukta+Vaani:wght@700&family=Baloo+Da+2:wght@700&display=block"><style>*{box-sizing:border-box}body{margin:0;width:1080px;height:1920px;font-family:Mukta,"Mukta Malar","Mukta Vaani","Baloo Da 2",sans-serif;text-align:center}`;
   // captions stay clear of the buttons and titles that YouTube and X lay over the right side and the lowest quarter
@@ -59,11 +61,13 @@ async function join() {
   for (let i = 1; i < C.length; i++) { f += `[${last}][v${i}]xfade=transition=fade:duration=${F}:offset=${(t - F).toFixed(3)}[x${i}];`; last = 'x' + i; t += C[i].n / FPS - F; }
   const over = (file, a, z) => { I.push('-loop', '1', '-framerate', String(FPS), '-t', z.toFixed(2), '-i', path.join(D, file)); f += `[${n}:v]format=rgba,fade=in:st=${a}:d=0.2:alpha=1,fade=out:st=${(z - .2).toFixed(2)}:d=0.2:alpha=1[o${n}];[${last}][o${n}]overlay=enable='between(t,${a},${z})':eof_action=pass[y${n}];`; last = 'y' + n; n++; };
   for (const [a, z] of V.label || [[0, t - ends]]) over('label.png', a, z); for (const [i, c] of V.caps.entries()) over(`cap${i}.png`, c[0], c[1]);
-  const A = [];
-  for (const [i, [at, l, en]] of V.voice.entries()) { const L = X.langs[l], k = pos.get(hash(en)) ?? pos.get(hash(en.replace(/[.]$/, ''))); if (k == null || !L.at[k * 3 + 2]) throw new Error(`no ${l} recording: ${en}`); const [q, from, len] = L.at.slice(k * 3, k * 3 + 3), h = fs.openSync('assets/voice/' + L.files[q]), B = Buffer.alloc(len); fs.readSync(h, B, 0, len, from); fs.closeSync(h); const m = path.join(D, `say${i}.mp3`); fs.writeFileSync(m, B); const s = dur(m); console.log(`voice ${at.toFixed(1)}-${(at + s).toFixed(1)} s ${l}: ${en}`); if (at + s > t) console.log('  runs past the end'); I.push('-i', m); f += `[${n}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(at * 1000)}:all=1[a${n}];`; A.push(`[a${n}]`); n++; }
-  // the bed: a very soft drone (Sa and Pa, breathing slowly) over a little wind, made here, so nobody holds rights in it
-  I.push('-f', 'lavfi', '-t', t.toFixed(2), '-i', `aevalsrc='.05*sin(2*PI*138.6*t)*(.6+.4*sin(2*PI*.11*t))+.035*sin(2*PI*207.9*t)*(.5+.5*sin(2*PI*.17*t+1))+.03*sin(2*PI*277.2*t)*(.5+.5*sin(2*PI*.13*t+2))+.012*sin(2*PI*415.8*t)*(.5+.5*sin(2*PI*.19*t))':s=48000`, '-f', 'lavfi', '-t', t.toFixed(2), '-i', 'anoisesrc=color=brown:amplitude=0.1:sample_rate=48000:seed=7');
-  f += `[${n}:a]aformat=channel_layouts=stereo[d];[${n + 1}:a]lowpass=f=700,tremolo=f=0.15:d=0.6,aformat=channel_layouts=stereo[w];[d][w]amix=inputs=2:normalize=0,volume=${V.bed ?? .55},afade=in:d=0.8,afade=out:st=${(t - 1.2).toFixed(2)}:d=1.2[bed];${A.join('')}[bed]amix=inputs=${A.length + 1}:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11[aud]`;
-  const out = path.join(OUT, V.name + '.mp4'); ff([...I, '-filter_complex', f, '-map', `[${last}]`, '-map', '[aud]', '-t', t.toFixed(2), '-r', String(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', out]);
+  const pic = path.join(D, 'picture.mp4'); if (!sound) ff([...I, '-filter_complex', f.replace(/;$/, ''), '-map', `[${last}]`, '-t', t.toFixed(2), '-r', String(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', pic]);
+  // the sound: the music steps back whenever the guide speaks, and the whole is brought to one even loudness with a single, steady gain
+  const J = [], A = []; let g = ''; n = 0;
+  for (const [i, [at, l, en]] of V.voice.entries()) { const L = X.langs[l], k = pos.get(hash(en)) ?? pos.get(hash(en.replace(/[.]$/, ''))); if (k == null || !L.at[k * 3 + 2]) throw new Error(`no ${l} recording: ${en}`); const [q, from, len] = L.at.slice(k * 3, k * 3 + 3), h = fs.openSync('assets/voice/' + L.files[q]), B = Buffer.alloc(len); fs.readSync(h, B, 0, len, from); fs.closeSync(h); const m = path.join(D, `say${i}.mp3`); fs.writeFileSync(m, B); const s = dur(m); console.log(`voice ${at.toFixed(1)}-${(at + s).toFixed(1)} s ${l}: ${en}`); if (at + s > t) console.log('  runs past the end'); J.push('-i', m); g += `[${n}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(at * 1000)}:all=1[a${n}];`; A.push(`[a${n}]`); n++; }
+  const M = path.join(D, 'music.wav'), mix = path.join(D, 'mix.wav'), T = t.toFixed(2); fs.writeFileSync(M, (await import('./music.mjs')).music({ secs: t, ...V.music })); J.push('-i', M);
+  g += `${A.join('')}amix=inputs=${A.length}:normalize=0,loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,apad,atrim=0:${T},asplit=2[v][key];[${n}:a]volume=${V.music?.level ?? .5}[m];[m][key]sidechaincompress=threshold=.015:ratio=5:attack=60:release=550:makeup=1[low];[v][low]amix=inputs=2:normalize=0[mix]`; ff([...J, '-filter_complex', g, '-map', '[mix]', '-t', T, '-c:a', 'pcm_f32le', mix]);
+  const heard = +/I:\s+(-?[\d.]+) LUFS\s+Threshold/.exec(spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', mix, '-af', 'ebur128', '-f', 'null', '-']).stderr.toString())[1], gain = -14.5 - heard;
+  const out = path.join(OUT, V.name + '.mp4'); ff(['-i', pic, '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', `volume=${gain.toFixed(2)}dB,alimiter=limit=.84:attack=4:release=60:level=0`, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', out]);
   ff(['-ss', String(V.cover ?? 1.5), '-i', out, '-frames:v', '1', '-q:v', '3', path.join(OUT, V.name + '.jpg')]); console.log(out, t.toFixed(1) + ' s', (fs.statSync(out).size / 1e6).toFixed(1) + ' MB');
 }

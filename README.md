@@ -378,8 +378,9 @@ Checks (all but the first three need Playwright and the local server):
 - `node tools/check_trails.mjs` checks the themed tours at five window sizes.
 - `node tools/check_trails_more.mjs` replays the themed tours' edge cases: the keyboard focus is never under the tour bar,
   any click ends Play, a double click on a tour card starts the tour and nothing else, the bar on three phone sizes.
-- `node tools/video.mjs` records upright videos of the map (1080 x 1920) for YouTube Shorts and X, with captions and the guide's own
-  recorded voice: `peek` shows three pictures of a shot, `shot` records it, `join` makes the film. Each film is a small file in
+- `node tools/video.mjs` records upright videos of the map (1080 x 1920) for YouTube Shorts and X, with captions, music and the guide's
+  own recorded voice: `peek` shows three pictures of a shot, `shot` records it, `join` makes the film, `sound` makes only the voice and
+  music again. The music is original, worked out note by note in `tools/music.mjs`. Each film is a small file in
   `tools/video/` (its shots, cuts, captions and voice lines); the head of `tools/video.mjs` explains them. The films stay out of the repository.
 - `node tools/check_layout.mjs` drives the page through its screens at nine sizes, from a large monitor down to a
   320 px phone and a phone on its side, and reports controls that cannot be reached or pressed, cut or tiny text,

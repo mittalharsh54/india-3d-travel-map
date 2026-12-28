@@ -8,4 +8,5 @@ export default {
   capTop: 418, pill: true, caps: [[.2, 2.5, 'One map, eleven languages', 72], [2.7, 5.4, 'English', 120], [5.7, 10.3, 'हिन्दी', 130], [10.6, 16.5, 'தமிழ்', 120], [16.9, 21.6, 'বাংলা', 130], [22, 29.8, 'ગુજરાતી', 130]],
   voice: [[.7, 'en', D], [5.9, 'hi', D], [10.7, 'ta', D], [16.9, 'bn', D], [22, 'gu', D]], label: [],
   end: ['Which language next?', 'English and ten Indian languages. Free, in your browser.'], cover: 7,
+  music: { mood: 'play', beat: .5, drums: 4, end: 60, key: 164.81, level: .42 },
 };
