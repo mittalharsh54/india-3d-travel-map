@@ -319,6 +319,16 @@ tools/           scripts that rebuild the data (below)
 vendor/three.min.js
 ```
 
+## How the map stays quick to draw
+
+The map is drawn anew for every frame, so `js/map.js` and `js/look.js` leave out what nobody can see:
+
+- **Only what is in view.** The land is one mesh in 192 squares; squares, landmarks and shadows outside the picture are not drawn (`eyes`, `see` and `place` in `js/map.js`).
+- **No more corners than the screen can show.** Every square of land has four levels, with every, every 2nd, 4th or 8th corner (`Weave` in `js/look.js`). The map takes the coarsest that keeps the land
+  within about a third of a pixel of its full shape (half a pixel for the finer mountains). All levels share the corners along a square's sides, so no gap opens between them. Landmarks less than 14 pixels wide, and all shadows, use a plainer model (`mini` with `lo`).
+- **Worked out once, not at every pixel.** The slope of the land and the shade in its valleys come from a small picture made at the start (`slopes`), and the light is a shorter form of the library's own (`LIGHT`).
+- **Nothing painted twice.** Landmarks are drawn first, then the land, and the sky last, only where it shows.
+
 ## Rebuilding the data
 
 Each script says in its header what it reads and needs. All use open data and no API keys.
