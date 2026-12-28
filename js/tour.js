@@ -181,7 +181,7 @@ function hint() {
 // and the hint has gone, and is then said in the same chip; a guided tour that runs to its end says it in its last panel instead (finish()).
 let news = null;
 const tell = () => { if (!news || cd || mode !== 'free' || !api.inside()) return; $('whint').textContent = news[0]; $('whint').className = 'on'; hintEnd = now() + 7000; news = null; };
-export function first(n, k, all) { news = [`First time inside ${n}. You have stepped inside ${k} of ${all} places.`, `You have now stepped inside ${k} of ${all} places.`]; if (!hintEnd) tell(); }
+export function first(n, k) { news = [`First time inside ${n}. Places you have stepped inside: ${k}.`, `Places you have stepped inside: ${k}.`]; if (!hintEnd) tell(); }
 function counting(s) { put($('whint'), h('span', null, 'Guided tour starts in '), h('b', null, String(s)), h('span', null, coarse() ? ' … touch to walk yourself' : ' … click or press a key to walk yourself')); $('whint').className = 'on cd'; }
 function uncount() { if (!cd) return; cd = null; hush(); hint(); }
 
