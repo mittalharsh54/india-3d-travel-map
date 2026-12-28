@@ -9,6 +9,7 @@ const U = new Map(), add = (en, part) => { const h = hash(en); if (U.has(h)) { i
 for (const p of PLACES) { add(p.n, 'head'); add(p.d, 'head'); for (const s of p.see) { add(s[0], 'head'); add(s[1], 'head'); } }
 for (const e of JSON.parse(fs.readFileSync(ROOT + 'data/i18n/src.json', 'utf8')).parts.gen) if (e.kind === 'K') add(e.en, 'gen');
 const { MORE: TEXT } = await import('../js/guides_more.js'); for (const p of PLACES) for (const t of TEXT[p.id] || []) add(t, 'more');   // the longer text of each stop
+const { VIEW_STOPS } = await import('../js/view_stops.js'); for (const p in VIEW_STOPS) for (const [t, x] of Object.values(VIEW_STOPS[p])) { add(t, 'more'); add(x, 'more'); }   // viewpoints of the 3D view that the guide does not have
 const MORE = JSON.parse(fs.readFileSync(ROOT + 'data/voice_extra.json', 'utf8')).lines; for (const en in MORE) add(en, 'gen');   // sentences put together from templates
 fs.writeFileSync(`${out}/units.json`, JSON.stringify([...U.values()])); console.log('lines', U.size, 'headline', [...U.values()].filter(u => u.part === 'head').length);
 // short forms that a voice would spell out or break in two, in full

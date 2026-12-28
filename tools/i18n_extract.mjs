@@ -20,9 +20,9 @@ import { createRequire } from 'module'; import fs from 'fs'; import path from 'p
 const require = createRequire(import.meta.url), ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let acorn, walk; try { acorn = require('acorn'); walk = require('acorn-walk'); } catch { console.error('acorn and acorn-walk are needed: see the top of this file'); process.exit(2); }
 const PARTS = {
-  ui: ['index.html', 'js/app.js', 'js/nearby.js', 'js/tour.js', 'js/walk.js', 'js/intro.js', 'js/trails.js', 'js/trip.js', 'js/crowd.js', 'js/pano.js', 'js/dom.js', 'js/map.js', 'js/sound.js', 'js/ask.js', 'js/trips.js', 'js/stats.js', 'js/scenes.js', 'js/gen/index.js', 'js/gen/common.js'],
+  ui: ['index.html', 'js/app.js', 'js/nearby.js', 'js/tour.js', 'js/walk.js', 'js/intro.js', 'js/trails.js', 'js/trip.js', 'js/crowd.js', 'js/pano.js', 'js/view3d.js', 'js/dom.js', 'js/map.js', 'js/sound.js', 'js/ask.js', 'js/trips.js', 'js/stats.js', 'js/scenes.js', 'js/gen/index.js', 'js/gen/common.js'],
   places: ['js/places.js', 'js/guides.js'],
-  stops: ['js/guides_more.js'],
+  stops: ['js/guides_more.js', 'js/view_stops.js'],
   guide: ['js/guide.js', 'js/fees.js', 'js/kids.js', 'js/access.js', 'js/footfall.js', 'js/climate.js'],
   gen: fs.readdirSync(path.join(ROOT, 'js/gen')).filter(f => f.endsWith('.js') && !/^(index|common)\.js$/.test(f)).sort().map(f => 'js/gen/' + f),
 };
@@ -41,7 +41,7 @@ const noise = s => /^(https?:|assets\/|\.\/|\.\.\/|#[0-9a-f]{3,8}$)/.test(s) || 
   || /\?/.test(s) && !/[A-Z]/.test(s) || /^(none|auto|true|false|null|undefined)$/.test(s) || /^[#&?][\w-]+=/.test(s);                            // a pattern ("waterfalls?"), a keyword
 // Text: something with a capital or with the punctuation of prose in it; a lowercase phrase with an everyday word in it; and a lowercase
 // word or phrase that stands beside text in a choice (hi < 21 ? 'cool' : 'mild days, cold nights') or is listed in ALSO
-function textish(s, sibling) { const b = s.replace(/\{\d+\}/g, ' x ').trim(); if (letters(b.replace(/\bx\b/g, '')) < 2) return false;
+function textish(s, sibling) { if (s.trim() === '3D view') return true; const b = s.replace(/\{\d+\}/g, ' x ').trim(); if (letters(b.replace(/\bx\b/g, '')) < 2) return false;
   if (/(^|[\s(“"'‘,.:;·–≈-])[A-Z][a-z]|^[A-Z]\b/.test(b)) return true; if (/[.,:;!?…()°%₹≈·]/.test(b) && /[a-z]{2}/.test(b)) return true;
   const w = b.split(/\s+/).filter(x => x !== 'x'), long = w.some(x => x.length >= 4); if (/\{\d+\}/.test(s)) return long || /^\{\d+\} (of|to|and|or|from) (\{\d+\}|\d+)$/.test(s.trim());   // with a hole in it: "{0} local sights", "{0} of {1}", but not "lm {0}"
   return sibling || (w.length >= 2 ? long && w.some(x => WORDS.has(x)) : ALSO.has(b)); }

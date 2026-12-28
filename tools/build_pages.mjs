@@ -14,7 +14,7 @@ for (const r of [...LOCAL, ...ADD]) { let k = 'L' + r[7]; if (!r[7]) { const c =
 const src = fs.readFileSync(root + 'js/nearby.js', 'utf8'), WITH = Function(`${src.slice(src.indexOf('const WITH'), src.indexOf('let PICKS'))}; return WITH;`)(), x = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const sights = p => { const w = WITH[p.id] || [], s = [...new Set((PICKS[p.id] || []).filter(i => !w.some(y => y[0] === i)).map(i => SN.get(i)))].slice(0, 12);
   return (w.length ? `<h2>Visit together</h2>\n<ul>${w.map(([i, y]) => `<li><b>${x(SN.get(i))}</b>${y ? ': ' + x(y) : ''}</li>`).join('')}</ul>\n` : '') + (s.length ? `<h2>Well-known sights nearby</h2>\n<p>${s.map(x).join(', ')}.</p>\n` : ''); };
-const { PLACES, CATS } = await js('places.js'), { FEES } = await js('fees.js'), { RULES } = await js('fees.js'), { PHOTOS } = await js('photos.js'), { ACCESS } = await js('access.js'), { SACRED } = await js('kids.js'), { CLIMATE } = await js('climate.js');
+const { PLACES, CATS } = await js('places.js'), { FEES } = await js('fees.js'), { RULES } = await js('fees.js'), { PHOTOS } = await js('photos.js'), { ACCESS } = await js('access.js'), { SACRED } = await js('kids.js'), { CLIMATE } = await js('climate.js'), { VIEWS } = await js('view_list.js');
 const OBS = (await js('climate_obs.js')).CLIMATE_OBS || {};
 const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAY = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
 const e = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), url = u => /^https?:\/\//.test(u || '') ? e(encodeURI(decodeURI(u))) : '', dot = s => /[.!?]$/.test(s) ? s : s + '.';
@@ -59,7 +59,7 @@ for (const p of PLACES) {
 <p class="sub"><span lang="hi">${e(p.hi)}</span> · ${e(p.st)} · ${e(CATS[p.cat])}</p>
 ${ph ? `<figure><img src="/${e(ph.f)}" width="${ph.w}" height="${ph.h}" alt="${e(ph.cap || p.n)}"><figcaption>${ph.cap ? e(dot(cut(ph.cap, 160))) + ' ' : ''}Photo: ${ph.page ? `<a href="${url(ph.page)}">${e(ph.by || 'Wikimedia Commons')}</a>` : e(ph.by)}, ${ph.licUrl ? `<a href="${url(ph.licUrl)}">${e(ph.lic)}</a>` : e(ph.lic)}</figcaption></figure>
 ` : ''}<p>${e(dot(p.d))}</p>
-<p><a class="go" href="/#${p.id}">Open ${e(p.n)} on the 3D map</a></p>
+<p><a class="go" href="/#${p.id}">Open ${e(p.n)} on the 3D map</a></p>${VIEWS[p.id] ? `\n<p><a class="go" href="/#${p.id}/3d">3D view: walk through ${VIEWS[p.id]} real photographs of ${e(p.n)}</a></p>` : ''}
 <p class="note">Choose “Step inside” there to walk through a simplified 3D model. It is free and needs no sign-up.</p>
 <h2>Plan your visit</h2>
 <dl><dt>Best months</dt><dd>${e(best[0].toUpperCase() + best.slice(1))}</dd><dt>Hours</dt><dd>${e(hours + off)}</dd>${p.opt.season ? `<dt>Season</dt><dd>Open ${e(months(p.opt.season))}</dd>` : ''}<dt>Time to allow</dt><dd>About ${p.stay} hour${p.stay === 1 ? '' : 's'}</dd>${a?.air ? `<dt>Nearest airport</dt><dd>${e(a.air[0])}, ${a.air[5]} km in a straight line</dd>` : ''}${a?.rail ? `<dt>Nearest main station</dt><dd>${e(a.rail[0])}, ${a.rail[4]} km in a straight line</dd>` : ''}</dl>

@@ -22,6 +22,9 @@ An interactive 3D map of India for choosing places, stepping inside them and pla
 - **Stepping inside is one tap.** A guided tour of all the stops of the place starts by itself (the first three times, and
   never where the device asks for reduced motion), walks from stop to stop and reads the words; any touch hands the
   walk to the visitor. Month, time of day, weather, sound and "Save a picture" are under Options.
+- **3D view** (`js/view3d.js`), a feature of its own beside Step inside: a guided visit of famous places in **real
+  photographs**, from the entrance on, on the whole screen. Look around, zoom, go on to the next viewpoint, or let the
+  tour play with the voice guide. A share link such as `/#taj/3d` opens it directly. See "The 3D view" below.
 - **Themed tours**: ten ready-made tours of India (World Heritage, Rajasthan's forts, the Himalaya, the coast,
   wildlife, sacred places of many faiths, the south, the north-east, waterfalls and lakes, good with children) that
   fly from place to place and can be added to a trip in one go.
@@ -153,6 +156,27 @@ python3 tools/bake_small.py
 ```
 
 Look at any newly downloaded picture before publishing.
+
+## The 3D view
+
+`js/journeys.js` lists the viewpoints of each place in walking order; the photographs lie in `assets/view/<place>/`. Both are
+made by `tools/bake_view.py` from `data/view_picks.json`, where the choice is kept: which Commons file stands for which stop
+of the guide, what kind of picture it is, where one looks first and where the way goes on. The words are those of the guide
+(`js/guides.js`, `js/guides_more.js`), with their translations and recordings; viewpoints the guide does not have take
+theirs from `js/view_stops.js`.
+
+- **Real pictures only.** Every picture is a freely licensed photograph from Wikimedia Commons, chosen and looked at by
+  Claude, with author and licence on screen. A stop without a certain, good, free photograph is left out, and so are
+  rooms where photography is not allowed (the tomb chamber of the Taj Mahal, sanctums).
+- **Each picture says what it is**: "Photograph", "Panorama" (stitched, shown on a curved wall) or "Real 360° photo". An
+  ordinary photograph can be looked around in only as far as it goes.
+- **The movement in depth is estimated.** MiDaS 3.1 (MIT licence) guessed how near each part of a photograph is; the page
+  uses that to shift near things against far ones. No pixel is drawn or changed. How many degrees wide a photograph is, is estimated too.
+- **The route sketch** shows how the viewpoints lie to each other, roughly and not to scale.
+- **Loading**: a copy of 1280 px comes first (about 150 KB), the large one follows once the picture stands (not where the
+  visitor saves data), the next viewpoint is fetched ahead, and pictures left behind are let go. Nothing of the 3D view
+  is loaded before it is opened.
+- `node tools/check_view.mjs` opens every 3D view, goes through all viewpoints and reports what fails.
 
 ## Languages
 
@@ -356,6 +380,7 @@ Each script says in its header what it reads and needs. All use open data and no
 | `tools/bake_local.py --wide`, then `node tools/clean_local.mjs` | `js/local.js` | Wikivoyage, Wikidata; the second step applies the read-through decisions in `data/local_review.json` |
 | `tools/bake_local_terrain.py` | `assets/lt/*.png`, `index.json` | Terrain Tiles on AWS: a 17 x 17 grid of heights over 9.6 km for every row of `js/local.js` |
 | `tools/bake_photos.py`, `node tools/clean_photos.mjs`, `tools/pano_cover.py` | `js/photos.js`, `assets/photos`, `assets/pano` | Wikimedia Commons; the later steps tidy credits and captions, apply `data/photo_review.json` and cover the foot of a 360° photograph where it shows the photographer |
+| `tools/bake_view.py` | `js/journeys.js`, `js/view_list.js`, `assets/view/` | the photographs of the 3D view: Wikimedia Commons, and MiDaS for the depth pictures |
 | `tools/bake_thumbs.mjs`, then `tools/bake_small.py` | `assets/thumbs/<id>.jpg`, then the sheets `assets/thumbs/s/<k>.jpg` and `js/thumbs.js` | the walk-through scenes (needs Playwright and the local server); the small pictures come from a place's first photograph where it has one |
 
 The terrain of the local sights must be baked again whenever `js/local.js` changes: a chunk's file name carries a key
@@ -430,6 +455,7 @@ turn when two renders are already running on the machine.
 - Airports: [OurAirports](https://ourairports.com/data/) (public domain).
 - Roads: [OSRM](https://project-osrm.org/) on data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
 - Local sights: [Wikivoyage](https://en.wikivoyage.org/), CC BY-SA 4.0, and [Wikidata](https://www.wikidata.org/), CC0.
+- Depth of the 3D view's photographs: [MiDaS 3.1](https://github.com/isl-org/MiDaS), MIT licence (used to make the pictures; not part of the page).
 - Photographs: [Wikimedia Commons](https://commons.wikimedia.org/), each under its own licence, credited where shown.
 - Stone, soil, rock and grass surfaces in the walk-throughs: [Poly Haven](https://polyhaven.com/), CC0, taken from Wikimedia Commons: Seaworn Sandstone Brick
   (Dimitrios Savva), Rock Surface and Stone Pavers (Amal Kumar), Dirt (Charlotte Baglioni), Cliff Side (Dario Barresi, James Ray Cock and Jenelle
