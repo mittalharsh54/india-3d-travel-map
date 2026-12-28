@@ -1,0 +1,2 @@
+// Made by tools/height_index.mjs: the squares of the finest ground level (12 x 16) that have finer heights in assets/ht, as "row:columns".
+export const HEIGHTS = new Set('0:2,3 1:2,3,4,5 2:2,3,4 3:3,4 4:3,4,5,10,11 5:2,3,8,9,10,11 6:1,2,3,4,5,8,9,10 7:2,4,5,6,7,9,10 8:1,2,3,4,5,6,7,9 9:2,3,4,5,6 10:2,3,4,5,6 11:2,3,4 12:2,3,4,9 13:3,4 14:3,4 15:10'.split(' ').flatMap(r => { const [j, X] = r.split(':'); return X.split(',').map(i => `${i}-${j}`); }));
