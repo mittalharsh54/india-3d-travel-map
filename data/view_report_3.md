@@ -4,7 +4,7 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 
 ## Part 1
 
-11 full, 2 short, 1 left out, 14 still to do.
+16 full, 2 short, 2 left out, 8 still to do.
 
 - **kashi** (Kashi Vishwanath Temple): 6 viewpoints. All photos are from after the corridor opened in 2021. Older photos of the lanes and ghats here were left out because the area was rebuilt. No free, sharp daylight photo of the inner courtyard was found (cameras and phones are not allowed there).
 - **ayodhya** (Ram Mandir, Ayodhya): 7 viewpoints. THE TEMPLE ITSELF IS NOT SHOWN: the only sharp outside photos of it (November 2025) are under GODL-India, a licence that is not on the allowed list. All views are of the approach, the pilgrims’ centre in the complex and the ghats, and the captions say so. Many Commons photos named after the temple show copies built for festivals and were left out.
@@ -18,6 +18,12 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **ajmer** (Ajmer Sharif Dargah): 7 viewpoints. Outside views only: cameras are not allowed inside the dargah, so the photos of its courts, dome and mosques on Commons were left out. The tour goes from the Delhi Gate and bazaar to the Nizam Gate, then to nearby sights.
 - **kedarnath** (Kedarnath): 4 viewpoints, SHORT. Photos are now banned in the temple courtyard, so three good photos taken there ("Kedarnath, Uttarakhand.jpg", "Panorama Kedarnath Uttarakhand.jpg" and "Savior of the GOD.jpg") were left out. All photos are from after the 2013 flood, and changes since then are named. No good free photo of Nandi in his place, of the Bhairav ridge or clearly of the Mandakini at the town was found.
 - **badrinath** (Badrinath): 6 viewpoints. From the river and the footbridge to Tapt Kund, the painted gate, Neelkanth and Bhim Pul; the river and town photos are from 2023 to 2026, because the river front has been changing. Many good photos from 2012 to 2022 were left out for that reason, and none from inside the temple is used.
+- **mathura** (Mathura and Vrindavan): 9 viewpoints. A tour from the old town and the ghat of Mathura to Vrindavan and Govardhan. Phones and cameras are banned inside Krishna Janmasthan and photos are not allowed inside Prem Mandir and Dwarkadhish, so these are shown only from the street or the gate, or not at all; no good photo of Keshi Ghat was found.
+- **rameswaram** (Rameswaram): 9 viewpoints. From the sea crossing at Pamban to the temple street, the sea and the ghost town of Dhanushkodi. Photography is banned inside the temple, so there is no photo of the corridor, the wells or the courtyards; the only good photo found of the new Pamban bridge has a licence we may not use.
+- **kanyakumari** (Kanyakumari): 7 viewpoints. From the shore over to the two rocks and back to the town. The glass bridge is shown in a photo of September 2025, and older photos of the rocks say that the bridge was not there yet; photos may be taken outside the rock memorial but not inside its halls, and no good outside photo of the Kumari Amman temple was found.
+- **pushkar** (Pushkar): 9 viewpoints. From the market and the Brahma temple gate to the lake, the Savitri hill and the camel fair of 2026. Phones and cameras are banned inside the Brahma temple, so only its gate is shown, and the ghats appear in wide views without bathers; no photo that is surely Man Mahal was found.
+- **mountabu** (Dilwara Temples, Mount Abu): 8 viewpoints. Phones and cameras are banned inside the Dilwara temples, so only one outside view of them is shown and the rest of the tour is Mount Abu around them. The other outside photo of the entrance was left out because clear faces fill the front; no recent photo of the carving may be used.
+- **akshardham** (Akshardham, Delhi): LEFT OUT. Searched: Akshardham Delhi, Akshardham metro station Delhi. Left out, because the official visitor page bans phones and cameras in the whole complex, and the few photos surely taken from the road or car park are hazy, very distant or nearly the same view.
 - **hemis** (Hemis Monastery): 7 viewpoints.
 - **spiti** (Key Monastery, Spiti): 6 viewpoints.
 
@@ -27,3 +33,7 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **kedarnath**: Kedarnath trek: the guide says about 17 km from Gaurikund; English Wikipedia says 17 km on the temple page but about 16 km on the town page. No distance is used in the new texts.
 - **kedarnath**: Kedarnath: since the 2026 season phones, photos and videos are banned on the temple premises (India TV, 21 April 2026); the guide does not mention it.
 - **badrinath**: Badrinath: since the 2026 season phones and cameras are banned inside the temple complex (Odisha Bytes); photos from outside are still allowed. The guide does not mention it.
+- **rameswaram**: Guide stops 2 to 6 (corridor, ceiling, wells, Nandi, lingas) lie inside the temple, where photography is banned; the guide does not say so. The Hans India names Rameswaram in the camera phone ban of 1 September 2026; on 12 October 2026 it reports that major Tamil Nadu temples again allow switched off phones, with photos still banned, but it does not name Rameswaram.
+- **pushkar**: Stop 1 says Raja Ram Singh built Man Mahal; Thrillophilia says it was Raja Man Singh I of Amber (the two Wikipedia pages do not name a builder).
+- **pushkar**: Stop 0 speaks of the image inside the Brahma temple; phones and cameras are not allowed inside, which the guide does not say.
+- **akshardham**: The guide does not say that phones and cameras are banned in the whole complex and must be left in the free cloakroom (akshardham.com, visitor information).
