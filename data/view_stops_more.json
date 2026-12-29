@@ -440,23 +440,6 @@
    "source": "https://en.wikipedia.org/wiki/Pangong_Tso"
   }
  },
- "spiti": {
-  "from-below": {
-   "title": "Under the walls",
-   "text": "The monastery stands about 4,166 metres above the sea. It is about 12 kilometres north of Kaza.",
-   "source": "https://en.wikipedia.org/wiki/Key_Monastery"
-  },
-  "entrance-steps": {
-   "title": "Steps to the door",
-   "text": "The monastery is said to go back to the 11th century. It was attacked several times, and an earthquake damaged it in 1975.",
-   "source": "https://en.wikipedia.org/wiki/Key_Monastery"
-  },
-  "in-the-snow": {
-   "title": "The valley in winter",
-   "text": "Nearly 250 monks live here. Some of them go to monasteries in the south for the winter.",
-   "source": "https://en.wikipedia.org/wiki/Key_Monastery"
-  }
- },
  "shimla": {
   "hill-railway": {
    "title": "Hill railway station",
@@ -489,33 +472,6 @@
    "title": "Pari Mahal",
    "text": "This garden with seven terraces was built in the mid-1600s by the Mughal prince Dara Shikoh. It looks over Srinagar and the south-west side of Dal Lake.",
    "source": "https://en.wikipedia.org/wiki/Pari_Mahal"
-  }
- },
- "hemis": {
-  "outer-wall": {
-   "title": "Outer wall",
-   "text": "The monastery stands about 45 kilometres from Leh. It is built in the dzong style of the Himalaya.",
-   "source": "https://en.wikipedia.org/wiki/Hemis_Monastery"
-  },
-  "entrance-gate": {
-   "title": "Painted gate",
-   "text": "The monastery belongs to the Drukpa lineage of Himalayan Buddhism. It was set up again in 1672.",
-   "source": "https://en.wikipedia.org/wiki/Hemis_Monastery"
-  },
-  "courtyard-wide": {
-   "title": "Festival courtyard",
-   "text": "The Hemis festival honours Guru Padmasambhava. Masked dances are part of the festival.",
-   "source": "https://en.wikipedia.org/wiki/Hemis_Monastery"
-  },
-  "monk-cells": {
-   "title": "Gallery by the courtyard",
-   "text": "A gallery at the courtyard holds paintings of the 84 Mahasiddhas. They date from the 17th century and were made with ground minerals.",
-   "source": "https://en.wikipedia.org/wiki/Hemis_Monastery"
-  },
-  "painted-porch": {
-   "title": "Painted porch",
-   "text": "The dances here are called chams. Only monasteries that follow Vajrayana teachings perform them.",
-   "source": "https://en.wikipedia.org/wiki/Hemis_Monastery"
   }
  },
  "gulmarg": {
@@ -662,6 +618,50 @@
    "title": "South gate",
    "text": "The temple has four gates, one on each side. This one is called Ashwadwara, the Horse Gate.",
    "source": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Puri"
+  }
+ },
+ "tirupati": {
+  "ghat-road": {
+   "title": "On the hill road",
+   "text": "The temple stands 853 metres above the sea. The Tirumala Hills are part of the Seshachalam range.",
+   "source": "https://en.wikipedia.org/wiki/Venkateswara_Temple,_Tirumala"
+  },
+  "footpath-gate": {
+   "title": "Gate on the footpath",
+   "text": "Pilgrims can walk up on two footpaths. They are called Alipiri Mettu and Srivari Mettu.",
+   "source": "https://en.wikipedia.org/wiki/Venkateswara_Temple,_Tirumala"
+  },
+  "tower-close": {
+   "title": "The entrance tower",
+   "text": "The tower over the main entrance is about 15 metres high. The entrance is called Mahadvaram.",
+   "source": "https://en.wikipedia.org/wiki/Venkateswara_Temple,_Tirumala"
+  },
+  "night-square": {
+   "title": "The square at night",
+   "text": "On an average day more than 60,000 pilgrims come here. This photo shows the crowd in the open square at the front.",
+   "source": "https://en.wikipedia.org/wiki/Venkateswara_Temple,_Tirumala"
+  }
+ },
+ "vaishno": {
+  "entrance-gate": {
+   "title": "Entrance gate",
+   "text": "The shrine is about 12 kilometres from Katra, on Trikuta hill. Ban Ganga is one of the sacred stops on the way.",
+   "source": "https://en.wikipedia.org/wiki/Vaishno_Devi_Temple"
+  },
+  "gate-at-night": {
+   "title": "The gate at night",
+   "text": "The shrine is one of the busiest places of pilgrimage in India. About 9.5 million pilgrims came in 2023.",
+   "source": "https://en.wikipedia.org/wiki/Vaishno_Devi_Temple"
+  },
+  "town-below": {
+   "title": "Looking down to the valley",
+   "text": "The shrine lies about 1,585 metres above the sea. The Trikuta hills are mostly limestone.",
+   "source": "https://en.wikipedia.org/wiki/Vaishno_Devi_Temple"
+  },
+  "from-the-cable-car": {
+   "title": "Cable car to Bhairon",
+   "text": "A cable car runs between the shrine and the Bhairon temple. It opened in 2018.",
+   "source": "https://en.wikipedia.org/wiki/Vaishno_Devi_Temple"
   }
  }
 }
