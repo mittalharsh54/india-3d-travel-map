@@ -59,8 +59,8 @@ for (const p of PLACES) {
 <p class="sub"><span lang="hi">${e(p.hi)}</span> · ${e(p.st)} · ${e(CATS[p.cat])}</p>
 ${ph ? `<figure><img src="/${e(ph.f)}" width="${ph.w}" height="${ph.h}" alt="${e(ph.cap || p.n)}"><figcaption>${ph.cap ? e(dot(cut(ph.cap, 160))) + ' ' : ''}Photo: ${ph.page ? `<a href="${url(ph.page)}">${e(ph.by || 'Wikimedia Commons')}</a>` : e(ph.by)}, ${ph.licUrl ? `<a href="${url(ph.licUrl)}">${e(ph.lic)}</a>` : e(ph.lic)}</figcaption></figure>
 ` : ''}<p>${e(dot(p.d))}</p>
-<p><a class="go" href="/#${p.id}">Open ${e(p.n)} on the 3D map</a></p>${VIEWS[p.id] ? `\n<p><a class="go" href="/#${p.id}/3d">3D view: walk through ${VIEWS[p.id]} real photographs of ${e(p.n)}</a></p>` : ''}
-<p class="note">Choose “Step inside” there to walk through a simplified 3D model. It is free and needs no sign-up.</p>
+<p><a class="go" href="/#${p.id}">Open ${e(p.n)} on the 3D map</a></p>${VIEWS[p.id] ? `\n<p><a class="go" href="/#${p.id}/3d">Real photo tour: ${VIEWS[p.id]} real photographs of ${e(p.n)}</a></p>` : ''}
+<p class="note">Choose “Walk in 3D” there to walk through a simplified 3D model. It is free and needs no sign-up.</p>
 <h2>Plan your visit</h2>
 <dl><dt>Best months</dt><dd>${e(best[0].toUpperCase() + best.slice(1))}</dd><dt>Hours</dt><dd>${e(hours + off)}</dd>${p.opt.season ? `<dt>Season</dt><dd>Open ${e(months(p.opt.season))}</dd>` : ''}<dt>Time to allow</dt><dd>About ${p.stay} hour${p.stay === 1 ? '' : 's'}</dd>${a?.air ? `<dt>Nearest airport</dt><dd>${e(a.air[0])}, ${a.air[5]} km in a straight line</dd>` : ''}${a?.rail ? `<dt>Nearest main station</dt><dd>${e(a.rail[0])}, ${a.rail[4]} km in a straight line</dd>` : ''}</dl>
 <h2>What to see</h2>

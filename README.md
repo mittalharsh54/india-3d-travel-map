@@ -22,9 +22,9 @@ An interactive 3D map of India for choosing places, stepping inside them and pla
 - **Stepping inside is one tap.** A guided tour of all the stops of the place starts by itself (the first three times, and
   never where the device asks for reduced motion), walks from stop to stop and reads the words; any touch hands the
   walk to the visitor. Month, time of day, weather, sound and "Save a picture" are under Options.
-- **3D view** (`js/view3d.js`), a feature of its own beside Step inside: a guided visit of famous places in **real
+- **Real photo tour** (`js/view3d.js`; "3D view" at first, and still so in file names), a feature of its own beside Walk in 3D ("Step inside" at first): a guided visit of famous places in **real
   photographs**, from the entrance on, on the whole screen. Look around, zoom, go on to the next viewpoint, or let the
-  tour play with the voice guide. A share link such as `/#taj/3d` opens it directly. See "The 3D view" below.
+  tour play with the voice guide. A share link such as `/#taj/3d` opens it directly. See "The real photo tour" below.
 - **Themed tours**: ten ready-made tours of India (World Heritage, Rajasthan's forts, the Himalaya, the coast,
   wildlife, sacred places of many faiths, the south, the north-east, waterfalls and lakes, good with children) that
   fly from place to place and can be added to a trip in one go.
@@ -68,7 +68,7 @@ Then open `http://localhost:8123`. Any static web server or host works the same 
 | Mountains on the map | Real heights (Terrain Tiles on AWS), **drawn taller than they are** so that they can be seen: 13 to 21 times in the view of all India, half of that close up (`TOP` in `js/look.js`). In high ranges the peaks and gorges keep about a third of their difference from the land around them, so that they don't turn into needles. The peaks of India wear snow from about 5,000 m up, by height and slope and not from a snow survey. |
 | Towns at night | **Not a photograph of lights.** They stand where ESA WorldCover 2021 shows built-up ground; how bright they are follows from how much is built there. |
 | Clouds, haze and waves on the map | Drawn, not today's weather. |
-| Step inside a local sight | **A typical model, not a likeness.** The row is sorted into a kind of place from its own name and description (`js/gen/index.js`); a faith is shown only where those words name it, otherwise a plain place of worship or visitor site stands in. The buildings follow the region's usual style and are generated in the browser (`js/gen/`). The land is real but coarse: one height every 600 m (`assets/lt`). The first stop reads out the row's own description with its source; nothing else said inside is a fact about that sight. Where the description speaks of ruin or abandonment and the model shows a whole building, the note inside says so. Weather is borrowed from the nearest headline place within 120 km and 400 m of height, and says so; where there is none, a clear day is shown. The people are there for scale: no visitor estimate exists for these sights. Animals other than birds appear only where the row's own text names them. |
+| Walk in 3D at a local sight | **A typical model, not a likeness.** The row is sorted into a kind of place from its own name and description (`js/gen/index.js`); a faith is shown only where those words name it, otherwise a plain place of worship or visitor site stands in. The buildings follow the region's usual style and are generated in the browser (`js/gen/`). The land is real but coarse: one height every 600 m (`assets/lt`). The first stop reads out the row's own description with its source; nothing else said inside is a fact about that sight. Where the description speaks of ruin or abandonment and the model shows a whole building, the note inside says so. Weather is borrowed from the nearest headline place within 120 km and 400 m of height, and says so; where there is none, a clear day is shown. The people are there for scale: no visitor estimate exists for these sights. Animals other than birds appear only where the row's own text names them. |
 | Photographs and 360° photographs | **Real**, from Wikimedia Commons, each with its author and licence on screen. See below for how they were chosen. |
 | Weather in the walk-through | **Typical, not forecast.** The month's climate averages are turned into clear sky, cloud, rain, snow or mist with a rule of thumb (`typical()` in `js/guide.js`). Sound is synthesised in the browser; the guide's lines were prepared in advance with a computer voice trained on Indian speakers (see The guide's voice). |
 | Climate by month | Long-run averages, mostly 1991 to 2020. For 69 places: India Meteorological Department station normals as given in Wikipedia climate tables (`js/climate_obs.js`), not checked against the Department's own publications; six tables cover older years and three carry a caveat on the card. For the rest: NASA POWER, corrected for altitude and nudged towards nearby NOAA GHCN stations (`js/climate.js`); hill and mountain places without a station nearby are marked as rough estimates. |
@@ -157,7 +157,7 @@ python3 tools/bake_small.py
 
 Look at any newly downloaded picture before publishing.
 
-## The 3D view
+## The real photo tour
 
 `js/journeys.js` lists the viewpoints of each place in walking order; the photographs lie in `assets/view/<place>/`. Both are
 made by `tools/bake_view.py` from `data/view_picks.json`, where the choice is kept: which Commons file stands for which stop

@@ -137,7 +137,7 @@ function quit() { const W = walk(); mode = 'free'; leg = null; dwell = null; gen
 // back to the words of the last stop reached, or of the place itself before the first one
 function recap(W) { const s = W?.stop != null && P?.see[W.stop]; if (s) caption(...s); else if (P) caption(P.gen ? P.see[0][1] : P.d); }
 function finish() {
-  const W = walk(); mode = 'end'; leg = null; dwell = null; gen++; if (W) W.tour = false; more = api.another?.() || null; $('wmore').hidden = !more; if (more) put($('wmore'), h('b', null, `Step inside ${more.n}`), h('span', null, more.sub));
+  const W = walk(); mode = 'end'; leg = null; dwell = null; gen++; if (W) W.tour = false; more = api.another?.() || null; $('wmore').hidden = !more; if (more) put($('wmore'), h('b', null, `Walk in 3D: ${more.n}`), h('span', null, more.sub));
   $('wprog').textContent = news ? news[1] : ''; news = null;   // a first visit is counted here, in the line above the last words, and not over the countdown
   // The last picture of the tour is the widest view the place has, its opening view or one of its stops, and not the wall the last stop may stand at.
   // It comes through the engine's fade. The last stop stays the last one reached, so "Next" still leads to the first stop.
@@ -181,7 +181,7 @@ function hint() {
 // and the hint has gone, and is then said in the same chip; a guided tour that runs to its end says it in its last panel instead (finish()).
 let news = null;
 const tell = () => { if (!news || cd || mode !== 'free' || !api.inside()) return; $('whint').textContent = news[0]; $('whint').className = 'on'; hintEnd = now() + 7000; news = null; };
-export function first(n, k) { news = [`First time inside ${n}. Places you have stepped inside: ${k}.`, `Places you have stepped inside: ${k}.`]; if (!hintEnd) tell(); }
+export function first(n, k) { news = [`First 3D walk in ${n}. Places you have walked in 3D: ${k}.`, `Places you have walked in 3D: ${k}.`]; if (!hintEnd) tell(); }
 function counting(s) { put($('whint'), h('span', null, 'Guided tour starts in '), h('b', null, String(s)), h('span', null, coarse() ? ' … touch to walk yourself' : ' … click or press a key to walk yourself')); $('whint').className = 'on cd'; }
 function uncount() { if (!cd) return; cd = null; hush(); hint(); }
 

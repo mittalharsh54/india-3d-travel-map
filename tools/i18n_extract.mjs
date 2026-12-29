@@ -41,7 +41,7 @@ const noise = s => /^(https?:|assets\/|\.\/|\.\.\/|#[0-9a-f]{3,8}$)/.test(s) || 
   || /\?/.test(s) && !/[A-Z]/.test(s) || /^(none|auto|true|false|null|undefined)$/.test(s) || /^[#&?][\w-]+=/.test(s);                            // a pattern ("waterfalls?"), a keyword
 // Text: something with a capital or with the punctuation of prose in it; a lowercase phrase with an everyday word in it; and a lowercase
 // word or phrase that stands beside text in a choice (hi < 21 ? 'cool' : 'mild days, cold nights') or is listed in ALSO
-function textish(s, sibling) { if (s.trim() === '3D view') return true; const b = s.replace(/\{\d+\}/g, ' x ').trim(); if (letters(b.replace(/\bx\b/g, '')) < 2) return false;
+function textish(s, sibling) { const b = s.replace(/\{\d+\}/g, ' x ').trim(); if (letters(b.replace(/\bx\b/g, '')) < 2) return false;
   if (/(^|[\s(“"'‘,.:;·–≈-])[A-Z][a-z]|^[A-Z]\b/.test(b)) return true; if (/[.,:;!?…()°%₹≈·]/.test(b) && /[a-z]{2}/.test(b)) return true;
   const w = b.split(/\s+/).filter(x => x !== 'x'), long = w.some(x => x.length >= 4); if (/\{\d+\}/.test(s)) return long || /^\{\d+\} (of|to|and|or|from) (\{\d+\}|\d+)$/.test(s.trim());   // with a hole in it: "{0} local sights", "{0} of {1}", but not "lm {0}"
   return sibling || (w.length >= 2 ? long && w.some(x => WORDS.has(x)) : ALSO.has(b)); }
