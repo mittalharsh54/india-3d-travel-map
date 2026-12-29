@@ -37,7 +37,7 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 
 ## Part 2
 
-14 full, 0 short, 0 left out, 12 still to do.
+20 full, 0 short, 0 left out, 6 still to do.
 
 - **tawang** (Tawang Monastery): 9 viewpoints. Nine views from the Sela Pass over the monastery to the Sangetsar lake. A travel guide says photos are allowed in the courtyards but restricted in the prayer hall, so there is no picture from inside. Left out: the giant Buddha statue (only close pictures of the statue itself), and nothing usable of the entrance gate Kakaling or the Sela tunnel.
 - **ranthambore** (Ranthambore National Park): 10 viewpoints. Ten views: the gate on the road, the safari with animals and lakes, and the fort above. The Ganesha temple in the fort is left out, because no rule about cameras could be confirmed and the photos found show worshippers. Nothing sharp was found of the rest house Jogi Mahal. The page of the lake photo at stop 3 does not name the lake; the ruined walls on the island match the guide text.
@@ -53,6 +53,12 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **rootbridge** (Living root bridges): 10 viewpoints. Ten views: the way to Nongriat, the double-decker bridge from four sides, Rainbow Falls, and the single bridge, the village and the border view at Mawlynnong. Not found: a sure photo of the long steps from Tyrna and of the upper deck.
 - **dawki** (Umngot River, Dawki): 9 viewpoints. Nine views: the town, boats, clear water, two bridges, rapids, the way out to the plains, and Krang Suri Falls as a trip nearby. Left out: the border gate, because it is part of a border post and shows little of the river.
 - **chilika** (Chilika Lake): 9 viewpoints. Nine views: boats, open water, Kalijai temple from the open yard, birds at Nalabana, flamingos, Mangalajodi, Rambha Bay and the sea side. No photo of a dolphin taken at Chilika was found. Kalijai: one web search found no general photo ban in the public areas. The Rambha photo is titled Breakfast Island, but the pillar fits the descriptions of Beacon Island, so the text gives no island name.
+- **majuli** (Majuli Island): 10 viewpoints. Ten views, from the ferry to the wetlands, with the giant Ravana face the guide describes. No mustard field, sharp bird or prayer hall was used; one web search found no camera ban for the satras, and only gates and the mask display are shown.
+- **loktak** (Loktak Lake): 9 viewpoints. Nine views, from the plane window to a sangai in the park. The two photos with rings and hut are from 2008; the only wide view over Keibul Lamjao with a free licence has a rail across it, so the deer stands for the park.
+- **mahabaleshwar** (Mahabaleshwar): 10 viewpoints. Ten views from Panchgani to Pratapgad. No good outside view of the Panchganga temple was found. The Krishnabai temple was left out because a visitor reports that photos are not allowed there; at the Mahabaleshwar temple only the inside is closed to cameras.
+- **lonavala** (Lonavala and Karla Caves): 10 viewpoints. Ten views, from the Karla caves to Rajmachi Point. The Archaeological Survey has allowed photos at its monuments since 2018, with three exceptions, and Karla and Bhaja are not among them. No good free photo of the corn stall was found, and the Ekvira temple is not shown.
+- **dalhousie** (Dalhousie and Khajjiar): 9 viewpoints. Nine views, from the old church in the town to the winter meadow at Khajjiar. No free outside photo of the Khajji Nag temple was found, so that stop has no picture.
+- **kasol** (Kasol, Parvati Valley): 10 viewpoints. Ten views, from the lanes of Kasol up to the meadow of Kheerganga. Manikaran and Malana are shown only from outside. No clear camera ban was found for the Manikaran gurdwara, and visitors to Malana should ask before they photograph anyone.
 
 ## Facts that disagree with the site
 
@@ -71,3 +77,5 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **sonamarg**: Stop 2 says the river winds slowly. In the June 2026 photo near the tunnel it is fast and white with melted snow.
 - **gir**: The photo of the crocodile is from the Madhuvanti dam near Sasan, while the guide text of that stop speaks of the Kamleshwar lake.
 - **nohkalikai**: Stop 4 says the plateau stands about 600 metres above the valleys; the English Wikipedia page Cherrapunji says 660 metres.
+- **loktak**: Guide stops 1 and 3 speak of the ring ponds (athaphums) and the huts on the phumdis in the present tense. On 18 July 2022 the Loktak Development Authority ordered all athaphums and huts on phumdis removed within 15 days, except the floating village of Champu Khangpok (Down To Earth, 2022). What stands today was not found, so please check the wording.
+- **dalhousie**: The guide says that Khajjiar is about 24 km from Dalhousie by road. Himachal Tourism says 22 km, and 24 km from Chamba. The Wikipedia page of Dalhousie says 17 km.
