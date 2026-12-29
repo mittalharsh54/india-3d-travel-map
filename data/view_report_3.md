@@ -4,10 +4,10 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 
 ## Part 1
 
-24 full, 2 short, 2 left out, 0 still to do.
+22 full, 4 short, 2 left out, 0 still to do.
 
-- **kashi** (Kashi Vishwanath Temple): 6 viewpoints. All photos are from after the corridor opened in 2021. Older photos of the lanes and ghats here were left out because the area was rebuilt. No free, sharp daylight photo of the inner courtyard was found (cameras and phones are not allowed there).
-- **ayodhya** (Ram Mandir, Ayodhya): 7 viewpoints. THE TEMPLE ITSELF IS NOT SHOWN: the only sharp outside photos of it (November 2025) are under GODL-India, a licence that is not on the allowed list. All views are of the approach, the pilgrims’ centre in the complex and the ghats, and the captions say so. Many Commons photos named after the temple show copies built for festivals and were left out.
+- **kashi** (Kashi Vishwanath Temple): 5 viewpoints, SHORT. All photos are from after the corridor opened in 2021. Older photos of the lanes and ghats here were left out because the area was rebuilt. No free, sharp daylight photo of the inner courtyard was found (cameras and phones are not allowed there). "Shree Kashi Vishwanath temple.jpg", with the gold spire, was left out because it seems to be taken inside that area.
+- **ayodhya** (Ram Mandir, Ayodhya): 5 viewpoints, SHORT. THE TEMPLE ITSELF IS NOT SHOWN: the only sharp outside photos of it (November 2025) are under GODL-India, a licence that is not on the allowed list. All views are of the approach, the front of the pilgrims’ centre and the ghats, and the captions say so. Phones are banned inside the complex, so two photos taken further in were left out. Many Commons photos named after the temple show copies built for festivals and were left out.
 - **meenakshi** (Meenakshi Temple, Madurai): 5 viewpoints, SHORT. Only views from outside. Cameras and phones are not allowed inside, so older photos of the lotus tank, the halls and the courtyards were left out. The one photo with both gold roofs names no author and is not sharp.
 - **shirdi** (Shirdi Sai Baba Temple): LEFT OUT. Searched: Shirdi, Sai Baba temple, Samadhi Mandir, Dwarkamai, Chavadi, Lendi Baug, Gurusthan, शिर्डी and the Commons category. Only 2 good photos of the temple area (the Chavadi and a gate). The rest show the shrine itself, copies of the temple in other towns, the railway station, or the dining hall grounds with a watermark.
 - **manali** (Solang Valley, Manali): 8 viewpoints. Six views of Solang and two of Hidimba Devi Temple in the town.
