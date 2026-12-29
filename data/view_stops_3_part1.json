@@ -114,6 +114,138 @@
    "source": "https://en.wikipedia.org/wiki/Kalo_Dungar"
   }
  },
+ "somnath": {
+  "market-road": {
+   "title": "Road to the temple",
+   "text": "You walk past shops and parked motorbikes, and the spire is already in view at the end of the road. The temple stands on the coast at Prabhas Patan, in the town of Veraval.",
+   "source": "https://en.wikipedia.org/wiki/Somnath_temple"
+  },
+  "kamnath-sun-temple": {
+   "title": "Kamnath Mahadev and the sun temple",
+   "text": "The Kamnath Mahadev temple stands opposite the Triveni Sangam, close to the old sun temple. Tradition says that Adi Shankara meditated for years in a narrow cave here.",
+   "source": "https://en.wikipedia.org/wiki/Prabhas_Patan"
+  },
+  "triveni-ghat": {
+   "title": "Triveni Sangam ghat",
+   "text": "Three rivers, the Hiran, the Kapila and the Saraswati, are said to meet at this place. Pilgrims pray by the steps, and hundreds of gulls come to the water.",
+   "source": "https://www.gujarattourism.com/saurashtra/gir-somnath/triveni-sangam.html"
+  },
+  "gita-mandir": {
+   "title": "Gita Mandir",
+   "text": "This quiet temple stands close to the Triveni Sangam. The words of the Bhagavad Gita are carved on eighteen marble pillars inside.",
+   "source": "https://en.wikivoyage.org/wiki/Somnath"
+  }
+ },
+ "dwarka": {
+  "town-gate": {
+   "title": "Gate of the town",
+   "text": "The name Dwarka comes from a word for gateway, and this painted arch greets you on the road in. Shared auto rickshaws take visitors to the temples around the town.",
+   "source": "https://en.wikipedia.org/wiki/Dwarka"
+  },
+  "pillared-walk": {
+   "title": "Pillared walk",
+   "text": "Pilgrims wait in the shade of these stone pillars before they go to the temple. On a quiet morning you can walk through slowly and look along the whole row.",
+   "source": "https://commons.wikimedia.org/wiki/File:Dwarkadhish_Group_of_Temples-Dwarka-Gujarat-DSC_0227.jpg"
+  },
+  "sudama-setu": {
+   "title": "Sudama Setu",
+   "text": "This footbridge over the Gomti opened in 2016 and joins the town with Panchkui island. Ask in the town if it is open on the day you come.",
+   "source": "https://en.wikipedia.org/wiki/Dwarka"
+  },
+  "samudra-narayan": {
+   "title": "Samudra Narayan temple",
+   "text": "This temple stands where the Gomti meets the Arabian Sea. Stay on the steps when the waves are high.",
+   "source": "https://en.wikipedia.org/wiki/Dwarka"
+  },
+  "lighthouse": {
+   "title": "Lighthouse and sea",
+   "text": "The lighthouse shines 21 metres above the sea. The coast is a good place to stop and look out over the Arabian Sea.",
+   "source": "https://en.wikipedia.org/wiki/Dwarka"
+  },
+  "rukmini-temple": {
+   "title": "Rukmini Devi temple",
+   "text": "This richly carved temple is about 2 km from the town and honours Rukmini, the wife of Krishna. An old story says that the two had to live apart because of the curse of a sage.",
+   "source": "https://en.wikipedia.org/wiki/Rukmini_Devi_Temple"
+  }
+ },
+ "ujjain": {
+  "chaubis-khamba": {
+   "title": "Chaubis Khamba gate",
+   "text": "The name means twenty-four pillars, and tradition says that this was the great gate to the forest of Mahakal. The goddesses Chhoti Mata and Badi Mata are honoured here.",
+   "source": "https://temple.yatradham.org/temple/chaubis-khamba-temple"
+  },
+  "chariot": {
+   "title": "Sculptures by the walk",
+   "text": "About 190 sculptures of Shiva and other figures stand along the walk beside the old Rudrasagar lake. After dark many of them are lit.",
+   "source": "https://theprint.in/india/grand-gateways-heritage-architecture-sculptural-gallery-many-facets-of-mahakal-lok/1160642"
+  },
+  "harsiddhi": {
+   "title": "Harsiddhi temple",
+   "text": "This red temple stands near Mahakaleshwar and is dedicated to a goddess. The pillars of its porch are thought to date from the 11th century.",
+   "source": "https://www.mptourism.com/destination-ujjain.php"
+  },
+  "lamp-towers": {
+   "title": "Towers of lamps",
+   "text": "Each of these two towers is said to hold 1,008 lamps. They are at their most beautiful when they are lit during the Navaratri festival.",
+   "source": "https://www.mptourism.com/destination-ujjain.php"
+  },
+  "ram-ghat": {
+   "title": "Ram Ghat on the Shipra",
+   "text": "Ram Ghat is known as the oldest bathing place in the city. The Kumbh Mela, called Simhastha here, comes back every twelve years.",
+   "source": "https://www.mptourism.com/destination-ujjain.php"
+  }
+ },
+ "ajmer": {
+  "delhi-gate": {
+   "title": "Delhi Gate",
+   "text": "This is one of the old gates in the walls of the city. From here you walk through busy streets towards the dargah.",
+   "source": "https://en.wikipedia.org/wiki/Ajmer"
+  },
+  "dargah-bazaar": {
+   "title": "Bazaar street",
+   "text": "The street to the shrine is known for its food, its crafts and its gold ribbon work. Walk slowly, because it is often full of pilgrims.",
+   "source": "https://en.wikipedia.org/wiki/Ajmer_Sharif_Dargah"
+  },
+  "adhai-din": {
+   "title": "Adhai Din Ka Jhonpra",
+   "text": "This old mosque was begun in the 1190s. Its name means the shed of two and a half days.",
+   "source": "https://en.wikipedia.org/wiki/Adhai_Din_Ka_Jhonpra"
+  },
+  "adhai-pillars": {
+   "title": "Hall of pillars",
+   "text": "Seventy pillars are still standing here, and it is worth looking closely at the carving on them. Many of the stones came from older Hindu and Jain temples.",
+   "source": "https://en.wikipedia.org/wiki/Adhai_Din_Ka_Jhonpra"
+  },
+  "ana-sagar": {
+   "title": "Ana Sagar lake",
+   "text": "This lake was made by people in the 12th century and is named after the ruler Arnoraja, who was also called Ana. The emperor Jahangir laid out a garden beside it, and Shah Jahan added five pavilions.",
+   "source": "https://en.wikipedia.org/wiki/Ana_Sagar_Lake"
+  },
+  "city-view": {
+   "title": "City among the hills",
+   "text": "Ajmer lies among the Aravalli hills, on the lower slopes of Taragarh hill. From above you can see how the city spreads around the water.",
+   "source": "https://en.wikipedia.org/wiki/Ajmer"
+  }
+ },
+ "kedarnath": {
+  "base-camp": {
+   "title": "Tents below the peaks",
+   "text": "In the pilgrim season rows of tents stand here below the town. The valley was badly hit by the flood of 2013, and a new plan for a safer town followed.",
+   "source": "https://en.wikipedia.org/wiki/Kedarnath"
+  },
+  "temple-street": {
+   "title": "Last steps to the temple",
+   "text": "At the end of the long climb the stone tower comes into view above the crowd. The walk up usually takes between six and eight hours, so go at your own pace.",
+   "source": "https://en.wikipedia.org/wiki/Kedarnath_Temple"
+  }
+ },
+ "badrinath": {
+  "bhim-pul": {
+   "title": "Bhim Pul at Mana",
+   "text": "The village of Mana is about 3 km from Badrinath, and here a huge rock lies across the Saraswati like a bridge. Tradition says that Bhim, one of the Pandava brothers, put it there so that Draupadi could cross.",
+   "source": "https://en.wikipedia.org/wiki/Mana,_Uttarakhand"
+  }
+ },
  "hemis": {
   "outer-wall": {
    "title": "Outer wall",
