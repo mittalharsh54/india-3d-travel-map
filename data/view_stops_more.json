@@ -1,0 +1,82 @@
+{
+ "golconda": {
+  "fort-on-the-hill": {
+   "title": "Fort on the hill",
+   "text": "The fort climbs a granite hill above the plain. Its outer wall is 10 km long and has 87 rounded bastions.",
+   "source": "https://en.wikipedia.org/wiki/Golconda_Fort"
+  },
+  "view-from-the-top": {
+   "title": "View from the top",
+   "text": "The king’s court stood on top of the fort. From here you look down on ruined palaces, walls and the city beyond.",
+   "source": "https://en.wikipedia.org/wiki/Golconda_Fort"
+  }
+ },
+ "charminar": {
+  "street-to-the-towers": {
+   "title": "Street to the towers",
+   "text": "Streets full of shops run right up to the monument. Muhammad Quli Qutb Shah built Charminar in 1591.",
+   "source": "https://en.wikipedia.org/wiki/Charminar"
+  },
+  "under-the-dome": {
+   "title": "Under the dome",
+   "text": "From below the vault looks like a dome. It carries two galleries inside Charminar, one over the other.",
+   "source": "https://en.wikipedia.org/wiki/Charminar"
+  },
+  "charminar-at-night": {
+   "title": "Charminar at night",
+   "text": "After dark the towers are lit from below. Inside, 149 winding steps lead to the upper floor.",
+   "source": "https://en.wikipedia.org/wiki/Charminar"
+  }
+ },
+ "lotus": {
+  "flower-garden": {
+   "title": "Flower garden",
+   "text": "Flower beds and lawns line the way to the white petals. The temple opened to the public on 1 January 1987.",
+   "source": "https://en.wikipedia.org/wiki/Lotus_Temple"
+  },
+  "pools-and-steps": {
+   "title": "Pools and steps",
+   "text": "Nine pools surround the building and stand for the leaves of the lotus. They make the flower seem to float.",
+   "source": "https://en.wikipedia.org/wiki/Lotus_Temple"
+  },
+  "temple-at-night": {
+   "title": "Temple at night",
+   "text": "Lamps light the petals after dark. There are 27 of them, clad in white marble from Greece.",
+   "source": "https://en.wikipedia.org/wiki/Lotus_Temple"
+  }
+ },
+ "indiagate": {
+  "arch-and-canopy": {
+   "title": "Arch and canopy",
+   "text": "The stone canopy stands about 150 metres east of India Gate, where six roads meet. In this older photo it is still empty.",
+   "source": "https://en.wikipedia.org/wiki/India_Gate"
+  },
+  "walls-of-names": {
+   "title": "Walls of names",
+   "text": "The memorial is laid out in four rings, one inside the other. Every soldier remembered here has a granite tablet.",
+   "source": "https://en.wikipedia.org/wiki/National_War_Memorial_(India)"
+  },
+  "gate-at-night": {
+   "title": "Gate at night",
+   "text": "India Gate is lit up every evening. The arch stands 42 metres tall on a low base of red stone.",
+   "source": "https://en.wikipedia.org/wiki/India_Gate"
+  }
+ },
+ "statueunity": {
+  "first-view": {
+   "title": "First view",
+   "text": "The statue stands on an island in the Narmada called Sadhu Bet. A bridge joins it to the bank.",
+   "source": "https://en.wikipedia.org/wiki/Statue_of_Unity"
+  },
+  "face-and-shawl": {
+   "title": "Face and shawl",
+   "text": "The outside is made of bronze plates, so every fold of the shawl shows. A viewing gallery sits 153 metres up, behind the chest.",
+   "source": "https://en.wikipedia.org/wiki/Statue_of_Unity"
+  },
+  "statue-at-night": {
+   "title": "Statue at night",
+   "text": "After dark the statue is lit up above the river. At 182 metres it is the world’s tallest statue.",
+   "source": "https://en.wikipedia.org/wiki/Statue_of_Unity"
+  }
+ }
+}
