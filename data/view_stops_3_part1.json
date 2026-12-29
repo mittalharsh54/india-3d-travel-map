@@ -401,6 +401,212 @@
    "source": "https://en.wikipedia.org/wiki/Guru_Shikhar"
   }
  },
+ "ooty": {
+  "st-stephens": {
+   "title": "St Stephen’s Church",
+   "text": "This is one of the oldest churches in the Nilgiris district. It stands on the road that leads from Ooty to Mysore.",
+   "source": "https://en.wikipedia.org/wiki/St._Stephen%27s_Church,_Udhagamandalam"
+  },
+  "rose-garden": {
+   "title": "Rose Garden",
+   "text": "The Government Rose Garden lies on the slopes of Elk Hill, at about 2,200 metres. Paths lead you between the beds, and houses of the town look down from above.",
+   "source": "https://en.wikipedia.org/wiki/Government_Rose_Garden"
+  },
+  "telescope-house": {
+   "title": "On top of Doddabetta",
+   "text": "A road goes all the way to the top, so it is an easy trip from the town. The name means big hill in the languages Kannada and Badaga.",
+   "source": "https://en.wikipedia.org/wiki/Doddabetta"
+  },
+  "pykara": {
+   "title": "Pykara Lake",
+   "text": "Pykara lies about 19 kilometres from Ooty, and boats leave from the boat house on the reservoir. The Toda people hold the Pykara river to be sacred.",
+   "source": "https://en.wikipedia.org/wiki/Pykara"
+  }
+ },
+ "coorg": {
+  "madikeri-fort": {
+   "title": "Madikeri Fort",
+   "text": "The fort was first built in the second half of the 17th century, and Tipu Sultan later rebuilt it in granite. Two stone elephants stand near the north east entrance.",
+   "source": "https://en.wikipedia.org/wiki/Madikeri_Fort"
+  },
+  "fort-museum": {
+   "title": "Museum in the fort",
+   "text": "This was St Mark’s Church, built in 1859. Today it holds the fort museum, with old weapons and other finds.",
+   "source": "https://en.wikipedia.org/wiki/Madikeri_Fort"
+  },
+  "mandalpatti": {
+   "title": "Mandalpatti",
+   "text": "This viewpoint is also called Mugilupete, the abode of clouds. The last part of the road is so rough that only jeeps can use it.",
+   "source": "https://www.deccanherald.com/lifestyle/travel/abode-of-clouds-727111.html"
+  },
+  "dubare-river": {
+   "title": "The Kaveri at Dubare",
+   "text": "Dubare is a forest camp on the bank of the river Kaveri. The river is born in the hills of Kodagu, at Talakaveri.",
+   "source": "https://en.wikipedia.org/wiki/Dubare"
+  },
+  "iruppu": {
+   "title": "Iruppu Falls",
+   "text": "These falls lie in the Brahmagiri hills in the south of Kodagu. Pilgrims come here too, and the Rameshwara temple stands on the way to the water.",
+   "source": "https://en.wikipedia.org/wiki/Irupu_Falls"
+  }
+ },
+ "kodaikanal": {
+  "silver-cascade": {
+   "title": "Silver Cascade",
+   "text": "You pass this waterfall on the road up, about 8 kilometres before the town. Its water is the overflow of Kodaikanal Lake.",
+   "source": "https://en.wikipedia.org/wiki/Kodaikanal"
+  },
+  "upper-lake-view": {
+   "title": "Upper Lake View",
+   "text": "From this bend in the road you see the lake lying among the wooded hills. The lake was made in 1863, and it is the best known sight of the town.",
+   "source": "https://en.wikipedia.org/wiki/Kodaikanal_Lake"
+  },
+  "dolphins-nose": {
+   "title": "Dolphin’s Nose",
+   "text": "This rock is reached on foot, on a narrow path of about 3 kilometres. There is no railing, so stay well back from the edge.",
+   "source": "https://en.wikipedia.org/wiki/Kodaikanal"
+  },
+  "poombarai": {
+   "title": "Poombarai village",
+   "text": "Poombarai lies in the Palani hills, about 18 kilometres from Kodaikanal. The fields around the village are cut into the slopes like steps.",
+   "source": "https://en.wikipedia.org/wiki/Poombarai"
+  }
+ },
+ "mussoorie": {
+  "library-point": {
+   "title": "Library Point",
+   "text": "The Mall begins here, at the western end of the town. The square takes its name from the old library above the shops.",
+   "source": "https://en.wikipedia.org/wiki/Mussoorie"
+  },
+  "camels-back": {
+   "title": "Camel’s Back Road",
+   "text": "The road is named after a rock that looks like the hump of a camel. It is a quiet walk, away from the shops of the Mall.",
+   "source": "https://en.wikipedia.org/wiki/Mussoorie"
+  },
+  "kellogg-church": {
+   "title": "Church in Landour",
+   "text": "Kellogg Memorial Church was built in 1903 and is open to all Christians today. The Landour Language School, where visitors learn Hindi, is here too.",
+   "source": "https://en.wikipedia.org/wiki/Landour"
+  },
+  "company-garden": {
+   "title": "Company Garden",
+   "text": "This garden is loved for its flower beds. There is also a small lake with paddle boats.",
+   "source": "https://en.wikipedia.org/wiki/Mussoorie"
+  },
+  "everest-house": {
+   "title": "George Everest’s house",
+   "text": "George Everest was Surveyor General of India from 1830 to 1843, and Mount Everest is named after him. He lived in this house, which was opened again in December 2021 as a museum of maps.",
+   "source": "https://explorersweb.com/george-everest-house-reopens/"
+  },
+  "kempty-falls": {
+   "title": "Kempty Falls",
+   "text": "The stream falls and splits into several smaller cascades. The place is very busy in summer, and many people come to bathe in the pool.",
+   "source": "https://en.wikipedia.org/wiki/Kempty_Falls"
+  }
+ },
+ "dharamshala": {
+  "kangra-fort": {
+   "title": "Kangra Fort",
+   "text": "This fort stands on a hill between two rivers, at the foot of the Dhauladhar range. It is the largest fort in the Indian Himalayas.",
+   "source": "https://en.wikipedia.org/wiki/Kangra_Fort"
+  },
+  "norbulingka": {
+   "title": "Norbulingka Institute",
+   "text": "The institute was founded in 1995 to keep Tibetan art and culture alive. It lies at Sidhpur, below Dharamshala, in a quiet green garden.",
+   "source": "https://en.wikipedia.org/wiki/Norbulingka_Institute"
+  },
+  "stadium": {
+   "title": "Cricket stadium",
+   "text": "Few cricket grounds have a view like this one, with snow peaks behind the stands. Five matches of the 2023 World Cup were played here.",
+   "source": "https://en.wikipedia.org/wiki/Himachal_Pradesh_Cricket_Association_Stadium"
+  },
+  "st-johns": {
+   "title": "St John in the Wilderness",
+   "text": "This church was built in 1852 and stands in a forest of deodar trees on the way to McLeod Ganj. The great earthquake of 1905 took its spire, but the walls stood firm.",
+   "source": "https://en.wikipedia.org/wiki/St._John_in_the_Wilderness_Church_(Dharamshala)"
+  },
+  "bhagsu": {
+   "title": "Bhagsu waterfall",
+   "text": "The village of Bhagsu lies close to McLeod Ganj and has an old temple. A path leads on from there to the waterfall.",
+   "source": "https://en.wikipedia.org/wiki/Bhagsu"
+  },
+  "triund": {
+   "title": "Triund",
+   "text": "Triund is a mountain meadow above McLeod Ganj, and the goal of a much loved walk. From the ridge the Dhauladhar mountains look very near.",
+   "source": "https://en.wikipedia.org/wiki/Triund"
+  }
+ },
+ "pahalgam": {
+  "river-bridge": {
+   "title": "Bridge over the Lidder",
+   "text": "The Lidder is 73 kilometres long and flows down to the Jhelum. Its water comes from the Kolahoi Glacier, high above the valley.",
+   "source": "https://en.wikipedia.org/wiki/Lidder_River"
+  },
+  "aru": {
+   "title": "Aru",
+   "text": "Aru is a quiet village about 12 kilometres from Pahalgam. Walkers set out from here for the Kolahoi Glacier and the lake Tarsar.",
+   "source": "https://en.wikipedia.org/wiki/Aru,_Jammu_and_Kashmir"
+  },
+  "chandanwari": {
+   "title": "Chandanwari",
+   "text": "The walk to the Amarnath cave begins here, about 16 kilometres from Pahalgam. Old snow can lie over the river for a long time, so never walk on it alone.",
+   "source": "https://en.wikipedia.org/wiki/Pahalgam"
+  },
+  "tulian": {
+   "title": "Tulian Lake",
+   "text": "This mountain lake lies at 3,684 metres, with high peaks on three sides. Pieces of ice often float on the water.",
+   "source": "https://en.wikipedia.org/wiki/Tulian_Lake"
+  }
+ },
+ "sonamarg": {
+  "tunnel": {
+   "title": "Sonamarg Tunnel",
+   "text": "This road tunnel is 6.5 kilometres long and joins Gagangir with Sonamarg. It goes under a stretch of old road where avalanches often came down.",
+   "source": "https://en.wikipedia.org/wiki/Sonamarg_Tunnel"
+  },
+  "dawn-trees": {
+   "title": "Morning in the trees",
+   "text": "Get up early once, when the sun comes over the mountains and lights the leaves. Even in May there can be snow under the trees.",
+   "source": "https://commons.wikimedia.org/wiki/File:Dawn_Sunlight,_Sonamarg_(14387360308).jpg"
+  },
+  "zoji-la": {
+   "title": "Road to the Zoji La",
+   "text": "The Zoji La is the high pass between the Kashmir Valley and Ladakh. The road from Srinagar to Leh goes over it.",
+   "source": "https://en.wikipedia.org/wiki/Zoji_La"
+  },
+  "krishansar": {
+   "title": "Krishansar and Vishansar",
+   "text": "These two mountain lakes lie less than a kilometre apart, at about 3,710 metres. No road goes there, so you see them only on a long trek on foot.",
+   "source": "https://en.wikipedia.org/wiki/Krishansar_Lake"
+  }
+ },
+ "nubra": {
+  "khardung-la": {
+   "title": "Khardung La",
+   "text": "This high pass lies about 40 kilometres north of Leh and leads over to the Shyok and Nubra valleys. It is very high, so spend at least two days in Leh first to get used to the height.",
+   "source": "https://en.wikipedia.org/wiki/Khardung_La"
+  },
+  "samstanling": {
+   "title": "Samstanling Monastery",
+   "text": "This monastery near the village of Sumur was founded in the 1800s, and monks still live and pray here. Ask before you take a picture of a monk or go into a prayer hall.",
+   "source": "https://chalbanjare.com/leh-ladakh/tourist-attraction/samstanling-monastery"
+  },
+  "shyok": {
+   "title": "Shyok river",
+   "text": "The Shyok is about 550 kilometres long and flows to the Indus. The Nubra river joins it in this valley.",
+   "source": "https://en.wikipedia.org/wiki/Shyok_River"
+  },
+  "dunes": {
+   "title": "Sand between mountains",
+   "text": "The dunes lie between Diskit and Hunder, not far from the Shyok. The village of Hunder was once the capital of the old kingdom of Nubra.",
+   "source": "https://en.wikipedia.org/wiki/Hundar,_India"
+  },
+  "turtuk": {
+   "title": "Turtuk",
+   "text": "Turtuk is a village on the Shyok, near the Line of Control, and its people are Balti. It is known for its apricots.",
+   "source": "https://en.wikipedia.org/wiki/Turtuk"
+  }
+ },
  "hemis": {
   "outer-wall": {
    "title": "Outer wall",

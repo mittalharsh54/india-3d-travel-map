@@ -4,7 +4,7 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 
 ## Part 1
 
-16 full, 2 short, 2 left out, 8 still to do.
+24 full, 2 short, 2 left out, 0 still to do.
 
 - **kashi** (Kashi Vishwanath Temple): 6 viewpoints. All photos are from after the corridor opened in 2021. Older photos of the lanes and ghats here were left out because the area was rebuilt. No free, sharp daylight photo of the inner courtyard was found (cameras and phones are not allowed there).
 - **ayodhya** (Ram Mandir, Ayodhya): 7 viewpoints. THE TEMPLE ITSELF IS NOT SHOWN: the only sharp outside photos of it (November 2025) are under GODL-India, a licence that is not on the allowed list. All views are of the approach, the pilgrims’ centre in the complex and the ghats, and the captions say so. Many Commons photos named after the temple show copies built for festivals and were left out.
@@ -24,6 +24,14 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **pushkar** (Pushkar): 9 viewpoints. From the market and the Brahma temple gate to the lake, the Savitri hill and the camel fair of 2026. Phones and cameras are banned inside the Brahma temple, so only its gate is shown, and the ghats appear in wide views without bathers; no photo that is surely Man Mahal was found.
 - **mountabu** (Dilwara Temples, Mount Abu): 8 viewpoints. Phones and cameras are banned inside the Dilwara temples, so only one outside view of them is shown and the rest of the tour is Mount Abu around them. The other outside photo of the entrance was left out because clear faces fill the front; no recent photo of the carving may be used.
 - **akshardham** (Akshardham, Delhi): LEFT OUT. Searched: Akshardham Delhi, Akshardham metro station Delhi. Left out, because the official visitor page bans phones and cameras in the whole complex, and the few photos surely taken from the road or car park are hazy, very distant or nearly the same view.
+- **ooty** (Ooty): 10 viewpoints. A full tour of ten views from the mountain railway to Pykara. No good photo of the inside of a tea factory was used, so that stop has no picture.
+- **coorg** (Coorg): 10 viewpoints. Ten views from Madikeri to the Iruppu Falls. Talakaveri, the Omkareshwara temple and the Namdroling monastery were left out, because the photos were taken inside the grounds and no clear rule about cameras was found; no good photo of the Dubare elephants without people in front was found.
+- **kodaikanal** (Kodaikanal): 10 viewpoints. Ten views from the Silver Cascade to Poombarai village. The photos of Berijam Lake showed mostly dry grass and hardly any water, so it was left out.
+- **mussoorie** (Mussoorie): 10 viewpoints. Ten views from Library Point to Kempty Falls. Several good photos are from 2010 and 2013. No good photo was found of St Mary’s church or of the Benog sanctuary, and the busy summer photo of Kempty Falls was left out because faces are easy to see.
+- **dharamshala** (McLeod Ganj): 10 viewpoints. Ten views from Kangra Fort up to the ridge of Triund. The Tsuglagkhang itself has no picture: photos are allowed in its courtyards according to a travel guide, but all the photos found showed people, statues or prayer halls. No good photo of the small Dal Lake was found.
+- **pahalgam** (Pahalgam): 8 viewpoints. Eight views from the river up to Tulian Lake. Baisaran is left out on purpose, in photos and in words. Of the Mamal temple only photos of the shrine inside were found, so it is not shown.
+- **sonamarg** (Sonamarg): 9 viewpoints. Nine views from the new tunnel up to the lakes of the long trek. No good photo of a log cabin was found, so stop 3 has none.
+- **nubra** (Diskit Monastery, Nubra Valley): 9 viewpoints. Nine views from the Khardung La to Turtuk. Cameras are allowed outside at Diskit but not in its prayer hall or museum, and in the outer areas of Samstanling, according to travel guides, so only outside photos are used. Nothing usable was found of the hot springs at Panamik or the lake Yarab Tso.
 - **hemis** (Hemis Monastery): 7 viewpoints.
 - **spiti** (Key Monastery, Spiti): 6 viewpoints.
 
@@ -37,3 +45,8 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **pushkar**: Stop 1 says Raja Ram Singh built Man Mahal; Thrillophilia says it was Raja Man Singh I of Amber (the two Wikipedia pages do not name a builder).
 - **pushkar**: Stop 0 speaks of the image inside the Brahma temple; phones and cameras are not allowed inside, which the guide does not say.
 - **akshardham**: The guide does not say that phones and cameras are banned in the whole complex and must be left in the free cloakroom (akshardham.com, visitor information).
+- **ooty**: Guide stop 6 gives Doddabetta as 2,623 m and about 10 km from the town; the Wikipedia article on Doddabetta says 2,637 m and 9 km.
+- **coorg**: Guide stop 3 says a hanging bridge faces Abbey Falls. A newspaper report of December 2020 (Star of Mysore) calls that bridge dilapidated and dangerous and says the repair was rejected, so please check the line; the photo does not show the bridge.
+- **kodaikanal**: Guide stop 6 speaks of three walls of rock; the Wikipedia article on Kodaikanal now speaks of two rock formations.
+- **sonamarg**: Stop 0 says heavy snow can close the place in deep winter. Since the Sonamarg Tunnel opened in 2025 the road is described as open in all weather, so the line may need a small change.
+- **sonamarg**: Stop 2 says the river winds slowly. In the June 2026 photo near the tunnel it is fast and white with melted snow.
