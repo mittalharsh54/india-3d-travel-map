@@ -1,0 +1,161 @@
+{
+ "kashi": {
+  "gate-on-the-road": {
+   "title": "Gate on the road",
+   "text": "This gate stands on the road on the city side of the temple. The temple itself lies further in, in a lane called Vishwanatha Gali, near the river.",
+   "source": "https://en.wikipedia.org/wiki/Kashi_Vishwanath_Temple"
+  },
+  "steps-to-the-river": {
+   "title": "Steps to the river",
+   "text": "Wide steps lead from the corridor down to the ghats. The corridor was built to make the way between the temple and the Ganga easier.",
+   "source": "https://en.wikipedia.org/wiki/Kashi_Vishwanath_Temple"
+  },
+  "river-gate": {
+   "title": "River gate",
+   "text": "From the water you see the gate at the river end of the corridor. About 1,400 residents and businesses had to move to make room for the project.",
+   "source": "https://en.wikipedia.org/wiki/Kashi_Vishwanath_Temple"
+  }
+ },
+ "ayodhya": {
+  "veena-crossing": {
+   "title": "The veena crossing",
+   "text": "This crossing on the way to the temple is named after the singer Lata Mangeshkar. The giant veena in the middle is about 40 feet long.",
+   "source": "https://www.zeebiz.com/india/photo-gallery-lata-mangeshkar-chowk-giant-40-foot-veena-installed-in-ayodhya-as-tribute-to-legendary-singer-201275"
+  },
+  "covered-way": {
+   "title": "The covered way",
+   "text": "Here the way to the temple runs under a wide canopy. On the day the temple opened, more than half a million visitors came.",
+   "source": "https://en.wikipedia.org/wiki/Ram_Mandir"
+  },
+  "pilgrims-centre": {
+   "title": "Pilgrims’ centre",
+   "text": "Pilgrims pass this centre before they reach the temple. It was planned for 25,000 people and offers lockers and medical help.",
+   "source": "https://en.wikipedia.org/wiki/Ram_Mandir"
+  },
+  "pilgrims-court": {
+   "title": "Inner side of the centre",
+   "text": "This is the other side of the same building. The signs here show the way to the temple.",
+   "source": "https://en.wikipedia.org/wiki/Ram_Mandir"
+  },
+  "gateway-at-dusk": {
+   "title": "Gateway at dusk",
+   "text": "In the evening warm light shines through the carved screens. The way leads on through the arch.",
+   "source": "https://en.wikipedia.org/wiki/Ram_Mandir"
+  },
+  "evening-aarti": {
+   "title": "Evening at the Saryu",
+   "text": "The river at Ayodhya is called Saryu by the people here. In the evening they gather on the steps for the aarti, a prayer with lamps.",
+   "source": "https://en.wikipedia.org/wiki/Ayodhya"
+  },
+  "lights-on-the-water": {
+   "title": "Ram ki Paidi",
+   "text": "These ghats lie beside the river, away from the temple. At Diwali they are lit with rows of small lamps, and in 2023 the number was a world record.",
+   "source": "https://en.wikipedia.org/wiki/Ayodhya"
+  }
+ },
+ "meenakshi": {
+  "tower-above-the-trees": {
+   "title": "A tower above the trees",
+   "text": "You see the temple long before you reach it. It has 14 of these tall gate towers, called gopurams.",
+   "source": "https://en.wikipedia.org/wiki/Meenakshi_Temple"
+  },
+  "east-tower": {
+   "title": "East tower",
+   "text": "The east tower is the oldest of the gopurams. It was built in the early 13th century.",
+   "source": "https://en.wikipedia.org/wiki/Meenakshi_Temple"
+  },
+  "east-entrance": {
+   "title": "East entrance",
+   "text": "On this side there is a second way in beside the great tower. It leads towards the shrine of Meenakshi through a hall with figures of eight goddesses.",
+   "source": "https://en.wikipedia.org/wiki/Meenakshi_Temple"
+  },
+  "wedding-over-the-door": {
+   "title": "Wedding over the door",
+   "text": "Tradition says that Meenakshi married Sundareswarar, a form of Shiva, here in Madurai. Vishnu gives the bride away.",
+   "source": "https://en.wikipedia.org/wiki/Meenakshi_Temple"
+  },
+  "painted-figures": {
+   "title": "Painted figures",
+   "text": "Look closely at one storey, because every figure is different. The temple was restored and consecrated again in 1974, 1995, 2009 and 2026.",
+   "source": "https://en.wikipedia.org/wiki/Meenakshi_Temple"
+  }
+ },
+ "manali": {
+  "solang-stream": {
+   "title": "Solang stream",
+   "text": "The valley takes its name from the village of Solang and the word nallah, a stream. You follow the water up from Manali.",
+   "source": "https://en.wikipedia.org/wiki/Solang_Valley"
+  },
+  "snow-slope": {
+   "title": "Snow slope",
+   "text": "In winter people come here to learn to ski. The snow begins to melt in May, and then paragliding and zorbing take over.",
+   "source": "https://en.wikipedia.org/wiki/Solang_Valley"
+  },
+  "white-peaks": {
+   "title": "White peaks",
+   "text": "High mountains close in the valley on every side. It lies about 14 km from Manali.",
+   "source": "https://en.wikipedia.org/wiki/Solang_Valley"
+  },
+  "cedar-forest": {
+   "title": "Cedar forest",
+   "text": "This old forest in Manali is called Dhungiri Van Vihar. Hidimba Devi Temple stands in the middle of it.",
+   "source": "https://en.wikipedia.org/wiki/Hidimba_Devi_Temple"
+  }
+ },
+ "rann": {
+  "kalo-dungar-path": {
+   "title": "Top of Kalo Dungar",
+   "text": "Kalo Dungar means Black Hill, and it is the highest point of Kutch. Near the top stands a temple of Dattatreya that is about 400 years old.",
+   "source": "https://en.wikipedia.org/wiki/Kalo_Dungar"
+  },
+  "view-from-kalo-dungar": {
+   "title": "View from Kalo Dungar",
+   "text": "From the hill you look down on the edge of the Great Rann. The hill is about 25 km from the small town of Khavda.",
+   "source": "https://en.wikipedia.org/wiki/Kalo_Dungar"
+  }
+ },
+ "hemis": {
+  "outer-wall": {
+   "title": "Outer wall",
+   "text": "The monastery stands about 45 kilometres from Leh. It is built in the dzong style of the Himalaya.",
+   "source": "https://en.wikipedia.org/wiki/Hemis_Monastery"
+  },
+  "entrance-gate": {
+   "title": "Painted gate",
+   "text": "The monastery belongs to the Drukpa lineage of Himalayan Buddhism. It was set up again in 1672.",
+   "source": "https://en.wikipedia.org/wiki/Hemis_Monastery"
+  },
+  "courtyard-wide": {
+   "title": "Festival courtyard",
+   "text": "The Hemis festival honours Guru Padmasambhava. Masked dances are part of the festival.",
+   "source": "https://en.wikipedia.org/wiki/Hemis_Monastery"
+  },
+  "monk-cells": {
+   "title": "Gallery by the courtyard",
+   "text": "A gallery at the courtyard holds paintings of the 84 Mahasiddhas. They date from the 17th century and were made with ground minerals.",
+   "source": "https://en.wikipedia.org/wiki/Hemis_Monastery"
+  },
+  "painted-porch": {
+   "title": "Painted porch",
+   "text": "The dances here are called chams. Only monasteries that follow Vajrayana teachings perform them.",
+   "source": "https://en.wikipedia.org/wiki/Hemis_Monastery"
+  }
+ },
+ "spiti": {
+  "from-below": {
+   "title": "Under the walls",
+   "text": "The monastery stands about 4,166 metres above the sea. It is about 12 kilometres north of Kaza.",
+   "source": "https://en.wikipedia.org/wiki/Key_Monastery"
+  },
+  "entrance-steps": {
+   "title": "Steps to the door",
+   "text": "The monastery is said to go back to the 11th century. It was attacked several times, and an earthquake damaged it in 1975.",
+   "source": "https://en.wikipedia.org/wiki/Key_Monastery"
+  },
+  "in-the-snow": {
+   "title": "The valley in winter",
+   "text": "Nearly 250 monks live here. Some of them go to monasteries in the south for the winter.",
+   "source": "https://en.wikipedia.org/wiki/Key_Monastery"
+  }
+ }
+}
