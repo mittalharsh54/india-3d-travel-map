@@ -199,6 +199,8 @@ export class Kit {
   wallRun(x1, z1, x2, z2, h, d, c, o = {}) { const L = Math.hypot(x2 - x1, z2 - z1), cx = (x1 + x2) / 2, cz = (z1 + z2) / 2, ax = Math.abs(x2 - x1) > Math.abs(z2 - z1); this.box(cx, o.y || 0, cz, ax ? L : d, h, ax ? d : L, c, o.m || 'wall'); if (o.mer !== false) this.merlons(x1, z1, x2, z2, (o.y || 0) + h, c, o.ms || 1); return this; }
   // loft a ring of points through [height, scale, twist] steps
   loft(x, y, z, ring, prof, c, m = 'smooth', cap = true, us = 1.4) {
+    // a ring given the other way round would turn the faces inward: put it right here (the two-sided material does not mind)
+    let A = 0, up = 0; ring.forEach(([a, b], i) => { const [q, r] = ring[(i + 1) % ring.length]; A += a * r - q * b; }); for (let j = 1; j < prof.length; j++) up += (prof[j][0] - prof[j - 1][0]) * (prof[j][1] + prof[j - 1][1]); if (A * up < 0 && m !== 'two') ring = ring.slice().reverse();
     const n = ring.length, p = [], ix = []; prof.forEach(([h, s, tw = 0]) => ring.forEach(([a, b]) => { const u = Math.cos(tw), v = Math.sin(tw); p.push((a * u - b * v) * s, h, (a * v + b * u) * s); }));
     for (let j = 0; j < prof.length - 1; j++) for (let i = 0; i < n; i++) { const a = j * n + i, b = j * n + (i + 1) % n; ix.push(a, a + n, b, b, a + n, b + n); }
     if (cap) { const o = (prof.length - 1) * n; for (let i = 1; i < n - 1; i++) ix.push(o, o + i + 1, o + i); }
