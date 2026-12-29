@@ -659,5 +659,180 @@ export const VIEW_STOPS = {
   lepakshi: {
     "jatayu": ["Jatayu on the rock", "Jatayu is the great bird of the Ramayana who fought Ravana to save Sita. Devotees believe that he fell to the ground here at Lepakshi."],
     "tank": ["The stepped tank", "A stepped tank lies just below the rocky temple hill. A second gate on the western side of the outer wall leads down to it."]
+  },
+  kamakhya: {
+    "gate": ["Gate on the temple road", "A painted gate stands over the road that leads to the temple. The temple itself is on top of Nilachal hill, on the bank of the Brahmaputra."],
+    "city-view": ["Guwahati from the hill", "There are many viewpoints along the road that climbs the hill. The best ones over the city come just before you reach the temple."],
+    "bogola": ["Bogola temple", "Ten forms of the goddess, the Mahavidyas, are honoured on this hill. Three of them have their place in the main temple, and seven have small temples of their own, like this one of Bogola."],
+    "umananda": ["Umananda island", "This small island lies in the middle of the Brahmaputra and has a temple of Shiva. A ferry from Umananda Ghat in Guwahati takes about 10 minutes."]
+  },
+  srirangam: {
+    "rockfort": ["The Rock Fort", "The Rock Fort stands on a huge rock in Tiruchirappalli, on the banks of the Kaveri. The Ucchi Pillayar temple of Ganesha is on the rock."],
+    "amma-mandapam": ["Amma Mandapam", "Here steps lead down to the Kaveri, about 2 km from the temple. Many pilgrims take a holy dip in the river before they go on to the temple."],
+    "thiruvanaikaval": ["Thiruvanaikaval", "The Jambukeswarar temple is the neighbour of the Srirangam temple. Here Shiva is honoured in the form of water."]
+  },
+  padmanabhaswamy: {
+    "east-fort": ["East Fort", "This white gate is the way from the busy bazaar to the temple. King Marthanda Varma built it in 1747."],
+    "methan-mani": ["Methan Mani clock", "This old clock stands beside the eastern entrance of the temple. It still strikes every hour of the day."],
+    "vettimuricha-kotta": ["Vettimuricha Kotta", "The fort around the temple has four main gates, one on each side. This is one of the extra gates that were made for the convenience of the people."]
+  },
+  sabarimala: {
+    "erumely": ["Vavar mosque in Erumely", "Many pilgrims pray at the Sastha temple and at this mosque in Erumely before they go on to Pampa. It honours Vavar, who by tradition was a devotee of Ayyappa."],
+    "forest": ["In the sacred grove", "The way up goes through a forest that pilgrims call Poonkavanam, the sacred grove. Keep to the path, because this is also a tiger reserve."],
+    "appachimedu": ["Appachimedu", "Two steep climbs lie between Pampa and the shrine, first Neelimala and then Appachimedu. There are deep gorges on both sides of the path here."],
+    "hills": ["The eighteen hills", "The temple stands among 18 hills in the Periyar Tiger Reserve. Forest covers them as far as you can see."]
+  },
+  murudeshwar: {
+    "town": ["The town below", "From the top of the tower you look down on the town as well as on the sea. A lift takes you up for a small fee."],
+    "beach": ["Murudeshwar beach", "The beach lies right next to the temple. It can get crowded in the holiday season."],
+    "night": ["Evening lights", "The statue is lit up at night and looks very beautiful then. Many people also come to the beach for the sunset."],
+    "netrani": ["Netrani island", "This small island lies about 19 km out in the sea. Seen from above it looks like a heart, and boats take divers there."]
+  },
+  gangotri: {
+    "harsil": ["On the way, Harsil", "Harsil is a village on the bank of the Bhagirathi, on the way up to Gangotri. In winter the image of the goddess stays at Mukhba, a village close by."],
+    "surya-kund": ["Surya Kund", "About 500 metres from the temple the Bhagirathi drops into a deep gorge. The sound of the water is loud, so you hear the fall before you see it."],
+    "valley-walk": ["Into the national park", "The valley above the town belongs to the Gangotri National Park. It is a home of the snow leopard."],
+    "bhojbasa": ["Bhojbasa", "Bhojbasa is a stop on the walk to Gomukh, about 14 km from Gangotri. An ashram and a simple rest house give walkers a bed for the night."]
+  },
+  yamunotri: {
+    "bandarpunch": ["Snow above the valley", "The temple stands on a side of the mountain Bandarpunch, which means the tail of the monkey. In the legend Hanuman climbed to its top to put out the fire on his tail."],
+    "valley-road": ["Up the Yamuna valley", "On the long drive up you have the river beside you again and again. Many pilgrims break the journey at the small town of Barkot."],
+    "river-bend": ["A river at its beginning", "From these hills the Yamuna runs a long way down through the plains and past Delhi. At Prayagraj it joins the Ganga."]
+  },
+  omkareshwar: {
+    "hanging-bridge": ["Hanging bridge", "A second bridge hangs from steel cables, closer to the dam. The Omkareshwar Dam beyond it opened in 2007."],
+    "gauri-somnath": ["Gauri Somnath temple", "This stone temple stands about halfway along the walk around the island, which is about 7 km long. Inside are a very large Shiva linga and finely carved door frames."],
+    "fort-gate": ["Old fort gate", "The island was once a fortified place, and the walk still passes through old stone gates. Large carved figures stand in niches beside this one."],
+    "siddhanath": ["Siddhanath temple", "The temple is a ruin, but people still come here to pray. The tops of its carved pillars are dated to about the 11th or 12th century."],
+    "elephants": ["Stone elephants", "Carved elephants stand on all four sides of the high base of the temple. Broken pieces of the old building lie on the ground around it."]
+  },
+  trimbakeshwar: {
+    "town-view": ["Trimbak from above", "Brahmagiri stands on the western side of the town, and the path up looks back over the roofs. The Godavari begins on this mountain, so many pilgrims climb it."],
+    "anjaneri": ["Anjaneri hill", "This hill stands beside the road between Nashik and Trimbak. Tradition says that Hanuman was born here, and the hill has the name of his mother Anjani."],
+    "anjaneri-temple": ["Ruined temples of Anjaneri", "An old survey counted sixteen temples in the village, for Jain, Shiva and Vishnu worship. An inscription in one of the Jain temples is dated to 1142."]
+  },
+  nathdwara: {
+    "town": ["The town of Shrinathji", "Nathdwara lies in the Aravalli hills, on the banks of the Banas river. Its painters are known for Pichwai pictures."],
+    "lal-bagh": ["Lal Bagh garden", "This is a calm garden with lawns, shady paths and a fountain. Fruit and other produce from here is said to be offered to Shrinathji."],
+    "statue": ["Statue of Belief", "This figure of Shiva on the hill called Ganesh Tekri is 369 feet tall with its base and opened in October 2022. It can be seen from as far as 20 km away."],
+    "haldighati": ["Haldighati pass", "The name is believed to come from the yellow soil, which has the colour of turmeric, haldi in Hindi. The armies of Maharana Pratap and of the Mughal emperor Akbar fought here in June 1576."],
+    "chetak": ["Memorial of Chetak", "Chetak was the horse of Maharana Pratap and is remembered for saving his master. Pratap had a small monument put up for the horse."],
+    "rajsamand": ["Rajsamand lake", "Rana Raj Singh of Mewar had this lake built between 1662 and 1676. He was also the ruler who gave Shrinathji a safe home."],
+    "nau-chauki": ["Nau Chauki on the dam", "The old marble pavilions on the dam are carved with gods, dancers, birds and animals. The history of Mewar is cut in Sanskrit on 25 black stone slabs here."]
+  },
+  karnimata: {
+    "water": ["A drink for the kabas", "The kabas have bowls of water, and their food is mostly grain, fruit, vegetables and roti. Visitors may put milk in the bowls for them."],
+    "ledge": ["On the marble ledge", "Devotees believe that these small animals are the family of Karni Mata, born again. That is why nobody drives them away from the steps and corners."],
+    "gallery": ["Marble gallery", "One side of the court is an open gallery that stands on many pillars. The arches, the pillars and the temple are of marble."]
+  },
+  osian: {
+    "market": ["The temple street", "Osian was a trading town and a big stop for camel caravans in the time of the Gupta kings. Today small shops line the street below the temple."],
+    "desert": ["Dry land of the Thar", "Osian is an oasis in the Thar desert. A short way from the houses you see only sand, thorn trees and sky."],
+    "dunes": ["Sand dunes", "Visitors ride out to the dunes around the town on a camel or in a jeep. The ride at sunset is the one most people like."]
+  },
+  ambaji: {
+    "ropeway": ["Ropeway up Gabbar", "The ropeway is closed from 1 January 2027 while a new one is built, and the way up is on foot over 999 steps. The temple with the sacred place of the goddess is at the top."],
+    "kumbheshwar": ["Kumbheshwar temple", "This temple of Shiva stands in Kumbhariya, the village known for its five old Jain temples. It is of about the same age and style as they are."],
+    "koteshwar": ["Koteshwar temple", "This temple of Shiva lies in the hills a few kilometres from Ambaji. Tradition says that the river Saraswati begins here."]
+  },
+  pavagadh: {
+    "city-gate": ["City Gate", "This gate in the old walls of Champaner once had two storeys. It is still in good condition."],
+    "jami-masjid": ["Jami Masjid", "The great mosque of Champaner stands on a high base, with a dome in the middle and two tall minarets. Inside there are 172 pillars."],
+    "kevda": ["Kevda Masjid", "This mosque was built in the time of Sultan Mahmud Begada. In front of it stands an open square hall with a grooved dome in the middle and small domes at the corners."],
+    "stepwell": ["Helical stepwell", "This brick well is from about the 16th century. Its stairs are built into the wall and go down like a coiled snake."],
+    "valley": ["View from the ropeway", "Forest covers the steep sides of the hill. In the rainy season everything turns deep green."],
+    "lakulisha": ["Lakulisha temple", "This temple of Lakulisha, a form of Shiva, is about a thousand years old. Its spire is lost, but many carved figures remain on the walls."],
+    "summit": ["Top of the hill", "The temple of Kalika Mata stands on the highest rock, above an old lake. Steps lead up to it from below."]
+  },
+  kolhapur: {
+    "bhavani-mandap": ["Bhavani Mandap", "This old royal building stands in the walled centre of the city, close to the temple of Mahalakshmi. It belonged to the palace of the Maharajas of Kolhapur."],
+    "rankala": ["Rankala lake", "The lake is said to have been a stone quarry that filled with water after an earthquake. An old stone building called Sandhya Math stands in the water."],
+    "new-palace": ["New Palace", "The palace was built from 1877 to 1884 in dark polished stone. The ground floor holds the Shahaji museum."],
+    "panchganga": ["Panchganga ghat", "Kolhapur grew up beside this river. Some small temples stand in the river bed itself."],
+    "panhala": ["Panhala fort", "This large fort lies on a hill 20 kilometres northwest of Kolhapur. Shivaji Maharaj took it in 1659."],
+    "panhala-walls": ["Walls of Panhala", "Steep cliffs protect long parts of the fort. In other places there are high walls with round bastions."],
+    "kopeshwar": ["Kopeshwar temple", "This old temple of Shiva stands in the village of Khidrapur. Its front hall has 48 carved pillars and an open round roof."]
+  },
+  tuljapur: {
+    "hills": ["Hills of Tuljapur", "Tuljapur lies about 650 metres above the sea, with dry hills all around. This view was taken at the campus of the Tata Institute of Social Sciences in the town."],
+    "apsinga": ["Gate of Apsinga", "Apsinga is a village in the Tuljapur area, a short trip from the town. Old remains suggest that people lived here in the time of the Satavahana kings."],
+    "caves-hill": ["Dharashiv caves", "These caves are a trip away, near the city of Dharashiv and about 30 kilometres from the temple of Tulja Bhavani. Seven caves were cut into the Balaghat hills here."],
+    "caves-front": ["Front of a cave", "The caves are thought to have been cut between the 5th and the 7th century. Buddhists and Jains both have a claim to them, and scholars still discuss it."],
+    "naldurg": ["Naldurg fort", "This great fort is a trip away by road, in the same district. It stands on a tongue of black rock above the small Bori river."],
+    "ter": ["Temple at Ter", "Ter is a village in the same district, a trip away from Tuljapur. Its Trivikrama temple is held to be the oldest standing building in Maharashtra."],
+    "paranda": ["Paranda fort", "This fort in the small town of Paranda is a longer trip, in the same district. It has a moat all around, and huge cannons still stand on some of its towers."]
+  },
+  deoghar: {
+    "station": ["Baidyanathdham station", "This small station is the closest one for pilgrims who visit the temple of Baidyanath. A short branch line brings the trains here from the main line at Jasidih."],
+    "tower": ["Clock tower", "The tower stands at Tower Chowk, one of the busy crossings of Deoghar. Shops and hotels stand all around it, so watch the traffic when you look up."],
+    "naulakha": ["Naulakha temple", "This temple of Radha and Krishna stands about 1.5 kilometres from the temple of Baidyanath. Rani Charushila paid nine lakh rupees for it, and that sum gave it its name."],
+    "balananda": ["Balananda ashram", "The ashram is named after the saint Balananda Brahmachari. Balananda is said to have asked Rani Charushila to build the Naulakha temple."],
+    "tapovan": ["Tapovan", "These hills and caves lie about 10 kilometres from Deoghar. There is a cave temple of Shiva here, and many monkeys live among the rocks."],
+    "trikut": ["Trikut hill", "Trikut is a trip away from the town, on the road to Dumka. The cable car has been closed since April 2022, and stairs lead to the top."]
+  },
+  srisailam: {
+    "town": ["View of the town", "Srisailam lies in the forested Nallamala hills. From here you can already see the gate towers of the Mallikarjuna temple."],
+    "hills": ["Nallamala hills", "Here the river Krishna runs deep between the hills. At Srisailam pilgrims call it Patala Ganga."],
+    "akkamahadevi": ["Akkamahadevi caves", "These caves are a trip away by boat from Patala Ganga, followed by a short walk. Tradition says that the poet and saint Akka Mahadevi did penance here in the 12th century."],
+    "dam": ["Srisailam dam", "The great dam closes a deep gorge of the Krishna river. The gates are not always open, so you may find a quiet wall of concrete."]
+  },
+  kurukshetra: {
+    "panorama-centre": ["Panorama and Science Centre", "This museum opened in 2001. Inside, a large painted panorama tells of the battle of Kurukshetra."],
+    "tomb": ["Tomb of Sheikh Chilli", "A Sufi scholar known as Sheikh Chilli rests here. The tomb was probably built by the Mughal prince Dara Shikoh, and it has a garden in four parts."],
+    "harsh-ka-tila": ["Harsh ka Tila", "This large mound beside the tomb hides an old town. Digging here brought up finds from about three thousand years, from early times to the Mughals."],
+    "jyotisar": ["Jyotisar", "Tradition says that Krishna spoke the Bhagavad Gita to Arjuna here under a banyan tree. The tree you see today is held to be an offshoot of that one."]
+  },
+  pachmarhi: {
+    "church": ["Christ Church", "The British built this church of red sandstone around 1875. Its coloured glass windows were brought from Europe."],
+    "lake": ["Pachmarhi lake", "The lake lies in the town, with trees on its banks. In the hot months before the rains the water can be low."],
+    "handi-khoh": ["Handi Khoh", "This is a deep ravine shaped like a horseshoe, with sheer sides. The valley is known for its healing plants."],
+    "chauragarh": ["Chauragarh", "A temple of Shiva stands on this peak, and about 1,300 steps lead up to it. Devotees bring tridents here as gifts."],
+    "dhupgarh": ["Dhupgarh", "At 1,352 metres this is the highest point of the Satpura range and of all Madhya Pradesh. Many people come here for sunrise and sunset."]
+  },
+  pelling: {
+    "chortens": ["The three chortens", "Next to the ruined palace stand three chortens that are still in fair condition. Members of the royal family once offered incense to the deities here."],
+    "skywalk": ["Glass sky walk", "This walkway of glass was opened in November 2018. It leads to a statue of Chenrezig that is 42 metres tall."],
+    "sanga-choeling": ["Sanga Choeling", "This monastery stands on a ridge above Pelling and is one of the oldest in Sikkim. A steep track through rich forest leads up to it."],
+    "rimbi": ["Rimbi waterfall", "The fall lies 5 km from the village of Darap, on the way to Khecheopalri lake. Rocks, paths and pools of the Sewaro rock garden belong to the same stop."],
+    "khecheopalri": ["Khecheopalri lake", "The lake is sacred to Buddhists and Hindus, and people believe that it grants wishes. Seen from a high point, its outline looks like a footprint."],
+    "singshore": ["Singshore bridge", "This bridge of iron and concrete joins the villages of Dentam and Uttarey. It is 240 metres long and hangs over 100 metres above the valley."]
+  },
+  ziro: {
+    "town": ["Ziro town", "Ziro is the headquarters of the Lower Subansiri district. The offices and most of the business are in the part called Hapoli."],
+    "mithun": ["Mithun", "The mithun, also called gayal, is the state animal of Arunachal Pradesh. Its owners traditionally let it roam freely in the forest, and it comes back on its own."],
+    "old-ziro": ["Old Ziro and the airstrip", "The airport of Ziro lies right in the main town of Old Ziro. Small passenger planes use it."],
+    "village": ["A village at the fields", "In an Apatani village each clan lives in its own clearly marked area. The houses stand close together, so the flat land stays free for rice."],
+    "bamboo-hut": ["Bamboo hut", "The Apatani people are known for their skill in cane and bamboo work. Gardens of pine and bamboo belong to the way they use their land."],
+    "young-rice": ["Rice in the water", "Many hill tribes change their fields every few years, but the Apatanis grow wet rice on the same land all the time. Terraces and dams bring the water down from the mountain streams."],
+    "side-valley": ["Side valley in the mist", "The Apatani cultural landscape has been on the tentative list of UNESCO since April 2014. Fields, bamboo and pine gardens and shared forest each have their place in it."],
+    "siikhe": ["Siikhe lake", "People made this lake on the small Siikhe stream as a water conservation project. Many migratory birds rest here."]
+  },
+  chikmagalur: {
+    "shade": ["Coffee under the trees", "In India coffee is grown in the shade, usually under two layers of trees. Spices such as cardamom and nutmeg are often planted between the bushes."],
+    "hirekolale": ["Hirekolale lake", "People made this lake to bring water to the town and to the fields around it. The view over the hills is loveliest at sunset."],
+    "ridge": ["Baba Budangiri ridge", "The hills of Baba Budangiri are part of the Western Ghats. The shrine here is a place of pilgrimage for both Hindus and Muslims."],
+    "jhari": ["Jhari falls", "The falls lie about 24 km from Chikmagalur, near Mullayanagiri and Baba Budangiri. Only jeeps can drive the last five kilometres."],
+    "bhadra": ["Bhadra reservoir", "The Bhadra wildlife sanctuary touches this lake on its western side. It became a tiger reserve in 1998, and more than 300 kinds of birds live there."],
+    "kudremukh": ["Kudremukh hills", "The name means horse face, because one side of the mountain looks like one. The grassland and forest hold a lot of rain and feed the rivers Tunga, Bhadra and Nethravathi."],
+    "belavadi": ["Belavadi temple", "The Hoysala king Veera Ballala II had this temple built of soapstone around the year 1200. It has three shrines and stands about 11 km from Halebidu."]
+  },
+  wayanad: {
+    "macaque": ["Bonnet macaque", "This monkey lives only in southern India. The hair on its head lies like a little cap, and that gave it its name."],
+    "muthanga": ["Muthanga forest", "Muthanga is one of the four ranges of the Wayanad wildlife sanctuary, which was set up in 1973. The forest is part of the Nilgiri Biosphere Reserve."],
+    "chembra": ["Chembra Peak", "The peak is about 2,100 metres high, and the walk starts near the town of Meppadi. You need permission, and walkers may usually go only as far as the heart-shaped lake, so ask before you travel."],
+    "pookode": ["Pookode lake", "This is a natural freshwater lake among evergreen forest and hills. A small fish called Pethia pookodensis is known only from here."],
+    "tea": ["Tea gardens", "Under British rule the plateau was opened for tea and other crops. The name Wayanad is often explained as the land of paddy fields."],
+    "banasura": ["Banasura Sagar dam", "This is often called the largest earth dam in India. When the valley filled with water, the hilltops became islands."]
+  },
+  periyar: {
+    "spice-garden": ["A spice garden flower", "Abraham’s spice garden grows pepper, cardamom, cinnamon and vanilla, and guides show visitors around. Climbers with bright flowers hang between the plants."],
+    "great-tree": ["Tree by the stream", "The park has evergreen and deciduous forest, with trees such as teak and rosewood. Grassland lies along the edges of the water."],
+    "gaur": ["Gaur in the forest", "The gaur is the largest wild member of the cattle family. You can know it by its dark coat and its pale lower legs."],
+    "birds": ["Birds on the lake", "About 266 kinds of birds have been seen in the park, some of them only passing through. Look for them on walls and old tree stumps in the water."],
+    "giant-squirrel": ["Giant squirrel", "This is one of the largest squirrels, and it lives only in India. It can jump up to six metres from tree to tree."],
+    "gavi": ["Gavi", "Gavi is a quiet place for nature lovers inside the Periyar Tiger Reserve. Visitors come to walk, to watch animals and to paddle on the lake."]
+  },
+  khatushyam: {
+    "decorated-front": ["The decorated front", "Here the front of the temple is covered in orange decorations. The photo is from 2008, and the way in looks different today."]
   }
 };

@@ -178,7 +178,7 @@ export const KIDS = {
   nathdwara: [1, 'Krishna is woken, fed and put to bed here like a child, with music through the day.', '', 'The crowd moves fast when the doors open. Hold small children in your arms.'],
   sanwaliya: [1, 'A large carved temple with wide courts and lights in the evening.', '', 'Very crowded on Ekadashi days and at the new moon.'],
   ajmer: [1, 'Qawwali singing, rose petals and two giant cooking pots.', '', 'Everyone covers their head and takes off their shoes. The lanes are very crowded, most of all at the Urs.'],
-  ambaji: [1, 'A white and gold temple, and a ropeway up Gabbar hill.', '', 'Very crowded at Bhadarvi Poonam and in Navratri.'],
+  ambaji: [1, 'A white and gold temple, and steps up Gabbar hill.', '', 'Very crowded at Bhadarvi Poonam and in Navratri.'],
   pavagadh: [1, 'A ropeway ride, a wide view and an old ruined city below.', '', 'There are about 250 steps after the ropeway, and long queues on Sundays and in Navratri.'],
   jwalaji: [1, 'Small blue flames that burn from the rock without oil or wick.', '', 'Keep a safe distance from the flames. Very crowded in both Navratris.'],
   chintpurni: [1, 'A hill town with sweet shops, bangles and toys along the way.', '', 'The queue can take hours at weekends and in Sawan.'],
