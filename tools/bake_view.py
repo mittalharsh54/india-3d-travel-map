@@ -7,6 +7,8 @@ data/view_picks.json lists, place by place and in walking order, the photographs
   kind   photo, pano (a stitched panorama) or 360 (a capture that goes all the way round). An ordinary photograph is never called more.
   fov    how wide it is from side to side, in degrees (estimated for photographs, which rarely say)
   focus  the point that stands in the middle first; next: where the way goes on; both from the left and the top, 0 to 1
+  quick  true: not a viewpoint of the walk but one of the quick panoramas (panoramas and 360 only); its files are q1, q2 ... and the strip sq.webp
+  low    for a 360: how many degrees below the horizon the view may reach (e.g. where the photographer's own hand begins)
   map    where the viewpoint lies on the route sketch (not to scale)
 For each photograph: <n>-l.webp (up to 2560 px wide, panoramas 3840), <n>-m.webp (1280 px, shown first), <n>-d.webp (how near each part
 is, estimated by MiDaS 3.1, https://github.com/isl-org/MiDaS, MIT licence; 640 px, light = near) and one strip of small pictures, s.webp.
@@ -65,16 +67,19 @@ def depth(F):
         im=ImageOps.exif_transpose(Image.open(f)).convert('RGB');s=512/min(im.size);w,h=[max(32,min(1024,round(x*s/32)*32)) for x in im.size];x=torch.from_numpy(np.asarray(im.resize((w,h),Image.LANCZOS)).astype('float32')/127.5-1).permute(2,0,1)[None]
         with torch.no_grad():d=m(x)[0].numpy()
         a,b=np.percentile(d,.3),np.percentile(d,99.7);Image.fromarray((np.clip((d-a)/max(b-a,1e-6),0,1)*255).astype('uint8')).save(o);print('depth',os.path.basename(f),flush=True)
-def rows(i):return [dict(v,_=key(v['file'])) for v in PICKS[i]]
+def rows(i):   # the walk is numbered 1, 2 ..., the quick panoramas q1, q2 ...
+    c={0:0,1:0};o=[]
+    for v in PICKS[i]:q=bool(v.get('quick'));c[q]+=1;o.append(dict(v,_=key(v['file']),n=('q' if q else '')+str(c[q])))
+    return o
 if '--depth' in sys.argv:
     depth([p for i in IDS for v in rows(i) if v['kind']=='photo' and os.path.exists(p:=f"{C}/big/{v['_']}.jpg")]);sys.exit()
 I=info([v['file'] for i in IDS for v in PICKS[i]])
 for i in IDS:
-    out=f'{ROOT}/assets/view/{i}';os.makedirs(out,exist_ok=True);cells=[];keep={'s.webp'}
-    for n,v in enumerate(rows(i),1):
-        f=big(I[v['file']]);im=ImageOps.exif_transpose(Image.open(f)).convert('RGB')
+    out=f'{ROOT}/assets/view/{i}';os.makedirs(out,exist_ok=True);strips={};keep=set()
+    for v in rows(i):
+        n=v['n'];f=big(I[v['file']]);im=ImageOps.exif_transpose(Image.open(f)).convert('RGB')
         if v.get('crop'):W,H=im.size;a,b,c,d=v['crop'];im=im.crop((round(a*W),round(b*H),round(c*W),round(d*H)))   # e.g. a border of the scan
-        flat=v['kind']=='photo';h_=key(v['file']+str(v.get('crop') or ''));cells.append(ImageOps.fit(im,(288,192),Image.LANCZOS,centering=tuple(v.get('focus',[.5,.5]))))
+        flat=v['kind']=='photo';h_=key(v['file']+str(v.get('crop') or ''));strips.setdefault('sq' if v.get('quick') else 's',[]).append(ImageOps.fit(im,(288,192),Image.LANCZOS,centering=tuple(v.get('focus',[.5,.5]))))
         for tag,w,q in(('l',2560 if flat else 3840,76),('m',1280 if flat else 1920,72)):
             keep.add(f'{n}-{tag}.webp');c=im if im.width<=w else im.resize((w,round(im.height*w/im.width)),Image.LANCZOS);c.save(f'{out}/{n}-{tag}.webp',quality=q,method=5)
         dp=f"{C}/depth/{v['_']}.png"
@@ -82,19 +87,22 @@ for i in IDS:
             d=Image.open(dp)
             if v.get('crop'):W,H=d.size;a,b,c,e=v['crop'];d=d.crop((round(a*W),round(b*H),round(c*W),round(e*H)))
             keep.add(f'{n}-d.webp');d.resize((640,round(640*d.height/d.width)),Image.LANCZOS).convert('L').save(f'{out}/{n}-d.webp',quality=88,method=5)
-    s=Image.new('RGB',(288*len(cells),192));[s.paste(c,(288*k,0)) for k,c in enumerate(cells)];s.save(out+'/s.webp',quality=74,method=5)
+    for name,cells in strips.items():
+        s=Image.new('RGB',(288*len(cells),192));[s.paste(c,(288*k,0)) for k,c in enumerate(cells)];s.save(f'{out}/{name}.webp',quality=74,method=5);keep.add(name+'.webp')
     for f in os.listdir(out):
         if f not in keep:os.remove(f'{out}/{f}')
-    print(i,len(cells),round(sum(os.path.getsize(f'{out}/{f}') for f in os.listdir(out))/1e6,1),'MB',flush=True)
+    print(i,len(rows(i)),round(sum(os.path.getsize(f'{out}/{f}') for f in os.listdir(out))/1e6,1),'MB',flush=True)
 J={}
 for i in PICKS:
     if not os.path.exists(f'{ROOT}/assets/view/{i}/s.webp'):continue
-    L=info([v['file'] for v in PICKS[i]]);V=[]
-    for n,v in enumerate(PICKS[i],1):
-        m=L[v['file']];W,H=Image.open(f'{ROOT}/assets/view/{i}/{n}-m.webp').size;by=v.get('by') or re.sub(r'(?i)^(photograph(er)?( by)?|user):?\s+','',re.sub(r'\s*\(\s*talk[^)]*\)','',m.get('Artist',''))).strip()
-        by=re.sub(r'(?i)^this (?:photo\w*|file|image) was taken by (.+?) and released.*',r'\1',by);by=re.sub(r'\s+\.$','',by);r=dict(s=v['stop']) if v.get('stop') is not None else dict(x=v['extra']);r.update(f=n,k=v['kind'],w=W,h=H,fov=v['fov'],at=v.get('focus',[.5,.5]),next=v.get('next') or v.get('focus',[.5,.5]),map=v.get('map'),by=by[:90],lic=m['LicenseShortName'],licUrl=m.get('LicenseUrl','').replace('http://','https://'),page=m['page']);V.append(r)
+    L=info([v['file'] for v in PICKS[i]]);V=[];Q=[]
+    for v in rows(i):
+        n=v['n'];m=L[v['file']];W,H=Image.open(f'{ROOT}/assets/view/{i}/{n}-m.webp').size;by=v.get('by') or re.sub(r'(?i)^(photograph(er)?( by)?|user):?\s+','',re.sub(r'\s*\(\s*talk[^)]*\)','',m.get('Artist',''))).strip()
+        by=re.sub(r'(?i)^this (?:photo\w*|file|image) was taken by (.+?) and released.*',r'\1',by);by=re.sub(r'\s+\.$','',by);r=dict(s=v['stop']) if v.get('stop') is not None else dict(x=v['extra']);r.update(f=n if v.get('quick') else int(n),k=v['kind'],w=W,h=H,fov=v['fov'],at=v.get('focus',[.5,.5]),next=v.get('next') or v.get('focus',[.5,.5]),map=v.get('map'),by=by[:90],lic=m['LicenseShortName'],licUrl=m.get('LicenseUrl','').replace('http://','https://'),page=m['page'])
+        if v.get('low'):r['low']=v['low']
+        (Q if v.get('quick') else V).append(r)
         if not by and not m['LicenseShortName'].lower().startswith(('cc0','public')):print('NO AUTHOR',i,n,v['file'])
-    J[i]=dict(views=V)
+    J[i]=dict(views=V,**({'quick':Q} if Q else {}))
 with open(ROOT+'/js/journeys.js','w') as f:
     f.write('// Generated by tools/bake_view.py from data/view_picks.json. Do not edit by hand.\n// The viewpoints of the 3D view, place by place in walking order. s: the stop of the guide it shows (js/guides.js); x: a text of js/view_stops.js; k: photo, pano or 360.\nexport const JOURNEYS = {\n'+',\n'.join(f'{k}: '+json.dumps(v,ensure_ascii=False,separators=(',',':')) for k,v in J.items())+'\n};\n')
 open(ROOT+'/js/view_list.js','w').write('// Generated by tools/bake_view.py. Which places have a 3D view, and how many viewpoints each.\nexport const VIEWS = '+json.dumps({k:len(v['views']) for k,v in J.items()},separators=(',',':'))+';\n')

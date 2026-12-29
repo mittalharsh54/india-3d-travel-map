@@ -176,6 +176,9 @@ theirs from `js/view_stops.js`.
 - **Loading**: a copy of 1280 px comes first (about 150 KB), the large one follows once the picture stands (not where the
   visitor saves data), the next viewpoint is fetched ahead, and pictures left behind are let go. Nothing of the 3D view
   is loaded before it is opened.
+- **Quick panorama** (Taj Mahal so far): a second way to look, beside the guided route. It holds only panoramas and real
+  360° photos (`"quick": true` in `data/view_picks.json`), to turn in by dragging, with the buttons or by themselves.
+  "Whole photo" shows any photograph from edge to edge.
 - `node tools/check_view.mjs` opens every 3D view, goes through all viewpoints and reports what fails.
 
 ## Languages
