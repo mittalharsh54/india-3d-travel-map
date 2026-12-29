@@ -1,1 +1,168 @@
-{}
+{
+ "kamakhya": {
+  "gate": {
+   "title": "Gate on the temple road",
+   "text": "A painted gate stands over the road that leads to the temple. The temple itself is on top of Nilachal hill, on the bank of the Brahmaputra.",
+   "source": "https://en.wikipedia.org/wiki/Kamakhya_Temple"
+  },
+  "city-view": {
+   "title": "Guwahati from the hill",
+   "text": "There are many viewpoints along the road that climbs the hill. The best ones over the city come just before you reach the temple.",
+   "source": "https://www.solobackpacker.com/kamakhya-devi-temple-in-guwahati/"
+  },
+  "bogola": {
+   "title": "Bogola temple",
+   "text": "Ten forms of the goddess, the Mahavidyas, are honoured on this hill. Three of them have their place in the main temple, and seven have small temples of their own, like this one of Bogola.",
+   "source": "https://en.wikipedia.org/wiki/Kamakhya_Temple"
+  },
+  "umananda": {
+   "title": "Umananda island",
+   "text": "This small island lies in the middle of the Brahmaputra and has a temple of Shiva. A ferry from Umananda Ghat in Guwahati takes about 10 minutes.",
+   "source": "https://en.wikipedia.org/wiki/Umananda_Island"
+  }
+ },
+ "srirangam": {
+  "rockfort": {
+   "title": "The Rock Fort",
+   "text": "The Rock Fort stands on a huge rock in Tiruchirappalli, on the banks of the Kaveri. The Ucchi Pillayar temple of Ganesha is on the rock.",
+   "source": "https://en.wikipedia.org/wiki/Tiruchirapalli_Rock_Fort"
+  },
+  "amma-mandapam": {
+   "title": "Amma Mandapam",
+   "text": "Here steps lead down to the Kaveri, about 2 km from the temple. Many pilgrims take a holy dip in the river before they go on to the temple.",
+   "source": "https://www.bharattemples.com/amma-mandapam-srirangam-trichy"
+  },
+  "thiruvanaikaval": {
+   "title": "Thiruvanaikaval",
+   "text": "The Jambukeswarar temple is the neighbour of the Srirangam temple. Here Shiva is honoured in the form of water.",
+   "source": "https://en.wikipedia.org/wiki/Jambukeswarar_Temple,_Thiruvanaikaval"
+  }
+ },
+ "padmanabhaswamy": {
+  "east-fort": {
+   "title": "East Fort",
+   "text": "This white gate is the way from the busy bazaar to the temple. King Marthanda Varma built it in 1747.",
+   "source": "https://www.keralatourism.org/destination/east-fort-thiruvananthapuram/361/"
+  },
+  "methan-mani": {
+   "title": "Methan Mani clock",
+   "text": "This old clock stands beside the eastern entrance of the temple. It still strikes every hour of the day.",
+   "source": "https://en.wikipedia.org/wiki/Methan_mani"
+  },
+  "vettimuricha-kotta": {
+   "title": "Vettimuricha Kotta",
+   "text": "The fort around the temple has four main gates, one on each side. This is one of the extra gates that were made for the convenience of the people.",
+   "source": "https://www.keralatourism.org/campaigns/kerala365/thiruvananthapuram-fort"
+  }
+ },
+ "sabarimala": {
+  "erumely": {
+   "title": "Vavar mosque in Erumely",
+   "text": "Many pilgrims pray at the Sastha temple and at this mosque in Erumely before they go on to Pampa. It honours Vavar, who by tradition was a devotee of Ayyappa.",
+   "source": "https://en.wikipedia.org/wiki/Sabarimala_Temple"
+  },
+  "forest": {
+   "title": "In the sacred grove",
+   "text": "The way up goes through a forest that pilgrims call Poonkavanam, the sacred grove. Keep to the path, because this is also a tiger reserve.",
+   "source": "https://www.keralatourism.org/sabarimala/chalakkayam-sabarimala"
+  },
+  "appachimedu": {
+   "title": "Appachimedu",
+   "text": "Two steep climbs lie between Pampa and the shrine, first Neelimala and then Appachimedu. There are deep gorges on both sides of the path here.",
+   "source": "https://www.keralatourism.org/sabarimala/chalakkayam-sabarimala"
+  },
+  "hills": {
+   "title": "The eighteen hills",
+   "text": "The temple stands among 18 hills in the Periyar Tiger Reserve. Forest covers them as far as you can see.",
+   "source": "https://en.wikipedia.org/wiki/Sabarimala_Temple"
+  }
+ },
+ "murudeshwar": {
+  "town": {
+   "title": "The town below",
+   "text": "From the top of the tower you look down on the town as well as on the sea. A lift takes you up for a small fee.",
+   "source": "https://karnatakatourism.org/tour-item/murudeshwara/"
+  },
+  "beach": {
+   "title": "Murudeshwar beach",
+   "text": "The beach lies right next to the temple. It can get crowded in the holiday season.",
+   "source": "https://en.wikivoyage.org/wiki/Murudeshwara"
+  },
+  "night": {
+   "title": "Evening lights",
+   "text": "The statue is lit up at night and looks very beautiful then. Many people also come to the beach for the sunset.",
+   "source": "https://karnatakatourism.org/tour-item/murudeshwara/"
+  },
+  "netrani": {
+   "title": "Netrani island",
+   "text": "This small island lies about 19 km out in the sea. Seen from above it looks like a heart, and boats take divers there.",
+   "source": "https://en.wikipedia.org/wiki/Netrani_Island"
+  }
+ },
+ "gangotri": {
+  "harsil": {
+   "title": "On the way, Harsil",
+   "text": "Harsil is a village on the bank of the Bhagirathi, on the way up to Gangotri. In winter the image of the goddess stays at Mukhba, a village close by.",
+   "source": "https://en.wikipedia.org/wiki/Harsil"
+  },
+  "surya-kund": {
+   "title": "Surya Kund",
+   "text": "About 500 metres from the temple the Bhagirathi drops into a deep gorge. The sound of the water is loud, so you hear the fall before you see it.",
+   "source": "https://trawell.in/uttarakhand/gangotri/surya-kund-gauri-kund"
+  },
+  "valley-walk": {
+   "title": "Into the national park",
+   "text": "The valley above the town belongs to the Gangotri National Park. It is a home of the snow leopard.",
+   "source": "https://en.wikipedia.org/wiki/Gangotri_National_Park"
+  },
+  "bhojbasa": {
+   "title": "Bhojbasa",
+   "text": "Bhojbasa is a stop on the walk to Gomukh, about 14 km from Gangotri. An ashram and a simple rest house give walkers a bed for the night.",
+   "source": "https://www.euttaranchal.com/tourism/bhojbasa.php"
+  }
+ },
+ "yamunotri": {
+  "bandarpunch": {
+   "title": "Snow above the valley",
+   "text": "The temple stands on a side of the mountain Bandarpunch, which means the tail of the monkey. In the legend Hanuman climbed to its top to put out the fire on his tail.",
+   "source": "https://en.wikipedia.org/wiki/Bandarpunch"
+  },
+  "valley-road": {
+   "title": "Up the Yamuna valley",
+   "text": "On the long drive up you have the river beside you again and again. Many pilgrims break the journey at the small town of Barkot.",
+   "source": "https://www.euttaranchal.com/tourism/barkot.php"
+  },
+  "river-bend": {
+   "title": "A river at its beginning",
+   "text": "From these hills the Yamuna runs a long way down through the plains and past Delhi. At Prayagraj it joins the Ganga.",
+   "source": "https://en.wikipedia.org/wiki/Yamunotri"
+  }
+ },
+ "omkareshwar": {
+  "hanging-bridge": {
+   "title": "Hanging bridge",
+   "text": "A second bridge hangs from steel cables, closer to the dam. The Omkareshwar Dam beyond it opened in 2007.",
+   "source": "https://en.wikipedia.org/wiki/Omkareshwar_Dam"
+  },
+  "gauri-somnath": {
+   "title": "Gauri Somnath temple",
+   "text": "This stone temple stands about halfway along the walk around the island, which is about 7 km long. Inside are a very large Shiva linga and finely carved door frames.",
+   "source": "https://inditales.com/omkar-parvat-parikrama-narmada-omkareshwar/"
+  },
+  "fort-gate": {
+   "title": "Old fort gate",
+   "text": "The island was once a fortified place, and the walk still passes through old stone gates. Large carved figures stand in niches beside this one.",
+   "source": "https://inditales.com/omkar-parvat-parikrama-narmada-omkareshwar/"
+  },
+  "siddhanath": {
+   "title": "Siddhanath temple",
+   "text": "The temple is a ruin, but people still come here to pray. The tops of its carved pillars are dated to about the 11th or 12th century.",
+   "source": "https://www.esamskriti.com/a/Madhya-Pradesh/Siddhanath-Temple-Omkareshwar.aspx"
+  },
+  "elephants": {
+   "title": "Stone elephants",
+   "text": "Carved elephants stand on all four sides of the high base of the temple. Broken pieces of the old building lie on the ground around it.",
+   "source": "https://www.esamskriti.com/a/Madhya-Pradesh/Siddhanath-Temple-Omkareshwar.aspx"
+  }
+ }
+}
