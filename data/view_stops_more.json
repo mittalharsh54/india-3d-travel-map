@@ -78,5 +78,99 @@
    "text": "After dark the statue is lit up above the river. At 182 metres it is the world’s tallest statue.",
    "source": "https://en.wikipedia.org/wiki/Statue_of_Unity"
   }
+ },
+ "sarnath": {
+  "chaukhandi-stupa": {
+   "title": "Chaukhandi Stupa",
+   "text": "This brick mound with an eight-sided tower stands on the road into Sarnath. It is about 800 metres outside the Deer Park.",
+   "source": "https://en.wikipedia.org/wiki/Sarnath"
+  },
+  "first-view": {
+   "title": "First view of the stupa",
+   "text": "The Dhamek Stupa rises behind the brick ruins. It is about 39 metres high and 28 metres across.",
+   "source": "https://en.wikipedia.org/wiki/Sarnath"
+  },
+  "dharmarajika-stupa": {
+   "title": "Dharmarajika Stupa",
+   "text": "Only the foundations are left of this great stupa. It is one of the few here that go back to before Ashoka.",
+   "source": "https://en.wikipedia.org/wiki/Sarnath"
+  },
+  "small-stupas": {
+   "title": "Small brick stupas",
+   "text": "Many small brick stupas stand among the ruins. The large Dhamek Stupa is close by.",
+   "source": "https://en.wikipedia.org/wiki/Sarnath"
+  },
+  "carved-bands": {
+   "title": "Carved stone bands",
+   "text": "A band of carved stone runs around the lower part of the stupa. The stupa is about 28 metres across, so take time to walk all the way round.",
+   "source": "https://en.wikipedia.org/wiki/Sarnath"
+  }
+ },
+ "bodhgaya": {
+  "entrance-gate": {
+   "title": "Entrance gate",
+   "text": "The way in leads down to the temple and its tower, more than 55 metres high. UNESCO made it a World Heritage Site in 2002.",
+   "source": "https://en.wikipedia.org/wiki/Mahabodhi_Temple"
+  }
+ },
+ "nalanda": {
+  "monastery-stairs": {
+   "title": "Stairs of a monastery",
+   "text": "The monasteries were built to nearly the same plan, with cells around a court. Each had its stairs in the south-west corner.",
+   "source": "https://en.wikipedia.org/wiki/Nalanda_mahavihara"
+  },
+  "temple-13": {
+   "title": "Temple 13",
+   "text": "Temples 12, 13 and 14 stand in a line and face the monasteries. All three open to the east.",
+   "source": "https://en.wikipedia.org/wiki/Nalanda_mahavihara"
+  }
+ },
+ "gwalior": {
+  "whole-palace": {
+   "title": "The painted palace",
+   "text": "Man Singh Tomar built this palace in the 15th century. It is also called the Painted Palace because of its coloured tiles.",
+   "source": "https://en.wikipedia.org/wiki/Gwalior_Fort"
+  },
+  "sas-bahu-temples": {
+   "title": "Sas Bahu temples",
+   "text": "A large temple and a small one stand near the edge of the hill. They were built in 1092 and 1093.",
+   "source": "https://en.wikipedia.org/wiki/Gwalior_Fort"
+  }
+ },
+ "orchha": {
+  "fort-gate": {
+   "title": "Gate inside the fort",
+   "text": "The fort stands on a small island by the bank of the Betwa river. A wall with battlements runs all around it.",
+   "source": "https://en.wikipedia.org/wiki/Orchha"
+  },
+  "raja-mahal": {
+   "title": "Raja Mahal courtyard",
+   "text": "The Raja Mahal is one of the best known palaces in the fort. Its rooms open on to a wide court.",
+   "source": "https://en.wikipedia.org/wiki/Orchha"
+  },
+  "cenotaphs": {
+   "title": "Royal cenotaphs",
+   "text": "Many cenotaphs, called chhatris, stand near the fort and the river. They were built in memory of the rulers of Orchha.",
+   "source": "https://en.wikipedia.org/wiki/Orchha"
+  }
+ },
+ "chittor": {
+  "palace-court": {
+   "title": "Court of the ruined palace",
+   "text": "Rana Kumbha’s palace had its own stables for elephants and horses, and a Shiva temple. Udai Singh, who founded Udaipur, was born here.",
+   "source": "https://en.wikipedia.org/wiki/Chittor_Fort"
+  }
+ },
+ "kumbhalgarh": {
+  "bawan-temples": {
+   "title": "Row of small shrines",
+   "text": "A line of small stone spires tops the wall of this Jain temple. More than 360 temples, Jain and Hindu, stand inside the fort.",
+   "source": "https://en.wikipedia.org/wiki/Kumbhalgarh"
+  },
+  "below-the-palace": {
+   "title": "Below the palace",
+   "text": "The palace stands on the highest point of the fort. The hill is about 1,100 metres above sea level.",
+   "source": "https://en.wikipedia.org/wiki/Kumbhalgarh"
+  }
  }
 }
