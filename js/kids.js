@@ -117,7 +117,7 @@ export const KIDS = {
   araku: [3, 'A huge lit cave of rock shapes, reached by a train that goes through dozens of tunnels.', '', 'Many steps inside the cave, wet in places.'],
   lepakshi: [2, 'A giant stone Nandi, a pillar that hangs from the roof and painted ceilings.', '', ''],
   mahabalipuram: [3, 'A balanced giant boulder, rock carvings to spot animals in, and a temple on the beach.', '', 'The sea here is rough. Paddling only.'],
-  meenakshi: [2, 'Towers covered in thousands of painted figures and long pillared halls.', '', 'Phones are not allowed inside. Crowded on Fridays and festivals.'],
+  meenakshi: [2, 'Towers covered in thousands of painted figures and long pillared halls.', '', 'Phones must be switched off or left outside, and photos are not allowed inside. Crowded on Fridays and festivals.'],
   thanjavur: [2, 'A thousand-year-old temple with a huge tower and a giant stone Nandi, in wide open courts.', '', 'Paving is hot at midday.'],
   rameswaram: [2, 'The longest temple corridors in India, and the sea a short walk away.', '', ''],
   kanyakumari: [2, 'The southern tip of India, with a short ferry to a rock memorial and sunrise over the sea.', '', 'Ferry queues are long in holidays. The sea is rough.'],

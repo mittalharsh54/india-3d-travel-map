@@ -110,6 +110,8 @@ function html(part, file) {
 }
 const decode = s => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, '\u00a0').replace(/&deg;/g, '°').replace(/&hellip;/g, '…').replace(/&middot;/g, '·').replace(/&rarr;/g, '→').replace(/&times;/g, '×').replace(/&ndash;/g, '–').replace(/&mdash;/g, '\u2014').replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&#x([0-9a-f]+);/gi, (_, d) => String.fromCodePoint(parseInt(d, 16))).replace(/\s+/g, ' ');
 for (const [part, files] of Object.entries(PARTS)) for (const f of files) { if (!fs.existsSync(path.join(ROOT, f))) continue; try { f.endsWith('.html') ? html(part, f) : code(part, f); } catch (e) { console.error(`${f}: ${e.message}`); process.exitCode = 1; } }
+// the towns a trip can start from (js/cities.js, a list of rows)
+for (const [n] of (await import('../js/cities.js')).CITY_LIST) add('ui', n, 'K', 'js/cities.js', true);
 for (const w of GLOSS) if (!seen.has('KG' + w) && !seen.has('K' + w)) { const e = { en: w, kind: 'KG', from: ['dates and units'] }; seen.set('KG' + w, e); out.ui.set('KG' + w, e); }
 // clock times that the code writes into a longer text ("About 300 people here at 9:00 am"): the word order of "at" differs by language, so they are texts of their own
 for (const w of ['at {0} am', 'at {0} pm', 'at noon', 'at midnight', '{0} lakh', '{0} crore', '{0} season', 'From Wikivoyage:', 'From Wikidata:', 'From Wikivoyage or Wikidata:']) if (!seen.has('KP' + w) && !seen.has('K' + w)) { const e = { en: w, kind: /\{/.test(w) ? 'KP' : 'K', from: ['dates and units'] }; seen.set(e.kind + w, e); out.ui.set(e.kind + w, e); }

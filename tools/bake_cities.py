@@ -111,6 +111,8 @@ console.log(JSON.stringify(JSON.parse(fs.readFileSync(0,'utf8')).map(p=>[G.state
 ST = json.loads(subprocess.run(['node', '-e', js], cwd=ROOT, input=json.dumps(pts), capture_output=True, text=True, check=True).stdout)
 for c, s in zip(C, ST): c['st'], c['hill'] = s
 for a, s in zip(AIR, ST[len(C):]): a['st'], a['hill'] = s
+for c in C:   # on the Ganga, where the simplified outline runs a little south of the town
+    if c['n'] == 'Buxar': c['st'] = 'Bihar'
 outside = [c['n'] for c in C if not c['st']]; C = [c for c in C if c['st']]   # a point outside every outline is not in India as this map draws it
 
 # one entry for a name inside a state (the larger), and the state added to a name that two states share

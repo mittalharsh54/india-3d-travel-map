@@ -303,5 +303,192 @@ export const VIEW_STOPS = {
     "entrance-gate-lit": ["Entrance gate", "The shrine is about 12 kilometres from Katra, on Trikuta hill. About 9.5 million pilgrims came in 2023."],
     "town-below": ["Looking down to the valley", "The shrine lies about 1,585 metres above the sea. The Trikuta hills are mostly limestone."],
     "from-the-cable-car": ["Cable car to Bhairon", "A cable car runs between the shrine and the Bhairon temple. It opened in 2018."]
+  },
+  kashi: {
+    "gate-on-the-road": ["Gate on the road", "This gate stands on the road on the city side of the temple. The temple itself lies further in, in a lane called Vishwanatha Gali, near the river."],
+    "steps-to-the-river": ["Steps to the river", "Wide steps lead from the corridor down to the ghats. The corridor was built to make the way between the temple and the Ganga easier."],
+    "river-gate": ["River gate", "From the water you see the gate at the river end of the corridor. About 1,400 residents and businesses had to move to make room for the project."]
+  },
+  ayodhya: {
+    "veena-crossing": ["The veena crossing", "This crossing on the way to the temple is named after the singer Lata Mangeshkar. The giant veena in the middle is about 12 metres long."],
+    "covered-way": ["The covered way", "Here the way to the temple runs under a wide canopy. On the day the temple opened to the public, about half a million visitors came."],
+    "pilgrims-centre": ["Pilgrims’ centre", "Pilgrims pass this centre before they reach the temple. It was planned for 25,000 people and offers lockers and medical help."],
+    "evening-aarti": ["Evening at the Saryu", "The river at Ayodhya is called Saryu by the people here. In the evening they gather on the steps for the aarti, a prayer with lamps."],
+    "lights-on-the-water": ["Ram ki Paidi", "These ghats lie beside the river, away from the temple. At Diwali they are lit with rows of small lamps, and in 2023 the number was a world record."]
+  },
+  meenakshi: {
+    "tower-above-the-trees": ["A tower above the trees", "You see the temple long before you reach it. It has 14 of these tall gate towers, called gopurams."],
+    "east-tower": ["East tower", "The east tower is the oldest of the gopurams. It was first built in the early 13th century, and much of the temple was rebuilt later."],
+    "east-entrance": ["East entrance", "On this side there is a second way in beside the great tower. It leads towards the shrine of Meenakshi through a hall with figures of eight goddesses."],
+    "wedding-over-the-door": ["Wedding over the door", "Tradition says that Meenakshi married Sundareswarar, a form of Shiva, here in Madurai. Vishnu gives the bride away."],
+    "painted-figures": ["Painted figures", "Look closely at one storey, because the figures tell stories from the old myths. The temple was restored and consecrated again in 1974, 1995, 2009 and 2026."]
+  },
+  manali: {
+    "solang-stream": ["Solang stream", "The valley takes its name from the village of Solang and the word nallah, a stream. Its water flows down into the river Beas."],
+    "snow-slope": ["Snow slope", "In winter people come here to learn to ski. The snow begins to melt in May, and then paragliding and zorbing take over."],
+    "white-peaks": ["White peaks", "High mountains close in the valley on every side. It lies about 14 km from Manali."],
+    "cedar-forest": ["Cedar forest", "This old forest in Manali is called Dhungiri Van Vihar. Hidimba Devi Temple stands in the middle of it."],
+    "paragliders": ["Paragliders", "Bright wings come down past the tall trees. They land on the flat valley floor."]
+  },
+  rann: {
+    "kalo-dungar-path": ["Top of Kalo Dungar", "Kalo Dungar means Black Hill, and it is the highest point of Kutch. Near the top stands a temple of Dattatreya that is about 400 years old."],
+    "view-from-kalo-dungar": ["View from Kalo Dungar", "From the hill you look down on the edge of the Great Rann. The hill is about 25 km from the small town of Khavda."],
+    "road-through-the-salt": ["Road through the salt", "This red earth road is near Dholavira. It is in another part of the same Great Rann."],
+    "on-the-salt": ["On the salt", "The ground is flat all the way to the horizon. Wheel tracks run out across it."],
+    "camel-ride": ["Camel ride", "A slow and gentle way to go out on the salt."]
+  },
+  somnath: {
+    "market-road": ["Road to the temple", "You walk past shops and parked motorbikes, and the spire is already in view at the end of the road. The temple stands on the coast at Prabhas Patan, in the town of Veraval."],
+    "kamnath-sun-temple": ["Kamnath Mahadev and the sun temple", "The Kamnath Mahadev temple stands opposite the Triveni Sangam, close to the old sun temple. Tradition says that Adi Shankara meditated for years in a narrow cave here."],
+    "triveni-ghat": ["Triveni Sangam ghat", "Three rivers, the Hiran, the Kapila and the Saraswati, are said to meet at this place. Pilgrims pray by the steps, and hundreds of gulls come to the water."],
+    "gita-mandir": ["Gita Mandir", "This quiet temple stands close to the Triveni Sangam. The words of the Bhagavad Gita are carved on eighteen marble pillars inside."],
+    "sea-wall": ["Sea wall", "The temple rises behind this high stone wall by the Arabian Sea. The red letters on the wall say Jay Somnath."]
+  },
+  dwarka: {
+    "town-gate": ["Gate of the town", "The name Dwarka comes from a word for gateway, and this painted arch greets you on the road in. Shared auto rickshaws take visitors to the temples around the town."],
+    "pillared-walk": ["Pillared walk", "Pilgrims wait in the shade of these stone pillars before they go to the temple. On a quiet morning you can walk through slowly and look along the whole row."],
+    "sudama-setu": ["Sudama Setu", "This footbridge over the Gomti opened in 2016 to join the town with Panchkui island. It was closed to visitors in October 2022, so ask in the town if you can cross today."],
+    "samudra-narayan": ["Samudra Narayan temple", "This temple stands where the Gomti meets the Arabian Sea. Keep well back from the water when the waves are high."],
+    "lighthouse": ["Lighthouse and sea", "The first lighthouse here was built in 1866, and a new one was opened in 1962. The coast is a good place to stop and look out over the Arabian Sea."],
+    "rukmini-temple": ["Rukmini Devi temple", "This richly carved temple is about 2 km from the town and honours Rukmini, the wife of Krishna. An old story says that the two had to live apart because of the curse of a sage."]
+  },
+  ujjain: {
+    "chaubis-khamba": ["Chaubis Khamba gate", "The name means twenty-four pillars, and tradition says that this was the great gate to the forest of Mahakal. The goddesses Chhoti Mata and Badi Mata are honoured here."],
+    "chariot": ["Sculptures by the walk", "About 190 sculptures of Shiva and other figures stand along the walk beside the old Rudrasagar lake. After dark many of them are lit."],
+    "harsiddhi": ["Harsiddhi temple", "This red temple stands near Mahakaleshwar and is dedicated to a goddess. It is an old place of worship, and the temple was rebuilt in the time of the Marathas."],
+    "lamp-towers": ["Towers of lamps", "These two tall towers hold many hundreds of small oil lamps. They are at their most beautiful when they are lit during the Navaratri festival."],
+    "ram-ghat": ["Ram Ghat on the Shipra", "Ram Ghat is known as the oldest bathing place in the city. The Kumbh Mela, called Simhastha here, comes back every twelve years."]
+  },
+  ajmer: {
+    "delhi-gate": ["Delhi Gate", "This is one of the old gates in the walls of the city. From here you walk through busy streets towards the dargah."],
+    "dargah-bazaar": ["Bazaar street", "The street to the shrine is known for its food, its crafts and its gold ribbon work. Walk slowly, because it is often full of pilgrims."],
+    "adhai-din": ["Adhai Din Ka Jhonpra", "This old mosque was begun in the 1190s. Its name means the shed of two and a half days."],
+    "adhai-pillars": ["Hall of pillars", "Seventy pillars are still standing here, and it is worth looking closely at the carving on them. Some of the stones came from older Hindu and Jain temples."],
+    "ana-sagar": ["Ana Sagar lake", "This lake was made by people in the 12th century and is named after the ruler Arnoraja, who was also called Ana. The emperor Jahangir laid out a garden beside it, and Shah Jahan added five pavilions."],
+    "city-view": ["City among the hills", "Ajmer lies among the Aravalli hills, on the lower slopes of Taragarh hill. From above you can see how the city spreads around the water."]
+  },
+  kedarnath: {
+    "base-camp": ["Tents below the peaks", "In the pilgrim season rows of tents stand here below the town. The valley was badly hit by the flood of 2013, and a new plan for a safer town followed."],
+    "temple-street": ["Last steps to the temple", "At the end of the long climb the stone tower comes into view above the crowd. The walk up usually takes between six and eight hours, so go at your own pace."]
+  },
+  badrinath: {
+    "bhim-pul": ["Bhim Pul at Mana", "The village of Mana is about 3 km from Badrinath, and here a huge rock lies across the Saraswati like a bridge. Tradition says that Bhim, one of the Pandava brothers, put it there so that Draupadi could cross."],
+    "neelkanth-peak": ["Neelkanth peak", "Neelkanth peak rises behind the temple town."]
+  },
+  mathura: {
+    "holi-gate": ["Holi Gate", "This sandstone arch, also called Tilak Dwar, leads into the old town of Mathura. The bazaar around it is a good place to look for peda and other sweets."],
+    "prem-mandir-gate": ["Gate of Prem Mandir", "Prem Mandir stands on the edge of Vrindavan, and carved gateways lead into its grounds. The temple opened to the public in February 2012."],
+    "prem-mandir": ["Prem Mandir", "The temple is dedicated to Radha and Krishna, and to Sita and Rama. It stands in gardens with fountains and scenes from the life of Krishna. Please take your photos in the gardens, not inside the temple."],
+    "govind-dev": ["Govind Dev temple", "Raja Man Singh built this temple of red sandstone, and it was finished in 1590. Stand on the steps for a moment and look up at the balconies above the door."],
+    "radha-kund": ["Radha Kund", "This pond near Govardhan and its twin, Shyam Kund, are among the holiest bathing places for devotees of Radha and Krishna. Please walk quietly here and do not photograph people who bathe."],
+    "kusum-sarovar": ["Kusum Sarovar", "This large tank lies by Govardhan hill, between Manasi Ganga and Radha Kund. King Jawahar Singh had the sandstone monument built in memory of his father, King Suraj Mal."]
+  },
+  rameswaram: {
+    "pamban-boats": ["Sea at Pamban", "Rameswaram lies on Pamban island, and you cross the sea to reach it. Slow down here and look at the fishing boats near the shore."],
+    "old-pamban-bridge": ["Old Pamban bridge", "This railway bridge opened in 1914, and its middle part could lift to let boats through. It has been replaced by a new bridge that opened in April 2025."],
+    "kalam-memorial": ["Kalam memorial", "This memorial in Rameswaram honours Abdul Kalam, the former President of India, who is buried here in his home town. The building mixes Mughal and Indian styles."],
+    "temple-tower": ["Temple tower", "High gate towers stand in the wall around the Ramanathaswamy temple. Photos are not allowed inside, so take yours from the street."],
+    "sunrise-sea": ["Sunrise in the sea", "Pilgrims bathe in the sea at Rameswaram before they go to the temple. Come early, stand back a little and watch the sun rise over the water."],
+    "dhanushkodi-road": ["Road to Dhanushkodi", "A road built in 2016 takes you to the far end of the island. It goes on from here to Arichal Munai at the tip."],
+    "ruined-church": ["Ruined church", "A storm in 1964 destroyed the town of Dhanushkodi, and it was never rebuilt. The front of its church still stands on the sand."],
+    "dhanushkodi-ruins": ["Ruins in the sand", "Broken walls are all that is left of many buildings here. Walk around them with care and please do not climb on the stones."],
+    "arichal-munai": ["Arichal Munai", "The road ends here at the tip of the island, a few kilometres beyond Dhanushkodi. Devotees believe that the bridge of Rama to Lanka began near this place."]
+  },
+  kanyakumari: {
+    "fishing-boats": ["Fishing boats", "Painted fishing boats rest on the sand beside the town. It is a quieter place to end the walk, with the sea in front of you and the houses close behind."]
+  },
+  pushkar: {
+    "market-stalls": ["Market street", "Small carts sell bangles, beads and red threads along the streets of the town. Take your time here before you walk on to the temple and the lake."],
+    "brahma-gate": ["Gate of the Brahma temple", "Steps lead up from the street to the gate of the Brahma temple. Phones, cameras and shoes stay in a locker outside, so take your photo from here."],
+    "sunset-lake": ["Sunset over the lake", "Hills stand around Pushkar on three sides, and they turn dark as the sun goes down. Sit quietly on the steps and watch the light on the water."],
+    "savitri-hill": ["Savitri hill", "The temple on this hill is for Savitri, who is honoured as the wife of Brahma. You can climb the steps or take the ropeway."],
+    "hilltop-view": ["View from the hill", "From the top you see the whole town and the holy lake at once. Early morning is a good time to come up."],
+    "camel-fair": ["Camel fair", "Every autumn many camels are brought to the sand at the edge of town. This is the time of the Pushkar fair."]
+  },
+  mountabu: {
+    "town-and-lake": ["Town and lake", "Mount Abu is the only hill station in Rajasthan and lies high in the Aravalli hills. The Dilwara temples are a short drive from the town."],
+    "nakki-lake": ["Nakki Lake", "This lake lies in the middle of the town, and Hindu legend says that it is very old and sacred. You can take a boat or walk along the shore."],
+    "toad-rock": ["Toad Rock", "From the side that faces the lake, this rock looks like a toad about to jump into the water. It stands on a hill near the lake, and you can climb up to it."],
+    "sunset-boats": ["Boats at sunset", "Boats go out on Nakki Lake, and evening is a lovely time to be here. Find a place on the shore and watch the sky change."],
+    "achalgarh-pond": ["Pond at Achalgarh", "Achalgarh is an old fort about 11 km north of Mount Abu, first built by the Paramara rulers. Three stone buffaloes stand by this pond, near the Achaleshwar Mahadev temple."],
+    "guru-shikhar-view": ["View from Guru Shikhar", "Guru Shikhar rises to 1,722 metres, and a road takes you almost to the top. A temple to Dattatreya stands in a cave at the summit."],
+    "observatory": ["Observatory", "The white dome belongs to the Mount Abu observatory. One of its telescopes is 1.2 metres wide and looks at infrared light."],
+    "outer-wall": ["Outer wall", "From outside you see white walls and a tower. The famous fine marble carving is inside, where cameras are not allowed."]
+  },
+  ooty: {
+    "st-stephens": ["St Stephen’s Church", "This is one of the oldest churches in the Nilgiris district. It stands on the road that leads from Ooty to Mysore."],
+    "rose-garden": ["Rose Garden", "The Government Rose Garden lies on the slopes of Elk Hill, at about 2,200 metres. Paths lead you between the beds, and houses of the town look down from above."],
+    "telescope-house": ["On top of Doddabetta", "A road goes all the way to the top, so it is an easy trip from the town. The name means big hill in the languages Kannada and Badaga."],
+    "pykara": ["Pykara Lake", "Pykara lies about 19 kilometres from Ooty, and boats leave from the boat house on the reservoir. The Toda people hold the Pykara river to be sacred."],
+    "view-from-doddabetta": ["View from Doddabetta", "Doddabetta is the highest peak in the Nilgiris. From here you look down on the town of Ooty."],
+    "tea-rows": ["Tea rows", "The tea bushes are kept low. This makes the leaves easy to pick by hand."]
+  },
+  coorg: {
+    "madikeri-fort": ["Madikeri Fort", "The fort was first built in the second half of the 17th century, and Tipu Sultan later rebuilt it in granite. Two stone elephants stand near the north east entrance."],
+    "fort-museum": ["Museum in the fort", "This was St Mark’s Church, built in 1859. Today it holds the fort museum, with old weapons and other finds."],
+    "mandalpatti": ["Mandalpatti", "This viewpoint is also called Mugilupete, the abode of clouds. The last part of the road is so rough that only jeeps can use it."],
+    "dubare-river": ["The Kaveri at Dubare", "Dubare is a forest camp on the bank of the river Kaveri. The river is born in the hills of Kodagu, at Talakaveri."],
+    "iruppu": ["Iruppu Falls", "These falls lie in the Brahmagiri hills in the south of Kodagu. Pilgrims come here too, and the Rameshwara temple stands on the way to the water."],
+    "abbey-falls": ["Abbey Falls", "The water drops over a wide face of dark rock. There are coffee estates all around."]
+  },
+  kodaikanal: {
+    "silver-cascade": ["Silver Cascade", "You pass this waterfall on the road up, about 8 kilometres before the town. Its water is the overflow of Kodaikanal Lake."],
+    "upper-lake-view": ["Upper Lake View", "From this bend in the road you see the lake lying among the wooded hills. The lake was made in 1863, and it is the best known sight of the town."],
+    "dolphins-nose": ["Dolphin’s Nose", "This rock is reached on foot, on a narrow path of about 3 kilometres. There is no railing, so stay well back from the edge."],
+    "poombarai": ["Poombarai village", "Poombarai lies in the Palani hills, about 18 kilometres from Kodaikanal. The fields around the village are cut into the slopes like steps."],
+    "view-from-coakers-walk": ["View from Coaker’s Walk", "This path runs along the edge of a steep slope. You look across the valley to houses on the next hill."]
+  },
+  mussoorie: {
+    "library-point": ["Library Point", "The Mall begins here, at the western end of the town. The square takes its name from the old library above the shops."],
+    "camels-back": ["Camel’s Back Road", "The road is named after a rock that looks like the hump of a camel. It is a quiet walk, away from the shops of the Mall."],
+    "kellogg-church": ["Church in Landour", "Kellogg Memorial Church was built in 1903 and is open to all Christians today. The Landour Language School, where visitors learn Hindi, is here too."],
+    "company-garden": ["Company Garden", "This garden is loved for its flower beds. There is also a small lake with paddle boats."],
+    "everest-house": ["George Everest’s house", "George Everest was Surveyor General of India from 1830 to 1843, and Mount Everest is named after him. He lived in this house. It was repaired and opened again in December 2021, and a museum of maps was opened here later."],
+    "kempty-falls": ["Kempty Falls", "The stream falls and splits into several smaller cascades. The place is very busy in summer, and many people come to bathe in the pool."],
+    "winterline": ["Winterline", "On clear winter evenings a dark straight line can form under the orange sky. The lights of the town come on below."]
+  },
+  dharamshala: {
+    "kangra-fort": ["Kangra Fort", "This fort stands on a hill between two rivers, at the foot of the Dhauladhar range. It is the largest fort in the Indian Himalayas."],
+    "norbulingka": ["Norbulingka Institute", "This institute keeps Tibetan art and culture alive. Building began in 1988, and the Dalai Lama opened it in 1995. It lies at Sidhpur, below Dharamshala, in a quiet green garden."],
+    "stadium": ["Cricket stadium", "Few cricket grounds have a view like this one, with snow peaks behind the stands. Five matches of the 2023 World Cup were played here."],
+    "st-johns": ["St John in the Wilderness", "This church was built in 1852 and stands in a forest of deodar trees on the way to McLeod Ganj. The great earthquake of 1905 took its spire, but the walls stood firm."],
+    "bhagsu": ["Bhagsu waterfall", "The village of Bhagsu lies close to McLeod Ganj and has an old temple. A path leads on from there to the waterfall."],
+    "triund": ["Triund", "Triund is a mountain meadow above McLeod Ganj, and the goal of a much loved walk. From the ridge the Dhauladhar mountains look very near."]
+  },
+  pahalgam: {
+    "river-bridge": ["Bridge over the Lidder", "The Lidder is 73 kilometres long and flows down to the Jhelum. It rises at the Kolahoi Glacier, and a second stream from Sheshnag Lake joins it at Pahalgam."],
+    "aru": ["Aru", "Aru is a quiet village about 12 kilometres from Pahalgam. Walkers set out from here for the Kolahoi Glacier and the lake Tarsar."],
+    "chandanwari": ["Chandanwari", "The longer of the two walks to the Amarnath cave begins here, about 16 kilometres from Pahalgam. Old snow can lie over the river for a long time, so never walk on it."],
+    "tulian": ["Tulian Lake", "This mountain lake lies at 3,684 metres, with high peaks on three sides. Pieces of ice often float on the water."],
+    "betaab-valley": ["Betaab Valley", "From the road above you see the river wind between flat green meadows."],
+    "riverside-lodge": ["Riverside lodge", "Wooden lodges line the valley."]
+  },
+  sonamarg: {
+    "tunnel": ["Sonamarg Tunnel", "This road tunnel is 6.5 kilometres long and joins Gagangir with Sonamarg. It goes under a stretch of old road where avalanches often came down."],
+    "dawn-trees": ["Morning in the trees", "Get up early once, when the sun comes over the mountains and lights the leaves. Even in May there can be snow under the trees."],
+    "zoji-la": ["Road to the Zoji La", "The Zoji La is the high pass between the Kashmir Valley and Ladakh. The road from Srinagar to Leh goes over it."],
+    "krishansar": ["Krishansar and Vishansar", "These two mountain lakes lie less than a kilometre apart, at about 3,710 metres. No road goes there, so you see them only on a long trek on foot."],
+    "path-to-the-glacier": ["Path to the glacier", "Old snow covers the valley floor. Small streams run through it."],
+    "grazing-ponies": ["Grazing ponies", "Ponies and their young feed on the meadow below the snow peaks."]
+  },
+  nubra: {
+    "khardung-la": ["Khardung La", "This high pass lies about 40 kilometres north of Leh and leads over to the Shyok and Nubra valleys. It is very high, so spend at least two days in Leh first to get used to the height."],
+    "samstanling": ["Samstanling Monastery", "This monastery near the village of Sumur was founded in the 1800s, and monks still live and pray here. Ask before you take a picture of a monk or go into a prayer hall."],
+    "shyok": ["Shyok river", "The Shyok is about 550 kilometres long and flows to the Indus. The Nubra river joins it in this valley."],
+    "dunes": ["Sand between mountains", "The dunes lie between Diskit and Hunder, not far from the Shyok. The village of Hunder was once the capital of the old kingdom of Nubra."],
+    "turtuk": ["Turtuk", "Turtuk is a village on the Shyok, one of the northernmost in India, and its people are Balti. It is known for its apricots."],
+    "dunes-of-hunder": ["Dunes of Hunder", "Camels with two humps rest on the pale sand below bare mountains."]
+  },
+  hemis: {
+    "outer-wall": ["Outer wall", "The monastery stands about 45 kilometres from Leh. It is built in the dzong style of the Himalaya."],
+    "entrance-gate": ["Painted gate", "The monastery belongs to the Drukpa lineage of Himalayan Buddhism. It was set up again in 1672."],
+    "courtyard-wide": ["Festival courtyard", "The Hemis festival honours Guru Padmasambhava. Long galleries with red pillars stand beside the yard."],
+    "monk-cells": ["Rooms of the monks", "The monks have their rooms here. The building has two floors, yellow walls and red pillars."],
+    "painted-porch": ["Painted porch", "Wooden balconies rise above the porch. Its beams are painted in blue, red and gold."]
+  },
+  spiti: {
+    "from-below": ["Under the walls", "The monastery stands about 4,166 metres above the sea. It is about 12 kilometres north of Kaza."],
+    "entrance-steps": ["Steps to the door", "The monastery is said to go back to the 11th century. It was attacked several times, and an earthquake damaged it in 1975."],
+    "in-the-snow": ["The valley in winter", "More than 200 monks live here. Some of them go to monasteries in the south of India for the winter."]
   }
 };
