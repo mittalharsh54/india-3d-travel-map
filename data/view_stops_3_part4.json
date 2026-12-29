@@ -297,5 +297,88 @@
    "text": "Minicoy is the southernmost island of Lakshadweep, and its people call it Maliku. Its lighthouse was built in 1885.",
    "source": "https://en.wikipedia.org/wiki/Minicoy"
   }
+ },
+ "salasar": {
+  "laxmangarh": {
+   "title": "A trip to Laxmangarh fort",
+   "text": "The town of Laxmangarh lies east of Salasar, in Sikar district. Its old fort stands on scattered pieces of huge rock, and the ruler of Sikar built it in the early 1800s.",
+   "source": "https://en.wikipedia.org/wiki/Laxmangarh_Fort"
+  },
+  "tal-grass": {
+   "title": "A trip to Tal Chhapar",
+   "text": "Near the town of Sujangarh lies a small wildlife sanctuary called Tal Chhapar, in a flat salty hollow that people here call a tal. It is best known for its blackbuck.",
+   "source": "https://en.wikipedia.org/wiki/Tal_Chhapar_Sanctuary"
+  },
+  "blackbuck": {
+   "title": "Blackbuck",
+   "text": "Grown males are dark brown to black with white underparts, and it is mostly the males that carry the long twisted horns. A blackbuck can run at about 80 km an hour.",
+   "source": "https://en.wikipedia.org/wiki/Blackbuck"
+  },
+  "cranes": {
+   "title": "Demoiselle cranes",
+   "text": "Many travelling birds rest here on their way, and demoiselle cranes are among them. They arrive from September on and some stay until March.",
+   "source": "https://en.wikipedia.org/wiki/Tal_Chhapar_Sanctuary"
+  }
+ },
+ "ramdevra": {
+  "fields": {
+   "title": "Green fields in the desert",
+   "text": "You are in the Thar desert here, but in places water now reaches the fields. It comes through the long Indira Gandhi Canal, which starts at the rivers of Punjab.",
+   "source": "https://en.wikipedia.org/wiki/Indira_Gandhi_Canal"
+  },
+  "street": {
+   "title": "The street to the temple",
+   "text": "Pilgrims and visitors are what the village lives from, and you see it in this street. Stalls sell cloth, bags and small things to take home.",
+   "source": "https://en.wikipedia.org/wiki/Ramdevra"
+  },
+  "cenotaphs": {
+   "title": "A trip to Pokhran",
+   "text": "Pokhran is only about 12 km to the south, and this quiet place lies outside the town. The pavilions with their round domes remember the queens of the local royal family.",
+   "source": "https://en.wikipedia.org/wiki/Shakti_Mata_Memorial_Chatriya"
+  },
+  "pokhran-fort": {
+   "title": "Pokhran fort",
+   "text": "The red fort in the town belonged to the Rathore clan, who once ruled this area. Behind its strong walls you find courtyards, gardens and a palace.",
+   "source": "https://www.incredibleindia.gov.in/en/rajasthan/jaisalmer/pokhran"
+  },
+  "khichan": {
+   "title": "A longer trip to Khichan",
+   "text": "Khichan is a village beside the town of Phalodi, and every winter a great number of demoiselle cranes come to it. The village people feed them twice a day.",
+   "source": "https://en.wikipedia.org/wiki/Khichan"
+  }
+ },
+ "tanot": {
+  "windmills": {
+   "title": "Leaving Jaisalmer",
+   "text": "Around Jaisalmer you pass a big wind park, begun in 2001. After that the land gets emptier and emptier on the long way to Tanot.",
+   "source": "https://en.wikipedia.org/wiki/Jaisalmer_Wind_Park"
+  },
+  "longewala": {
+   "title": "A trip to Longewala",
+   "text": "Longewala is the border post where a famous battle was fought in December 1971. A company of about 120 Indian soldiers held it against a far larger force with tanks.",
+   "source": "https://en.wikipedia.org/wiki/Battle_of_Longewala"
+  },
+  "truck": {
+   "title": "Left in the sand",
+   "text": "Many of the attacking vehicles got stuck in the soft sand, and in daylight Indian aircraft could strike them. About 100 vehicles were destroyed or damaged in the desert around the post.",
+   "source": "https://en.wikipedia.org/wiki/Battle_of_Longewala"
+  },
+  "longewala-museum": {
+   "title": "The museum at Longewala",
+   "text": "A small museum here tells the story of the battle with old objects and photographs. Please keep your voice low, because this is a place of memory for the soldiers who died.",
+   "source": "https://www.incredibleindia.gov.in/en/rajasthan/jaisalmer/longewala-war-memorial"
+  }
+ },
+ "jeenmata": {
+  "hills": {
+   "title": "The village and its hills",
+   "text": "The village has the same name as the goddess, Jeen Mata. Hills rise close behind the houses, so the way to the temple is never far from rock and trees.",
+   "source": "https://en.wikipedia.org/wiki/Jeenmata"
+  },
+  "harshnath": {
+   "title": "A trip to Harshnath hill",
+   "text": "The old Shiva temple on this hilltop is in ruins today. The tall tower you see belongs to the newer temple, which Shiv Singh of Sikar built beside it in 1718 with stones from the old one.",
+   "source": "https://en.wikipedia.org/wiki/Harshnath_Temple"
+  }
  }
 }
