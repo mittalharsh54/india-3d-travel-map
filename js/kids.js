@@ -144,7 +144,7 @@ export const KIDS = {
   nubra: [1, 'Sand dunes and two-humped camels at Hunder, below a monastery on a hill.', 'Many hours by road over a very high pass, with no hospital nearby.', 'Rest in Leh for at least two days before you come here.'],
   dalhousie: [3, 'A wide green meadow to run in, pony rides and forest walks.', '', 'Crowded in June. The hill roads have many bends.'],
   kasol: [2, 'A pine forest by the river, and hot springs a short drive away at Manikaran.', '', 'Keep well back from the river. The current is strong.'],
-  auli: [3, 'Snow play and easy ski slopes in winter, open meadows in summer.', '', 'Very cold in winter. Check the road and the lifts before you go.'],
+  auli: [3, 'Snow play and easy ski slopes in winter, open meadows in summer.', '', 'Very cold in winter. The ropeway from Joshimath is shut, so check the road before you go.'],
   gangotri: [1, 'The river Ganga near its source, in a high mountain valley reached by road.', '', 'Long mountain drive with landslide delays in the rains.'],
   yamunotri: [0, 'A mountain temple beside hot springs, reached by a steep walk.', 'The walk is steep and high, and the weather can change fast.', 'Long mountain drive with landslide delays in the rains.'],
   mathura: [2, 'Boat rides, evening lamps on the river and colourful temples.', '', 'Very crowded at Holi and Janmashtami. Monkeys snatch glasses and phones.'],

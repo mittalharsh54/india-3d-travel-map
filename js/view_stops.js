@@ -490,5 +490,174 @@ export const VIEW_STOPS = {
     "from-below": ["Under the walls", "The monastery stands about 4,166 metres above the sea. It is about 12 kilometres north of Kaza."],
     "entrance-steps": ["Steps to the door", "The monastery is said to go back to the 11th century. It was attacked several times, and an earthquake damaged it in 1975."],
     "in-the-snow": ["The valley in winter", "More than 200 monks live here. Some of them go to monasteries in the south of India for the winter."]
+  },
+  tawang: {
+    "sela-gate": ["Sela Pass", "The road from Bomdila climbs over this pass at about 4,170 metres, and it is a sacred place in Tibetan Buddhism. A tunnel under the pass opened in March 2024, so cars no longer have to go over the top in deep snow."],
+    "sela-lake": ["Sela lake", "This large lake lies on the north side of the pass. Buddhists believe that there are about 101 sacred lakes in and around the pass."],
+    "jang-falls": ["Nuranang falls", "The waterfall near the small town of Jang is about 100 metres high and is also called Jang or Bong Bong falls. Its river comes from the northern slopes of the Sela Pass and soon joins the Tawang river."],
+    "war-memorial": ["War memorial", "This white stupa honours soldiers who gave their lives in 1962. Their names and regiments are written here, so please be quiet and respectful."],
+    "urgelling": ["Urgelling monastery", "This small monastery is known as the birthplace of the Sixth Dalai Lama, Tsangyang Gyatso, who was born in 1683. It is older than the big monastery on the ridge."],
+    "pt-tso": ["PT Tso", "The full name of this mountain lake is Pankang Teng Tso. It lies about 17 kilometres from Tawang by road."],
+    "sangetsar": ["Sangetsar lake", "An earthquake sent rocks and trees into the valley, and this lake formed behind them. Many people call it Madhuri lake after the actor Madhuri Dixit, and you need a permit to come here."]
+  },
+  ranthambore: {
+    "old-gate": ["Gate on the fort road", "You pass this old gate on the way to the fort, and the pool beside it is called Hammir Kund. The name remembers Hammir, a king who defended the fort against the Sultan of Delhi."],
+    "rajbagh": ["Rajbagh ruins", "Rajbagh is one of the three large lakes of the park, and old rooms, arches and domes stand on its bank. Deer come here to drink and feed, and tigers often rest in the shade of the ruins."],
+    "fort-steps": ["Steps to the fort", "The fort has strong walls and seven gateways. The climb is long and has several hundred steps, so take it slowly and bring water."],
+    "chhatri": ["Pavilion of 32 pillars", "The roof of this pavilion rests on 32 pillars, and that is why people call it Battis Khamba, thirty-two pillars. It is said to honour a king who ruled for 32 years."],
+    "lake-view": ["View from the fort", "The fort gives you a wide view over the national park all around it. Look for the big lake and the forest where the safari jeeps drive."]
+  },
+  corbett: {
+    "museum": ["Jim Corbett’s house", "Jim Corbett, after whom the park is named, built this house in 1922 and spent the winters here with his sister Maggie. Today it is a museum at Kaladhungi, about 30 kilometres from Ramnagar, and it lies outside the park."],
+    "dhikala": ["Dhikala grassland", "Dhikala lies at the edge of the Patli Dun valley, and the long Kanda ridge rises behind it. Go slowly here and look for ears and backs above the grass."],
+    "reservoir": ["Ramganga reservoir", "A dam at Kalagarh, in the south-west of the park, holds back the river and makes this large lake. The water covered part of the land here, but it also brought more fish and other water animals."]
+  },
+  kaziranga: {
+    "tea": ["Tea gardens", "Tea gardens lie close to the park, and tall trees give the bushes shade. Assam is famous for its tea, so look at a garden before you drive into the park."],
+    "gate": ["Gateway", "The main office of the central part of the park is at Kohora, beside the highway along the southern edge. Kaziranga has been a World Heritage Site since 1985."]
+  },
+  gir: {
+    "gate": ["Safari gate at Sasan", "The park is also called Sasan Gir, after the village where most visitors start. Book your safari permit before you come, as the green sign here tells you."],
+    "chital": ["Spotted deer", "The spotted deer, or chital, is one of the main plant eaters of Gir. Sambar, nilgai, chinkara and wild boar live here too."],
+    "lionesses": ["Lions by the water", "Lions often lie in the shade in the hot hours. The count of 2020 found 674 lions in Gujarat, and the count of 2025 found 891."],
+    "kamleshwar": ["Kamleshwar lake", "This is the biggest reservoir in the area, and people call it the lifeline of Gir. The water comes from a dam on the Hiran river."]
+  },
+  samdunes: {
+    "kuldhara": ["Kuldhara", "Paliwal Brahmins founded this village around the 13th century, and most people had left it by the late 19th century. A legend says a cruel minister drove them away, but too little water or an earthquake may be the real reason."],
+    "kuldhara-ruins": ["Empty houses", "The ruins of 410 buildings stand here, along three long streets with many small lanes between them. Please walk on the paths and do not climb on the old walls."],
+    "khaba": ["Khaba fort", "This fort once gave traders a place to rest on their way through the desert. It lies about 25 kilometres from the Sam dunes and has a small museum."],
+    "khaba-view": ["View from Khaba", "Ruins of the old village of the Paliwal Brahmins lie below the fort. Many peacocks come to the fort, so listen for their loud calls."]
+  },
+  radhanagar: {
+    "jetty": ["Havelock jetty", "Ferries from Port Blair, now called Sri Vijaya Puram, and from Shaheed Dweep, the old Neil Island, arrive at this jetty. This island was renamed Swaraj Dweep in December 2018, but many people still say Havelock."],
+    "elephant": ["Elephant Beach", "The tsunami of 2004 washed away much of the shore here. You can walk here from Radhanagar through the forest in dry weather."],
+    "reef": ["Coral reef", "The coral at Elephant Beach is said to be the best on the island, so it is a good place to swim with a mask. Look but do not touch, because coral is alive and breaks easily."],
+    "kalapathar": ["Kalapathar beach", "This quiet beach takes its name from the village of Kalapathar and from the black rocks along the shore. It is a good place to sit in peace."]
+  },
+  dudhsagar: {
+    "arch": ["Entrance arch", "The falls lie inside the Bhagwan Mahaveer Sanctuary and Mollem National Park. From Kulem the jeep trail leads through this forest to the bottom of the waterfall."],
+    "stream": ["Forest stream", "Evergreen trees grow along the river banks here and keep the path cool. The sanctuary is known for its snakes, above all the king cobra, so look where you put your feet."],
+    "above": ["View from the top", "The falls are one step in the journey of the Mandovi River from the Western Ghats to Panjim. Enjoy this view in the photo, because the rock beside the water is steep and smooth."],
+    "tambdi": ["Mahadev temple, Tambdi Surla", "This small Shiva temple stands on another road in the same protected forest. It was built of basalt in the Kadamba style, and people still come here to pray."]
+  },
+  jog: {
+    "mist": ["White water in the rains", "In the monsoon, water let out from the Linganamakki dam makes the falls even bigger. Cloud and spray often hide them, so give the view a few minutes."],
+    "basin": ["The basin below", "The water has a long way to fall before it reaches the pool among the broken rocks. From this height the big boulders on the shore look like pebbles."],
+    "edge": ["Edge of the chasm", "The river breaks over a high cliff here instead of running down over steps. Keep well back from the rim and enjoy the view from a railed place."],
+    "riverbed": ["Riverbed above the falls", "The Sharavathi begins at Ambutirtha and reaches the Arabian Sea at Honnavar. In the dry months much of its bed above the falls is only bare rock and small pools."],
+    "gorge": ["Sharavathi valley", "Below the falls the river runs on through the forested hills of the Western Ghats. Its water is also used to make electricity."]
+  },
+  chitrakote: {
+    "gate": ["Gate pillar", "The road from Jagdalpur brings you to this gate near the falls. Listen for a moment, because after heavy rain you may hear the water before you see it."],
+    "wide": ["The falls and the pool", "The Indravati begins in the Kalahandi district of Odisha and drops here into a wide basin. The falls are beautiful all year, but they look very different after the rains and in the dry months."],
+    "tirathgarh": ["Tirathgarh Falls", "This waterfall on the Kanger River lies in the Kanger valley national park, south-west of Jagdalpur. Many visitors see it on the same trip as Chitrakote."],
+    "kutumsar": ["Kutumsar cave", "This limestone cave lies about 35 metres below the ground in the same national park. It is closed in the rainy season, from about the middle of June until October or November."]
+  },
+  nohkalikai: {
+    "dainthlen": ["Dainthlen riverbed", "Just before Dainthlen Falls the river runs over a wide floor of flat rock. The falls have a place in the old folk tales of the Khasi people."],
+    "weisawdong": ["Wei Sawdong", "This waterfall comes down in three steps and hides in the green forest. The walk to it is not easy, so wear good shoes and take your time."],
+    "arwah": ["Cliffs at Arwah cave", "A pretty path through thick green leads to Arwah cave, with views of a waterfall and the valley. In the limestone walls of the cave you can find fossil shells and fish bones."],
+    "mawsmai": ["Mawsmai cave", "Visitors can walk about 150 metres through this limestone cave, and lamps light the way. Look for stone cones that hang from the roof and others that grow up from the floor."],
+    "sisters": ["Seven Sisters Falls", "These falls near Mawsmai village are also called Nohsngithiang Falls. They run only in the rainy season, side by side over a long limestone cliff."]
+  },
+  rootbridge: {
+    "wirebridge": ["Wire bridge", "On the jungle path you also cross swaying hanging bridges made of steel wire. Hold on with both hands and let one person cross at a time."],
+    "bluepool": ["Blue pools on the way", "Between Tyrna and Nongriat the path passes streams with clear pools among the rocks. Ask the villagers where it is safe before you go near the water."],
+    "rainbow": ["Rainbow Falls", "This waterfall lies about 3 kilometres beyond the double-decker bridge, over a rough path that goes up and down. When the sun meets the spray, you may see a small rainbow."],
+    "riwai": ["Root bridge near Mawlynnong", "This is another living root bridge, with only one span, far from Nongriat and much easier to reach. It links the villages of Mawlynnong and Nohwet."],
+    "mawlynnong": ["Mawlynnong village", "Mawlynnong is known all over India for being so clean. Waste goes into baskets made of bamboo and is later used as manure for the plants."],
+    "plains": ["View over the plains", "Mawlynnong lies right along the border between India and Bangladesh. The hills end here, and flat green land with rivers and ponds begins."]
+  },
+  dawki: {
+    "town": ["Dawki on the hill", "Dawki is a small town in the West Jaintia Hills, about 80 kilometres by road from Shillong. One of the few road crossings between India and Bangladesh is here."],
+    "footbridge": ["Foot bridge over the Umngot", "Besides the big road bridge, narrow hanging bridges for walkers cross this river. The floor may sway a little, so walk slowly and do not jump."],
+    "rapids": ["White water between the boulders", "Not every part of the Umngot is still. Here big rocks squeeze the river, so boats stop in the pool below."],
+    "krangsuri": ["Krang Suri Falls", "This waterfall is another stop in the Jaintia Hills, about 90 kilometres from Shillong. You can rent a life jacket there before you go into the pool."]
+  },
+  chilika: {
+    "flamingos": ["Flamingos in the shallows", "Flamingos are among the many birds that spend the winter on Chilika. Stay quiet and keep your boat far away, so that they can feed in peace."],
+    "mangalajodi": ["Mangalajodi by pole boat", "Mangalajodi is a marsh on the northern edge of the lagoon. The boats have no motor here, and many boatmen are former poachers who now protect the birds."],
+    "pillar": ["The lonely pillar in Rambha Bay", "A small room and a pointed pillar stand on a rock in the bay, some way from the shore. Thomas Snodgrass built them when he was the East India Company’s collector of Ganjam in the 1790s."],
+    "crabs": ["Sand between lagoon and sea", "A long sand bar separates the lagoon from the Bay of Bengal. Walk slowly here and watch where you step, because the crabs are small."]
+  },
+  majuli: {
+    "ferry-boat": ["On the ferry", "Boats link Majuli with Jorhat, and the river is wide and calm in the dry months. Find a place on deck and watch the low sandy banks slide by."],
+    "samaguri-gate": ["Shamaguri Satra", "This satra goes back to the 17th century and is known all over India for its masks. They are shaped by hand from bamboo and clay."],
+    "fishing-net": ["Fishing net", "Fishing is one of the ways people earn a living here, along with weaving, pottery and boat making. The net goes down into the water on its bamboo frame and comes up again with the catch."],
+    "bamboo-bridge": ["Bamboo bridge", "Channels cut the island into pieces, and people often build their own way across. At Bhakat Chapori the villagers have often put up bamboo bridges with their own money."],
+    "evening-water": ["Wetlands", "Much of Majuli is wetland, and rare birds find food and rest here. Come early or late in the day, when the water is still and the sky is full of colour."]
+  },
+  loktak: {
+    "from-the-air": ["Loktak from the air", "If you fly to Imphal, look out of the window before you land. The rings are floating gardens of plants and soil, laid out by people to catch fish."],
+    "ina-moirang": ["INA memorial, Moirang", "On 14 April 1944 Colonel Shaukat Malik of the Indian National Army raised the Tricolour here in Moirang. The museum keeps photographs and other things from the war."],
+    "boat-landing": ["Boats to the islands", "Thanga, Karang and Ithing are islands in the lake, and Thanga and Karang have villages. A shared boat takes you from Thanga to Karang, so bring a hat and a bottle of water."],
+    "lotus-water": ["Lotus leaves", "Lotus grows in the shallow parts of the lake, and people here eat its fruit and its root. The plants have become fewer over the years, so please leave them in the water."]
+  },
+  mahabaleshwar: {
+    "table-land": ["Table Land, Panchgani", "On the road up from Wai you pass Panchgani and its flat hilltop, called Table Land. Hard red laterite rock covers the top like a lid."],
+    "kates-point": ["Kate’s Point", "From the rail you look down on the Krishna valley and the lake of the Balkawadi dam. The view is widest on a clear morning after the rains."],
+    "needle-hole": ["Needle Hole Point", "This rock stands close to Kate’s Point, and wind and rain have made the hole. Many people see the head and trunk of an elephant in it, so it is also called Elephant’s Head."],
+    "lingmala": ["Lingmala falls", "The Venna river makes these falls, and there is a small one and a tall one. You see the tall one only from above, so stay behind the rail."],
+    "mahabaleshwar-temple": ["Mahabaleshwar temple", "This Shiva temple was built in the 16th century by the More family, who once ruled this area. Leave your shoes outside, and ask before you take any photos."],
+    "pratapgad": ["Pratapgad fort", "Shivaji Maharaj had this fort built, and it was finished in 1656. In 1659 he met Afzal Khan below its walls and won a famous battle."]
+  },
+  lonavala: {
+    "bhaja": ["Bhaja caves", "There are 22 caves here, and the oldest were cut in the 2nd century BC. That makes them older than the great hall at Karla. In the rains a waterfall runs down near the last cave."],
+    "lohagad": ["Lohagad fort", "The iron fort stands 1,033 metres above the sea, and Shivaji Maharaj took it in 1648. This narrow spur is called Vinchukada, the scorpion’s tail, because of its shape."],
+    "bhushi": ["Bhushi dam", "The dam was built in British times and lies among trees and low hills. In the rainy months it draws big crowds, so stay out of the fast water."],
+    "rajmachi-point": ["Rajmachi Point", "This viewpoint is about 6.5 km from Lonavala. The old Rajmachi fort is further off, and many people walk there in the monsoon."]
+  },
+  dalhousie: {
+    "st-john": ["St John’s church", "This is the oldest church in Dalhousie, built in 1863. Inside is a chapel with paintings of St Peter and St John."],
+    "chamera": ["Chamera lake", "A concrete dam across the river Ravi holds back this long lake. You reach it from Dalhousie by a winding hill road, so ask about the way before you start."],
+    "kalatop": ["Kalatop forest", "Kalatop is a forest of tall deodar and fir trees, a short drive from Dalhousie. It is a wildlife sanctuary, so walk quietly and take your litter home."],
+    "dainkund": ["Dainkund ridge", "This open ridge is 2,755 metres high. The road to it turns off about 13 km from Dalhousie."]
+  },
+  kasol: {
+    "chalal": ["Chalal", "Chalal is an easy walk of about 30 minutes from Kasol. You cross the river on a small bridge and go on through pine forest."],
+    "manikaran": ["Manikaran gurdwara", "Sikh and Hindu pilgrims both come to Manikaran for its hot springs. The water is 64 to 80 °C, so never put a hand in to test it."],
+    "malana": ["Malana from outside", "The people of Malana have their own council and their own language, Kanashi. Visitors must not touch people, houses or temples, and may not stay the night in the village."],
+    "tosh": ["The path at Tosh", "Tosh is a gentle walk of 3 to 4 km up from Barshaini. From here a path goes on to Kutla in about 2 to 3 hours."],
+    "kheerganga": ["Kheerganga", "This meadow with a hot spring lies about 2,960 metres up, a walk of 5 to 6 hours from Barshaini. Camping there has been banned, so ask about the rules before you go."]
+  },
+  auli: {
+    "joshimath": ["Joshimath", "Joshimath is the town where the road up to Auli begins. It is built on ground that is slowly sinking, and by early 2023 there were cracks in hundreds of houses."],
+    "chairlift": ["Chairlift", "The chairlift at Auli is separate from the ropeway to Joshimath. It runs in season and links the lower ski slopes with the upper ones."],
+    "lake": ["Artificial lake", "This lake was built to store water for making snow on the ski slopes. The snow machines have often stood still, so skiing here still depends on the snow that falls."],
+    "forest": ["Forest above Auli", "The path to the Gorson meadow goes through oak and deodar forest. It is about 3 km one way from Auli."],
+    "kuari": ["Kuari Pass", "Kuari Pass is a trek of several days, and one route comes down over Gorson to Auli. The trail is named after Lord Curzon, who was Viceroy of India in the early 1900s."]
+  },
+  patnitop: {
+    "tunnel": ["The road tunnel", "This tunnel is about 9 km long and was opened in April 2017. It takes the main road under the mountain, so cars to Srinagar no longer have to climb over Patnitop in the snow."],
+    "nathatop": ["Nathatop", "Nathatop is a high open hill near Patnitop with wide views of the mountains. In winter people come here to ski and to play in the snow."],
+    "sanasar": ["Sanasar lake", "Sanasar is named after two small lakes, Sana and Sar. People camp, walk and go paragliding here."],
+    "baglihar": ["Chenab valley and Baglihar Dam", "North of Patnitop the land drops to the deep valley of the Chenab river. The Baglihar Dam makes electricity from its water, and its first part was finished in 2008."]
+  },
+  valleyflowers: {
+    "ghangaria": ["The way at Ghangaria", "Ghangaria is the last village before the valley. Shared taxis go the first 4 km from Govindghat, and then you walk about 10 km. From the village one path goes to the Valley of Flowers and another climbs to Hemkund Sahib."],
+    "bridge": ["Bridge over the Pushpawati", "The Pushpawati flows out of the Valley of Flowers towards Ghangaria. You meet the river on the walk of about 3 km from Ghangaria to the valley."],
+    "orchid": ["Orchids in June", "Orchids, poppies, primulas and daisies all grow in this valley. The colours of the valley change as the summer goes on."],
+    "meadow-path": ["Path through the meadow", "You may walk here only by day, with a permit from the Forest Department at Ghangaria. The memorial of the botanist Joan Margaret Legge is close by."],
+    "snow-bridge": ["Old snow over a stream", "The valley lies under snow for six to seven months of the year. Some of it is still there in August, as you can see here."],
+    "hemkund": ["Hemkund Sahib", "This Sikh place of pilgrimage stands beside a glacial lake with seven peaks around it. A stone path of about 6 km climbs steeply from Ghangaria, and it is usually open from late May to early October."]
+  },
+  gokarna: {
+    "bazaar": ["The temple street", "Pilgrims buy threads, beads and coconuts here on their way to the temples. Photography is not permitted inside the Mahabaleshwar temple, so put the camera away at the gate."],
+    "chariot": ["The temple chariot", "Maha Shivaratri in February or March is the biggest festival of Gokarna. A great chariot is then pulled through the crowded streets."],
+    "kudle": ["Kudle Beach", "Kudle is the first beach south of the town and it faces west. That makes it a good place to watch the sun go down into the sea."],
+    "half-moon": ["Half Moon Beach", "Half Moon is a small quiet beach beyond Om Beach. Like Om and Paradise, it looks to the south."],
+    "paradise": ["Paradise Beach", "Paradise is also called Full Moon Beach and is the farthest one on this walk. Many people come by boat, and others follow the trail over the rocks."],
+    "mirjan": ["Mirjan Fort", "This fort of red laterite stone lies about 21 km from Gokarna. It is linked with Rani Chennabhairadevi, whom the Portuguese called the Pepper Queen."]
+  },
+  bhimbetka: {
+    "boulder-path": ["Between the boulders", "The shelters are natural hollows in the sandstone rocks of the Vindhya foothills. The path links them, so you walk from one painted wall to the next."],
+    "white-herd": ["White animals", "Most pictures at Bhimbetka are in white and red, and some are in yellow. Look for animals drawn over the pictures of earlier people."],
+    "elephant": ["An animal in yellow", "Experts sort the paintings of Bhimbetka into seven periods. That is why one rock can hold very old and much younger pictures."],
+    "boar": ["Boar Rock", "This rock is known for the figure of a very large boar. It is far bigger than the little figures that run in front of it."],
+    "bhojpur": ["Bhojpur temple", "This temple of Shiva was begun in the 11th century, it is believed under King Bhoja, and it was never finished. Plans of the building are still engraved on the rocks around it."]
+  },
+  lepakshi: {
+    "jatayu": ["Jatayu on the rock", "Jatayu is the great bird of the Ramayana who fought Ravana to save Sita. Devotees believe that he fell to the ground here at Lepakshi."],
+    "tank": ["The stepped tank", "A stepped tank lies just below the rocky temple hill. A second gate on the western side of the outer wall leads down to it."]
   }
 };
