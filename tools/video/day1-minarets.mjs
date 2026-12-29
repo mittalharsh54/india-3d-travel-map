@@ -11,7 +11,7 @@ export default {
   },
   cut: [['up', 60], ['test', 90], ['orbit', 150], ['fall', 150], ['dusk', 90]],
   caps: [[.1, 2.35, 'These towers are *not* *straight*', 134], [2.5, 4.4, 'Orange = *perfectly* upright', 112, 1120], [4.5, 5.95, 'See the *gap*?', 134, 1120], [6.1, 10.3, 'All *four* lean *outward*', 134], [10.45, 13.7, 'each over *40* *metres* tall', 124], [13.85, 15.6, 'If one ever *fell*...', 134], [15.7, 17.9, 'it would miss the *tomb*', 134], [18.1, 21.4, 'Did *you* know this?', 140]],
-  voice: [[6.2, 'en', 'Four minarets lean very slightly outward, away from the tomb.'], [10.6, 'en', 'Each minaret is more than 40 metres tall. If one ever fell, it would fall away from the tomb and not onto it. Visitors cover their shoes before they step on the marble.', 7.2]],
+  voice: [[6.2, 'en', 'Four minarets lean very slightly outward, away from the tomb.'], [10.6, 'en', 'Each minaret is more than 40 metres tall. If one ever fell, it would fall away from the tomb and not onto it. Visitors cover their shoes before they step on the marble.', 8]],
   end: ['Stand under them yourself', 'Free 3D map of India, in your browser'], endFor: 3, cover: 4,
   music: { mood: 'calm', beat: .6, drums: 4, end: 36, key: 138.59, level: .4 },
 };

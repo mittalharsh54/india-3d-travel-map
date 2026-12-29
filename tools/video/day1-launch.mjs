@@ -25,6 +25,6 @@ export default {
   cut: [['gate', 96], ['amber', 36, 0, , .12], ['hawa', 36, 0, , .12], ['gopuram', 36, 0, , .12], ['victoria', 36, 0, , .12], ['india', 96, 100], ['hours', 96], ['rain', 48], ['info', 36, 0], ['info', 36, 52], ['info', 36, 104], ['info', 36, 156], ['hindi', 12, 0], ['ta', 12, 0], ['bn', 12, 0], ['gu', 12, 0], ['plan', 48, 26]],
   caps: [[.1, 1.9, 'Walk into the *Taj* *Mahal*', 140], [1.96, 3.8, 'from your *phone*', 140], [3.88, 5.24, '*Amber* Fort', 140], [5.32, 6.68, '*Hawa* Mahal', 140], [6.76, 8.12, '*Meenakshi* Temple', 104, 1440], [8.2, 9.56, '*Victoria* Memorial', 130, 1200], [9.68, 13.4, 'All of *India* in *3D*', 140],
     [13.52, 17.2, 'Pick any *hour* of the day', 130, 1200], [17.36, 19.1, 'and any *weather*', 140], ...['Going with *children*?', 'When is it *cool*?', 'What does it *cost*?', 'How do I *get* *there*?'].map((t, i) => [19.24 + i * 1.44, 20.6 + i * 1.44, t, 92, 250]), [25, 26.8, 'In *10* *languages*', 104, 240], [26.92, 28.72, '*Plan* the whole trip', 100, 245]],
-  voice: [], label: [[0, 9.55], [13.45, 19.1]], end: ['Where will you go first?', 'Free, in your browser. No sign-up.', 'Made with Claude'], endFor: 3, cover: 6.3,
+  voice: [], label: [[0, 9.55], [13.45, 19.1]], end: ['Where will you go first?', 'Free, in your browser. No sign-up.'], endFor: 3, cover: 6.3,
   music: { mood: 'bright', beat: .48, drums: 8, end: 60 },
 };

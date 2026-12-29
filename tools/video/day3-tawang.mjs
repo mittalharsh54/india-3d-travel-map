@@ -14,7 +14,7 @@ export default {
   cut: [['town', 104], ['gate', 117], ['steps', 78], ['court', 104], ['hall', 169], ['permit', 195]],
   caps: [[.1, 4, '*Tawang* Monastery', 132, 250], [4.32, 8.6, 'In through the *painted* gate', 112, 250], [8.96, 11.8, 'Up to the *courtyard*', 116, 250], [12.08, 15.9, 'Masked *dances* are held here in January', 96, 250], [16.24, 19.3, 'The *gilded* Buddha', 116, 250], [19.5, 22.6, 'in the *Dukhang* hall', 96, 256],
     [23, 25.1, 'You need a *permit* to go', 116, 250], [25.2, 27.9, 'Indians from other states: *Inner* *Line* *Permit*', 92, 250], [28, 30.55, 'Foreigners: *Protected* *Area* *Permit*', 96, 250]],
-  voice: [[.4, 'en', 'India’s largest monastery, at about 3,000 m. Visitors need an Inner Line Permit.'], [8.3, 'en', 'Laid out like a small walled town.'], [12, 'en', 'Masked dances are held in this open court in January.'], [16.2, 'en', 'This hall is the Dukhang. It was built in 1860 and 1861, and repaired in 2002. The Buddha is so tall that the head reaches the floor above. Walk slowly past the old painted scrolls on the walls.', 7.35]],
+  voice: [[.4, 'en', 'India’s largest monastery, at about 3,000 m. Visitors need an Inner Line Permit.'], [8.3, 'en', 'Laid out like a small walled town.'], [12, 'en', 'Masked dances are held in this open court in January.'], [16.2, 'en', 'This hall is the Dukhang. It was built in 1860 and 1861, and repaired in 2002. The Buddha is so tall that the head reaches the floor above. Walk slowly past the old painted scrolls on the walls.', 8]],
   end: ['Get the permit first, then go', 'Check the official portal before you travel.', 'Free 3D map of India, in your browser'], endFor: 3, cover: 2.6,
   music: { mood: 'calm', beat: .52, drums: 8, end: 59, key: 123.47, level: .4 },
 };
