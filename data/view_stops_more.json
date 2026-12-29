@@ -412,5 +412,190 @@
    "text": "The royal family lived on the upper floors, above stables and storerooms. They moved to Stok Palace in the mid-1800s.",
    "source": "https://en.wikipedia.org/wiki/Leh_Palace"
   }
+ },
+ "pangong": {
+  "clear-water": {
+   "title": "Clear, salty water",
+   "text": "The water is salty, yet the whole lake freezes in winter. In summer, bar-headed geese and Brahmini ducks are often seen here.",
+   "source": "https://en.wikipedia.org/wiki/Pangong_Tso"
+  },
+  "rocks-in-the-lake": {
+   "title": "Rocks in the water",
+   "text": "The lake is 134 kilometres long but only about 5 kilometres across at its widest. Boating is not allowed on the Indian side.",
+   "source": "https://en.wikipedia.org/wiki/Pangong_Tso"
+  },
+  "far-shore": {
+   "title": "Across the lake",
+   "text": "The lake lies about 4,225 metres above the sea. It stretches from Ladakh into Tibet.",
+   "source": "https://en.wikipedia.org/wiki/Pangong_Tso"
+  }
+ },
+ "spiti": {
+  "whole-hill": {
+   "title": "The monastery hill",
+   "text": "The monastery stands on a hill 4,166 metres above the sea, close to the Spiti River. It is about 12 kilometres north of Kaza.",
+   "source": "https://en.wikipedia.org/wiki/Key_Monastery"
+  },
+  "main-steps": {
+   "title": "Steps to the old rooms",
+   "text": "A strong earthquake damaged the buildings in 1975. They were repaired with help from the Archaeological Survey of India.",
+   "source": "https://en.wikipedia.org/wiki/Key_Monastery"
+  },
+  "winter-view": {
+   "title": "The valley in snow",
+   "text": "Nearly 250 monks belong to the monastery. In winter, some of them go to monasteries in the south of India.",
+   "source": "https://en.wikipedia.org/wiki/Key_Monastery"
+  }
+ },
+ "shimla": {
+  "hill-railway": {
+   "title": "The hill railway",
+   "text": "The Kalka to Shimla line opened in 1903 and has more than a hundred tunnels. It became a World Heritage Site in 2008.",
+   "source": "https://en.wikipedia.org/wiki/Shimla"
+  },
+  "mall-road": {
+   "title": "Mall Road",
+   "text": "The Mall is the main shopping street of Shimla. In British times only the viceroy and his wife could use a carriage on it.",
+   "source": "https://en.wikipedia.org/wiki/Shimla"
+  },
+  "town-hall": {
+   "title": "Town Hall",
+   "text": "An old bazaar on the Ridge was cleared in the late 1800s to make room for a town hall. The Mall and the Ridge run side by side here.",
+   "source": "https://en.wikipedia.org/wiki/Shimla"
+  }
+ },
+ "srinagar": {
+  "floating-shops": {
+   "title": "Shops on the water",
+   "text": "Small boats called shikaras carry people, fruit, vegetables and flowers across the lake. Some also sell from boat to boat.",
+   "source": "https://en.wikipedia.org/wiki/Dal_Lake"
+  },
+  "pari-mahal": {
+   "title": "Pari Mahal garden",
+   "text": "This old terraced garden stands above Dal Lake. Gardens from Mughal times line the shore road below.",
+   "source": "https://en.wikipedia.org/wiki/Dal_Lake"
+  },
+  "dusk-on-the-lake": {
+   "title": "Evening on the lake",
+   "text": "The lake covers about 18 square kilometres. In a very cold winter its water can freeze.",
+   "source": "https://en.wikipedia.org/wiki/Dal_Lake"
+  }
+ },
+ "hemis": {
+  "outer-wall": {
+   "title": "Foot of the walls",
+   "text": "The monastery was set up again in 1672 by King Sengge Namgyal of Ladakh. A monastery stood here even before that.",
+   "source": "https://en.wikipedia.org/wiki/Hemis_Monastery"
+  },
+  "painted-gate": {
+   "title": "Painted gateway",
+   "text": "Hemis lies about 45 kilometres from Leh. It belongs to the Drukpa school of Buddhism.",
+   "source": "https://en.wikipedia.org/wiki/Hemis_Monastery"
+  },
+  "painted-porch": {
+   "title": "Painted porch",
+   "text": "The buildings follow the dzong style, with thick walls like a fort. The village lies on the bank of the Indus River.",
+   "source": "https://en.wikipedia.org/wiki/Hemis_Monastery"
+  },
+  "courtyard-panorama": {
+   "title": "All round the courtyard",
+   "text": "A yearly festival here honours Padmasambhava. The gallery holds paintings of eighty-four holy teachers from the 1600s.",
+   "source": "https://en.wikipedia.org/wiki/Hemis_Monastery"
+  }
+ },
+ "gulmarg": {
+  "snowy-road": {
+   "title": "Road in the snow",
+   "text": "Gulmarg means meadow of flowers. In winter the same meadow lies under deep snow.",
+   "source": "https://en.wikipedia.org/wiki/Gulmarg"
+  },
+  "kongdoori": {
+   "title": "Kongdoori station",
+   "text": "The first part of the cable car ends here. It opened in 1998.",
+   "source": "https://en.wikipedia.org/wiki/Gulmarg"
+  },
+  "upper-slope": {
+   "title": "Slopes of Apharwat",
+   "text": "People come here to ski, sledge and snowboard. A ski club was set up in Gulmarg in 1927.",
+   "source": "https://en.wikipedia.org/wiki/Gulmarg"
+  }
+ },
+ "rishikesh": {
+  "ashram-gate": {
+   "title": "Gate of an ashram",
+   "text": "This is the front gate of Parmarth Niketan, an ashram by the river. Rishikesh is often called the yoga capital of the world.",
+   "source": "https://en.wikipedia.org/wiki/Rishikesh"
+  },
+  "temple-across": {
+   "title": "Town on the river",
+   "text": "Rishikesh lies about 340 metres above the sea. The Ganga reaches the town after 249 kilometres in narrow mountain valleys.",
+   "source": "https://en.wikipedia.org/wiki/Rishikesh"
+  },
+  "green-river": {
+   "title": "River from the mountains",
+   "text": "Here the Ganga leaves the mountains. It reaches the great plain at Haridwar.",
+   "source": "https://en.wikipedia.org/wiki/Rishikesh"
+  }
+ },
+ "haridwar": {
+  "town-front": {
+   "title": "Houses by the river",
+   "text": "Haridwar stands about 314 metres above the sea. The Ganga leaves the hills and enters the plains here.",
+   "source": "https://en.wikipedia.org/wiki/Haridwar"
+  },
+  "wide-river": {
+   "title": "The river and its canal",
+   "text": "The Upper Ganges Canal starts at Haridwar. It opened in 1854.",
+   "source": "https://en.wikipedia.org/wiki/Haridwar"
+  },
+  "old-riverfront": {
+   "title": "Old houses on the bank",
+   "text": "Haridwar is one of four places that hold the Kumbh Mela. Millions of people come then to bathe in the river.",
+   "source": "https://en.wikipedia.org/wiki/Haridwar"
+  },
+  "from-the-hill": {
+   "title": "The town from above",
+   "text": "Two hills here have old temples to the goddess, Mansa Devi and Chandi Devi. A ropeway goes up to the Chandi Devi temple.",
+   "source": "https://en.wikipedia.org/wiki/Haridwar"
+  }
+ },
+ "nainital": {
+  "church": {
+   "title": "St John in the Wilderness",
+   "text": "This church was built in 1846. It is one of the oldest buildings in Nainital.",
+   "source": "https://en.wikipedia.org/wiki/Nainital"
+  },
+  "raj-bhavan": {
+   "title": "Governor's House",
+   "text": "This stone house is the Governor's House in Nainital. The town lies about 2,000 metres above the sea.",
+   "source": "https://en.wikipedia.org/wiki/Nainital"
+  },
+  "town-from-the-air": {
+   "title": "Town around the lake",
+   "text": "The lake is shaped like an eye. It is about 1,433 metres long and 463 metres wide.",
+   "source": "https://en.wikipedia.org/wiki/Nainital"
+  }
+ },
+ "ranakpur": {
+  "courtyard-tree": {
+   "title": "Tree in the courtyard",
+   "text": "The temple has 29 halls. Open courtyards let daylight in between them.",
+   "source": "https://en.wikipedia.org/wiki/Ranakpur_Jain_temple"
+  },
+  "stone-elephant": {
+   "title": "Stone elephant",
+   "text": "A finely carved elephant stands among the pillars. The temple is built of white marble.",
+   "source": "https://en.wikipedia.org/wiki/Ranakpur_Jain_temple"
+  },
+  "hills-window": {
+   "title": "Opening to the hills",
+   "text": "A Jain merchant named Dharna Shah had this temple built in the 1400s. The work took many years.",
+   "source": "https://en.wikipedia.org/wiki/Ranakpur_Jain_temple"
+  },
+  "spires": {
+   "title": "Carved roofs",
+   "text": "There are eighty domes on this temple. More than a thousand marble pillars hold them up.",
+   "source": "https://en.wikipedia.org/wiki/Ranakpur_Jain_temple"
+  }
  }
 }
