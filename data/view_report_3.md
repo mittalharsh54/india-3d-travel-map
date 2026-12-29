@@ -99,7 +99,7 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 
 ## Part 4
 
-7 full, 0 short, 0 left out, 19 still to do.
+12 full, 0 short, 0 left out, 14 still to do.
 
 - **araku** (Borra Caves, Araku): 9 viewpoints. Nine views from the hill railway through the Borra Caves to Araku town. Photography in the caves is allowed with a paid permit (showcaves.com, 2026). The shrine in the cave (stop 4) is left out on purpose.
 - **kanha** (Kanha National Park): 8 viewpoints. Eight views from the sal forest to the sunset, with barasingha and tiger both photographed in Kanha. No photo of Bamni Dadar or of the Surpan stream was found on Commons, so stops 3 and 4 have no photo. A close photo of a gaur was left out because of an odd orange patch near its eye.
@@ -108,6 +108,11 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **kohima** (Kisama, Hornbill Festival): 8 viewpoints. Eight views: the Kisama gate, a morung, the festival arena from above, Kohima town, the War Cemetery and its wall of names, Khonoma and the Dzükou Valley. No free photo of the log drum (stop 2) or of the tennis court (stop 5) was found; one night photo of the Angami morung was left out because a face is easy to see.
 - **reiek** (Reiek Tlang): 8 viewpoints. Eight views from the far hill through the model village and a rock shelter to the grassy top. No photo of the inside of the Zawlbuk (stop 2) was found on Commons.
 - **saputara** (Saputara): 8 viewpoints. Eight views from the lake and the ropeway to Sunset Point, the ruins of Hatgad Fort and the Gira Falls. No good free photo of the Step Garden or the Artist Village was found, and the museum photos show only glass cases with figures.
+- **betla** (Dassam Falls): 6 viewpoints. Dassam Falls (the id is only a name). Six views: three at the falls and three clearly named nearby places, Jonha Falls, Hundru Falls and the Patratu valley. Not found: a good photo of the car park or the steps down. Stops 1, 2 and 4 have no photo of their own, because the photos for them show nearly the same view as stops 0 and 3.
+- **unakoti** (Unakoti): 6 viewpoints. Six views of the open-air site. Photography: the Archaeological Survey of India has allowed it since 2018 at all its protected sites except three (Ajanta, Leh Palace, the Taj mausoleum), and no ban for Unakoti was found. Only wide views of the hillside were chosen; close-ups of one face, or with offerings in front, were left out. Not found: a good photo of the sunken bulls (stop 3) or of the loose sculptures on the upper path (stop 5).
+- **sukhna** (Sukhna Lake, Chandigarh): 9 viewpoints. Nine views: the lake with its walk, boats, tower, hills and birds, then the Rock Garden and the Capitol Complex. One is a real stitched panorama. Not found: a good free photo of the boathouse with its racing shells (stop 3). Stop 4 describes a small corner by the lake, so the photos of the real Rock Garden have their own texts.
+- **diu** (Diu Fort): 10 viewpoints. Ten views: the fort from the bridge to the lighthouse, Panikota in the sea, then St Paul’s Church (outside), the Naida Caves and the Zampa Gateway. The photos are from 2010 to 2017 and each text gives its year; a tender for repairs to the fort walls was listed in 2026, so some walls may look different now. Not found: a good photo of the gate with five windows (stop 1), of the cannonballs (stop 2) or of the vaulted rooms (stop 3).
+- **lakshadweep** (Bangaram Island): 9 viewpoints. Nine views, only two of them of Bangaram itself, because free photos of it are very few; the others show Agatti (four), Kadmat (one) and Minicoy (two), and every text names its island. Not found: photos of the pond on Bangaram, of Thinnakara (0 results) or of Parali. Left out: a photo of a boat at Bangaram, because a phone number is painted on it, and all photos that only say Lakshadweep without an island.
 
 ## Facts that disagree with the site
 
@@ -138,3 +143,5 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **araku**: Wikipedia gives 16 °C as the average temperature of the inner cave wall, not of the air; the guide (stop 2) says the air is about 16 degrees.
 - **kohima**: Guide stop 4 says "White stones stand in rows"; the photos (2023, 2024) show low grey stones with dark metal plaques, not white headstones.
 - **saputara**: Guide stop 5 says the ropeway cabins go up to Sunset Point; Wikipedia says the ropeway starts from Sunset Point and goes to Sunrise Point and Governor’s Hill.
+- **sukhna**: Guide stop 2 says that everybody pedals or rows because motorboats were never meant for this lake. The photo of May 2023 shows two open boats with outboard motors and a covered pontoon boat at the bank (perhaps for rescue or for guided rides; not checked). Please make the wording softer.
+- **lakshadweep**: Guide stop 5 names Parali as part of the atoll. English Wikipedia (Bangaram Atoll) says that one of its three islets, Parali 1, was washed away in 2017, and that a new resort is being built on Thinnakara. Please check the wording.

@@ -167,5 +167,135 @@
    "text": "This waterfall is a day trip from Saputara, near the town of Waghai. It is at its best in the rains.",
    "source": "https://www.tourmyindia.com/blog/saputara-beautiful-hill-station-of-gujarat/"
   }
+ },
+ "betla": {
+  "rock-pool": {
+   "title": "Rain pools on the rocks",
+   "text": "After rain, small pools stay behind on the flat rock beside the falls. Look into them from a dry place, and keep away from the river, where strong currents have taken lives.",
+   "source": "https://en.wikipedia.org/wiki/Dassam_Falls"
+  },
+  "jonha": {
+   "title": "Jonha Falls",
+   "text": "This is another waterfall on the edge of the Ranchi plateau, for a second stop on your trip. It is also called Gautamdhara, and a long stairway leads down to the bottom.",
+   "source": "https://en.wikipedia.org/wiki/Jonha_Falls"
+  },
+  "hundru": {
+   "title": "Hundru Falls",
+   "text": "Here the Subarnarekha river drops 98 metres, much more than at Dassam. The falling water has worn the rock into many different shapes.",
+   "source": "https://en.wikipedia.org/wiki/Hundru_Falls"
+  },
+  "patratu": {
+   "title": "Patratu valley",
+   "text": "This is a drive on the other side of Ranchi, for another day. The dam at the bottom holds back the water of the Nalkari river.",
+   "source": "https://en.wikipedia.org/wiki/Patratu"
+  }
+ },
+ "unakoti": {
+  "ravine": {
+   "title": "View into the ravine",
+   "text": "Unakoti lies about 8 kilometres from the town of Kailashahar. In the local Kokborok language the place is called Subrai Khung.",
+   "source": "https://en.wikipedia.org/wiki/Unakoti"
+  },
+  "archer": {
+   "title": "Archer in the rock",
+   "text": "For centuries nobody took care of these carvings, and many were damaged. The Archaeological Survey of India now looks after the site, so please do not climb on the rocks.",
+   "source": "https://en.wikipedia.org/wiki/Unakoti"
+  }
+ },
+ "sukhna": {
+  "cormorants": {
+   "title": "Cormorants",
+   "text": "The lake lies on the Central Asian Flyway, the long road that many birds take between north and south. Bring binoculars in the cold months, when the visitors from the north are here.",
+   "source": "https://en.wikipedia.org/wiki/Sukhna_Lake"
+  },
+  "rock-figures": {
+   "title": "Rock Garden figures",
+   "text": "Nek Chand began this garden in 1957, secretly and in his free time. He made everything from waste, such as old bottles, tiles and broken pipes.",
+   "source": "https://en.wikipedia.org/wiki/Rock_Garden_of_Chandigarh"
+  },
+  "rock-path": {
+   "title": "Paths of the Rock Garden",
+   "text": "The city officials found the hidden garden only in 1975. They let it stay, and today you can walk past its waterfalls and through its narrow lanes.",
+   "source": "https://en.wikipedia.org/wiki/Rock_Garden_of_Chandigarh"
+  },
+  "open-hand": {
+   "title": "Open Hand monument",
+   "text": "Le Corbusier designed this hand, which can turn in the wind. It is a sign of peace, open to give and open to take.",
+   "source": "https://en.wikipedia.org/wiki/Open_Hand_Monument"
+  },
+  "assembly": {
+   "title": "Palace of Assembly",
+   "text": "This is one of the big buildings of the Capitol Complex, also by Le Corbusier. The complex has been a UNESCO World Heritage Site since 2016, together with other works of his.",
+   "source": "https://en.wikipedia.org/wiki/Chandigarh_Capitol_Complex"
+  }
+ },
+ "diu": {
+  "main-gate": {
+   "title": "Main entrance",
+   "text": "A bastion guards this gate, and the Portuguese named it after St George. The fort had three entrance gates in all.",
+   "source": "https://en.wikipedia.org/wiki/Diu_Fort"
+  },
+  "cannon-yard": {
+   "title": "Yard with old guns",
+   "text": "Guns stood on the bastions of the inner wall to guard the fort. These ones rest in a quiet yard now, so you can walk up and look at them closely.",
+   "source": "https://en.wikipedia.org/wiki/Diu_Fort"
+  },
+  "gun-terrace": {
+   "title": "Gun terrace above the sea",
+   "text": "Follow the wall with your eyes and you see how the fort sits right on the coast. The Portuguese went on making it stronger until 1546.",
+   "source": "https://en.wikipedia.org/wiki/Diu_Fort"
+  },
+  "st-paul": {
+   "title": "St Paul’s Church",
+   "text": "Look at the rich carving on the front, which is some of the finest on any Portuguese church in India. People still come here to pray, so please be quiet near the door.",
+   "source": "https://en.wikipedia.org/wiki/St._Paul%27s_Church,_Diu"
+  },
+  "naida": {
+   "title": "Naida Caves",
+   "text": "These caves lie outside the old city wall, and the Portuguese are said to have cut building stone here for the fort. You walk through a maze of tunnels with square steps, and the sun comes in from above.",
+   "source": "https://ddd.gov.in/places-centres/naida-caves/"
+  },
+  "zampa": {
+   "title": "Zampa Gateway",
+   "text": "This is the old main gate in the city wall of Diu. Look for the carved lions, the angels and the priest, and for the small chapel inside.",
+   "source": "https://incredibleindia.gov.in/en/dadra-and-nagar-haveli-and-daman-and-diu/diu/zampa-gateway"
+  }
+ },
+ "lakshadweep": {
+  "agatti-air": {
+   "title": "Agatti from the air",
+   "text": "This is Agatti, not Bangaram, and it has the only airport in these islands. Bangaram is the nearest island, about 7 kilometres away to the north-east.",
+   "source": "https://en.wikipedia.org/wiki/Agatti_Island"
+  },
+  "agatti-beach": {
+   "title": "Beach on Agatti",
+   "text": "You are still on Agatti, a long and narrow island of about 7.6 kilometres. Walk under the palms here before your boat leaves for Bangaram.",
+   "source": "https://en.wikipedia.org/wiki/Agatti_Island"
+  },
+  "agatti-posts": {
+   "title": "Posts in the sea, Agatti",
+   "text": "This is the western side of Agatti, near the airport. Come at the end of the day, when the sky turns pink behind the posts.",
+   "source": "https://commons.wikimedia.org/wiki/File:Agatti_Island_Lakshadweep.jpg"
+  },
+  "agatti-reef": {
+   "title": "Fish and coral, Agatti",
+   "text": "This photo was taken under water at Agatti. The island lies on a coral atoll with a wide lagoon, so there is a lot to see with a simple mask.",
+   "source": "https://en.wikipedia.org/wiki/Agatti_Island"
+  },
+  "kadmat-turtle": {
+   "title": "Turtle at Kadmat",
+   "text": "Kadmat is another island of Lakshadweep, and turtles come to its beaches to lay their eggs. Large beds of seagrass around it give them food.",
+   "source": "https://en.wikipedia.org/wiki/Kadmat_Island"
+  },
+  "minicoy-clam": {
+   "title": "Giant clam, Minicoy",
+   "text": "A grown giant clam stays in one place for the rest of its life. Tiny algae live inside its soft body and make most of its food from sunlight.",
+   "source": "https://en.wikipedia.org/wiki/Giant_clam"
+  },
+  "minicoy-above": {
+   "title": "Minicoy from above",
+   "text": "Minicoy is the southernmost island of Lakshadweep, and its people call it Maliku. Its lighthouse was built in 1885.",
+   "source": "https://en.wikipedia.org/wiki/Minicoy"
+  }
  }
 }
