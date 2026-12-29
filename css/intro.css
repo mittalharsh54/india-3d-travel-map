@@ -158,7 +158,7 @@ body.night #stage::after{background:radial-gradient(ellipse 100% 62% at 50% 44%,
 #ctl{top:auto;right:10px;bottom:calc(var(--sheet,160px) + 12px);transition:bottom .34s cubic-bezier(.2,.8,.2,1)}
 #ctl #zhome{display:inline-flex;flex-direction:row;align-items:center;gap:6px;width:auto;height:44px;min-height:0;padding:0 14px 0 11px;font-size:14.5px;font-weight:600;white-space:nowrap}#zhome span{display:inline;max-width:none;font-size:inherit;line-height:inherit}
 #room{top:122px}#toast{top:124px}
-#maphint{top:74px;bottom:auto;font-size:14.5px;text-wrap:balance}
+#maphint{top:134px;bottom:auto;font-size:14.5px;text-wrap:balance}
 body[data-sheet=tall] :is(#maphint,#legbtn,#legend,#ctl,#areabtn){visibility:hidden}
 #areabtn{bottom:min(var(--sheet,50dvh) + 66px,100dvh - 136px);transition:bottom .34s cubic-bezier(.2,.8,.2,1)}
 /* the three steps: one quiet line, until the first place has been opened or searched for */
@@ -229,7 +229,7 @@ body[data-sheet=peek] .srow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gr
 /* the compass: there only while the map is turned; a tap brings north back up */
 #north{position:fixed;right:18px;bottom:172px;z-index:2;width:48px;height:48px;padding:0;border-radius:50%;background:var(--panel);color:var(--ink);box-shadow:var(--sh);display:grid;place-items:center}#north[hidden]{display:none}#north svg{grid-area:1/1;width:44px;height:44px}#north .n{fill:#d97757}#north .s{fill:var(--mut)}#north span{position:absolute;right:-3px;top:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:var(--panel);font-size:12px;font-weight:700;line-height:18px;text-align:center}
 body.in #north,body[data-sheet=tall] #north{visibility:hidden}
-@media(max-width:560px),(max-width:760px) and (min-height:521px),(max-width:900px) and (orientation:portrait){#north{right:10px;top:74px;bottom:auto}}
+@media(max-width:560px),(max-width:760px) and (min-height:521px),(max-width:900px) and (orientation:portrait){#north{right:10px;top:134px;bottom:auto}body:has(#layers[hidden]) :is(#north,#maphint){top:74px}}
 
 .nearh{margin:10px 0 2px;font-size:15px;font-weight:650;color:var(--ink)}#nearmain{margin-bottom:6px}.near.local img.lk.pic{object-fit:cover}
 /* ---- a search on the phone sheet ---- */

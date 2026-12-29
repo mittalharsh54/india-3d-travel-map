@@ -8124,5 +8124,17 @@
  "Back to the first view": "మొదటి దృశ్యానికి తిరిగి వెళ్లండి",
  "Panorama all the way round": "చుట్టూ కనిపించే పనోరమా",
  "How to look": "ఎలా చూడాలి",
- "Look around": "చుట్టూ చూడండి"
+ "Look around": "చుట్టూ చూడండి",
+ "3D map": "3D మ్యాప్",
+ "Satellite": "శాటిలైట్",
+ "Street": "రోడ్లు",
+ "Kind of map": "మ్యాప్ రకం",
+ "Look straight down": "నేరుగా పైనుంచి చూడండి",
+ "Report a map issue": "మ్యాప్‌లో తప్పు తెలపండి",
+ "Satellite and street map": "శాటిలైట్, రోడ్ల మ్యాప్",
+ "The map pictures could not be loaded. Check your internet connection.": "మ్యాప్ చిత్రాలు రాలేదు. మీ ఇంటర్నెట్ కనెక్షన్ చూసుకోండి.",
+ "This map could not be opened. Check your internet connection.": "ఈ మ్యాప్ తెరుచుకోలేదు. మీ ఇంటర్నెట్ కనెక్షన్ చూసుకోండి.",
+ "Satellite and street map. Drag to move, scroll or pinch to zoom, right-drag to turn. Every place is also in the list.": "శాటిలైట్, రోడ్ల మ్యాప్. జరపడానికి లాగండి, దగ్గరగా లేదా దూరంగా చూడడానికి స్క్రోల్ చేయండి లేదా రెండు వేళ్లు చాచండి, తిప్పడానికి కుడి బటన్ నొక్కి లాగండి. ప్రతి ప్రదేశం జాబితాలో కూడా ఉంది.",
+ "The Satellite and Street layers load real map pictures from Esri and OpenStreetMap while you look at them, so those services see your internet address, as any website you visit does. Satellite pictures were taken on different days and can be a few years old. The borders these services draw can differ from the official ones; the outline of India drawn over them comes from the same data as the 3D map.": "శాటిలైట్, రోడ్ల మ్యాప్‌లు చూస్తున్నప్పుడు నిజమైన చిత్రాలు Esri, OpenStreetMap నుంచి వస్తాయి. కాబట్టి మీరు తెరిచే ఏ వెబ్‌సైట్‌కైనా కనిపించినట్లే ఈ సేవలకూ మీ ఇంటర్నెట్ చిరునామా కనిపిస్తుంది. శాటిలైట్ చిత్రాలు వేర్వేరు రోజుల్లో తీసినవి, కొన్నేళ్ల పాతవి కావచ్చు. ఈ సేవలు గీసే సరిహద్దులు ప్రభుత్వ సరిహద్దులకు తేడాగా ఉండవచ్చు; వాటిపై గీసిన భారతదేశం రేఖ 3D మ్యాప్ వాడే అదే సమాచారం నుంచి వస్తుంది.",
+ "Try again": "మళ్లీ ప్రయత్నించండి"
 }

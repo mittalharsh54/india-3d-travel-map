@@ -8124,5 +8124,17 @@
  "Back to the first view": "ಮೊದಲ ನೋಟಕ್ಕೆ ಹಿಂತಿರುಗಿ",
  "Panorama all the way round": "ಸುತ್ತಲೂ ಕಾಣುವ ಪನೋರಮಾ",
  "How to look": "ಹೇಗೆ ನೋಡುವುದು",
- "Look around": "ಸುತ್ತಲೂ ನೋಡಿ"
+ "Look around": "ಸುತ್ತಲೂ ನೋಡಿ",
+ "3D map": "3D ನಕ್ಷೆ",
+ "Satellite": "ಉಪಗ್ರಹ",
+ "Street": "ರಸ್ತೆಗಳು",
+ "Kind of map": "ನಕ್ಷೆಯ ಬಗೆ",
+ "Look straight down": "ನೇರವಾಗಿ ಮೇಲಿನಿಂದ ನೋಡಿ",
+ "Report a map issue": "ನಕ್ಷೆಯ ತಪ್ಪು ತಿಳಿಸಿ",
+ "Satellite and street map": "ಉಪಗ್ರಹ ಮತ್ತು ರಸ್ತೆ ನಕ್ಷೆ",
+ "The map pictures could not be loaded. Check your internet connection.": "ನಕ್ಷೆಯ ಚಿತ್ರಗಳು ಬರಲಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ನೋಡಿ.",
+ "This map could not be opened. Check your internet connection.": "ಈ ನಕ್ಷೆ ತೆರೆಯಲಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ನೋಡಿ.",
+ "Satellite and street map. Drag to move, scroll or pinch to zoom, right-drag to turn. Every place is also in the list.": "ಉಪಗ್ರಹ ಮತ್ತು ರಸ್ತೆ ನಕ್ಷೆ. ಸರಿಸಲು ಎಳೆಯಿರಿ, ಹತ್ತಿರ ಅಥವಾ ದೂರ ಮಾಡಲು ಸ್ಕ್ರೋಲ್ ಮಾಡಿ ಅಥವಾ ಎರಡು ಬೆರಳು ಅಗಲಿಸಿ, ತಿರುಗಿಸಲು ಬಲ ಬಟನ್ ಒತ್ತಿ ಎಳೆಯಿರಿ. ಪ್ರತಿ ಸ್ಥಳವೂ ಪಟ್ಟಿಯಲ್ಲಿದೆ.",
+ "The Satellite and Street layers load real map pictures from Esri and OpenStreetMap while you look at them, so those services see your internet address, as any website you visit does. Satellite pictures were taken on different days and can be a few years old. The borders these services draw can differ from the official ones; the outline of India drawn over them comes from the same data as the 3D map.": "ಉಪಗ್ರಹ ಮತ್ತು ರಸ್ತೆ ನಕ್ಷೆಗಳನ್ನು ನೋಡುವಾಗ ನಿಜವಾದ ಚಿತ್ರಗಳು Esri ಮತ್ತು OpenStreetMap ನಿಂದ ಬರುತ್ತವೆ, ಆದ್ದರಿಂದ ನೀವು ತೆರೆಯುವ ಯಾವುದೇ ಜಾಲತಾಣದಂತೆ ಈ ಸೇವೆಗಳಿಗೂ ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ವಿಳಾಸ ಕಾಣುತ್ತದೆ. ಉಪಗ್ರಹ ಚಿತ್ರಗಳು ಬೇರೆ ಬೇರೆ ದಿನ ತೆಗೆದವು, ಕೆಲವು ವರ್ಷ ಹಳೆಯದಾಗಿರಬಹುದು. ಈ ಸೇವೆಗಳು ಬರೆಯುವ ಗಡಿಗಳು ಸರ್ಕಾರಿ ಗಡಿಗಳಿಗಿಂತ ಬೇರೆಯಾಗಿರಬಹುದು; ಅವುಗಳ ಮೇಲೆ ಬರೆದ ಭಾರತದ ರೇಖೆ 3D ನಕ್ಷೆಯ ಅದೇ ಮಾಹಿತಿಯಿಂದ ಬಂದಿದೆ.",
+ "Try again": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
 }

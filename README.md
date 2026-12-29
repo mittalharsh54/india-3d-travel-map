@@ -22,6 +22,8 @@ An interactive 3D map of India for choosing places, stepping inside them and pla
 - **Stepping inside is one tap.** A guided tour of all the stops of the place starts by itself (the first three times, and
   never where the device asks for reduced motion), walks from stop to stop and reads the words; any touch hands the
   walk to the visitor. Month, time of day, weather, sound and "Save a picture" are under Options.
+- **Satellite and Street** (`js/tiles.js`): two more faces of the same map, picked with the switch at the top. Real map tiles load
+  while you look, down to single buildings, tilted or flat (2D). See "Satellite and street layers" below.
 - **Real photo tour** (`js/view3d.js`; "3D view" at first, and still so in file names), a feature of its own beside Walk in 3D ("Step inside" at first): a guided visit of famous places in **real
   photographs**, from the entrance on, on the whole screen. Look around, zoom, go on to the next viewpoint, or let the
   tour play with the voice guide. A share link such as `/#taj/3d` opens it directly. See "The real photo tour" below.
@@ -156,6 +158,27 @@ python3 tools/bake_small.py
 ```
 
 Look at any newly downloaded picture before publishing.
+
+## Satellite and street layers
+
+- **Tiles**: 256 x 256 px in Web Mercator (EPSG:3857), zoom 3 to 19, positioned absolutely on a plane that carries
+  `perspective(1400px) rotateX(24deg) rotateZ(turn)`; 2D sets the tilt to 0. Only what the screen shows is asked for, and what
+  leaves the screen is taken away. Where Esri has no picture that close, the nearest coarser one is shown larger.
+- **Markers** stand in an untilted layer at the spot worked out with the same sum, so they stay upright and sharp at any turn.
+- **One map**: while a layer is open, `TileMap.take()` answers the calls the page makes to the 3D map (go, home, zoom, north), so
+  search, filters, trips and place cards work as before. Changing the layer keeps the spot, zoom, turn and markers.
+- **Nothing is loaded from the providers until a visitor picks a layer.** The hosted Claude page hides the switch, because it
+  cannot load pictures from other sites.
+- **Rules of the providers** (read on 29 December 2026; check them again before the use grows):
+  - Satellite: Esri World Imagery. [Esri's web terms](https://www.esri.com/en-us/legal/terms/web-site-service) (2.2) allow the
+    open address for noncommercial use with credit: no charge and no income from it. For a site that earns money, put a key of
+    ArcGIS Location Platform into `ESRI_API_KEY` in `config.js`.
+  - Street: the [tile policy of OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/): visible credit, the Referer
+    header, normal browser caching, no bulk or advance loading, no robots, no promise of service. If the site gets many visitors,
+    change `LAYERS.street` to a paid or own tile server.
+  - OpenStreetMap draws the borders it finds in use on the ground. The outline of India from the 3D map's own data is drawn over both layers.
+- `node tools/check_tiles.mjs mouse|mouse2|touch` tests all controls and `node tools/check_tiles_page.mjs flow|net|layout` the layers
+  together with the rest of the page, both with stand-in tiles, so they ask nothing of the providers.
 
 ## The real photo tour
 

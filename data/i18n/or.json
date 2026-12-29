@@ -8124,5 +8124,17 @@
  "Back to the first view": "ପ୍ରଥମ ଦୃଶ୍ୟକୁ ଫେରନ୍ତୁ",
  "Panorama all the way round": "ଚାରିପାଖର ପାନୋରାମା",
  "How to look": "କିପରି ଦେଖିବେ",
- "Look around": "ଚାରିପାଖ ଦେଖନ୍ତୁ"
+ "Look around": "ଚାରିପାଖ ଦେଖନ୍ତୁ",
+ "3D map": "3D ମାନଚିତ୍ର",
+ "Satellite": "ସାଟେଲାଇଟ୍",
+ "Street": "ରାସ୍ତା",
+ "Kind of map": "ମାନଚିତ୍ରର ପ୍ରକାର",
+ "Look straight down": "ସିଧା ଉପରୁ ଦେଖନ୍ତୁ",
+ "Report a map issue": "ମାନଚିତ୍ରର ଭୁଲ ଜଣାନ୍ତୁ",
+ "Satellite and street map": "ସାଟେଲାଇଟ୍ ଓ ରାସ୍ତା ମାନଚିତ୍ର",
+ "The map pictures could not be loaded. Check your internet connection.": "ମାନଚିତ୍ରର ଛବି ଆସିପାରିଲା ନାହିଁ। ଆପଣଙ୍କ ଇଣ୍ଟରନେଟ୍ ସଂଯୋଗ ଦେଖନ୍ତୁ।",
+ "This map could not be opened. Check your internet connection.": "ଏହି ମାନଚିତ୍ର ଖୋଲିପାରିଲା ନାହିଁ। ଆପଣଙ୍କ ଇଣ୍ଟରନେଟ୍ ସଂଯୋଗ ଦେଖନ୍ତୁ।",
+ "Satellite and street map. Drag to move, scroll or pinch to zoom, right-drag to turn. Every place is also in the list.": "ସାଟେଲାଇଟ୍ ଓ ରାସ୍ତା ମାନଚିତ୍ର। ଘୁଞ୍ଚାଇବାକୁ ଟାଣନ୍ତୁ, ପାଖ କିମ୍ବା ଦୂର କରିବାକୁ ସ୍କ୍ରୋଲ୍ କରନ୍ତୁ କିମ୍ବା ଦୁଇ ଆଙ୍ଗୁଳି ମେଲାନ୍ତୁ, ବୁଲାଇବାକୁ ଡାହାଣ ବଟନ୍ ଦବାଇ ଟାଣନ୍ତୁ। ପ୍ରତ୍ୟେକ ସ୍ଥାନ ତାଲିକାରେ ମଧ୍ୟ ଅଛି।",
+ "The Satellite and Street layers load real map pictures from Esri and OpenStreetMap while you look at them, so those services see your internet address, as any website you visit does. Satellite pictures were taken on different days and can be a few years old. The borders these services draw can differ from the official ones; the outline of India drawn over them comes from the same data as the 3D map.": "ସାଟେଲାଇଟ୍ ଓ ରାସ୍ତା ମାନଚିତ୍ର ଦେଖିବା ବେଳେ ପ୍ରକୃତ ଛବି Esri ଓ OpenStreetMap ରୁ ଆସେ, ତେଣୁ ଆପଣ ଖୋଲୁଥିବା ଯେକୌଣସି ୱେବସାଇଟ୍ ଭଳି ଏହି ସେବାଗୁଡ଼ିକୁ ମଧ୍ୟ ଆପଣଙ୍କ ଇଣ୍ଟରନେଟ୍ ଠିକଣା ଦେଖାଯାଏ। ସାଟେଲାଇଟ୍ ଛବିଗୁଡ଼ିକ ଅଲଗା ଅଲଗା ଦିନରେ ନିଆଯାଇଛି ଏବଂ କିଛି ବର୍ଷ ପୁରୁଣା ହୋଇପାରେ। ଏହି ସେବାଗୁଡ଼ିକ ଆଙ୍କୁଥିବା ସୀମା ସରକାରୀ ସୀମାଠାରୁ ଅଲଗା ହୋଇପାରେ; ତା ଉପରେ ଅଙ୍କା ଭାରତର ରେଖା 3D ମାନଚିତ୍ରର ସେହି ତଥ୍ୟରୁ ଆସିଛି।",
+ "Try again": "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"
 }

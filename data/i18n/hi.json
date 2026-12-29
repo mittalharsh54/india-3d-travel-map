@@ -8165,5 +8165,17 @@
  "Back to the first view": "शुरू वाले नज़ारे पर लौटें",
  "Panorama all the way round": "चारों ओर का पैनोरमा",
  "How to look": "देखने का तरीका",
- "Look around": "चारों ओर देखें"
+ "Look around": "चारों ओर देखें",
+ "3D map": "3D नक्शा",
+ "Satellite": "सैटेलाइट",
+ "Street": "सड़कें",
+ "Kind of map": "नक्शे का प्रकार",
+ "Look straight down": "सीधे ऊपर से देखें",
+ "Report a map issue": "नक्शे की गलती बताएं",
+ "Satellite and street map": "सैटेलाइट और सड़क नक्शा",
+ "The map pictures could not be loaded. Check your internet connection.": "नक्शे की तस्वीरें नहीं आ सकीं। अपना इंटरनेट कनेक्शन देखें।",
+ "This map could not be opened. Check your internet connection.": "यह नक्शा नहीं खुल सका। अपना इंटरनेट कनेक्शन देखें।",
+ "Satellite and street map. Drag to move, scroll or pinch to zoom, right-drag to turn. Every place is also in the list.": "सैटेलाइट और सड़क नक्शा। खिसकाने के लिए खींचें, पास या दूर करने के लिए स्क्रॉल करें या दो उंगलियां फैलाएं, घुमाने के लिए दायां बटन दबाकर खींचें। हर जगह सूची में भी है।",
+ "The Satellite and Street layers load real map pictures from Esri and OpenStreetMap while you look at them, so those services see your internet address, as any website you visit does. Satellite pictures were taken on different days and can be a few years old. The borders these services draw can differ from the official ones; the outline of India drawn over them comes from the same data as the 3D map.": "सैटेलाइट और सड़कों वाले नक्शे देखते समय असली तस्वीरें Esri और OpenStreetMap से आती हैं, इसलिए इन सेवाओं को आपका इंटरनेट पता दिखता है, जैसे आपकी खोली हुई किसी भी वेबसाइट को दिखता है। सैटेलाइट तस्वीरें अलग-अलग दिनों की हैं और कुछ साल पुरानी हो सकती हैं। इन सेवाओं की खींची सीमाएं सरकारी सीमाओं से अलग हो सकती हैं; उनके ऊपर बनी भारत की रेखा उसी जानकारी से है जिससे 3D नक्शा बना है।",
+ "Try again": "फिर कोशिश करें"
 }

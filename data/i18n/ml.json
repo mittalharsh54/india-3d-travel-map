@@ -8124,5 +8124,17 @@
  "Back to the first view": "ആദ്യ കാഴ്ചയിലേക്ക് മടങ്ങുക",
  "Panorama all the way round": "ചുറ്റുമുള്ള പനോരമ",
  "How to look": "എങ്ങനെ കാണാം",
- "Look around": "ചുറ്റും നോക്കുക"
+ "Look around": "ചുറ്റും നോക്കുക",
+ "3D map": "3D ഭൂപടം",
+ "Satellite": "ഉപഗ്രഹം",
+ "Street": "റോഡുകൾ",
+ "Kind of map": "ഭൂപടത്തിന്റെ തരം",
+ "Look straight down": "നേരെ മുകളിൽനിന്ന് കാണുക",
+ "Report a map issue": "ഭൂപടത്തിലെ തെറ്റ് അറിയിക്കുക",
+ "Satellite and street map": "ഉപഗ്രഹ, റോഡ് ഭൂപടം",
+ "The map pictures could not be loaded. Check your internet connection.": "ഭൂപടത്തിന്റെ ചിത്രങ്ങൾ കിട്ടിയില്ല. നിങ്ങളുടെ ഇന്റർനെറ്റ് കണക്ഷൻ നോക്കുക.",
+ "This map could not be opened. Check your internet connection.": "ഈ ഭൂപടം തുറക്കാനായില്ല. നിങ്ങളുടെ ഇന്റർനെറ്റ് കണക്ഷൻ നോക്കുക.",
+ "Satellite and street map. Drag to move, scroll or pinch to zoom, right-drag to turn. Every place is also in the list.": "ഉപഗ്രഹ, റോഡ് ഭൂപടം. നീക്കാൻ വലിക്കുക, അടുത്തോ അകലെയോ കാണാൻ സ്ക്രോൾ ചെയ്യുക അല്ലെങ്കിൽ രണ്ടു വിരൽ അകറ്റുക, തിരിക്കാൻ വലത് ബട്ടൺ അമർത്തി വലിക്കുക. എല്ലാ സ്ഥലവും പട്ടികയിലുമുണ്ട്.",
+ "The Satellite and Street layers load real map pictures from Esri and OpenStreetMap while you look at them, so those services see your internet address, as any website you visit does. Satellite pictures were taken on different days and can be a few years old. The borders these services draw can differ from the official ones; the outline of India drawn over them comes from the same data as the 3D map.": "ഉപഗ്രഹ, റോഡ് ഭൂപടങ്ങൾ കാണുമ്പോൾ യഥാർഥ ചിത്രങ്ങൾ Esri, OpenStreetMap എന്നിവയിൽനിന്നാണ് വരുന്നത്. അതിനാൽ നിങ്ങൾ തുറക്കുന്ന ഏതു വെബ്സൈറ്റിനെയും പോലെ ഈ സേവനങ്ങൾക്കും നിങ്ങളുടെ ഇന്റർനെറ്റ് വിലാസം കാണാം. ഉപഗ്രഹചിത്രങ്ങൾ പല ദിവസങ്ങളിൽ എടുത്തവയാണ്, കുറച്ചു വർഷം പഴയതാകാം. ഈ സേവനങ്ങൾ വരയ്ക്കുന്ന അതിർത്തികൾ ഔദ്യോഗിക അതിർത്തികളിൽനിന്ന് വ്യത്യസ്തമാകാം; അവയ്ക്കു മീതെ വരച്ച ഇന്ത്യയുടെ രേഖ 3D ഭൂപടത്തിന്റെ അതേ വിവരങ്ങളിൽനിന്നാണ്.",
+ "Try again": "വീണ്ടും ശ്രമിക്കുക"
 }

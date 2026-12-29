@@ -8124,5 +8124,17 @@
  "Panorama all the way round": "چاروں طرف کا پینوراما",
  "How to look": "دیکھنے کا طریقہ",
  "Look around": "چاروں طرف دیکھیں",
- "Real photo tour": "اصلی تصویروں کی سیر"
+ "Real photo tour": "اصلی تصویروں کی سیر",
+ "3D map": "3D نقشہ",
+ "Satellite": "سیٹلائٹ",
+ "Street": "سڑکیں",
+ "Kind of map": "نقشے کی قسم",
+ "Look straight down": "سیدھا اوپر سے دیکھیں",
+ "Report a map issue": "نقشے کی غلطی بتائیں",
+ "Satellite and street map": "سیٹلائٹ اور سڑکوں کا نقشہ",
+ "The map pictures could not be loaded. Check your internet connection.": "نقشے کی تصویریں نہیں آ سکیں۔ اپنا انٹرنیٹ کنکشن دیکھیں۔",
+ "This map could not be opened. Check your internet connection.": "یہ نقشہ نہیں کھل سکا۔ اپنا انٹرنیٹ کنکشن دیکھیں۔",
+ "Satellite and street map. Drag to move, scroll or pinch to zoom, right-drag to turn. Every place is also in the list.": "سیٹلائٹ اور سڑکوں کا نقشہ۔ سرکانے کے لیے کھینچیں، قریب یا دور کرنے کے لیے اسکرول کریں یا دو انگلیاں پھیلائیں، گھمانے کے لیے دایاں بٹن دبا کر کھینچیں۔ ہر جگہ فہرست میں بھی ہے۔",
+ "The Satellite and Street layers load real map pictures from Esri and OpenStreetMap while you look at them, so those services see your internet address, as any website you visit does. Satellite pictures were taken on different days and can be a few years old. The borders these services draw can differ from the official ones; the outline of India drawn over them comes from the same data as the 3D map.": "سیٹلائٹ اور سڑکوں کے نقشے دیکھتے وقت اصلی تصویریں Esri اور OpenStreetMap سے آتی ہیں، اس لیے ان خدمات کو آپ کا انٹرنیٹ پتا دکھائی دیتا ہے، جیسے آپ کی کھولی ہوئی کسی بھی ویب سائٹ کو دکھائی دیتا ہے۔ سیٹلائٹ تصویریں الگ الگ دنوں کی ہیں اور چند سال پرانی ہو سکتی ہیں۔ ان خدمات کی بنائی ہوئی سرحدیں سرکاری سرحدوں سے مختلف ہو سکتی ہیں؛ ان کے اوپر بنی بھارت کی لکیر اسی معلومات سے ہے جس سے 3D نقشہ بنا ہے۔",
+ "Try again": "دوبارہ کوشش کریں"
 }

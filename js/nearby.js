@@ -150,6 +150,7 @@ export function show(i, from = {}) {
   if (from.area && A.map && sheetMode()) { const m = A.map, t = m.ctl.target, d = new A.T.Vector3(m.X(r[LON]) - t.x, 0, m.Z(r[LAT]) - t.z); if (d.lengthSq() > 1e-4) m.go({ t: t.clone().add(d), p: m.cam.position.clone().add(d) }, .6); }   /* on a phone the sheet now covers the lower half of the map: bring the sight into the part that is still free */   // a link to this card: read again in app.js once the layer has loaded
 }
 let cur = -1;
+export const current = () => cur;
 export const clear = () => { cur = -1; key = ''; };
 // Sights that the source data puts on one exact point (most often the point of their town) share one dot on the map, and open as a list.
 function stack(g, clu) { const r = L[g[0]], at = g.every(i => L[i][AT] === r[AT]) && r[AT];
@@ -165,13 +166,14 @@ export function area() {
   A.card([h('div', { class: 'ctop flat' }, h('button', { type: 'button', class: 'back', id: 'cardback', on: { click: () => A.close() } }, icon(ICON.left), 'All places')), AR.h, AR.n, AR.p0, AR.u, credit()]); areaFill();
 }
 // The open list of the area on screen: its heading, its note and its rows. It is filled again when the map has come to rest somewhere else (frame), so nobody has to open it twice.
-let AR = null; const areaKey = () => { const m = A.map, t = m.ctl.target; return `${t.x.toFixed(1)},${t.z.toFixed(1)},${m.D.toFixed(0)}`; };
+let AR = null; let from = null; /* a satellite or street layer that is open tells where it looks (js/tiles.js) */ export const watch = f => { from = f; }; const areaKey = () => { const v = from?.(); if (v) return `${v.lat.toFixed(2)},${v.lon.toFixed(2)},${v.D.toFixed(0)}`; const m = A.map, t = m.ctl.target; return `${t.x.toFixed(1)},${t.z.toFixed(1)},${m.D.toFixed(0)}`; };
 function areaFill() { const c = centre(), rad = radius(), R = best(c.lat, c.lon, rad).slice(0, 80), t = townNear(c.lat, c.lon, Math.max(45, rad)), n = R.length;
   AR.h.textContent = n ? `${n} local sight${n > 1 ? 's' : ''} ${t ? `around ${t}` : 'in this part of the map'}` : `No local sights ${t ? `around ${t}` : 'in this part of the map'}`;
   AR.n.textContent = n ? `The best-known within about ${Math.round(rad)} km of the middle of the map. The list follows the map as you move or zoom it.` : 'Nothing is listed here. Try zooming out a little.';
   AR.p0.hidden = !n; AR.u.replaceChildren(...R.map(([i]) => row(i, null, { area: 1 }))); AR.k = AR.p = areaKey(); }
-const centre = () => { const m = A.map, t = m.ctl.target, lon = m.b ? m.b[0] + (t.x / 100 + .5) * (m.b[2] - m.b[0]) : 0; let lo = 5, hi = 38; for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (m.Z(mid) > t.z) lo = mid; else hi = mid; } return { lat: (lo + hi) / 2, lon }; };
-const radius = () => Math.max(8, Math.min(220, A.map.D * 14));
+const centre = () => { const v = from?.(); if (v) return v; const m = A.map, t = m.ctl.target, lon = m.b ? m.b[0] + (t.x / 100 + .5) * (m.b[2] - m.b[0]) : 0; let lo = 5, hi = 38; for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (m.Z(mid) > t.z) lo = mid; else hi = mid; } return { lat: (lo + hi) / 2, lon }; };
+const radius = () => Math.max(8, Math.min(220, (from?.()?.D ?? A.map.D) * 14));
+export function follow(now) { if (AR) { const ak = areaKey(); if (ak !== AR.p) { AR.p = ak; AR.t = now; } else if (ak !== AR.k && now - AR.t > 400) areaFill(); } }
 // ---- markers on the map, once it is zoomed in ----
 export function frame(now) {
   if (!L || !A.map || !layer) return; const m = A.map, vis = A.mapOn() && m.D < 17;   // not "show": that is the function that opens a sight's card, and every dot calls it
@@ -180,7 +182,7 @@ export function frame(now) {
   if (areaBtn) areaBtn.hidden = !vis || !!AR;   /* the list of this area is open already */
   { const mu = vis && cur >= 0; if (!!m.mute !== mu) { m.mute = mu; m.dirty = true; } if (!mu && m.keepL) { m.keepL = null; m.dirty = true; } }   /* while the card of a local sight is open, its own dot carries the mark of the selection, not the landmark near it */
   if (!vis) { if (marks.length) { heat(-1); marks.forEach(e => e.remove()); marks = []; view = []; key = ''; } return; }
-  if (AR) { const ak = areaKey(); if (ak !== AR.p) { AR.p = ak; AR.t = now; } else if (ak !== AR.k && now - AR.t > 400) areaFill(); }
+  follow(now);
   const LB = (m.P || []).filter(o => o.show);   /* the names of the landmarks that show now: where they stand decides which dots are gathered under them (below), so it is part of the key */
   const t = m.ctl.target, cp = m.cam.position, k = `${t.x.toFixed(2)},${t.z.toFixed(2)},${m.D.toFixed(1)},${cp.x.toFixed(1)},${cp.y.toFixed(1)},${layer.clientWidth},${cur},${LB.map(o => `${o.p.id}${Math.round(o.lx / 6)}.${Math.round(o.ly / 6)}.${Math.round(o.w / 6)}`).join()}`;
   if (k !== key && now - lastT > 220) { const force = !key, gk = `${t.x.toFixed(2)},${t.z.toFixed(2)},${m.D.toFixed(1)},${cur}`; key = k; lastT = now;
