@@ -157,5 +157,179 @@
    "text": "This quiet beach takes its name from the village of Kalapathar around it. It is a good place to sit in peace.",
    "source": "https://en.wikivoyage.org/wiki/Havelock_Island"
   }
+ },
+ "dudhsagar": {
+  "arch": {
+   "title": "Entrance arch",
+   "text": "The falls lie inside the Bhagwan Mahaveer Sanctuary and Mollem National Park. From Kulem the jeep trail leads through this forest to the bottom of the waterfall.",
+   "source": "https://en.wikipedia.org/wiki/Dudhsagar_Falls"
+  },
+  "stream": {
+   "title": "Forest stream",
+   "text": "Evergreen trees grow along the river banks here and keep the path cool. The sanctuary is known for its snakes, above all the king cobra, so look where you put your feet.",
+   "source": "https://en.wikipedia.org/wiki/Bhagwan_Mahaveer_Sanctuary_and_Mollem_National_Park"
+  },
+  "above": {
+   "title": "View from the top",
+   "text": "The falls are one step in the journey of the Mandovi River from the Western Ghats to Panjim. Enjoy this view in the photo, because the rock beside the water is steep and smooth.",
+   "source": "https://en.wikipedia.org/wiki/Dudhsagar_Falls"
+  },
+  "tambdi": {
+   "title": "Mahadev temple, Tambdi Surla",
+   "text": "This small Shiva temple stands on another road in the same protected forest. It was built of basalt in the Kadamba style, and people still come here to pray.",
+   "source": "https://en.wikipedia.org/wiki/Mahadev_Temple,_Tambdi_Surla"
+  }
+ },
+ "jog": {
+  "mist": {
+   "title": "White water in the rains",
+   "text": "In the monsoon, water let out from the Linganamakki dam makes the falls even bigger. Cloud and spray often hide them, so give the view a few minutes.",
+   "source": "https://en.wikipedia.org/wiki/Jog_Falls"
+  },
+  "basin": {
+   "title": "The basin below",
+   "text": "The water has a long way to fall before it reaches the pool among the broken rocks. From this height the big boulders on the shore look like pebbles.",
+   "source": "https://en.wikipedia.org/wiki/Jog_Falls"
+  },
+  "edge": {
+   "title": "Edge of the chasm",
+   "text": "The river breaks over a high cliff here instead of running down over steps. Keep well back from the rim and enjoy the view from a railed place.",
+   "source": "https://en.wikipedia.org/wiki/Jog_Falls"
+  },
+  "riverbed": {
+   "title": "Riverbed above the falls",
+   "text": "The Sharavathi begins at Ambutirtha and reaches the Arabian Sea at Honnavar. In the dry months much of its bed above the falls is only bare rock and small pools.",
+   "source": "https://en.wikipedia.org/wiki/Jog_Falls"
+  },
+  "gorge": {
+   "title": "Sharavathi valley",
+   "text": "Below the falls the river runs on through the forested hills of the Western Ghats. Its water is also used to make electricity.",
+   "source": "https://en.wikipedia.org/wiki/Sharavathi_River"
+  }
+ },
+ "chitrakote": {
+  "gate": {
+   "title": "Gate pillar",
+   "text": "The road from Jagdalpur brings you to this gate near the falls. Listen for a moment, because after heavy rain you may hear the water before you see it.",
+   "source": "https://en.wikipedia.org/wiki/Chitrakote_Falls"
+  },
+  "wide": {
+   "title": "The falls and the pool",
+   "text": "The Indravati begins in the Kalahandi district of Odisha and drops here into a wide basin. The falls are beautiful all year, but they look very different after the rains and in the dry months.",
+   "source": "https://en.wikipedia.org/wiki/Chitrakote_Falls"
+  },
+  "tirathgarh": {
+   "title": "Tirathgarh Falls",
+   "text": "This waterfall on the Kanger River lies in the Kanger valley national park, south-west of Jagdalpur. Many visitors see it on the same trip as Chitrakote.",
+   "source": "https://en.wikipedia.org/wiki/Teerathgarh_Falls"
+  },
+  "kutumsar": {
+   "title": "Kutumsar cave",
+   "text": "This limestone cave lies about 35 metres below the ground in the same national park. It is closed in the rainy season, from the middle of June to the end of October.",
+   "source": "https://en.wikipedia.org/wiki/Kanger_Ghati_National_Park"
+  }
+ },
+ "nohkalikai": {
+  "dainthlen": {
+   "title": "Dainthlen riverbed",
+   "text": "Just before Dainthlen Falls the river runs over a wide floor of flat rock. The falls have a place in the old folk tales of the Khasi people.",
+   "source": "https://meghalayatourism.in/explore/destinations/by-region/khasi-hills/sohra/"
+  },
+  "weisawdong": {
+   "title": "Wei Sawdong",
+   "text": "This waterfall comes down in three steps and hides in the green forest. The walk to it is not easy, so wear good shoes and take your time.",
+   "source": "https://en.wikipedia.org/wiki/Wei_Sawdong_Falls"
+  },
+  "arwah": {
+   "title": "Cliffs at Arwah cave",
+   "text": "A pretty path through thick green leads to Arwah cave, with views of a waterfall and the valley. In the limestone walls of the cave you can find fossil shells and fish bones.",
+   "source": "https://www.meghalayatourism.in/explore/destinations/by-region/khasi-hills/arwah-cave/"
+  },
+  "mawsmai": {
+   "title": "Mawsmai cave",
+   "text": "Visitors can walk about 150 metres through this limestone cave, and lamps light the way. Look for stone cones that hang from the roof and others that grow up from the floor.",
+   "source": "https://meghalayatourism.in/explore/destinations/by-region/khasi-hills/mawsmai-cave/"
+  },
+  "sisters": {
+   "title": "Seven Sisters Falls",
+   "text": "These falls near Mawsmai village are also called Nohsngithiang Falls. They run only in the rainy season, side by side over a long limestone cliff.",
+   "source": "https://en.wikipedia.org/wiki/Nohsngithiang_Falls"
+  }
+ },
+ "rootbridge": {
+  "wirebridge": {
+   "title": "Wire bridge",
+   "text": "On the jungle path you also cross swaying hanging bridges made of steel wire. Hold on with both hands and let one person cross at a time.",
+   "source": "https://meghalayatourism.in/explore/destinations/by-interest/living-root-bridges/nongriat/"
+  },
+  "bluepool": {
+   "title": "Blue pools on the way",
+   "text": "Between Tyrna and Nongriat the path passes streams with clear pools among the rocks. Ask the villagers where it is safe before you go near the water.",
+   "source": "https://en.wikipedia.org/wiki/Nongriat"
+  },
+  "rainbow": {
+   "title": "Rainbow Falls",
+   "text": "This waterfall lies about 3 kilometres beyond the double-decker bridge, over a rough path that goes up and down. When the sun meets the spray, you may see a small rainbow.",
+   "source": "https://www.trawell.in/meghalaya/cherrapunji/rainbow-waterfalls"
+  },
+  "riwai": {
+   "title": "Root bridge near Mawlynnong",
+   "text": "This is another living root bridge, with only one span, far from Nongriat and much easier to reach. It links the villages of Mawlynnong and Nohwet.",
+   "source": "https://commons.wikimedia.org/wiki/File:Root_Bridge,_Mawlynnong.jpg"
+  },
+  "mawlynnong": {
+   "title": "Mawlynnong village",
+   "text": "Mawlynnong is known all over India for being so clean. Waste goes into baskets made of bamboo and is later used as manure for the plants.",
+   "source": "https://en.wikipedia.org/wiki/Mawlynnong"
+  },
+  "plains": {
+   "title": "View over the plains",
+   "text": "Mawlynnong lies right along the border between India and Bangladesh. The hills end here, and flat green land with rivers and ponds begins.",
+   "source": "https://en.wikipedia.org/wiki/Mawlynnong"
+  }
+ },
+ "dawki": {
+  "town": {
+   "title": "Dawki on the hill",
+   "text": "Dawki is a small town in the West Jaintia Hills, about 70 kilometres from Shillong. One of the few road crossings between India and Bangladesh is here.",
+   "source": "https://en.wikipedia.org/wiki/Dawki"
+  },
+  "footbridge": {
+   "title": "Foot bridge over the Umngot",
+   "text": "Besides the big road bridge, narrow hanging bridges for walkers cross this river. The floor may sway a little, so walk slowly and do not jump.",
+   "source": "https://chalbanjare.com/meghalaya/tourist-attraction/shnongpdeng-suspension-bridge"
+  },
+  "rapids": {
+   "title": "White water between the boulders",
+   "text": "Not every part of the Umngot is still. Here big rocks squeeze the river, so boats stop in the pool below.",
+   "source": "https://en.wikipedia.org/wiki/Umngot_River"
+  },
+  "krangsuri": {
+   "title": "Krang Suri Falls",
+   "text": "This waterfall is another stop in the Jaintia Hills, about 91 kilometres from Shillong. You can rent a life jacket there before you go into the pool.",
+   "source": "https://meghalayatourism.in/explore/destinations/by-interest/majestic-waterfalls/krangshuri-falls/"
+  }
+ },
+ "chilika": {
+  "flamingos": {
+   "title": "Flamingos in the shallows",
+   "text": "Flamingos are among the many birds that spend the winter on Chilika. Stay quiet and keep your boat far away, so that they can feed in peace.",
+   "source": "https://en.wikipedia.org/wiki/Chilika_Lake"
+  },
+  "mangalajodi": {
+   "title": "Mangalajodi by pole boat",
+   "text": "Mangalajodi is a marsh on the northern edge of the lagoon. The boats have no motor here, and many boatmen are former poachers who now protect the birds.",
+   "source": "https://roundglasssustain.com/conservation/mangalajodi"
+  },
+  "pillar": {
+   "title": "The lonely pillar in Rambha Bay",
+   "text": "A small room and a pointed pillar stand on a rock in the bay, some way from the shore. Thomas Snodgrass built them when he was the East India Company’s collector of Ganjam in the 1790s.",
+   "source": "https://odishatv.in/odisha/snodgrass-and-his-beacon-island-306210"
+  },
+  "crabs": {
+   "title": "Sand between lagoon and sea",
+   "text": "A long sand bar separates the lagoon from the Bay of Bengal. Walk slowly here and watch where you step, because the crabs are small.",
+   "source": "https://en.wikipedia.org/wiki/Chilika_Lake"
+  }
  }
 }

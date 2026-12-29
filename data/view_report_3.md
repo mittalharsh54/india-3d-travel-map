@@ -37,7 +37,7 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 
 ## Part 2
 
-7 full, 0 short, 0 left out, 19 still to do.
+14 full, 0 short, 0 left out, 12 still to do.
 
 - **tawang** (Tawang Monastery): 9 viewpoints. Nine views from the Sela Pass over the monastery to the Sangetsar lake. A travel guide says photos are allowed in the courtyards but restricted in the prayer hall, so there is no picture from inside. Left out: the giant Buddha statue (only close pictures of the statue itself), and nothing usable of the entrance gate Kakaling or the Sela tunnel.
 - **ranthambore** (Ranthambore National Park): 10 viewpoints. Ten views: the gate on the road, the safari with animals and lakes, and the fort above. The Ganesha temple in the fort is left out, because no rule about cameras could be confirmed and the photos found show worshippers. Nothing sharp was found of the rest house Jogi Mahal. The page of the lake photo at stop 3 does not name the lake; the ruined walls on the island match the guide text.
@@ -46,6 +46,13 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **gir** (Gir National Park): 8 viewpoints. Eight views from the safari gate at Sasan to the Kamleshwar lake, with lions, deer and crocodile photographed in Gir. Nothing usable was found of a Maldhari settlement in Gir or a watchtower. The temple at Tulsishyam is left out, because no camera rule could be confirmed and the photo is taken inside its court.
 - **samdunes** (Sam Sand Dunes): 8 viewpoints. Eight views: Kuldhara and Khaba on the way from Jaisalmer, then the Sam dunes until sunset. None of them is used for Jaisalmer. No good photo of a tented camp was found, and the photo named Khuri does not say in its description that it was taken there.
 - **radhanagar** (Radhanagar Beach, Havelock): 9 viewpoints. Nine views from the jetty over Radhanagar beach to Elephant Beach, its reef and Kalapathar beach. Nothing was found of the lifeguard tower. The photos of the north end and of Elephant Beach are from 2009, so the tree line may look different today.
+- **dudhsagar** (Dudhsagar Falls): 9 viewpoints. Nine views, from the entrance arch and the jeep track to the falls in the dry season and in the rains, and the old temple of Tambdi Surla (outside only; one web search showed no ban on photos outside). Not found: a good photo of Kulem station; the photos of Castle Rock show railway work or housing.
+- **jog** (Jog Falls): 8 viewpoints. Eight views in the rains and in the dry season, from the deck, from low in the valley and from the river above the falls. Not found: photos of the stairs, the British bungalow or the new visitor buildings. Building work closed the main entrance for some months in 2025, so what you see at the entrance today may differ from older descriptions.
+- **chitrakote** (Chitrakote Falls): 8 viewpoints. Eight views: the falls in the rains and in the dry season, and two places in the Kanger valley, the Tirathgarh falls and Kutumsar cave. Left out: the small Shiva shrine with its caves, because no good photo of it was found.
+- **nohkalikai** (Nohkalikai Falls): 8 viewpoints. Eight views: the falls in the wet and in the dry season, and five other places around Cherrapunji. Left out: the story board, because its rusty text tells the cruel legend in full.
+- **rootbridge** (Living root bridges): 10 viewpoints. Ten views: the way to Nongriat, the double-decker bridge from four sides, Rainbow Falls, and the single bridge, the village and the border view at Mawlynnong. Not found: a sure photo of the long steps from Tyrna and of the upper deck.
+- **dawki** (Umngot River, Dawki): 9 viewpoints. Nine views: the town, boats, clear water, two bridges, rapids, the way out to the plains, and Krang Suri Falls as a trip nearby. Left out: the border gate, because it is part of a border post and shows little of the river.
+- **chilika** (Chilika Lake): 9 viewpoints. Nine views: boats, open water, Kalijai temple from the open yard, birds at Nalabana, flamingos, Mangalajodi, Rambha Bay and the sea side. No photo of a dolphin taken at Chilika was found. Kalijai: one web search found no general photo ban in the public areas. The Rambha photo is titled Breakfast Island, but the pillar fits the descriptions of Beacon Island, so the text gives no island name.
 
 ## Facts that disagree with the site
 
@@ -63,3 +70,4 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **sonamarg**: Stop 0 says heavy snow can close the place in deep winter. Since the Sonamarg Tunnel opened in 2025 the road is described as open in all weather, so the line may need a small change.
 - **sonamarg**: Stop 2 says the river winds slowly. In the June 2026 photo near the tunnel it is fast and white with melted snow.
 - **gir**: The photo of the crocodile is from the Madhuvanti dam near Sasan, while the guide text of that stop speaks of the Kamleshwar lake.
+- **nohkalikai**: Stop 4 says the plateau stands about 600 metres above the valleys; the English Wikipedia page Cherrapunji says 660 metres.
