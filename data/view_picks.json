@@ -22,7 +22,11 @@
  {"stop": 0, "file": "Golden Temple complex-10.jpg", "kind": "photo", "fov": 68, "focus": [0.5, 0.5], "next": [0.35, 0.7], "map": [78, 22], "shows": "The marble walkway along the edge of the pool, seen from a corner of the complex."},
  {"stop": 3, "file": "Golden Temple 8931.jpg", "kind": "photo", "fov": 30, "focus": [0.5, 0.45], "next": [0.5, 0.7], "map": [84, 45], "shows": "The Akal Takht with its dome and two tall orange flags, seen across the water."},
  {"stop": 1, "file": "Canopied passage to the Golden Temple, Amritsar.jpg", "kind": "photo", "fov": 62, "focus": [0.6, 0.4], "next": [0.3, 0.55], "map": [74, 55], "shows": "The covered causeway on the left leading over the water to the golden shrine."},
- {"extra": "night-reflections", "file": "Panorama of Golden Temple, Amritsar at night.jpg", "kind": "pano", "fov": 180, "focus": [0.5, 0.5], "next": [0.5, 0.6], "map": [46, 8], "shows": "A wide night panorama of the lit shrine, its reflection and the buildings around the pool."}
+ {"extra": "night-reflections", "file": "Panorama of Golden Temple, Amritsar at night.jpg", "kind": "pano", "fov": 180, "focus": [0.5, 0.5], "next": [0.5, 0.6], "map": [46, 8], "shows": "A wide night panorama of the lit shrine, its reflection and the buildings around the pool."},
+ {"file": "Complete view of Golden Temple complex 06.jpg", "kind": "pano", "fov": 275, "focus": [0.37, 0.42], "stop": 0, "shows": "The whole pool on a clear day, with the golden shrine in the middle and the patterned marble walkway on both sides.", "quick": true},
+ {"file": "The Golden Temple Amritsar and surroundings vrtmrgmpksk (237).jpg", "kind": "pano", "fov": 235, "focus": [0.32, 0.44], "stop": 0, "shows": "The pool from its walkway, with the golden shrine, the clock tower gate and long white arcades.", "quick": true},
+ {"file": "Panorama at Golden Temple, Amritsar.JPG", "kind": "pano", "fov": 130, "focus": [0.585, 0.42], "stop": 1, "shows": "The covered causeway running over the water to the golden shrine, with the clock tower gate on the left.", "quick": true},
+ {"file": "Panorama of Golden Temple, Amritsar at night.jpg", "kind": "pano", "fov": 225, "focus": [0.51, 0.47], "stop": 0, "shows": "The lit shrine and its reflection at nightfall, seen from the marble walkway.", "quick": true}
 ],
 "varanasi": [
  {"stop": 0, "file": "Dashashwamedh Ghat in Varanasi, Uttar Pradesh.jpg", "kind": "photo", "fov": 68, "focus": [0.4, 0.5], "next": [0.1, 0.6], "map": [42, 42], "shows": "Dashashwamedh Ghat by day, with boats, umbrellas and temple spires."},
@@ -31,7 +35,10 @@
  {"extra": "chet-singh-ghat", "file": "Chet Singh Ghat, Varanasi, India - October 2014.jpg", "kind": "photo", "fov": 62, "focus": [0.48, 0.45], "next": [0.9, 0.72], "map": [58, 90], "shows": "The palace at Chet Singh Ghat in warm light, seen from a boat."},
  {"stop": 5, "file": "Ahilyabai Ghat, Varanasi, India - October 2014.jpg", "kind": "photo", "fov": 65, "focus": [0.5, 0.5], "next": [0.88, 0.72], "map": [64, 56], "shows": "Palaces, red temple spires and boats along the river at Ahilyabai Ghat."},
  {"stop": 4, "file": "Ratneshwar Mahadev Temple, 2019.jpg", "kind": "photo", "fov": 55, "focus": [0.5, 0.45], "next": [0.05, 0.8], "map": [58, 12], "shows": "The leaning Ratneshwar Mahadev temple at the edge of the water, seen from the river."},
- {"extra": "evening-on-the-river", "file": "Dashashwamedh Ghat, Ganga, Varanasi.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.6], "next": [0.55, 0.68], "map": [66, 40], "shows": "Dashashwamedh Ghat at dusk before the evening aarti, seen from the river."}
+ {"extra": "evening-on-the-river", "file": "Dashashwamedh Ghat, Ganga, Varanasi.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.6], "next": [0.55, 0.68], "map": [66, 40], "shows": "Dashashwamedh Ghat at dusk before the evening aarti, seen from the river."},
+ {"file": "Dashashwamedh Ghat (21753416031).jpg", "kind": "pano", "fov": 190, "focus": [0.58, 0.4], "stop": 0, "shows": "Dashashwamedh Ghat at dusk from a rowing boat, with moored boats, crowds on the steps and old houses above.", "quick": true},
+ {"file": "Panorama of Ghat Scene at Dusk - Varanasi - Uttar Pradesh - India (12480072925).jpg", "kind": "pano", "fov": 150, "focus": [0.62, 0.5], "stop": 1, "shows": "Rows of wooden boats on the still river, with the stone steps of the ghats on the right.", "quick": true},
+ {"file": "Panorama of Ghat and Ganges (Ganga) River - Varanasi - Uttar Pradesh - India (12480230823).jpg", "kind": "pano", "fov": 150, "focus": [0.6, 0.4], "stop": 1, "shows": "A paved ghat with resting cattle on the left, boats at the edge and the wide river on the right.", "quick": true}
 ],
 "agrafort": [
  {"stop": 0, "file": "Agra Fort-Amar Sing barbicane-20131018.jpg", "kind": "photo", "fov": 62, "focus": [0.55, 0.5], "next": [0.56, 0.75], "map": [45, 94], "shows": "The outer gate of the Amar Singh entrance and the red walls of the fort."},
@@ -39,7 +46,11 @@
  {"stop": 2, "file": "20191204 Diwan-i-Am, Agra Fort 0934 6589 DxO.jpg", "kind": "photo", "fov": 65, "focus": [0.6, 0.4], "next": [0.6, 0.52], "map": [36, 44], "shows": "The open white hall of the Diwan-i-Am, seen across its garden."},
  {"stop": 3, "file": "20191204 Diwan-i-Khas, Agra Fort 0944 6637.jpg", "kind": "photo", "fov": 62, "focus": [0.6, 0.45], "next": [0.62, 0.52], "map": [62, 50], "shows": "The white marble Khas Mahal behind the marble platform of the Anguri Bagh."},
  {"stop": 4, "file": "20191204 Czerwony Fort w Agrze 0948 6647.jpg", "kind": "photo", "fov": 75, "focus": [0.6, 0.45], "next": [0.82, 0.55], "map": [76, 42], "shows": "A white marble room of the Musamman Burj, with inlaid flowers and wall niches."},
- {"stop": 5, "file": "20191204 Taj Mahal viewed from Agra Fort 0952 6653.jpg", "kind": "photo", "fov": 55, "focus": [0.49, 0.4], "next": [0.49, 0.38], "map": [80, 34], "shows": "The Taj Mahal beyond the green river plain, seen from Agra Fort."}
+ {"stop": 5, "file": "20191204 Taj Mahal viewed from Agra Fort 0952 6653.jpg", "kind": "photo", "fov": 55, "focus": [0.49, 0.4], "next": [0.49, 0.38], "map": [80, 34], "shows": "The Taj Mahal beyond the green river plain, seen from Agra Fort."},
+ {"file": "Red Fort of Agra.jpg", "kind": "pano", "fov": 180, "focus": [0.49, 0.42], "stop": 0, "shows": "The bridge to the Amar Singh Gate, with the round towers and long red walls of the fort.", "quick": true},
+ {"file": "Agra, Agra Fort, palác.jpg", "kind": "pano", "fov": 180, "focus": [0.58, 0.5], "stop": 1, "shows": "The red front of the Jahangiri Mahal across a wide lawn, with the fort wall on the left.", "quick": true},
+ {"file": "Agra, Agra Fort, nádvoří.jpg", "kind": "pano", "fov": 180, "focus": [0.51, 0.5], "stop": 3, "shows": "The Anguri Bagh garden court, with the white Khas Mahal in the middle and arcades on both sides.", "quick": true},
+ {"file": "Agra Fort - Panoramic views (4).jpg", "kind": "pano", "fov": 185, "focus": [0.68, 0.35], "stop": 5, "shows": "The outer walls and the Yamuna plain from the palace terrace, with the Musamman Burj on the right and the Taj Mahal small in the distance.", "quick": true}
 ],
 "fatehpur": [
  {"stop": 0, "file": "Fatehput Sikiri Buland Darwaza gate 2010.jpg", "kind": "photo", "fov": 65, "focus": [0.5, 0.45], "next": [0.5, 0.87], "map": [22, 94], "shows": "The Buland Darwaza, the great gate of the mosque, with visitors at its foot."},
@@ -49,7 +60,12 @@
  {"stop": 4, "file": "Panch Mahal-Fatehpur-Fatehpur Sikri India0014.JPG", "kind": "photo", "fov": 62, "focus": [0.42, 0.5], "next": [0.15, 0.9], "map": [64, 46], "shows": "The Panch Mahal, with open pillared floors that get smaller towards the top."},
  {"stop": 5, "file": "Fatehpur Sikri-68-Anup Talao-2018-gje.jpg", "kind": "photo", "fov": 75, "focus": [0.55, 0.5], "next": [0.565, 0.45], "map": [78, 50], "shows": "The Anup Talao pool with its platform and a narrow bridge, and the Panch Mahal on the left."},
  {"stop": 3, "file": "Diwan-i-khas, Fatehpur Sikri, India.jpg", "kind": "photo", "fov": 75, "focus": [0.5, 0.42], "next": [0.16, 0.9], "map": [76, 32], "shows": "The carved central pillar and the stone bridges inside the Diwan-i-Khas."},
- {"stop": 7, "file": "Fatehpur (29775588882).jpg", "kind": "photo", "fov": 65, "focus": [0.55, 0.65], "next": [0.66, 0.7], "map": [42, 14], "shows": "The plain below the ridge, with the Hiran Minar tower in the distance."}
+ {"stop": 7, "file": "Fatehpur (29775588882).jpg", "kind": "photo", "fov": 65, "focus": [0.55, 0.65], "next": [0.66, 0.7], "map": [42, 14], "shows": "The plain below the ridge, with the Hiran Minar tower in the distance."},
+ {"file": "Fatehpur Sikri-Jama Masjid-Panorama (Old name- Palace 11).jpg", "kind": "pano", "fov": 175, "focus": [0.49, 0.68], "stop": 2, "shows": "The whole courtyard of the great mosque, with the white marble Tomb of Salim Chishti in the middle and the prayer hall gate on the left.", "quick": true},
+ {"file": "Fatehpur Sikri-Jama Masjid-West Panorama-20131018.jpg", "kind": "pano", "fov": 120, "focus": [0.38, 0.45], "stop": 1, "shows": "The great courtyard seen towards the prayer hall gate, with the white tomb and a large domed red tomb on the right.", "quick": true},
+ {"file": "Fatehpur Sikri-Pachhisi courtyard-20131018.jpg", "kind": "pano", "fov": 120, "focus": [0.53, 0.62], "stop": 3, "shows": "The palace courtyard with the Diwan-i-Khas and its four corner kiosks in the middle, and the Panch Mahal on the left.", "quick": true},
+ {"file": "Fatehpur Sikri Panorama 05.jpg", "kind": "pano", "fov": 150, "focus": [0.57, 0.35], "stop": 4, "shows": "The stepped Panch Mahal rising behind the green water of the Anup Talao pool.", "quick": true},
+ {"file": "Fatehpur Sikri-60-Anup Talao-2018-gje.jpg", "kind": "pano", "fov": 160, "focus": [0.61, 0.55], "stop": 5, "shows": "The Anup Talao pool with its stone platform and four bridges, and the red palace buildings around it.", "quick": true}
 ],
 "amber": [
  {"stop": 0, "file": "Amer Fort with its reflection.jpg", "kind": "photo", "fov": 62, "focus": [0.68, 0.3], "next": [0.45, 0.42], "map": [74, 93], "shows": "Amber Fort on its hill above Maota Lake, reflected in the water."},
@@ -59,7 +75,12 @@
  {"stop": 4, "file": "Amer Fort - Ganesh Pol (2022) - img 01.jpg", "kind": "photo", "fov": 65, "focus": [0.5, 0.45], "next": [0.5, 0.73], "map": [40, 46], "shows": "The painted, three-storey Ganesh Pol gate with its steps, seen straight on."},
  {"stop": 5, "file": "Amber Fort - Sheesh Mahal Interior.jpg", "kind": "photo", "fov": 72, "focus": [0.5, 0.4], "next": [0.62, 0.82], "map": [48, 30], "shows": "The outer corner of the mirror hall, its walls and ceiling covered with small mirrors in patterns."},
  {"stop": 6, "file": "Aram Bagh (Amber Fort).jpg", "kind": "photo", "fov": 65, "focus": [0.55, 0.5], "next": [0.75, 0.5], "map": [38, 28], "shows": "The sunken garden with clipped hedges, a star-shaped pool and the arches of the hall beside it."},
- {"stop": 7, "file": "Amber Palace, view to Jaigarh Fort 2017-09-02 Beauty of fort.jpg", "kind": "photo", "fov": 68, "focus": [0.47, 0.32], "next": [0.47, 0.45], "map": [24, 18], "shows": "The walls of Jaigarh Fort on the ridge, seen through the arches of a pavilion in Amber Palace."}
+ {"stop": 7, "file": "Amber Palace, view to Jaigarh Fort 2017-09-02 Beauty of fort.jpg", "kind": "photo", "fov": 68, "focus": [0.47, 0.32], "next": [0.47, 0.45], "map": [24, 18], "shows": "The walls of Jaigarh Fort on the ridge, seen through the arches of a pavilion in Amber Palace."},
+ {"file": "Amer Fort.jpg", "kind": "pano", "fov": 110, "focus": [0.42, 0.4], "stop": 0, "shows": "The fort on its hill above Maota Lake, with Jaigarh Fort on the ridge behind.", "quick": true},
+ {"file": "Jaipur-Fort Amber-18-2018-gje.jpg", "kind": "pano", "fov": 140, "focus": [0.33, 0.6], "stop": 2, "shows": "The main courtyard, with the steps up to the audience hall on the left and Suraj Pol, the gate, on the right.", "quick": true},
+ {"file": "Amber, panorámicas (2002) 02.jpg", "kind": "pano", "fov": 150, "focus": [0.655, 0.6], "stop": 4, "shows": "The painted Ganesh Pol seen through the columns of a pillared hall.", "quick": true},
+ {"file": "Amber, panorámicas (2002) 03.jpg", "kind": "pano", "fov": 120, "focus": [0.33, 0.45], "stop": 6, "shows": "The garden court between the two palace wings, seen from under a scalloped arcade.", "quick": true},
+ {"file": "Amber panoramic view (4288826318).jpg", "kind": "pano", "fov": 120, "focus": [0.67, 0.6], "stop": 7, "shows": "Amber Fort, the town and the long hill walls seen from the ridge above.", "quick": true}
 ],
 "hawamahal": [
  {"stop": 0, "file": "Hawa Mahal (The Palace of Winds) in Jaipur, 20191218 1137 9136.jpg", "kind": "photo", "fov": 65, "focus": [0.53, 0.45], "next": [0.53, 0.76], "map": [50, 95], "shows": "The whole street side of the Hawa Mahal, with the busy road in front of it."},
@@ -70,7 +91,10 @@
  {"extra": "the-ramp", "file": "Hawa Mahal 039.jpg", "kind": "photo", "fov": 75, "focus": [0.57, 0.45], "next": [0.45, 0.8], "map": [62, 58], "shows": "A sloping indoor ramp with a small lattice window at the turn."},
  {"extra": "coloured-glass", "file": "Hawa Mahal inside (2022-07).jpg", "kind": "photo", "fov": 65, "focus": [0.5, 0.55], "next": [0.5, 0.85], "map": [46, 68], "shows": "A room behind the facade with windows of red, blue, yellow and green glass."},
  {"extra": "view-from-above", "file": "View from the Hawa Mahal, Jaipur, 20191218 1213 9200.jpg", "kind": "photo", "fov": 65, "focus": [0.4, 0.55], "next": [0.8, 0.6], "map": [38, 76], "shows": "The palace roofs, a side tower and the city of Jaipur, from the upper floors."},
- {"extra": "evening-lights", "file": "Hawa Mahal - Lit up at night - 1.jpg", "kind": "photo", "fov": 68, "focus": [0.5, 0.4], "next": [0.5, 0.7], "map": [52, 90], "shows": "The lit bays and windows of the Hawa Mahal at dusk, looking up from the street."}
+ {"extra": "evening-lights", "file": "Hawa Mahal - Lit up at night - 1.jpg", "kind": "photo", "fov": 68, "focus": [0.5, 0.4], "next": [0.5, 0.7], "map": [52, 90], "shows": "The lit bays and windows of the Hawa Mahal at dusk, looking up from the street."},
+ {"file": "Jaipur-Hawa Mahal-Panoramic view-20131017.jpg", "kind": "pano", "fov": 95, "focus": [0.45, 0.45], "stop": 0, "shows": "The whole street front in morning light, with the bazaar shops below and the hills on the right.", "quick": true},
+ {"file": "Panoramic View, Hawa Mahal, Jaipur, India.jpg", "kind": "pano", "fov": 240, "focus": [0.71, 0.35], "stop": 3, "shows": "The inner courtyard from an upper terrace, with the back of the façade beyond it.", "quick": true},
+ {"file": "Jaipur, Hawa Mahala, panorama.jpg", "kind": "pano", "fov": 200, "focus": [0.67, 0.35], "stop": 4, "shows": "The view from the top behind the façade: courtyards, a tower, the old city and the hills.", "quick": true}
 ],
 "redfort": [
  {"stop": 0, "file": "Red Fort - Delhi 2014-05-13 3143-3147 Compress.JPG", "kind": "pano", "fov": 115, "focus": [0.5, 0.45], "next": [0.5, 0.6], "map": [50, 95], "shows": "A wide view of the Lahori Gate and the red sandstone walls of the fort."},
@@ -81,7 +105,12 @@
  {"extra": "row-of-palaces", "file": "Diwan-i-Khas - Khas Mahal - Rang Mahal - Red Fort Complex - Delhi 2014-05-13 3420.JPG", "kind": "photo", "fov": 62, "focus": [0.5, 0.5], "next": [0.2, 0.55], "map": [56, 26], "shows": "The palaces in a row: Diwan-i-Khas on the left, Khas Mahal in the middle, Rang Mahal on the right."},
  {"stop": 4, "file": "20191203 Diwan-i-Khas, Red Fort, Delhi 0503 6358 DxO.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.48], "next": [0.3, 0.6], "map": [38, 18], "shows": "The white marble Diwan-i-Khas, the hall of private audience, from outside."},
  {"stop": 5, "file": "Moti Masjid - South-east View - Red Fort - Delhi 2014-05-13 3308.JPG", "kind": "photo", "fov": 60, "focus": [0.5, 0.45], "next": [0.8, 0.65], "map": [29, 24], "shows": "The white domes of the Moti Masjid above its surrounding walls."},
- {"extra": "garden-pavilion", "file": "20191203 Bhadon Pavilion, Red Fort, Delhi 0519 6390 DxO.jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.5], "next": [0.5, 0.6], "map": [18, 30], "shows": "The marble Bhadon pavilion in the Hayat Bakhsh garden."}
+ {"extra": "garden-pavilion", "file": "20191203 Bhadon Pavilion, Red Fort, Delhi 0519 6390 DxO.jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.5], "next": [0.5, 0.6], "map": [18, 30], "shows": "The marble Bhadon pavilion in the Hayat Bakhsh garden."},
+ {"file": "Red Fort - Delhi 2014-05-13 3143-3147 Compress.JPG", "kind": "pano", "fov": 115, "focus": [0.49, 0.55], "stop": 0, "shows": "The Lahori Gate and the long red wall, with visitors on the forecourt and a large tree on the right.", "quick": true},
+ {"file": "Red Fort - Delhi 2014-05-13 3134-3139 Compress.JPG", "kind": "pano", "fov": 130, "focus": [0.47, 0.4], "stop": 0, "shows": "The fort seen straight on across the wide forecourt, with the Lahori Gate behind its outer wall.", "quick": true},
+ {"file": "Diwan-i-Am with Garden - Red Fort - Delhi 2014-05-13 3188-3193 Compress.JPG", "kind": "pano", "fov": 130, "focus": [0.46, 0.5], "stop": 2, "shows": "The straight path over the inner lawns to the Diwan-i-Am, the hall of public audience.", "quick": true},
+ {"file": "Diwan-i-Am Interior with Royal Platform - Red Fort - Delhi 2014-05-13 3216-3221 Compress.JPG", "kind": "pano", "fov": 130, "focus": [0.5, 0.55], "stop": 3, "shows": "Inside the hall of public audience, with rows of scalloped arches around the marble throne platform.", "quick": true},
+ {"file": "Red Fort courtyard buildings.jpg", "kind": "pano", "fov": 150, "focus": [0.4, 0.45], "stop": 4, "shows": "The white marble buildings along the east side of the fort: the Pearl Mosque on the left, then the Diwan-i-Khas and the private palaces.", "quick": true}
 ],
 "qutub": [
  {"extra": "first-view", "file": "View of Qutb Minar and surrounding monuments.jpg", "kind": "photo", "fov": 65, "focus": [0.42, 0.45], "next": [0.25, 0.75], "map": [86, 88], "shows": "The Qutub Minar with the Alai Darwaza and the small tomb of Imam Zamin to its left."},
@@ -92,7 +121,12 @@
  {"stop": 4, "file": "Delhi-Quwwat ul Islâm Mosque-Iron Pilar and west gateway-20131006.jpg", "kind": "photo", "fov": 62, "focus": [0.46, 0.4], "next": [0.46, 0.75], "map": [40, 40], "shows": "The great stone screen with its tall central arch, and the Iron Pillar at the left."},
  {"stop": 5, "file": "Qutb Complex Iltutmish Tomb.jpg", "kind": "photo", "fov": 70, "focus": [0.45, 0.5], "next": [0.72, 0.4], "map": [22, 34], "shows": "The marble cenotaph of Iltutmish in the middle of his tomb, with carved walls and open arches."},
  {"stop": 6, "file": "Alai Minar at the Qutb Minar complex - Mehrauli - Delhi.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.5], "next": [0.2, 0.72], "map": [48, 12], "shows": "The rough stone core of the unfinished Alai Minar behind a lawn."},
- {"extra": "after-dark", "file": "Qutab Archaeological Park Night 1.JPG", "kind": "photo", "fov": 62, "focus": [0.5, 0.45], "next": [0.5, 0.9], "map": [34, 26], "shows": "The lit Qutub Minar at night between two ruined stone walls."}
+ {"extra": "after-dark", "file": "Qutab Archaeological Park Night 1.JPG", "kind": "photo", "fov": 62, "focus": [0.5, 0.45], "next": [0.5, 0.9], "map": [34, 26], "shows": "The lit Qutub Minar at night between two ruined stone walls."},
+ {"file": "Qutub Minar Complex Outside Panorama.jpg", "kind": "360", "fov": 360, "focus": [0.83, 0.4], "stop": 4, "low": 72, "shows": "A real 360 degree photo from the path outside the mosque wall, with the tall arch of the stone screen and the tower behind it.", "quick": true},
+ {"file": "Panoramic view of Qutb Minar.jpg", "kind": "pano", "fov": 220, "focus": [0.33, 0.4], "stop": 0, "shows": "The lower storeys of the tower with the mosque ruins and their stone pillars beside it.", "quick": true},
+ {"file": "Qutub Minar Complex Inside Panorama.jpg", "kind": "360", "fov": 360, "focus": [0.49, 0.36], "stop": 2, "low": 65, "shows": "A real 360 degree photo from the open court beside the mosque, with the tower, the carved pillars and the broken arches all around.", "quick": true},
+ {"file": "20170213 Qutob-Minar 3150 (35172669032).jpg", "kind": "pano", "fov": 190, "focus": [0.2, 0.68], "stop": 2, "shows": "The mosque court with the Iron Pillar on the left, the pillared arcade behind it and the tower on the right.", "quick": true},
+ {"file": "Qutub Minar Panorama (2).jpg", "kind": "pano", "fov": 190, "focus": [0.564, 0.5], "stop": 3, "shows": "The Iron Pillar seen through the tall arch of the great stone screen. The pillared arcade is on the right.", "quick": true}
 ],
 "humayun": [
  {"stop": 5, "file": "20191205 Isa Khan Niyazi's tomb, Delhi 1044 6782.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.45], "next": [0.5, 0.78], "map": [24, 84], "shows": "The eight-sided tomb of Isa Khan, with its porch and small blue-tiled domes."},
@@ -101,7 +135,10 @@
  {"stop": 1, "file": "Humayun Tomb, Delhi, niches below the main platform.jpg", "kind": "photo", "fov": 62, "focus": [0.55, 0.55], "next": [0.25, 0.7], "map": [58, 50], "shows": "The row of red sandstone arches along the base of the tomb."},
  {"stop": 2, "file": "Humayun's Tomb Building 01.jpg", "kind": "photo", "fov": 68, "focus": [0.38, 0.5], "next": [0.37, 0.92], "map": [64, 42], "shows": "A high arch of the tomb in red sandstone and white marble, seen from the platform."},
  {"stop": 3, "file": "Delhi-Humanyum's tomb-Cenotaph-20131006.jpg", "kind": "photo", "fov": 70, "focus": [0.48, 0.45], "next": [0.48, 0.4], "map": [68, 34], "shows": "The white cenotaph of Humayun in the dim hall, in front of a carved stone screen."},
- {"stop": 4, "file": "Humayun's Tomb from the southeast side.jpg", "kind": "photo", "fov": 62, "focus": [0.53, 0.45], "next": [0.7, 0.9], "map": [86, 56], "shows": "The tomb and its white dome from the south-east side of the garden."}
+ {"stop": 4, "file": "Humayun's Tomb from the southeast side.jpg", "kind": "photo", "fov": 62, "focus": [0.53, 0.45], "next": [0.7, 0.9], "map": [86, 56], "shows": "The tomb and its white dome from the south-east side of the garden."},
+ {"file": "Humayun's Tomb, Delhi,.jpg", "kind": "pano", "fov": 150, "focus": [0.5, 0.55], "stop": 1, "shows": "The long arcaded red plinth from close in front, with the tomb and its dome above.", "quick": true},
+ {"file": "Humayun's Tomb - Delhi - 003.jpg", "kind": "pano", "fov": 140, "focus": [0.5, 0.5], "stop": 4, "shows": "The tomb seen from one corner of its terrace, with two sides and the white dome in view.", "quick": true},
+ {"file": "Panorama of Humayun's Tomb - New Delhi - India - 01 (12770444334).jpg", "kind": "pano", "fov": 170, "focus": [0.47, 0.5], "stop": 5, "shows": "Isa Khan's eight-sided tomb inside its walled garden.", "quick": true}
 ],
 "mehrangarh": [
  {"stop": 0, "file": "Mehrangarh over the rooftops of Jodhpur.jpg", "kind": "photo", "fov": 55, "focus": [0.55, 0.35], "next": [0.62, 0.26], "map": [22, 95], "shows": "Mehrangarh on its rock above the rooftops of old Jodhpur, some houses painted blue."},
@@ -112,7 +149,12 @@
  {"stop": 4, "file": "Jodhpur Mehrangarh - Phul Mahal 2.jpg", "kind": "photo", "fov": 70, "focus": [0.5, 0.5], "next": [0.62, 0.62], "map": [52, 36], "shows": "The hall of Phool Mahal with gilded pillars and ceiling and coloured glass windows."},
  {"stop": 5, "file": "Mehrangarh Fort canon on top.jpg", "kind": "pano", "fov": 170, "focus": [0.33, 0.55], "next": [0.38, 0.52], "map": [46, 24], "shows": "Panorama from the ramparts: old cannon on the terrace, the palace on the left and the city far below on the right."},
  {"stop": 6, "file": "Chamunda mata temple atop Mehrangarh fort in Jodhpur, Rajasthan.jpg", "kind": "photo", "fov": 45, "focus": [0.55, 0.5], "next": [0.46, 0.88], "map": [38, 10], "shows": "The white Chamunda Mata temple at the end of the ramparts, seen from outside, with steps leading to it."},
- {"extra": "fort-at-night", "file": "Mehrangarh Fort in Jodhpur at night, 20191209 2007 7732.jpg", "kind": "photo", "fov": 55, "focus": [0.52, 0.32], "next": [0.52, 0.32], "map": [14, 88], "shows": "The floodlit fort above the roofs of Jodhpur at night."}
+ {"extra": "fort-at-night", "file": "Mehrangarh Fort in Jodhpur at night, 20191209 2007 7732.jpg", "kind": "photo", "fov": 55, "focus": [0.52, 0.32], "next": [0.52, 0.32], "map": [14, 88], "shows": "The floodlit fort above the roofs of Jodhpur at night."},
+ {"file": "Mehrangarh Fort (38989518055).jpg", "kind": "360", "fov": 360, "focus": [0.5, 0.35], "stop": 3, "low": 38, "shows": "A real 360 degree photo in a wide palace courtyard, with carved sandstone fronts on one side and visitors in the sun.", "quick": true},
+ {"file": "Mehrangarh Fort (39178500674).jpg", "kind": "360", "fov": 360, "focus": [0.6, 0.35], "stop": 3, "low": 34, "shows": "A real 360 degree photo in a marble-floored courtyard under rows of carved balconies.", "quick": true},
+ {"file": "Mehrangarh Fort (25017238857).jpg", "kind": "360", "fov": 360, "focus": [0.25, 0.42], "stop": 3, "low": 36, "shows": "A real 360 degree photo in a small inner courtyard, with two arcaded halls opening onto its marble floor.", "quick": true},
+ {"file": "Mehrangarh Fort canon on top.jpg", "kind": "pano", "fov": 170, "focus": [0.28, 0.6], "stop": 5, "shows": "The cannon terrace, with the palace on the left and green hills, a lake and the city on the right.", "quick": true},
+ {"file": "Blue city of India Jodhpur view form its iconic Mehrangarh Fort.jpg", "kind": "pano", "fov": 190, "focus": [0.45, 0.6], "stop": 5, "shows": "The city of Jodhpur far below the cannon terrace, with the palace on the right.", "quick": true}
 ],
 "jaisalmer": [
  {"stop": 0, "file": "Jaisalmer-Citadel-01-Strongholds-20131010.jpg", "kind": "photo", "fov": 60, "focus": [0.55, 0.42], "next": [0.85, 0.6], "map": [16, 94], "shows": "Round sandstone bastions of the fort on their bare hill, with the low outer wall in front."},
@@ -123,7 +165,10 @@
  {"extra": "temple-towers", "file": "A side view of Jain Temples in the Jaisalmer Fort.jpg", "kind": "photo", "fov": 55, "focus": [0.45, 0.55], "next": [0.45, 0.75], "map": [30, 34], "shows": "The clustered sandstone towers of the Jain temples in the fort, from outside."},
  {"stop": 4, "file": "Corridor of Jain temple - Jaisalmer Fort.jpg", "kind": "photo", "fov": 75, "focus": [0.5, 0.5], "next": [0.22, 0.6], "map": [24, 24], "shows": "A pillared corridor in one of the Jain temples, every pillar covered in carving; no shrine image in view."},
  {"stop": 5, "file": "Jaisalmer Fort Palace Museum-6-Barbicane walls-20131010.jpg", "kind": "photo", "fov": 60, "focus": [0.6, 0.5], "next": [0.3, 0.45], "map": [68, 42], "shows": "A row of round bastions seen from the palace roof, with the lower town and the desert beyond."},
- {"extra": "fort-at-night", "file": "Golden gleaming in darkness.jpg", "kind": "photo", "fov": 60, "focus": [0.65, 0.38], "next": [0.65, 0.38], "map": [84, 90], "shows": "The lit fort wall and bastions on the hill at night."}
+ {"extra": "fort-at-night", "file": "Golden gleaming in darkness.jpg", "kind": "photo", "fov": 60, "focus": [0.65, 0.38], "next": [0.65, 0.38], "map": [84, 90], "shows": "The lit fort wall and bastions on the hill at night."},
+ {"file": "Jaisalmer-Citadel view from Patwon ki Haveli-20131010.jpg", "kind": "pano", "fov": 75, "focus": [0.42, 0.5], "stop": 0, "shows": "The whole length of the fort with its round bastions, above the roofs of the town.", "quick": true},
+ {"file": "Jaisalmer Fort Palace Museum-7-Uptown panoramic-20131010.jpg", "kind": "pano", "fov": 110, "focus": [0.35, 0.25], "stop": 4, "shows": "The roofs inside the fort seen from the palace, with the spires of the Jain temples on the left.", "quick": true},
+ {"file": "Jaisalmer Panorama.jpg", "kind": "pano", "fov": 170, "focus": [0.6, 0.5], "stop": 5, "shows": "The view from the top of the fort over its roofs to the town and the flat desert all around.", "quick": true}
 ],
 "udaipur": [
  {"stop": 0, "file": "Udaipur city palace 01.JPG", "kind": "photo", "fov": 65, "focus": [0.5, 0.55], "next": [0.47, 0.7], "map": [50, 94], "shows": "The three-arched Tripolia gate at the top of the ramp into the palace grounds."},
@@ -132,7 +177,11 @@
  {"stop": 2, "file": "Mor chowk wall, City Palace, Udaipur.jpg", "kind": "photo", "fov": 65, "focus": [0.48, 0.55], "next": [0.5, 0.8], "map": [38, 42], "shows": "The wall of the Peacock Courtyard: three glass-mosaic peacocks below, a mosaic balcony above."},
  {"stop": 4, "file": "Udaipur-Picholasee-03-Lake Palace-2018-gje.jpg", "kind": "photo", "fov": 40, "focus": [0.5, 0.6], "next": [0.2, 0.75], "map": [20, 30], "shows": "The white Lake Palace covering its island in Lake Pichola, hills behind."},
  {"stop": 5, "file": "Udaïpur-VPL 13-Jag Mandir-20131013.jpg", "kind": "photo", "fov": 50, "focus": [0.55, 0.6], "next": [0.55, 0.68], "map": [24, 12], "shows": "Jag Mandir island from the water, with the row of stone elephants at its old landing place."},
- {"extra": "palace-from-the-lake", "file": "City Palace from Lake Pichola (51728297963).jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.45], "next": [0.5, 0.5], "map": [10, 54], "shows": "The City Palace along the shore of Lake Pichola in evening light, seen from a boat."}
+ {"extra": "palace-from-the-lake", "file": "City Palace from Lake Pichola (51728297963).jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.45], "next": [0.5, 0.5], "map": [10, 54], "shows": "The City Palace along the shore of Lake Pichola in evening light, seen from a boat."},
+ {"file": "City Palace Udaipur Front.jpg", "kind": "pano", "fov": 110, "focus": [0.45, 0.5], "stop": 1, "shows": "The long white palace front with its towers and balconies, seen from the garden court. The lake is on the other side of the palace.", "quick": true},
+ {"file": "Udaipur-City Palace-07-20131013.jpg", "kind": "pano", "fov": 80, "focus": [0.64, 0.61], "stop": 4, "shows": "Lake Pichola and the hills seen over the palace roofs.", "quick": true},
+ {"file": "Udaïpur-VPL 12-Jag Niwas-City Palace-20131013.jpg", "kind": "pano", "fov": 60, "focus": [0.27, 0.55], "stop": 4, "shows": "The white Lake Palace on the water, with the City Palace behind it in evening light.", "quick": true},
+ {"file": "Udaïpur-VPL 09-City Palace-20131013.jpg", "kind": "pano", "fov": 70, "focus": [0.4, 0.45], "stop": 5, "shows": "The palace walls rising from the lake shore, seen from a boat in evening light.", "quick": true}
 ],
 "ranikivav": [
  {"stop": 0, "file": "Rani Ki Vav - World Heritage Site - Patan, Gujarat.jpg", "kind": "photo", "fov": 65, "focus": [0.5, 0.45], "next": [0.5, 0.68], "map": [50, 93], "shows": "The whole stepwell from the top of the steps at ground level, going down between grass banks."},
@@ -153,7 +202,8 @@
  {"stop": 2, "file": "Carved Lower Wall and Sculptural Facade of Kandariya Mahadeva Temple, Khajuraho.jpg", "kind": "photo", "fov": 75, "focus": [0.5, 0.25], "next": [0.1, 0.75], "map": [16, 44], "shows": "The outer wall of Kandariya Mahadeva above the paved platform, with rows of gods and dancers."},
  {"stop": 5, "file": "Khajuraho - Devi Jagdambi temple (1).jpg", "kind": "photo", "fov": 70, "focus": [0.4, 0.45], "next": [0.42, 0.62], "map": [22, 28], "shows": "The shared terrace: Devi Jagdambi temple on the left, the small lion shrine in the middle, a corner of Kandariya Mahadeva on the right."},
  {"extra": "devi-jagdambi-temple", "file": "Devi Jagadambi Temple and Its Ornate Mandapa, Khajuraho.jpg", "kind": "photo", "fov": 75, "focus": [0.45, 0.5], "next": [0.9, 0.75], "map": [26, 14], "shows": "Devi Jagdambi temple from the side, with its tower, hall balcony and porch."},
- {"extra": "first-light", "file": "Kandariya temple (L) and Devi Jagadambi temple (R) during the first morning light at Khajuraho in Madhya Pradesh.jpg", "kind": "photo", "fov": 65, "focus": [0.5, 0.6], "next": [0.5, 0.6], "map": [50, 28], "shows": "Kandariya Mahadeva, the lion shrine and Devi Jagdambi temple in the first morning sun."}
+ {"extra": "first-light", "file": "Kandariya temple (L) and Devi Jagadambi temple (R) during the first morning light at Khajuraho in Madhya Pradesh.jpg", "kind": "photo", "fov": 65, "focus": [0.5, 0.6], "next": [0.5, 0.6], "map": [50, 28], "shows": "Kandariya Mahadeva, the lion shrine and Devi Jagdambi temple in the first morning sun."},
+ {"file": "Vishvanath and nandi Temple.jpg", "kind": "pano", "fov": 110, "focus": [0.29, 0.45], "stop": 0, "shows": "Two temples of the western group on their high stone terrace: the tall Vishvanatha temple and the open Nandi pavilion.", "quick": true}
 ],
 "hampi": [
  {"stop": 0, "file": "Hampi Baazar overlooking Virupaksha Temple.jpg", "kind": "photo", "fov": 65, "focus": [0.48, 0.48], "next": [0.48, 0.5], "map": [42, 88], "shows": "Hampi Bazaar street seen from its far end, with stone stalls on both sides and the Virupaksha tower in the distance."},
@@ -163,7 +213,12 @@
  {"stop": 5, "file": "Elephant stables, Hampi, Karnataka, India.jpg", "kind": "pano", "fov": 100, "focus": [0.5, 0.45], "next": [0.5, 0.7], "map": [52, 40], "shows": "The whole row of the domed elephant stables with the path leading to the middle."},
  {"stop": 2, "file": "Hampi, Vittala Temple, Kallina Ratha, India.jpg", "kind": "photo", "fov": 55, "focus": [0.5, 0.5], "next": [0.9, 0.62], "map": [82, 28], "shows": "The stone chariot of the Vitthala temple from the side, with its wheels and small elephants, and a hall behind."},
  {"stop": 3, "file": "Profile of main mantapa in the Vitthala temple complex in Hampi.JPG", "kind": "photo", "fov": 60, "focus": [0.5, 0.5], "next": [0.58, 0.65], "map": [76, 24], "shows": "The main pillared hall of the Vitthala temple with its clusters of slender carved columns."},
- {"stop": 6, "file": "Two Coracles and Tungabhadra River.jpg", "kind": "photo", "fov": 60, "focus": [0.55, 0.5], "next": [0.55, 0.6], "map": [86, 12], "shows": "Two round basket boats at the Tungabhadra river with a boulder hill behind."}
+ {"stop": 6, "file": "Two Coracles and Tungabhadra River.jpg", "kind": "photo", "fov": 60, "focus": [0.55, 0.5], "next": [0.55, 0.6], "map": [86, 12], "shows": "Two round basket boats at the Tungabhadra river with a boulder hill behind."},
+ {"file": "Virupaksha Temple as seen from the Hemakuta hill 001.jpg", "kind": "pano", "fov": 160, "focus": [0.87, 0.55], "stop": 1, "shows": "The great tower of the Virupaksha Temple and its long walls, seen from Hemakuta hill with small old shrines on the left.", "quick": true},
+ {"file": "Vittala Temple and surrounding sites.jpg", "kind": "pano", "fov": 200, "focus": [0.45, 0.55], "stop": 2, "shows": "The walled Vittala Temple and the boulder hills around it, seen from above.", "quick": true},
+ {"file": "Vittahla Temple panorama.jpg", "kind": "pano", "fov": 230, "focus": [0.445, 0.7], "stop": 2, "shows": "The court of the Vittala Temple, with the stone chariot in the middle, pillared halls around it and the gate tower on the right.", "quick": true},
+ {"file": "Elephant stables, Hampi, Karnataka, India.jpg", "kind": "pano", "fov": 100, "focus": [0.5, 0.5], "stop": 5, "shows": "The long front of the elephant stables with its row of domes across the lawn.", "quick": true},
+ {"file": "Hampi - Tungabhadra River near Achutaraya Temple.jpg", "kind": "pano", "fov": 110, "focus": [0.5, 0.7], "stop": 6, "shows": "The Tungabhadra river between boulder hills, with small boats at the rocky bank.", "quick": true}
 ],
 "mysore": [
  {"extra": "south-gate", "file": "Mysuru Palace - Main Gate.jpg", "kind": "photo", "fov": 65, "focus": [0.55, 0.72], "next": [0.55, 0.8], "map": [50, 92], "shows": "The arched main gate on the south side of the palace grounds, with palms and visitors."},
@@ -173,7 +228,12 @@
  {"stop": 2, "file": "Mysuru Palace - Public Durbar Hall.jpg", "kind": "photo", "fov": 80, "focus": [0.48, 0.5], "next": [0.42, 0.58], "map": [56, 46], "shows": "The public durbar hall with rows of painted columns and scalloped arches."},
  {"extra": "private-durbar-hall", "file": "Mysuru Palace - Private Durbar Hall.jpg", "kind": "photo", "fov": 80, "focus": [0.52, 0.5], "next": [0.53, 0.55], "map": [46, 40], "shows": "The private durbar hall with gilded columns and a carved ceiling."},
  {"stop": 5, "file": "Varahaswamy Temple at Mysore Palace complex - 20180128 181519.jpg", "kind": "photo", "fov": 55, "focus": [0.52, 0.5], "next": [0.5, 0.95], "map": [24, 84], "shows": "The carved gateway tower of the Varahaswamy temple in the palace grounds."},
- {"extra": "palace-at-night", "file": "Mysuru Palace - Night View.jpg", "kind": "photo", "fov": 70, "focus": [0.47, 0.6], "next": [0.47, 0.75], "map": [88, 58], "shows": "The palace front outlined with light bulbs at night."}
+ {"extra": "palace-at-night", "file": "Mysuru Palace - Night View.jpg", "kind": "photo", "fov": 70, "focus": [0.47, 0.6], "next": [0.47, 0.75], "map": [88, 58], "shows": "The palace front outlined with light bulbs at night."},
+ {"file": "Mysore Palace Panorama.jpg", "kind": "pano", "fov": 95, "focus": [0.49, 0.5], "stop": 1, "shows": "The whole palace front seen straight on, with its red domes and the tall central tower.", "quick": true},
+ {"file": "Mysore palace 360.jpg", "kind": "pano", "fov": 360, "focus": [0.485, 0.4], "stop": 1, "shows": "The wide palace ground all the way round, with the palace in the middle and the main gate at both ends. It is a long strip, not a full sphere.", "quick": true},
+ {"file": "Mysore palace panorama (8).jpg", "kind": "pano", "fov": 170, "focus": [0.42, 0.5], "stop": 2, "shows": "The view out through the scalloped arches of a palace hall to the wide ground and the main gate.", "quick": true},
+ {"file": "Mysore palace panorama (5).jpg", "kind": "pano", "fov": 110, "focus": [0.85, 0.5], "stop": 1, "shows": "The palace from its garden, with Chamundi Hill in the distance.", "quick": true},
+ {"file": "Mysore Palace Compound Panorama (8366729397).jpg", "kind": "pano", "fov": 220, "focus": [0.785, 0.7], "stop": 5, "shows": "The palace ground, with the palace on the left and a white temple with its carved gate tower on the right.", "quick": true}
 ],
 "konark": [
  {"stop": 0, "file": "Konark Templae Singha Dwara.jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.45], "next": [0.5, 0.6], "map": [88, 55], "shows": "The east steps of the dance hall between two lions crushing elephants, with the porch roof behind."},
@@ -183,7 +243,8 @@
  {"stop": 3, "file": "Konark Sun Temple Wheel and Sculpture By Piyal Kundu.jpg", "kind": "photo", "fov": 55, "focus": [0.5, 0.5], "next": [0.1, 0.85], "map": [44, 42], "shows": "A complete carved stone chariot wheel on the temple platform."},
  {"stop": 4, "file": "Elephants and their kids.jpg", "kind": "photo", "fov": 50, "focus": [0.5, 0.45], "next": [0.1, 0.5], "map": [34, 42], "shows": "A carved band of small elephants along the foot of the platform."},
  {"stop": 5, "file": "Back Side View of Konark Sun Temple.jpg", "kind": "photo", "fov": 65, "focus": [0.5, 0.45], "next": [0.5, 0.8], "map": [14, 55], "shows": "The west side of the temple, where the main tower stood: the carved platform, broken walls and the porch behind."},
- {"extra": "temple-at-night", "file": "A long exposure photo of the beautiful Sun Temple, Konark, Odisha, at night.jpg", "kind": "photo", "fov": 65, "focus": [0.35, 0.5], "next": [0.35, 0.8], "map": [62, 68], "shows": "The porch of the Sun Temple lit by lamps at night, with scaffolding on its sides."}
+ {"extra": "temple-at-night", "file": "A long exposure photo of the beautiful Sun Temple, Konark, Odisha, at night.jpg", "kind": "photo", "fov": 65, "focus": [0.35, 0.5], "next": [0.35, 0.8], "map": [62, 68], "shows": "The porch of the Sun Temple lit by lamps at night, with scaffolding on its sides."},
+ {"file": "Curvature of time ft. konark!.jpg", "kind": "pano", "fov": 170, "focus": [0.87, 0.35], "stop": 2, "shows": "The ruined Mayadevi temple in front, with the great porch of the Sun Temple rising behind it on the right.", "quick": true}
 ],
 "ellora": [
  {"stop": 0, "file": "Ellora, grotta 12, vihara a tre livelli del 650-750 ca., esterno 01.jpg", "kind": "photo", "fov": 65, "focus": [0.5, 0.45], "next": [0.5, 0.65], "map": [78, 82], "shows": "The rock-cut gate and steps of Cave 12, the Buddhist monastery with three floors."},
@@ -193,7 +254,9 @@
  {"extra": "walls-of-stories", "file": "Courtyard and Mahabharata Reliefs at the Kailasa Temple, Ellora 01.jpg", "kind": "photo", "fov": 70, "focus": [0.75, 0.5], "next": [0.45, 0.78], "map": [40, 48], "shows": "The side passage of the Kailasa court with rows of story carvings on the temple wall at the right."},
  {"stop": 3, "file": "Ellora Caves, India, Kailash Temple, Majestic Interior.jpg", "kind": "photo", "fov": 65, "focus": [0.4, 0.45], "next": [0.6, 0.68], "map": [40, 34], "shows": "Stone elephants at the foot of the temple and the pillared gallery cut under the cliff."},
  {"stop": 4, "file": "Ellora, tempio kailasanatha (grotta 16), 750-775 dc ca., tempio di shiva, piano superiore, interno 01.jpg", "kind": "photo", "fov": 70, "focus": [0.5, 0.5], "next": [0.5, 0.68], "map": [50, 40], "shows": "The pillared upper hall of the Kailasa temple, looking to the lit doorway at the end with people far away."},
- {"stop": 6, "file": "Ellora, cave 16 (6360162391).jpg", "kind": "photo", "fov": 70, "focus": [0.55, 0.5], "next": [0.5, 0.6], "map": [58, 16], "shows": "View from the cliff down on the roofs of the Kailasa temple, its court, a pillar and an elephant."}
+ {"stop": 6, "file": "Ellora, cave 16 (6360162391).jpg", "kind": "photo", "fov": 70, "focus": [0.55, 0.5], "next": [0.5, 0.6], "map": [58, 16], "shows": "View from the cliff down on the roofs of the Kailasa temple, its court, a pillar and an elephant."},
+ {"file": "206 Cave 10, Exterior (33768660500).jpg", "kind": "pano", "fov": 360, "focus": [0.48, 0.42], "stop": 5, "shows": "The front court of the Carpenter's Cave, with its row of pillars and the balcony above.", "quick": true},
+ {"file": "Ellora Caves, Aurangabad, Maharashtra. India. (2).jpg", "kind": "pano", "fov": 150, "focus": [0.74, 0.4], "stop": 6, "shows": "The Kailasa temple seen from the clifftop, with its tower, the lotus roof with stone lions and the deep court cut around it.", "quick": true}
 ],
 "sanchi": [
  {"stop": 0, "file": "Buddhist Monuments - Sanchi Hill 2013-02-21 4265.JPG", "kind": "photo", "fov": 70, "focus": [0.6, 0.4], "next": [0.58, 0.52], "map": [50, 92], "shows": "A straight path leads up to two stupas on Sanchi Hill."},
@@ -204,7 +267,9 @@
  {"stop": 3, "file": "Upper Circumambulatory Passageway with Railing - Stupa 1 - Sanchi Hill 2013-02-21 4392.JPG", "kind": "photo", "fov": 70, "focus": [0.45, 0.4], "next": [0.12, 0.4], "map": [42, 50], "shows": "The raised path with its stone railing, curving around the dome."},
  {"extra": "gateway-from-above", "file": "North Torana, Sanchi 01.jpg", "kind": "photo", "fov": 55, "focus": [0.5, 0.4], "next": [0.5, 0.6], "map": [50, 41], "shows": "The carved beams of the north gateway, seen from the raised path."},
  {"stop": 4, "file": "Stupa 1 - South-east Side - Sanchi Hill 2013-02-21 4360.JPG", "kind": "photo", "fov": 65, "focus": [0.35, 0.42], "next": [0.6, 0.65], "map": [57, 62], "shows": "The south-east side of the Great Stupa, with the southern gateway and the stump of the Ashoka pillar."},
- {"stop": 6, "file": "Temple 17 - Buddhist Monument - Sanchi Hill 2013-02-21 4494.JPG", "kind": "photo", "fov": 60, "focus": [0.5, 0.5], "next": [0.5, 0.6], "map": [68, 70], "shows": "Temple 17, a small flat-roofed stone temple with a pillared porch."}
+ {"stop": 6, "file": "Temple 17 - Buddhist Monument - Sanchi Hill 2013-02-21 4494.JPG", "kind": "photo", "fov": 60, "focus": [0.5, 0.5], "next": [0.5, 0.6], "map": [68, 70], "shows": "Temple 17, a small flat-roofed stone temple with a pillared porch."},
+ {"file": "Buddhist Monuments - Sanchi Hill 2013-02-21 4516-4523.JPG", "kind": "pano", "fov": 200, "focus": [0.49, 0.45], "stop": 0, "shows": "The Great Stupa with one of its carved gateways, seen from the lawn with stone paths and a smaller stupa on the right.", "quick": true},
+ {"file": "Sanchipano1.jpg", "kind": "pano", "fov": 120, "focus": [0.755, 0.3], "stop": 4, "shows": "The Great Stupa behind green trees, with the tall pillars of a ruined temple beside it. There is some scaffolding on the stupa.", "quick": true}
 ],
 "victoria": [
  {"stop": 0, "file": "রানি ভিক্টোরিয়া ২.jpg", "kind": "photo", "fov": 65, "focus": [0.5, 0.4], "next": [0.5, 0.85], "map": [50, 90], "shows": "The bronze statue of Queen Victoria on its high base, with the memorial behind it."},
@@ -215,7 +280,10 @@
  {"stop": 6, "file": "Southern View From First Floor Balcony - Victoria Memorial Hall - Kolkata 2023-05-26 7360.jpg", "kind": "photo", "fov": 70, "focus": [0.49, 0.42], "next": [0.49, 0.28], "map": [50, 38], "shows": "The south garden from the first-floor balcony, with the arch of Edward the Seventh at the far end."},
  {"extra": "king-s-arch", "file": "Victoria Memorial Gardens, King Edward VII Arch, Kolkata, India.jpg", "kind": "photo", "fov": 60, "focus": [0.44, 0.4], "next": [0.55, 0.68], "map": [50, 12], "shows": "The Edward the Seventh arch in the garden, with the dome of the memorial behind it."},
  {"stop": 5, "file": "Side view of victoria memorial.JPG", "kind": "photo", "fov": 60, "focus": [0.6, 0.45], "next": [0.35, 0.72], "map": [78, 60], "shows": "The memorial from the side across the water, with the dome and the corner towers."},
- {"extra": "lights-at-night", "file": "Reflections Under the Blue Hour.jpg", "kind": "photo", "fov": 60, "focus": [0.62, 0.4], "next": [0.62, 0.55], "map": [82, 74], "shows": "The lit memorial at night, reflected in the water."}
+ {"extra": "lights-at-night", "file": "Reflections Under the Blue Hour.jpg", "kind": "photo", "fov": 60, "focus": [0.62, 0.4], "next": [0.62, 0.55], "map": [82, 74], "shows": "The lit memorial at night, reflected in the water."},
+ {"file": "Victoria's Memorial.jpg", "kind": "pano", "fov": 200, "focus": [0.455, 0.45], "stop": 1, "shows": "The marble building across its lawns, with the garden path and the statue of the Queen far on the right.", "quick": true},
+ {"file": "Victoria Memorial Pano 2.jpg", "kind": "pano", "fov": 150, "focus": [0.645, 0.33], "stop": 1, "shows": "A corner of the garden lake, with the white domes reflected in the water.", "quick": true},
+ {"file": "Victoria Memorial Pano 3.jpg", "kind": "pano", "fov": 95, "focus": [0.35, 0.4], "stop": 5, "shows": "The Memorial and its reflection in the lake under dark clouds.", "quick": true}
 ],
 "gateway": [
  {"stop": 0, "file": "Pano-20230403-Gateway-of-India.jpg", "kind": "360", "fov": 360, "focus": [0.047, 0.4], "next": [0.047, 0.52], "map": [50, 66], "shows": "A full view around the plaza, with the arch on one side and the Taj Mahal Palace hotel on the other."},
@@ -225,7 +293,9 @@
  {"stop": 3, "file": "Mumbai, India, The halls of the Gateway of India Monument.jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.35], "next": [0.5, 0.72], "map": [50, 36], "shows": "The stone hall inside the monument, with an arch and lattice at the far end."},
  {"stop": 5, "file": "Mumbai, gateway of india 02.jpg", "kind": "photo", "fov": 60, "focus": [0.6, 0.4], "next": [0.4, 0.8], "map": [62, 24], "shows": "A ferry passes the arch and the sea wall, with the hotel behind."},
  {"stop": 6, "file": "Mumbai, gateway of india e taj mahal palace, 01.jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.5], "next": [0.5, 0.6], "map": [66, 10], "shows": "The arch and the red-domed hotel together, seen from the harbour."},
- {"extra": "arch-at-night", "file": "Gateway southeast face night.JPG", "kind": "photo", "fov": 60, "focus": [0.62, 0.45], "next": [0.6, 0.65], "map": [80, 14], "shows": "The lit arch and the hotel at night, seen from the water."}
+ {"extra": "arch-at-night", "file": "Gateway southeast face night.JPG", "kind": "photo", "fov": 60, "focus": [0.62, 0.45], "next": [0.6, 0.65], "map": [80, 14], "shows": "The lit arch and the hotel at night, seen from the water."},
+ {"file": "Pano-20230403-Gateway-of-India.jpg", "kind": "360", "fov": 360, "focus": [0.047, 0.4], "stop": 0, "low": 80, "shows": "A real 360 degree photo on the plaza, with the arch on one side and the Taj Mahal Palace hotel on the other.", "quick": true},
+ {"file": "Panorama view of taj palace hotel and gateway of india.jpg", "kind": "pano", "fov": 140, "focus": [0.485, 0.75], "stop": 0, "shows": "The sea front with the Taj Mahal Palace hotel on the left and the Gateway standing at the water.", "quick": true}
 ],
 "ajanta": [
  {"stop": 0, "file": "Ajanta caves gorge.jpg", "kind": "photo", "fov": 65, "focus": [0.3, 0.52], "next": [0.18, 0.7], "map": [86, 80], "shows": "The row of caves in the cliff, curving above the green gorge."},
@@ -235,7 +305,11 @@
  {"stop": 2, "file": "099 Cave 9, Plain Chaitya (34239727636).jpg", "kind": "photo", "fov": 75, "focus": [0.5, 0.55], "next": [0.65, 0.75], "map": [62, 26], "shows": "A plain round stupa at the end of a pillared prayer hall."},
  {"stop": 6, "file": "Horse-shoe shape of the Ajanta Caves.jpg", "kind": "pano", "fov": 180, "focus": [0.52, 0.42], "next": [0.9, 0.68], "map": [46, 18], "shows": "A wide view of the green hill and the stream, with caves in the cliffs on both sides."},
  {"stop": 1, "file": "001 Cave 19, Facade (34336389646).jpg", "kind": "photo", "fov": 65, "focus": [0.5, 0.4], "next": [0.5, 0.75], "map": [30, 24], "shows": "The carved front of Cave 19, with its great horseshoe window."},
- {"stop": 7, "file": "402 Viewpoint from Halfway Up (34272761156).jpg", "kind": "360", "fov": 360, "focus": [0.47, 0.53], "next": [0.7, 0.72], "map": [50, 58], "shows": "A full view from the steps across the gorge, facing the long line of caves."}
+ {"stop": 7, "file": "402 Viewpoint from Halfway Up (34272761156).jpg", "kind": "360", "fov": 360, "focus": [0.47, 0.53], "next": [0.7, 0.72], "map": [50, 58], "shows": "A full view from the steps across the gorge, facing the long line of caves."},
+ {"file": "402 Viewpoint from Halfway Up (34272761156).jpg", "kind": "360", "fov": 360, "focus": [0.43, 0.52], "stop": 7, "low": 65, "shows": "A real 360 degree photo from the steps across the gorge, facing the long line of caves.", "quick": true},
+ {"file": "Ajanta caves panorama 2010.jpg", "kind": "pano", "fov": 130, "focus": [0.53, 0.52], "stop": 7, "shows": "The whole curved cliff with its row of cave fronts, seen from across the gorge.", "quick": true},
+ {"file": "Horse-shoe shape of the Ajanta Caves.jpg", "kind": "pano", "fov": 180, "focus": [0.52, 0.42], "stop": 6, "shows": "The green gorge and the stream in the bend, with caves in the cliffs on both sides.", "quick": true},
+ {"file": "Panoramic view of Ajanta.jpg", "kind": "pano", "fov": 120, "focus": [0.85, 0.55], "stop": 0, "shows": "The path along the cliff to the caves, with trees in the gorge below.", "quick": true}
 ],
 "mahabalipuram": [
  {"stop": 0, "file": "Mahabalipuram-Shore Temple-IMG 20250221 102041.jpg", "kind": "photo", "fov": 65, "focus": [0.42, 0.4], "next": [0.65, 0.82], "map": [70, 92], "shows": "The two towers of the Shore Temple above a low wall with stone Nandis."},
@@ -245,7 +319,10 @@
  {"stop": 4, "file": "13. draupadi arjuna bhima dharmaraja rathas in a row;east view.JPG", "kind": "photo", "fov": 65, "focus": [0.55, 0.5], "next": [0.42, 0.72], "map": [34, 90], "shows": "The rathas in a row, with the stone bull lying beside them."},
  {"stop": 7, "file": "N-TN-C47 Mahishasuramardini rock.jpg", "kind": "photo", "fov": 60, "focus": [0.45, 0.5], "next": [0.45, 0.72], "map": [26, 58], "shows": "The pillared Mahishasuramardini cave in the rock, with a small temple on top."},
  {"stop": 5, "file": "Mahab Pano1.jpg", "kind": "photo", "fov": 75, "focus": [0.5, 0.45], "next": [0.52, 0.75], "map": [34, 34], "shows": "The whole carved rock face, with its cleft in the middle and the large elephants."},
- {"stop": 6, "file": "Butter Ball, Mahabalipuram.jpg", "kind": "photo", "fov": 60, "focus": [0.63, 0.45], "next": [0.3, 0.72], "map": [28, 14], "shows": "The giant round rock resting on a slope, with visitors looking small below it."}
+ {"stop": 6, "file": "Butter Ball, Mahabalipuram.jpg", "kind": "photo", "fov": 60, "focus": [0.63, 0.45], "next": [0.3, 0.72], "map": [28, 14], "shows": "The giant round rock resting on a slope, with visitors looking small below it."},
+ {"file": "Panoramic view of Mahabalipuram Shore Temple.jpg", "kind": "pano", "fov": 200, "focus": [0.385, 0.45], "stop": 0, "shows": "The Shore Temple across its lawns. The sea lies behind the fence on the left.", "quick": true},
+ {"file": "360 degree View of the Shore temple.jpg", "kind": "360", "fov": 360, "focus": [0.5, 0.42], "stop": 1, "low": 80, "shows": "A real 360 degree photo in the sandy walled court of the Shore Temple, with the temple in the middle.", "quick": true},
+ {"file": "Mahabalipuram pano1.jpg", "kind": "pano", "fov": 180, "focus": [0.46, 0.45], "stop": 4, "shows": "The Five Rathas on the sand, each cut from solid rock, with round boulders between them.", "quick": true}
 ],
 "thanjavur": [
  {"stop": 0, "file": "1010 CE Brihadishwara Temple, gopuram Hindu god Shiva, built by Rajaraja I, Thanjavur Tamil Nadu India.jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.45], "next": [0.5, 0.8], "map": [50, 92], "shows": "The outer gate of the temple at the end of a garden path."},
@@ -256,6 +333,376 @@
  {"stop": 5, "file": "Brihadeeswara temple morning view.jpg", "kind": "photo", "fov": 65, "focus": [0.5, 0.52], "next": [0.75, 0.68], "map": [68, 42], "shows": "The long side wall of the main temple, leading to the tower."},
  {"stop": 6, "file": "Brihadisvara Temple-Colonnades-WUS02619.jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.68], "next": [0.5, 0.75], "map": [86, 30], "shows": "The pillared gallery along the courtyard wall, with palm trees behind."},
  {"stop": 7, "file": "Brihadisvara Temple, Thanjavur, Tamil Nadu, India (2016) 090.jpg", "kind": "photo", "fov": 60, "focus": [0.27, 0.4], "next": [0.62, 0.7], "map": [72, 18], "shows": "The Subrahmanya shrine with its finely carved tower and walls."},
- {"extra": "tower-at-dusk", "file": "Brihadiswara Temple at Blue Hour.jpg", "kind": "photo", "fov": 65, "focus": [0.68, 0.35], "next": [0.75, 0.68], "map": [70, 54], "shows": "The lit side wall and the great tower against a deep blue evening sky."}
+ {"extra": "tower-at-dusk", "file": "Brihadiswara Temple at Blue Hour.jpg", "kind": "photo", "fov": 65, "focus": [0.68, 0.35], "next": [0.75, 0.68], "map": [70, 54], "shows": "The lit side wall and the great tower against a deep blue evening sky."},
+ {"file": "Shiva Temple - The Big Temple in Tanjore.jpg", "kind": "360", "fov": 360, "focus": [0.505, 0.42], "stop": 1, "low": 62, "shows": "A real 360 degree photo in the main court at dusk, looking back at the lit Rajarajan gate, with the Nandi pavilion behind you. The giant guardians are on the other side of the gate.", "quick": true},
+ {"file": "Rear of Tanjor Big Temple.jpg", "kind": "360", "fov": 360, "focus": [0.98, 0.4], "stop": 3, "low": 78, "shows": "A real 360 degree photo in the paved court behind the shrine, with the carved base of the great tower on one side and the pillared gallery on the other.", "quick": true},
+ {"file": "Brihadeeswara temple Thanjavur vista1.jpg", "kind": "pano", "fov": 150, "focus": [0.13, 0.4], "stop": 3, "shows": "The great tower on the left, the long hall in front of it and the Nandi pavilion on the right.", "quick": true}
+],
+"golconda": [
+ {"extra": "fort-on-the-hill", "file": "Golconda Fort 001.jpg", "kind": "photo", "fov": 50, "focus": [0.42, 0.4], "next": [0.75, 0.65], "map": [50, 95], "shows": "The rocky hill of Golconda with the pavilion of Bala Hisar at its top."},
+ {"stop": 1, "file": "Ceiling of Echo Dome, Golconda Fort (Oct 2025).jpg", "kind": "photo", "fov": 55, "focus": [0.5, 0.4], "next": [0.5, 0.9], "map": [50, 84], "shows": "The plain folded ceiling of the clapping dome, seen from below."},
+ {"stop": 2, "file": "Golconda Fort 005.jpg", "kind": "photo", "fov": 62, "focus": [0.45, 0.5], "next": [0.2, 0.72], "map": [46, 70], "shows": "A lawn in the lower court with ruined halls and the walled hill behind it."},
+ {"stop": 3, "file": "Golconda Fort - Rani Mahal 03.jpg", "kind": "photo", "fov": 65, "focus": [0.5, 0.5], "next": [0.45, 0.68], "map": [34, 58], "shows": "The roofless arched walls of the Rani Mahal around a paved court with a fountain."},
+ {"extra": "way-up", "file": "Golconda Fort 012 - Ambar Khana.jpg", "kind": "photo", "fov": 60, "focus": [0.42, 0.55], "next": [0.85, 0.72], "map": [56, 42], "shows": "Stone steps climb beside the old storehouse called Ambar Khana."},
+ {"stop": 5, "file": "Golconda Fort 002 - Baradari.jpg", "kind": "photo", "fov": 40, "focus": [0.5, 0.42], "next": [0.8, 0.55], "map": [52, 22], "shows": "The arched pavilion of Bala Hisar stands on huge granite boulders at the top."},
+ {"extra": "view-from-the-top", "file": "Golconda Fort 018.jpg", "kind": "photo", "fov": 62, "focus": [0.55, 0.45], "next": [0.3, 0.85], "map": [60, 14], "shows": "The palace ruins, lawns and walls of the fort seen from high on the hill, with the city behind."},
+ {"stop": 6, "file": "View from Golconda Fort (6627575719).jpg", "kind": "photo", "fov": 40, "focus": [0.48, 0.45], "next": [0.9, 0.5], "map": [74, 20], "shows": "The round domes of the Qutb Shahi tombs seen over the fort wall."}
+],
+"charminar": [
+ {"stop": 0, "file": "Charminar, Hyderabad, Telangana.jpg", "kind": "photo", "fov": 62, "focus": [0.45, 0.5], "next": [0.45, 0.75], "map": [50, 95], "shows": "Charminar and its four towers at the end of a busy street with auto rickshaws."},
+ {"extra": "street-to-the-towers", "file": "View of Charminar from Laad Bazzar, Hyderabad (88398).jpg", "kind": "photo", "fov": 55, "focus": [0.5, 0.6], "next": [0.5, 0.85], "map": [22, 70], "shows": "Charminar seen from the shops of Laad Bazaar on a cloudy day."},
+ {"stop": 1, "file": "Glass Bangles Store, Laad Bazaar, Hyderabad, India.jpg", "kind": "photo", "fov": 50, "focus": [0.5, 0.5], "next": [0.5, 0.9], "map": [14, 60], "shows": "Rows of coloured bangles in a shop at Laad Bazaar."},
+ {"stop": 2, "file": "Charminar in Hyderabad 047.jpg", "kind": "photo", "fov": 65, "focus": [0.5, 0.45], "next": [0.5, 0.85], "map": [46, 58], "shows": "Looking up from below through one of the four great arches to the dome above."},
+ {"extra": "fountain-inside", "file": "Charminar in Hyderabad 050.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.55], "next": [0.85, 0.5], "map": [52, 52], "shows": "The stone fountain in the middle of the open ground floor, under the arches."},
+ {"extra": "under-the-dome", "file": "Charminar in Hyderabad 040.jpg", "kind": "photo", "fov": 60, "focus": [0.4, 0.4], "next": [0.5, 0.55], "map": [56, 48], "shows": "The stucco flower in the ceiling and the ring of small arches below it, with visitors behind them."},
+ {"stop": 4, "file": "Charminar market from Charminar (1).jpg", "kind": "photo", "fov": 55, "focus": [0.35, 0.5], "next": [0.75, 0.6], "map": [60, 40], "shows": "The crowded street far below, seen from the upper gallery of Charminar."},
+ {"stop": 5, "file": "Mecca Masjid Hyderabad.JPG", "kind": "photo", "fov": 65, "focus": [0.55, 0.5], "next": [0.5, 0.72], "map": [40, 18], "shows": "The wide stone front of Mecca Masjid and its open court with pigeons."},
+ {"extra": "charminar-at-night", "file": "Charminar in April 2024 p1.jpg", "kind": "photo", "fov": 50, "focus": [0.5, 0.45], "next": [0.55, 0.9], "map": [68, 72], "shows": "Charminar lit up against a dark sky."}
+],
+"lotus": [
+ {"extra": "garden-path", "file": "Lotus Temple-Delhi-view in April 2026 by Vijayan Rajapuram 02.jpg", "kind": "photo", "fov": 65, "focus": [0.5, 0.4], "next": [0.5, 0.65], "map": [50, 95], "shows": "The long brick path through the gardens, with visitors walking to the white temple."},
+ {"extra": "flower-garden", "file": "Lotus Temple-Delhi-view in April 2026 by Vijayan Rajapuram 05.jpg", "kind": "photo", "fov": 65, "focus": [0.28, 0.3], "next": [0.25, 0.6], "map": [44, 78], "shows": "Flower beds, a lawn and the path that leads up to the temple."},
+ {"stop": 2, "file": "The Lotus temple in Delhi, India (7).jpg", "kind": "photo", "fov": 55, "focus": [0.5, 0.5], "next": [0.5, 0.9], "map": [50, 62], "shows": "Visitors go in under the petals at one of the doors."},
+ {"stop": 1, "file": "The Lotus temple in Delhi, India (11).jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.45], "next": [0.85, 0.82], "map": [64, 50], "shows": "The white marble petals rise in rings above the terrace."},
+ {"extra": "pool-edge", "file": "LOTUS TEMPLE-DELHI-03-min.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.3], "next": [0.25, 0.55], "map": [70, 36], "shows": "The petals and their reflection in the blue pool below them."},
+ {"extra": "pools-and-steps", "file": "Lotus Temple panorama (37108515092).jpg", "kind": "360", "fov": 360, "focus": [0.52, 0.44], "next": [0.3, 0.56], "map": [58, 26], "shows": "A real 360 degree view from the red steps beside one of the pools."},
+ {"extra": "temple-at-night", "file": "Lotus Temple Delhi at night.jpg", "kind": "photo", "fov": 55, "focus": [0.52, 0.55], "next": [0.3, 0.68], "map": [34, 24], "shows": "The lit petals of the temple against a dark sky."}
+],
+"indiagate": [
+ {"stop": 0, "file": "Delhi, India, Rajpath and India Gate.jpg", "kind": "photo", "fov": 50, "focus": [0.5, 0.45], "next": [0.5, 0.6], "map": [50, 95], "shows": "India Gate at the end of the wide ceremonial road, in an older photo with cars on it."},
+ {"stop": 1, "file": "India Gate, New Delhi from West.jpg", "kind": "photo", "fov": 50, "focus": [0.67, 0.45], "next": [0.68, 0.85], "map": [50, 74], "shows": "The tall stone arch with the word INDIA carved at the top."},
+ {"stop": 3, "file": "Arched Underside of India Gate Against the Sky, New Delhi.jpg", "kind": "photo", "fov": 62, "focus": [0.45, 0.55], "next": [0.4, 0.85], "map": [50, 62], "shows": "Looking up at the arch and the square panels of its vault."},
+ {"extra": "arch-and-canopy", "file": "Canopy near India Gate, Delhi.jpg", "kind": "photo", "fov": 60, "focus": [0.63, 0.64], "next": [0.19, 0.6], "map": [62, 48], "shows": "The empty stone canopy on the left and India Gate behind it, across flower beds."},
+ {"stop": 4, "file": "Statue of Netaji Subhas Chandra Bose, in India Gate Canopy, New Delhi 06.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.45], "next": [0.5, 0.65], "map": [50, 38], "shows": "The straight path to the canopy with the dark statue of Subhas Chandra Bose."},
+ {"extra": "war-memorial", "file": "National War Memorial in India gate premises in New Delhi 22.jpg", "kind": "photo", "fov": 62, "focus": [0.53, 0.4], "next": [0.45, 0.62], "map": [50, 22], "shows": "The tall pillar of the National War Memorial between two low walls of tablets."},
+ {"extra": "walls-of-names", "file": "National War Memorial in India gate premises in New Delhi 16.jpg", "kind": "photo", "fov": 65, "focus": [0.45, 0.55], "next": [0.75, 0.5], "map": [40, 14], "shows": "A long curved wall of red granite tablets beside a paved ring path."},
+ {"extra": "gate-at-night", "file": "PXL 20231127 145519845 India Gate Kartavya Path, New Delhi, Delhi 110001 01.jpg", "kind": "photo", "fov": 62, "focus": [0.49, 0.45], "next": [0.49, 0.62], "map": [34, 84], "shows": "India Gate lit in the three colours of the flag on a wet evening."}
+],
+"statueunity": [
+ {"extra": "first-view", "file": "Statue of Unity358.jpg", "kind": "photo", "fov": 45, "focus": [0.57, 0.45], "next": [0.75, 0.88], "map": [50, 95], "shows": "The whole statue on its red base, with hills behind and the bridge on the right."},
+ {"stop": 1, "file": "Mighty strong legs of Statue of India.jpg", "kind": "photo", "fov": 62, "focus": [0.45, 0.5], "next": [0.5, 0.92], "map": [50, 66], "shows": "Looking up at the huge legs of the statue from close to the feet."},
+ {"stop": 2, "file": "Sardar Patel Head Sculpture at Statue of Unity Museum.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.45], "next": [0.9, 0.55], "map": [44, 54], "shows": "A large model of Sardar Patel’s head in the exhibition hall."},
+ {"extra": "face-and-shawl", "file": "Statue of Unity - Close Shot from the other bank of Narmada.jpg", "kind": "photo", "fov": 30, "focus": [0.5, 0.3], "next": [0.5, 0.75], "map": [60, 40], "shows": "The calm face, the shawl and the buttoned jacket, seen from the other bank."},
+ {"stop": 5, "file": "Statue of Unity B.jpg", "kind": "photo", "fov": 62, "focus": [0.58, 0.42], "next": [0.35, 0.82], "map": [30, 22], "shows": "Flower beds in the garden with the statue across the river. The photo has a date printed in one corner.", "crop": [0, 0, 1, 0.92]},
+ {"extra": "statue-at-night", "file": "Statue of Unity, Kevadiya, Gujarat.jpg", "kind": "photo", "fov": 60, "focus": [0.8, 0.5], "next": [0.45, 0.75], "map": [36, 80], "shows": "The statue lit up at night, beside the lit roofs of the walkway."}
+],
+"sarnath": [
+ {"extra": "chaukhandi-stupa", "file": "Chaukhandi Stupa, Sarnath, Varanasi, Uttar Pradesh.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.45], "next": [0.3, 0.85], "map": [50, 96], "shows": "The brick mound with its eight-sided tower on top, behind a garden hedge."},
+ {"extra": "first-view", "file": "Dhamekh stupa from sarnath varanasi.jpg", "kind": "photo", "fov": 62, "focus": [0.505, 0.53], "next": [0.55, 0.7], "map": [50, 82], "shows": "The great stupa across the brick ruins, seen from the shade of a tree."},
+ {"stop": 0, "file": "Buddhist monastery near Dhamekh Stupa, Sarnath.jpg", "kind": "photo", "fov": 58, "focus": [0.5, 0.55], "next": [0.55, 0.45], "map": [40, 72], "shows": "Low red brick foundations of the monasteries on a hazy day."},
+ {"extra": "dharmarajika-stupa", "file": "Ruins of Dharamrajika stupa Sarnath.jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.6], "next": [0.7, 0.5], "map": [36, 60], "shows": "The round brick base of the lost stupa in light mist."},
+ {"stop": 1, "file": "Sarnath Ashoka Pillar..jpg", "kind": "photo", "fov": 50, "focus": [0.5, 0.55], "next": [0.75, 0.6], "map": [32, 48], "shows": "The broken pieces of the pillar inside their railed shelter."},
+ {"extra": "small-stupas", "file": "Ruins Duhamek Stupa.jpg", "kind": "photo", "fov": 58, "focus": [0.5, 0.6], "next": [0.8, 0.45], "map": [46, 44], "shows": "Rows of small brick stupas left by pilgrims."},
+ {"stop": 2, "file": "Dhamek Stupa, Sarnath, Varanasi, Uttar Pradesh 01.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.45], "next": [0.5, 0.75], "map": [64, 40], "shows": "The whole round tower of brick and stone."},
+ {"extra": "carved-bands", "file": "Dhamek Stupa, Sarnath, Varanasi, Uttar Pradesh 02.jpg", "kind": "photo", "fov": 45, "focus": [0.5, 0.5], "next": [0.9, 0.7], "map": [70, 34], "shows": "The carved stone band around the stupa from close by."},
+ {"stop": 3, "file": "Mulagandha Kuti Vihara, Sarnath (97572).jpg", "kind": "photo", "fov": 52, "focus": [0.5, 0.4], "next": [0.5, 0.85], "map": [84, 16], "shows": "The front of the temple with its steps, door and tall tower."}
+],
+"bodhgaya": [
+ {"extra": "entrance-gate", "file": "Entrance to the Mahabodhi temple at Bodhgaya in Bihar 02.jpg", "kind": "photo", "fov": 58, "focus": [0.5, 0.45], "next": [0.5, 0.65], "map": [50, 95], "shows": "The entrance gate with its name board and visitors walking in."},
+ {"stop": 0, "file": "Mahabodhi temple complex, Bodhgaya 23.jpg", "kind": "photo", "fov": 62, "focus": [0.55, 0.4], "next": [0.5, 0.7], "map": [50, 80], "shows": "The sunken garden court with the great tower behind it."},
+ {"stop": 1, "file": "Mahabodhi temple at Bodhgaya in Bihar 16.jpg", "kind": "photo", "fov": 55, "focus": [0.5, 0.4], "next": [0.5, 0.8], "map": [50, 62], "shows": "The great tower straight from the front."},
+ {"stop": 3, "file": "Sculptures on the wall of Mahabodhi temple at Bodhgaya in Bihar. 18.jpg", "kind": "photo", "fov": 50, "focus": [0.5, 0.5], "next": [0.9, 0.6], "map": [40, 46], "shows": "Figures in niches along the outer wall of the temple."},
+ {"stop": 4, "file": "Bodhi Tree - Mahabodhi Temple.jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.4], "next": [0.5, 0.75], "map": [50, 28], "shows": "The Bodhi tree spreading over its stone enclosure, with people sitting below."},
+ {"stop": 5, "file": "Mahabodhi Temple Railings (3).jpg", "kind": "photo", "fov": 40, "focus": [0.5, 0.5], "next": [0.88, 0.5], "map": [62, 36], "shows": "A carved lotus on one of the old stone railings."},
+ {"stop": 6, "file": "Chankramana - North of Mahabodhi Temple (6).jpg", "kind": "photo", "fov": 50, "focus": [0.5, 0.55], "next": [0.7, 0.4], "map": [70, 48], "shows": "Stone lotus flowers with marigold garlands along the walking path."},
+ {"stop": 7, "file": "Muchalinda Sarovar - Mahabodhi Temple Complex - Bodh Gaya (2).jpg", "kind": "photo", "fov": 58, "focus": [0.5, 0.5], "next": [0.8, 0.7], "map": [84, 72], "shows": "The pond with the Buddha statue under the serpent’s hood."}
+],
+"nalanda": [
+ {"stop": 0, "file": "Monastery 5 - Nalanda Mahavihara (10).jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.5], "next": [0.5, 0.6], "map": [50, 95], "shows": "A brick lane between high red walls."},
+ {"stop": 1, "file": "Nalanda - 042 Ruins of Monastery (9250708291).jpg", "kind": "photo", "fov": 60, "focus": [0.3, 0.24], "next": [0.5, 0.4], "map": [62, 80], "shows": "The brick walls and the row of cells along a monastery court."},
+ {"extra": "monastery-stairs", "file": "Monastery 5 - Nalanda Mahavihara (5).jpg", "kind": "photo", "fov": 55, "focus": [0.61, 0.55], "next": [0.6, 0.38], "map": [68, 66], "shows": "A steep brick staircase beside the door of a cell."},
+ {"stop": 3, "file": "Temple 3 - Sariputta Stupa - Nalanda Mahavihara (6).jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.45], "next": [0.6, 0.7], "map": [34, 56], "shows": "The great stupa with its stairs and corner tower."},
+ {"stop": 4, "file": "Temple 3 - Sariputta Stupa - Stucco Works - Nalanda Mahavihara (10).jpg", "kind": "photo", "fov": 48, "focus": [0.5, 0.45], "next": [0.5, 0.85], "map": [26, 48], "shows": "The corner tower with rows of stucco figures in niches."},
+ {"stop": 5, "file": "Temple 3 - Sariputta Stupa - Brick Votive Stupas - Nalanda Mahavihara (12).jpg", "kind": "photo", "fov": 55, "focus": [0.5, 0.55], "next": [0.75, 0.4], "map": [20, 38], "shows": "Small brick stupas crowded at the foot of the great one."},
+ {"extra": "row-of-temples", "file": "Temple 12 - Nalanda Mahavihara (3).jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.45], "next": [0.75, 0.6], "map": [28, 22], "shows": "A large temple mound across the lawn."},
+ {"extra": "temple-13", "file": "Temple 13 - Nalanda Mahavihara (1).jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.45], "next": [0.5, 0.75], "map": [34, 6], "shows": "Another brick temple in the same row, across a lawn."}
+],
+"gwalior": [
+ {"stop": 0, "file": "Sas Bahu Temple Gwalior Fort Madhya Pradesh 04.jpg", "kind": "photo", "fov": 62, "focus": [0.4, 0.45], "next": [0.45, 0.55], "map": [70, 96], "shows": "The palace wall with its round towers on the cliff above the town."},
+ {"stop": 1, "file": "Gwalior Fort - Main Gate.jpg", "kind": "photo", "fov": 52, "focus": [0.5, 0.45], "next": [0.5, 0.72], "map": [74, 82], "shows": "The gate at the top of the ramp, beside the tiled palace wall."},
+ {"stop": 2, "file": "Gwalior Fort Palace.JPG", "kind": "photo", "fov": 58, "focus": [0.5, 0.55], "next": [0.29, 0.8], "map": [66, 72], "shows": "The round palace towers with bands of blue tiles.", "crop": [0, 0, 1, 0.82]},
+ {"extra": "whole-palace", "file": "Mansingh palace, gwalior fort, madhya pradesh.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.5], "next": [0.7, 0.7], "map": [56, 66], "shows": "The long front of the palace under heavy clouds."},
+ {"stop": 3, "file": "Gwalior fort man singh palace by Vijay India Tours.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.5], "next": [0.8, 0.65], "map": [60, 58], "shows": "The small open court with its arches, brackets and tiles."},
+ {"extra": "sas-bahu-temples", "file": "Sas Bahu Temple Gwalior Fort Madhya Pradesh 07.jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.5], "next": [0.75, 0.7], "map": [62, 36], "shows": "The small temple in front, with the large one behind it on the right."},
+ {"stop": 5, "file": "Teli Ka Mandir, Gwalior Fort.JPG", "kind": "photo", "fov": 52, "focus": [0.5, 0.4], "next": [0.5, 0.8], "map": [34, 24], "shows": "The tall temple with its rounded roof and the path to its door."},
+ {"stop": 6, "file": "Jain Statues Gwalior Fort.JPG", "kind": "photo", "fov": 58, "focus": [0.5, 0.5], "next": [0.8, 0.7], "map": [16, 10], "shows": "Tall figures cut into the cliff below the fort."}
+],
+"orchha": [
+ {"stop": 0, "file": "Światynia Chaturbhuj - Orchha - Madhya Pradesh - 001.jpg", "kind": "photo", "fov": 62, "focus": [0.45, 0.4], "next": [0.5, 0.8], "map": [24, 90], "shows": "The stone bridge between the town and the fort, over green water, with the Chaturbhuj temple beyond."},
+ {"extra": "fort-gate", "file": "Gate Orchha Fort Orchha India - panoramio.jpg", "kind": "photo", "fov": 58, "focus": [0.6, 0.5], "next": [0.66, 0.72], "map": [40, 72], "shows": "A tall arched gate and a round bastion inside the fort."},
+ {"extra": "raja-mahal", "file": "Raja Mahal Orchha Fort Orchha India - panoramio (4).jpg", "kind": "photo", "fov": 62, "focus": [0.45, 0.5], "next": [0.2, 0.75], "map": [46, 58], "shows": "A white courtyard with arches and a small rooftop pavilion."},
+ {"stop": 3, "file": "Raja Mahal Orchha Fort Orchha India - panoramio (6).jpg", "kind": "photo", "fov": 45, "focus": [0.5, 0.5], "next": [0.9, 0.8], "map": [52, 50], "shows": "An old painting in the Raja Mahal with a scene of gods and a flower border."},
+ {"stop": 1, "file": "Entry at Jahangir Mahal, Orchha, India.jpg", "kind": "photo", "fov": 58, "focus": [0.5, 0.45], "next": [0.5, 0.62], "map": [66, 46], "shows": "The outside of the palace with its door, balconies and domes."},
+ {"stop": 2, "file": "Jahangir Mahal Orchha 01.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.45], "next": [0.5, 0.75], "map": [68, 34], "shows": "The open court with its fountain base, balconies and domed towers."},
+ {"stop": 4, "file": "Światynia Chaturbhuj - Orchha - Madhya Pradesh - 002.jpg", "kind": "photo", "fov": 55, "focus": [0.45, 0.45], "next": [0.7, 0.85], "map": [14, 56], "shows": "The temple and its tall spires at sunset."},
+ {"extra": "cenotaphs", "file": "The Royal Chhatris of Orchha 01.jpg", "kind": "photo", "fov": 58, "focus": [0.58, 0.5], "next": [0.6, 0.8], "map": [30, 24], "shows": "Three tall cenotaphs above a flight of steps."},
+ {"stop": 5, "file": "Orchha, chhatris (6309463151).jpg", "kind": "photo", "fov": 60, "focus": [0.6, 0.35], "next": [0.6, 0.75], "map": [46, 8], "shows": "The row of cenotaphs across the rocky Betwa river, with two people far off on the stones."}
+],
+"chittor": [
+ {"stop": 1, "file": "Chittorgarh-Rana Kumbha Palace-02-20131014.jpg", "kind": "photo", "fov": 70, "focus": [0.6, 0.45], "next": [0.75, 0.75], "map": [40, 90], "shows": "The tall ruined palace wall with its balconies and small domes."},
+ {"extra": "palace-court", "file": "Chittorgarh-Rana Kumbha Palace-06-Main courtyard-20131014.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.55], "next": [0.9, 0.6], "map": [44, 80], "shows": "A paved court in the ruined palace with steps and empty window frames."},
+ {"stop": 2, "file": "Chittorgarh-Vijay Stambha-02-20131014.jpg", "kind": "photo", "fov": 48, "focus": [0.62, 0.4], "next": [0.7, 0.9], "map": [40, 66], "shows": "The whole nine-storey tower in the sun."},
+ {"stop": 4, "file": "Gaumukh Reservoir, Chittorgarh Fort.jpg", "kind": "photo", "fov": 62, "focus": [0.45, 0.55], "next": [0.58, 0.8], "map": [34, 56], "shows": "The green water of the tank between the cliff and its curved wall."},
+ {"stop": 6, "file": "Chittorgarh-Rani Padmini's Palace-03-20131014.jpg", "kind": "photo", "fov": 62, "focus": [0.8, 0.4], "next": [0.6, 0.75], "map": [50, 38], "shows": "The small white water palace standing in a lake."},
+ {"stop": 5, "file": "Chittorgarh, Kirti-Stambha (1999).jpg", "kind": "photo", "fov": 58, "focus": [0.2, 0.42], "next": [0.5, 0.9], "map": [74, 28], "shows": "The carved tower of fame beside a Jain temple.", "crop": [0, 0, 0.99, 1]},
+ {"stop": 7, "file": "View of Chittorgarh city1.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.5], "next": [0.85, 0.8], "map": [20, 10], "shows": "The steep side of the hill with the town below at sunset."}
+],
+"kumbhalgarh": [
+ {"stop": 0, "file": "Kumbhalgarh-fort-udaipur-DSC0166-2.jpg", "kind": "photo", "fov": 62, "focus": [0.52, 0.65], "next": [0.52, 0.88], "map": [50, 95], "shows": "The gate between two huge round bastions."},
+ {"stop": 1, "file": "Vedi temple at Kumbhalgarh.jpg", "kind": "photo", "fov": 58, "focus": [0.45, 0.4], "next": [0.7, 0.7], "map": [38, 84], "shows": "The temple on its high platform with a flight of stone steps."},
+ {"stop": 2, "file": "Shiva temple inside Kumbhalgarh Fort 04.jpg", "kind": "photo", "fov": 58, "focus": [0.5, 0.5], "next": [0.18, 0.88], "map": [62, 78], "shows": "The open temple with its tall stone pillars and small domes."},
+ {"extra": "bawan-temples", "file": "Bawan Devi Temple 4.jpg", "kind": "photo", "fov": 58, "focus": [0.45, 0.45], "next": [0.9, 0.6], "map": [72, 62], "shows": "A long row of small stone spires on the wall of a Jain temple."},
+ {"stop": 3, "file": "Kumbhalgarh fort, Rajasthan 20170617180824.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.27], "next": [0.6, 0.7], "map": [46, 52], "shows": "The red upper walls seen from the slope below, with a flowering bush."},
+ {"extra": "below-the-palace", "file": "Kumbhalgarh Fort, Rajasthan 08.jpg", "kind": "photo", "fov": 60, "focus": [0.55, 0.45], "next": [0.7, 0.58], "map": [48, 38], "shows": "The tall palace walls rising above a round bastion."},
+ {"stop": 5, "file": "Kumbhalgarh Fort walls as viewed from the Palace.jpg", "kind": "photo", "fov": 62, "focus": [0.3, 0.55], "next": [0.72, 0.7], "map": [50, 8], "shows": "The wall running down the ridge, with steps up to a bastion."}
+],
+"elephanta": [
+ {"extra": "ferry", "file": "Elephanta Ferry 27.jpg", "kind": "photo", "fov": 50, "focus": [0.48, 0.5], "next": [0.75, 0.6], "map": [90, 96], "shows": "A two-deck ferry crossing the green water of the bay."},
+ {"stop": 0, "file": "Elephanta Island Train (4175220533).jpg", "kind": "photo", "fov": 60, "focus": [0.45, 0.5], "next": [0.25, 0.7], "map": [78, 86], "shows": "The long stone jetty with the red toy train on its track and people walking beside it."},
+ {"stop": 2, "file": "Elephanta Caves in Mumbai.jpg", "kind": "photo", "fov": 58, "focus": [0.5, 0.6], "next": [0.5, 0.72], "map": [50, 60], "shows": "The front of the main cave with its row of pillars and a small lawn."},
+ {"extra": "pillared-hall", "file": "Elephanta Caves, India.jpg", "kind": "photo", "fov": 62, "focus": [0.45, 0.55], "next": [0.3, 0.7], "map": [46, 50], "shows": "The dark hall of the main cave with thick round-topped pillars."},
+ {"stop": 3, "file": "Elephanta Island's Trimurti sculpture - Mumbai (Maharashtra, India) (33649370476).jpg", "kind": "photo", "fov": 52, "focus": [0.5, 0.6], "next": [0.88, 0.7], "map": [42, 40], "shows": "The great three-faced carving between two pairs of pillars."},
+ {"extra": "second-cave", "file": "Elephanta Cave 2 1.jpg", "kind": "photo", "fov": 60, "focus": [0.62, 0.45], "next": [0.4, 0.75], "map": [30, 26], "shows": "Steps leading up to a smaller cave in the hillside."},
+ {"extra": "fourth-cave", "file": "Elephanta Cave 4 2.jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.45], "next": [0.5, 0.75], "map": [18, 12], "shows": "A path leading to a plain cave with a door and two small windows."}
+],
+"cellular": [
+ {"stop": 0, "file": "Front View of Cellular Jail, Port Blair.JPG", "kind": "photo", "fov": 62, "focus": [0.5, 0.5], "next": [0.52, 0.68], "map": [50, 95], "shows": "The yellow front of the jail with its two round towers."},
+ {"extra": "jail-yard", "file": "Jail wings-7-cellular jail-andaman-India.jpg", "kind": "photo", "fov": 62, "focus": [0.6, 0.45], "next": [0.58, 0.58], "map": [50, 76], "shows": "The green yard with two long wings meeting at the watchtower."},
+ {"stop": 2, "file": "Jail wings-11-cellular jail-andaman-India.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.45], "next": [0.82, 0.65], "map": [34, 62], "shows": "A three-storey wing with rows of barred arches."},
+ {"extra": "corridor", "file": "Corridors-18-cellular jail-andaman-India.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.5], "next": [0.5, 0.6], "map": [28, 50], "shows": "The long white corridor with cell doors on one side and bars on the other."},
+ {"stop": 3, "file": "Cellular Jail, Port Blair, India, inner view of the cell of prisoners.jpg", "kind": "photo", "fov": 58, "focus": [0.55, 0.5], "next": [0.5, 0.8], "map": [22, 42], "shows": "The inside of a small cell with one high barred window.", "crop": [0, 0, 1, 0.97]},
+ {"stop": 4, "file": "Cellular Jail buildings and museum inside 12.jpg", "kind": "photo", "fov": 50, "focus": [0.45, 0.6], "next": [0.85, 0.6], "map": [66, 56], "shows": "An iron mortar and heavy beam used to press oil."},
+ {"stop": 1, "file": "Guard tower-1-cellular jail-andaman-India.jpg", "kind": "photo", "fov": 55, "focus": [0.45, 0.5], "next": [0.6, 0.75], "map": [50, 34], "shows": "The small green and white watchtower on the roof."},
+ {"stop": 6, "file": "Cellular Jail (view from rooftop).jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.4], "next": [0.3, 0.3], "map": [58, 18], "shows": "The roof and outer wall of a wing, with palm trees and the sea behind."}
+],
+"badami": [
+ {"stop": 0, "file": "Badami Cave Temples (1).JPG", "kind": "photo", "fov": 62, "focus": [0.6, 0.6], "next": [0.62, 0.78], "map": [50, 95], "shows": "The red cliff with the first cave cut into its foot and the fort on top."},
+ {"extra": "cave-front", "file": "Cave Temples of Badami (20010204249).jpg", "kind": "photo", "fov": 52, "focus": [0.5, 0.68], "next": [0.5, 0.85], "map": [56, 80], "shows": "The pillared front of one of the caves under a tall wall of red rock."},
+ {"extra": "carved-pillar", "file": "Badami caves Cave One (13).jpg", "kind": "photo", "fov": 38, "focus": [0.52, 0.48], "next": [0.92, 0.5], "map": [60, 70], "shows": "A round carving on a pillar in the first cave, lit by the sun."},
+ {"stop": 3, "file": "Cave Temple 3, Badami.JPG", "kind": "photo", "fov": 58, "focus": [0.5, 0.45], "next": [0.3, 0.6], "map": [70, 56], "shows": "The long porch of the third cave with its row of carved pillars."},
+ {"extra": "town-view", "file": "Badami cave view.jpg", "kind": "pano", "fov": 120, "focus": [0.25, 0.4], "next": [0.15, 0.6], "map": [60, 44], "shows": "A wide view of the lake, the cliffs and the houses of Badami."},
+ {"extra": "lake-view", "file": "Agastya Lake with Badami Temples.jpg", "kind": "photo", "fov": 62, "focus": [0.4, 0.5], "next": [0.3, 0.62], "map": [42, 30], "shows": "The green lake with stone steps along its edge and the cliffs behind."},
+ {"extra": "lake-pavilion", "file": "Pillared Pavilion at Badami Lake.jpg", "kind": "photo", "fov": 55, "focus": [0.5, 0.55], "next": [0.5, 0.65], "map": [24, 20], "shows": "An old stone hall with carved pillars that looks out on the lake."},
+ {"stop": 6, "file": "Temple Badami cave.jpg", "kind": "photo", "fov": 62, "focus": [0.62, 0.58], "next": [0.8, 0.65], "map": [14, 10], "shows": "The Bhutanatha temple at the edge of brown monsoon water, below the cliff."}
+],
+"golgumbaz": [
+ {"extra": "tree-lined-way", "file": "Gol Gumbaz, Bijapur, Karnataka - 2.jpg", "kind": "photo", "fov": 58, "focus": [0.48, 0.4], "next": [0.52, 0.6], "map": [50, 96], "shows": "The wide path to the monument, with the great dome over the gate house."},
+ {"stop": 0, "file": "Naqqarkhana in Gol Gumbaz, Bijapur, Karnataka 01.jpg", "kind": "photo", "fov": 62, "focus": [0.45, 0.5], "next": [0.45, 0.62], "map": [50, 80], "shows": "The two-storey gate house with hedges and tall trees on both sides."},
+ {"stop": 1, "file": "Gol Gumbaz, Bijapur 1.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.45], "next": [0.5, 0.75], "map": [50, 62], "shows": "The whole tomb from the front, with a green fence along the path."},
+ {"stop": 3, "file": "Gol Gumbaz at Bijapur, Karnataka.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.62], "next": [0.5, 0.85], "map": [50, 48], "shows": "The front wall from closer, with its huge arch between two towers."},
+ {"stop": 2, "file": "Minar, Gol Gumbaz, Bijapur, Karnataka - 2.jpg", "kind": "photo", "fov": 48, "focus": [0.62, 0.45], "next": [0.8, 0.8], "map": [34, 44], "shows": "One corner tower with its seven storeys of small windows."},
+ {"stop": 5, "file": "Bijapur - Gol Gumbuz View from the Whispering Gallery.jpg", "kind": "photo", "fov": 65, "focus": [0.5, 0.6], "next": [0.5, 0.4], "map": [50, 34], "shows": "The hall far below, seen from the gallery inside the dome."},
+ {"stop": 6, "file": "Gol Gumbaj2.JPG", "kind": "photo", "fov": 62, "focus": [0.6, 0.45], "next": [0.3, 0.8], "map": [72, 24], "shows": "The building from one corner, with three towers and the dome."},
+ {"extra": "from-the-road", "file": "Gol-Gumbaz - Bijapur.jpg", "kind": "photo", "fov": 70, "focus": [0.42, 0.6], "next": [0.72, 0.75], "map": [84, 8], "shows": "The dome from a red earth road beside an old wall and a bare tree."}
+],
+"howrah": [
+ {"extra": "howrah-station", "file": "Side View of Howrah railway station.jpg", "kind": "photo", "fov": 60, "focus": [0.45, 0.45], "next": [0.85, 0.6], "map": [12, 92], "shows": "The red station building with the steel of the bridge at the right."},
+ {"stop": 2, "file": "Vehicles on the Howrah bridge, Kolkata.jpg", "kind": "photo", "fov": 58, "focus": [0.5, 0.55], "next": [0.5, 0.72], "map": [28, 70], "shows": "The wide road running under a tunnel of steel beams, with colourful buses and cars."},
+ {"stop": 3, "file": "Pedestrians walking on the Howrah Bridge in morning.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.75], "next": [0.85, 0.75], "map": [50, 54], "shows": "People far off on the footpath beside the road on a misty morning."},
+ {"stop": 0, "file": "Flower Sellers Viewed from Howrah Bridge - Kolkata - India - 01 (12249510594).jpg", "kind": "photo", "fov": 50, "focus": [0.5, 0.5], "next": [0.8, 0.2], "map": [78, 46], "shows": "The crowded flower market from above, full of yellow and orange garlands."},
+ {"stop": 1, "file": "The Howrah Bridge, Kolkata, India.jpg", "kind": "photo", "fov": 58, "focus": [0.6, 0.4], "next": [0.2, 0.8], "map": [70, 30], "shows": "The long steel frame of the bridge from the river bank."},
+ {"stop": 4, "file": "Howrah ferry - 7354491254.jpg", "kind": "photo", "fov": 58, "focus": [0.6, 0.45], "next": [0.3, 0.7], "map": [44, 20], "shows": "The long bridge across the wide green river, with one of its towers at the right."},
+ {"extra": "bridge-at-night", "file": "Howrah bridge betwixt Lights.jpg", "kind": "photo", "fov": 62, "focus": [0.45, 0.45], "next": [0.6, 0.85], "map": [22, 8], "shows": "The bridge lit in purple, with trails of light from the traffic."}
+],
+"oldgoa": [
+ {"stop": 0, "file": "Basilica of Bom Jesus 6 (Old Goa).jpg", "kind": "photo", "fov": 60, "focus": [0.7, 0.5], "next": [0.8, 0.85], "map": [50, 94], "shows": "The open square with an old stone cross, a wide tree and the red church."},
+ {"stop": 1, "file": "Basilica of Bom Jesus 3 (Old Goa).jpg", "kind": "photo", "fov": 58, "focus": [0.55, 0.45], "next": [0.5, 0.95], "map": [50, 78], "shows": "The dark red front of the basilica, carved in four levels."},
+ {"stop": 4, "file": "Goa, professed house of the Jesuits (cloister).JPG", "kind": "photo", "fov": 62, "focus": [0.45, 0.5], "next": [0.25, 0.75], "map": [64, 66], "shows": "The green inner court with two floors of white arches and the church tower."},
+ {"stop": 6, "file": "Old Goa, Se Cathedral, Panoramic view.jpg", "kind": "photo", "fov": 58, "focus": [0.5, 0.45], "next": [0.3, 0.75], "map": [42, 44], "shows": "The white cathedral with its single tower and a statue in front."},
+ {"extra": "st-francis-of-assisi", "file": "Church and Convent of St. Francis of Assisi, Old Goa.jpg", "kind": "photo", "fov": 58, "focus": [0.45, 0.55], "next": [0.85, 0.85], "map": [30, 36], "shows": "The long white side of the church and convent behind a tall fir."},
+ {"extra": "st-cajetan", "file": "St Cajetan Church, Goa.jpg", "kind": "photo", "fov": 60, "focus": [0.6, 0.5], "next": [0.6, 0.88], "map": [68, 24], "shows": "The cream front of the church with its two square towers in warm light."},
+ {"extra": "viceroy-arch", "file": "Old Goa,Arch of Viceroy.jpg", "kind": "photo", "fov": 58, "focus": [0.5, 0.55], "next": [0.52, 0.8], "map": [78, 10], "shows": "A dark stone gate over a shady road."},
+ {"extra": "st-augustine-tower", "file": "Old Goa, Church of St. Augustine.jpg", "kind": "photo", "fov": 60, "focus": [0.62, 0.55], "next": [0.7, 0.88], "map": [10, 64], "shows": "The last standing tower of the ruined church at the end of a red path."}
+],
+"lucknow": [
+ {"stop": 0, "file": "Rumi Darwaza eastern facade and street view, Lucknow.jpg", "kind": "photo", "fov": 62, "focus": [0.33, 0.5], "next": [0.32, 0.65], "map": [50, 96], "shows": "The gate at the end of a busy street with electric rickshaws."},
+ {"extra": "second-gate", "file": "Bara Imambara Lucknow Uttar Pradesh.jpg", "kind": "photo", "fov": 60, "focus": [0.45, 0.45], "next": [0.42, 0.6], "map": [56, 82], "shows": "A tall white gate with three arches behind a garden, and a minaret to the right."},
+ {"stop": 1, "file": "Bara imambara view.jpg", "kind": "pano", "fov": 150, "focus": [0.48, 0.45], "next": [0.5, 0.55], "map": [52, 68], "shows": "A wide view over the round garden and the court, with a gate at the far side."},
+ {"stop": 2, "file": "Bhool bhulaiya lucknow-- Main entrance.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.45], "next": [0.5, 0.75], "map": [50, 50], "shows": "The long three-storey front of the building behind neat green bushes."},
+ {"stop": 3, "file": "The interior of the Bara Imambara building in Lucknow, Uttar Pradesh, India.jpg", "kind": "photo", "fov": 58, "focus": [0.45, 0.7], "next": [0.4, 0.88], "map": [50, 40], "shows": "The long vaulted hall with green walls, arches and hanging lamps."},
+ {"stop": 4, "file": "Bhul bhulaiya lucknow -- Inside doors.jpg", "kind": "photo", "fov": 50, "focus": [0.5, 0.42], "next": [0.52, 0.55], "map": [60, 34], "shows": "A narrow passage with arch after arch and a red carpet."},
+ {"extra": "roof-terrace", "file": "BARA IMAMBARA LUCKNOW.jpg", "kind": "photo", "fov": 62, "focus": [0.22, 0.42], "next": [0.6, 0.71], "map": [42, 26], "shows": "The view from the roof over the mosque, the steps and the gardens."},
+ {"stop": 6, "file": "Shahi Bowli (Royal Well), Lucknow.jpg", "kind": "photo", "fov": 58, "focus": [0.5, 0.55], "next": [0.5, 0.85], "map": [82, 44], "shows": "The deep red stepwell with rows of arches on all sides."}
+],
+"fortkochi": [
+ {"extra": "rain-tree-street", "file": "Roads and street in Fort Kochi 03.jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.45], "next": [0.52, 0.68], "map": [60, 94], "shows": "A road under huge old rain trees that meet over the traffic."},
+ {"stop": 1, "file": "Fort Kochi - St. Francis Church.jpg", "kind": "photo", "fov": 55, "focus": [0.6, 0.45], "next": [0.58, 0.85], "map": [66, 76], "shows": "The white front of the church with its bell gable, and a stone memorial beside it."},
+ {"extra": "dutch-cemetery", "file": "Kochi, Dutch Cemetery, Kerala, India.jpg", "kind": "photo", "fov": 58, "focus": [0.45, 0.5], "next": [0.38, 0.85], "map": [44, 66], "shows": "Old stone tombs in the grass with a small tower behind."},
+ {"extra": "beach", "file": "Fort Kochi beach shore.jpg", "kind": "photo", "fov": 60, "focus": [0.4, 0.5], "next": [0.25, 0.35], "map": [28, 52], "shows": "The sandy beach and waves beyond a line of black rocks."},
+ {"extra": "steam-boilers", "file": "Fort Kochi Beach Boiler 1.jpg", "kind": "photo", "fov": 58, "focus": [0.52, 0.45], "next": [0.8, 0.85], "map": [44, 40], "shows": "Two tall rusty boilers on a stone base under a spreading tree."},
+ {"extra": "net-up-close", "file": "Kochi, Fishing nets, Kerala, India.jpg", "kind": "photo", "fov": 58, "focus": [0.5, 0.45], "next": [0.25, 0.75], "map": [62, 26], "shows": "The wooden beams and blue net of one fishing net from close by."},
+ {"stop": 2, "file": "Kochi, Fishing nets at sunset, Kerala, India.jpg", "kind": "photo", "fov": 58, "focus": [0.6, 0.6], "next": [0.45, 0.8], "map": [72, 10], "shows": "A fishing net against the evening sky."}
+],
+"pondicherry": [
+ {"stop": 2, "file": "Puducherry-FrenchWar-Memorial.jpg", "kind": "photo", "fov": 58, "focus": [0.5, 0.55], "next": [0.5, 0.88], "map": [62, 94], "shows": "The white memorial with four tall columns and a small statue in a garden."},
+ {"stop": 0, "file": "Pondicherry, Promenade Beach, Rock Beach, India.jpg", "kind": "photo", "fov": 60, "focus": [0.45, 0.55], "next": [0.85, 0.6], "map": [72, 80], "shows": "The line of black rocks that guards the shore under a grey sky."},
+ {"stop": 3, "file": "Old Lighthouse, Rock Beach, Pondicherry (Puducherry), India.jpg", "kind": "photo", "fov": 55, "focus": [0.5, 0.55], "next": [0.9, 0.85], "map": [64, 66], "shows": "The round white building with the old light tower on top."},
+ {"stop": 1, "file": "Mahatma Gandhi Statue-2-Rock peach-pondicherry-India.jpg", "kind": "photo", "fov": 58, "focus": [0.35, 0.5], "next": [0.6, 0.9], "map": [74, 54], "shows": "The dark statue under a white canopy among tall stone pillars."},
+ {"extra": "town-hall", "file": "Pondicherry Municipality-2-white town-pondicherry-India.jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.5], "next": [0.85, 0.85], "map": [60, 40], "shows": "A long white building with columns behind a row of trees."},
+ {"stop": 5, "file": "Doors of Pondicherry - Yellow walls and White frame.jpg", "kind": "photo", "fov": 50, "focus": [0.5, 0.5], "next": [0.5, 0.88], "map": [46, 30], "shows": "A green door with white columns in a bright yellow wall."},
+ {"extra": "park-path", "file": "Puducherry-Bharathi Park-WUS02293.jpg", "kind": "photo", "fov": 55, "focus": [0.5, 0.55], "next": [0.5, 0.8], "map": [42, 16], "shows": "A shady path in Bharathi Park that ends at a white gate."}
+],
+"munnar": [
+ {"extra": "town-in-the-tea", "file": "Munnar - Tea Plantations.jpg", "kind": "pano", "fov": 100, "focus": [0.35, 0.45], "next": [0.6, 0.7], "map": [50, 92], "shows": "A wide view of tea slopes with the houses of a town beyond."},
+ {"stop": 3, "file": "Munnar CSI Christ Church.jpg", "kind": "photo", "fov": 62, "focus": [0.25, 0.45], "next": [0.6, 0.9], "map": [42, 78], "shows": "The stone church with its square tower and a jeep parked outside."},
+ {"stop": 0, "file": "Munnar Tea Plantations (38504).jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.65], "next": [0.78, 0.55], "map": [54, 62], "shows": "Rows of tea bushes with sun rays breaking through the clouds."},
+ {"stop": 4, "file": "Munnar - Top Station Highway-WUS07295.jpg", "kind": "photo", "fov": 52, "focus": [0.5, 0.6], "next": [0.75, 0.68], "map": [62, 46], "shows": "Tea slopes and a small village below the Top Station road."},
+ {"extra": "mattupetty-lake", "file": "Lakes of Munnar.jpg", "kind": "photo", "fov": 60, "focus": [0.4, 0.45], "next": [0.4, 0.6], "map": [70, 32], "shows": "A calm grey lake between forested hills."},
+ {"stop": 5, "file": "Munnar Top Station.jpg", "kind": "photo", "fov": 56, "focus": [0.55, 0.45], "next": [0.5, 0.75], "map": [84, 10], "shows": "A path and a bench under a tall tree, above a deep green valley."},
+ {"extra": "hills-panorama", "file": "Munnar Tea Plantations-WUS07343-Pano.jpg", "kind": "pano", "fov": 130, "focus": [0.56, 0.63], "next": [0.45, 0.8], "map": [60, 18], "shows": "A very wide view of green tea hills under a blue sky."}
+],
+"alleppey": [
+ {"extra": "town-jetty", "file": "Alappuzha Boat Jetty25-02.jpg", "kind": "photo", "fov": 60, "focus": [0.45, 0.5], "next": [0.8, 0.65], "map": [50, 94], "shows": "Boats tied up at the town jetty with old tiled buildings behind."},
+ {"extra": "town-canal", "file": "Mullakal Boat Jetty Road 2.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.5], "next": [0.58, 0.58], "map": [48, 78], "shows": "A wide town canal with trees and a small wooden boat."},
+ {"stop": 1, "file": "Boat in the Backwaters Alappuzha (29572124281).jpg", "kind": "photo", "fov": 55, "focus": [0.5, 0.55], "next": [0.5, 0.75], "map": [44, 62], "shows": "A blue and red boat on a narrow canal, seen through an old stone frame."},
+ {"extra": "palm-shore", "file": "Boat in the Backwaters of Alleppey Kerela (29027455364).jpg", "kind": "photo", "fov": 55, "focus": [0.45, 0.55], "next": [0.75, 0.65], "map": [56, 48], "shows": "A small tour boat under leaning palms, with water plants all around."},
+ {"stop": 2, "file": "Houseboats in Alleppey (7056317121).jpg", "kind": "photo", "fov": 50, "focus": [0.45, 0.55], "next": [0.1, 0.6], "map": [62, 34], "shows": "A long thatched houseboat gliding past a row of palms."},
+ {"stop": 5, "file": "Birds in paddy field, Alappuzha (3).jpg", "kind": "photo", "fov": 40, "focus": [0.5, 0.45], "next": [0.52, 0.7], "map": [30, 32], "shows": "White egrets in a bright green rice field."},
+ {"extra": "open-water", "file": "Shops Houses at Alappuzha Backwaters (29363123390).jpg", "kind": "photo", "fov": 60, "focus": [0.3, 0.5], "next": [0.7, 0.6], "map": [70, 14], "shows": "Red-roofed houses and palms where the canal opens into a wide lake."}
+],
+"darjeeling": [
+ {"stop": 1, "file": "Darjeeling, India, Train of Darjeeling Himalayan Railway.jpg", "kind": "photo", "fov": 55, "focus": [0.45, 0.5], "next": [0.9, 0.45], "map": [40, 92], "shows": "A small blue steam engine letting off steam beside the road."},
+ {"extra": "chowrasta", "file": "Darjeeling Chowrasta in 2024.jpg", "kind": "photo", "fov": 58, "focus": [0.8, 0.55], "next": [0.5, 0.88], "map": [52, 76], "shows": "An open square with stone steps, a painted stage and tall trees."},
+ {"stop": 4, "file": "View of Darjeeling 01.jpg", "kind": "photo", "fov": 55, "focus": [0.65, 0.45], "next": [0.3, 0.55], "map": [60, 62], "shows": "Houses packed along a green ridge, with tea slopes beside them."},
+ {"extra": "town-roofs", "file": "View of Darjeeling Hills from Glenary's.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.65], "next": [0.85, 0.4], "map": [50, 52], "shows": "The tin roofs of the town and misty hills beyond."},
+ {"stop": 0, "file": "Happy Valley Tea Estate, Darjeeling, India.jpg", "kind": "photo", "fov": 55, "focus": [0.5, 0.65], "next": [0.7, 0.75], "map": [32, 40], "shows": "Long green tea slopes with low cloud over them."},
+ {"extra": "cable-car", "file": "Ropeway, Darjeeling.jpg", "kind": "photo", "fov": 55, "focus": [0.28, 0.6], "next": [0.55, 0.55], "map": [24, 24], "shows": "A white cable car hanging above steep tea slopes."},
+ {"stop": 5, "file": "Peace Pagoda, Darjeeling, West Bengal, India.jpg", "kind": "photo", "fov": 58, "focus": [0.68, 0.35], "next": [0.35, 0.65], "map": [70, 38], "shows": "The white pagoda on a green hill with stairs leading up to it."},
+ {"stop": 2, "file": "Darjeeling War Memorial, at Batasia Loop, Darjeeling,.jpg", "kind": "photo", "fov": 60, "focus": [0.3, 0.45], "next": [0.4, 0.85], "map": [78, 20], "shows": "A dark stone pillar and a statue on a round lawn, with snow peaks far behind."}
+],
+"dakshineswar": [
+ {"extra": "skywalk", "file": "Dakshineswar Skywalk in West Bengal, India, photographed by Yogabrata Chakraborty, on November 5, 2022.jpg", "kind": "photo", "fov": 65, "focus": [0.35, 0.55], "next": [0.1, 0.6], "map": [50, 94], "shows": "A covered walkway with curved ribs leading people towards the temple."},
+ {"extra": "temple-gate", "file": "Entry gate of Dakshineswar Kali Temple, Dakshineswar, North 24 Parganas district, West Bengal, India.jpg", "kind": "photo", "fov": 60, "focus": [0.48, 0.38], "next": [0.5, 0.8], "map": [50, 80], "shows": "A red and cream gate with a lion on top."},
+ {"extra": "shops", "file": "Dakshineswar Kali Temple (7169406689).jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.55], "next": [0.62, 0.8], "map": [42, 68], "shows": "A covered row of numbered shops with people waiting in line."},
+ {"stop": 1, "file": "Dakshineswar Kali Temple (7169250277).jpg", "kind": "photo", "fov": 55, "focus": [0.45, 0.45], "next": [0.6, 0.75], "map": [50, 52], "shows": "The nine spires of the temple rising above the courtyard buildings."},
+ {"extra": "pond", "file": "Dakshineswar Kali Temple (7169235229).jpg", "kind": "photo", "fov": 58, "focus": [0.48, 0.35], "next": [0.2, 0.65], "map": [70, 40], "shows": "The whole temple across a still pond."},
+ {"stop": 3, "file": "Dakshineswar Mandir Ghat.JPG", "kind": "photo", "fov": 55, "focus": [0.45, 0.6], "next": [0.3, 0.85], "map": [28, 38], "shows": "The crowded river steps with red-roofed shrines above them."},
+ {"extra": "from-the-river", "file": "Dakshineswar Kali Temple view from Ganga.jpg", "kind": "photo", "fov": 62, "focus": [0.465, 0.53], "next": [0.4, 0.75], "map": [14, 22], "shows": "A ferry on the wide river with the temple among the trees behind."}
+],
+"goabeach": [
+ {"extra": "village-lane", "file": "Palolem-village-goa.jpg", "kind": "photo", "fov": 65, "focus": [0.53, 0.74], "next": [0.58, 0.85], "map": [50, 94], "shows": "A village lane with clothes stalls and tall palms."},
+ {"stop": 3, "file": "Colorful Shacks at Palolem Beach.jpg", "kind": "photo", "fov": 55, "focus": [0.55, 0.5], "next": [0.9, 0.6], "map": [52, 74], "shows": "A row of bright beach huts under palms, with loungers in front."},
+ {"stop": 1, "file": "Palolem Beach (5580920479).jpg", "kind": "photo", "fov": 58, "focus": [0.45, 0.45], "next": [0.7, 0.6], "map": [46, 50], "shows": "The long curve of sand with waves on the left and palms on the right."},
+ {"extra": "rocks", "file": "Rocks on Palolem Beach South Goa.jpg", "kind": "photo", "fov": 55, "focus": [0.72, 0.63], "next": [0.92, 0.55], "map": [36, 36], "shows": "Large round boulders on wet sand with small waves around them."},
+ {"extra": "wooden-bridge", "file": "The Bridge to the End of the World, Palolem beach.jpg", "kind": "photo", "fov": 60, "focus": [0.45, 0.55], "next": [0.62, 0.55], "map": [20, 24], "shows": "A narrow wooden footbridge on poles, crossing towards a green hill."},
+ {"stop": 5, "file": "View of Palolem Beach from left end.jpg", "kind": "photo", "fov": 60, "focus": [0.6, 0.5], "next": [0.8, 0.75], "map": [78, 20], "shows": "The whole bay from the rocks at one end of the beach."}
+],
+"leh": [
+ {"extra": "first-view", "file": "Leh Palace, Ladakh, India.jpg", "kind": "photo", "fov": 58, "focus": [0.55, 0.3], "next": [0.45, 0.7], "map": [50, 94], "shows": "The palace on its rocky hill above the houses of Leh."},
+ {"stop": 2, "file": "Leh Palace from Old Town.jpg", "kind": "photo", "fov": 50, "focus": [0.55, 0.55], "next": [0.15, 0.7], "map": [46, 76], "shows": "The tall mud and stone palace with a line of prayer flags in front."},
+ {"extra": "chorten", "file": "Leh Palace Chorten (48976026722).jpg", "kind": "photo", "fov": 52, "focus": [0.45, 0.4], "next": [0.7, 0.85], "map": [34, 62], "shows": "An old white stupa with painted panels around its base."},
+ {"extra": "town-below", "file": "Homes Below Leh Palace (48976059307).jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.45], "next": [0.3, 0.65], "map": [62, 42], "shows": "Flat-roofed houses spreading from the palace hill into the valley."},
+ {"extra": "view-from-namgyal-tsemo", "file": "View of Old Leh from the Namgyal Tsemo hill 66p.jpg", "kind": "pano", "fov": 95, "focus": [0.5, 0.5], "next": [0.75, 0.7], "map": [56, 22], "shows": "A wide view of the old town, the green valley and the mountains behind."}
+],
+"pangong": [
+ {"stop": 0, "file": "Late afternoon at the Pangong Tso (10035239163).jpg", "kind": "photo", "fov": 62, "focus": [0.55, 0.45], "next": [0.45, 0.75], "map": [50, 92], "shows": "The deep blue lake with a strip of sand and bare brown hills beyond."},
+ {"extra": "clear-water", "file": "Pangong Lake Transparent Water & Pebbles.jpg", "kind": "photo", "fov": 55, "focus": [0.4, 0.6], "next": [0.7, 0.3], "map": [42, 78], "shows": "Small grey pebbles under clear, shallow water at the edge of the lake."},
+ {"extra": "piles-of-stones", "file": "Pangong Tso at Sunrise.jpg", "kind": "photo", "fov": 55, "focus": [0.7, 0.5], "next": [0.25, 0.6], "map": [56, 64], "shows": "A tall pile of flat stones on the shore under low cloud."},
+ {"extra": "rocks-in-water", "file": "Pangong Tso (Pangong Lake).jpg", "kind": "photo", "fov": 62, "focus": [0.25, 0.65], "next": [0.7, 0.5], "map": [40, 50], "shows": "Dark boulders standing in the water, with brown hills on the far side."},
+ {"extra": "whole-bay", "file": "Pangong tso panorama.jpg", "kind": "pano", "fov": 130, "focus": [0.5, 0.5], "next": [0.8, 0.6], "map": [58, 36], "shows": "A wide view of the lake and hills from the stony beach."},
+ {"extra": "frozen-lake", "file": "Frozen Pangong Lake.JPG", "kind": "photo", "fov": 60, "focus": [0.5, 0.45], "next": [0.5, 0.7], "map": [66, 10], "shows": "The lake as a flat white sheet of ice below snow peaks."}
+],
+"shimla": [
+ {"extra": "hill-railway", "file": "Shimla, India, Shimla railway station.jpg", "kind": "photo", "fov": 58, "focus": [0.7, 0.5], "next": [0.3, 0.55], "map": [22, 94], "shows": "A small blue and cream hill train waiting at the platform."},
+ {"extra": "mall-road", "file": "Mall Road Shimla 1.jpg", "kind": "photo", "fov": 62, "focus": [0.6, 0.45], "next": [0.45, 0.5], "map": [34, 76], "shows": "A wide paved street with bright shops and people walking."},
+ {"extra": "town-hall", "file": "Town Hall, Shimla (April 2026),1.jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.5], "next": [0.85, 0.8], "map": [44, 64], "shows": "The long grey stone town hall with yellow window frames."},
+ {"stop": 0, "file": "The Ridge Shimla 5.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.45], "next": [0.5, 0.35], "map": [54, 52], "shows": "The broad open square from above, with a tall flag at the far end."},
+ {"stop": 3, "file": "State Library Building on the Ridge, Shimla,1.jpg", "kind": "photo", "fov": 58, "focus": [0.45, 0.55], "next": [0.9, 0.85], "map": [66, 44], "shows": "A house with a red roof and black and white timber walls."},
+ {"stop": 1, "file": "Christ Church (Shimla).jpg", "kind": "photo", "fov": 58, "focus": [0.45, 0.7], "next": [0.8, 0.9], "map": [74, 34], "shows": "The pale yellow church with its square tower under a blue sky."},
+ {"extra": "church-at-night", "file": "Shimla, India, Neo-Gothic Christ Church.jpg", "kind": "photo", "fov": 55, "focus": [0.5, 0.55], "next": [0.15, 0.7], "map": [80, 24], "shows": "The church lit in gold against a black sky."},
+ {"extra": "view-over-the-hills", "file": "Shimla, India, Panoramic view of Shimla hills.jpg", "kind": "photo", "fov": 55, "focus": [0.55, 0.55], "next": [0.7, 0.25], "map": [62, 8], "shows": "Houses spread over green slopes with blue mountains behind."}
+],
+"srinagar": [
+ {"stop": 2, "file": "View of Dal Lake with Houseboats and Shikaras.jpg", "kind": "photo", "fov": 60, "focus": [0.22, 0.53], "next": [0.6, 0.55], "map": [50, 92], "shows": "Wooden houseboats along the bank of a wide, calm lake."},
+ {"extra": "shikara-ride", "file": "Dal Lake, Srinagar at Dusk.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.75], "next": [0.45, 0.55], "map": [42, 76], "shows": "The blue tip of a boat gliding over the lake at dusk."},
+ {"extra": "floating-shops", "file": "Floating market on Dal Lake, Srinagar 2.jpg", "kind": "photo", "fov": 62, "focus": [0.75, 0.5], "next": [0.35, 0.6], "map": [34, 60], "shows": "A narrow waterway with shops on stilts and a passing boat."},
+ {"stop": 3, "file": "Empty shikara on Dal Lake, Srinagar, India 2013-08-23 (flickr 9967093983).jpg", "kind": "photo", "fov": 45, "focus": [0.72, 0.55], "next": [0.25, 0.55], "map": [50, 42], "shows": "A yellow boat with a roof beside a field of lotus leaves."},
+ {"stop": 5, "file": "Srinagar - Nishat Gardens 12.jpg", "kind": "photo", "fov": 60, "focus": [0.6, 0.7], "next": [0.52, 0.5], "map": [70, 24], "shows": "A long row of fountains between beds of red flowers, leading towards the lake."},
+ {"extra": "pari-mahal", "file": "Pari Mahal ,Srinagar,India.jpg", "kind": "photo", "fov": 62, "focus": [0.35, 0.55], "next": [0.92, 0.6], "map": [56, 10], "shows": "Old stone arches and a bright garden below dark hills."}
+],
+"gulmarg": [
+ {"extra": "winter-road", "file": "Roads of Gulmarg.jpg", "kind": "photo", "fov": 62, "focus": [0.3, 0.4], "next": [0.65, 0.6], "map": [50, 94], "shows": "A cleared road between banks of snow, with wooden houses and pines."},
+ {"stop": 2, "file": "Maharani Temple, Gulmarg.jpg", "kind": "photo", "fov": 58, "focus": [0.62, 0.55], "next": [0.5, 0.85], "map": [36, 76], "shows": "The red-roofed temple on a green hill with yellow flowers, before the fire of June 2024."},
+ {"stop": 4, "file": "Snow Clad Hut in Gulmarg, Jammu & Kashmir.jpg", "kind": "photo", "fov": 55, "focus": [0.5, 0.55], "next": [0.85, 0.6], "map": [62, 66], "shows": "A small cottage almost buried in snow in front of white pines."},
+ {"extra": "gondola-line", "file": "Gondola up the mountain, Gulmarg.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.4], "next": [0.52, 0.55], "map": [50, 50], "shows": "The cable car line rising over a snowy slope towards the pines."},
+ {"extra": "kongdoori", "file": "Panorama of Kongdoori Station, Gulmarg.jpg", "kind": "pano", "fov": 130, "focus": [0.7, 0.6], "next": [0.6, 0.45], "map": [56, 34], "shows": "A wide snow field with a small green shelter and mountains around."},
+ {"extra": "upper-lift", "file": "Gondola to Apharwat, Gulmarg.jpg", "kind": "photo", "fov": 55, "focus": [0.6, 0.6], "next": [0.6, 0.5], "map": [64, 22], "shows": "Ski tracks on open snow below the upper cable car line."},
+ {"extra": "apharwat", "file": "Apharwat Peak Gulmarg Kashmir.jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.4], "next": [0.2, 0.6], "map": [72, 8], "shows": "A long white ridge of snow peaks under a dark blue sky."}
+],
+"rishikesh": [
+ {"extra": "green-river", "file": "Peaceful and spiritual destination on the banks of the sacred River Ganga.jpg", "kind": "photo", "fov": 60, "focus": [0.5, 0.6], "next": [0.55, 0.5], "map": [70, 92], "shows": "The green river bending between wooded hills."},
+ {"stop": 3, "file": "Ram Jhula over the Ganges, Rishikesh, August 2024.jpg", "kind": "photo", "fov": 62, "focus": [0.55, 0.6], "next": [0.3, 0.68], "map": [46, 64], "shows": "A long hanging footbridge over the river, framed by trees."},
+ {"extra": "ashram-gate", "file": "Front entrance of the Parmarth Niketan, in Rishikesh, Uttarakhand.jpg", "kind": "photo", "fov": 65, "focus": [0.52, 0.5], "next": [0.52, 0.7], "map": [32, 56], "shows": "A carved stone arch in a green garden, with visitors in front."},
+ {"extra": "beatles-ashram", "file": "Beatles Ashram 01.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.45], "next": [0.15, 0.8], "map": [22, 40], "shows": "An empty old building with arched windows and a pale dome among trees."},
+ {"extra": "riverside-temple", "file": "Rishikesh Holy Haven.jpg", "kind": "photo", "fov": 60, "focus": [0.62, 0.68], "next": [0.62, 0.62], "map": [50, 26], "shows": "Tall temples and houses on the far bank below dark hills."}
+],
+"haridwar": [
+ {"stop": 0, "file": "Haridwar Clocktower 2024.jpg", "kind": "photo", "fov": 50, "focus": [0.7, 0.4], "next": [0.3, 0.8], "map": [50, 94], "shows": "The yellow clock tower above a crowd and rows of umbrellas."},
+ {"extra": "footbridge", "file": "View of river Ganga from the foot bridge in Haridwar ghat.jpg", "kind": "photo", "fov": 60, "focus": [0.74, 0.6], "next": [0.5, 0.65], "map": [62, 78], "shows": "The wide river from the footbridge, with an island and a road bridge."},
+ {"extra": "evening-front", "file": "Haridwar's Enchanting Evening, A Spiritual and Scenic Experience by the Banks of Ganga.jpg", "kind": "photo", "fov": 58, "focus": [0.55, 0.6], "next": [0.25, 0.8], "map": [44, 64], "shows": "Busy steps and orange buildings across the river at sunset."},
+ {"stop": 3, "file": "Ganga Aarti in Haridwar.jpg", "kind": "photo", "fov": 55, "focus": [0.6, 0.65], "next": [0.15, 0.6], "map": [36, 50], "shows": "Small temples and a crowd with lamps, all reflected in the river."},
+ {"extra": "night-river", "file": "Har Ki Pauri, Haridwar.jpg", "kind": "photo", "fov": 60, "focus": [0.6, 0.5], "next": [0.4, 0.65], "map": [50, 36], "shows": "The lit river and clock tower at night."},
+ {"extra": "river-houses", "file": "Haridwar Ganga 2.JPG", "kind": "photo", "fov": 55, "focus": [0.5, 0.55], "next": [0.6, 0.3], "map": [30, 26], "shows": "Old houses rising straight from the water, with a temple on the hill above."},
+ {"extra": "from-above", "file": "Haridwar from above.jpg", "kind": "photo", "fov": 55, "focus": [0.55, 0.65], "next": [0.45, 0.55], "map": [16, 10], "shows": "The town and the river from the hill."}
+],
+"nainital": [
+ {"extra": "rowing-boat", "file": "Naini Lake, Nainital, Uttarakhand, India.jpg", "kind": "photo", "fov": 60, "focus": [0.45, 0.75], "next": [0.6, 0.45], "map": [50, 92], "shows": "Wooden rowing boats at the edge of the lake with hills all around."},
+ {"stop": 0, "file": "Nainital, Mall Road.jpg", "kind": "photo", "fov": 55, "focus": [0.55, 0.45], "next": [0.8, 0.65], "map": [68, 70], "shows": "The lakeside road and hotels seen from the water."},
+ {"stop": 3, "file": "Maa Naina Devi Temple, Mallital, Nainital, Uttarakhand, India.jpg", "kind": "photo", "fov": 55, "focus": [0.6, 0.55], "next": [0.2, 0.8], "map": [44, 40], "shows": "The lit temple with red roofs by the lake at dusk, with sailing boats in front."},
+ {"extra": "stone-church", "file": "St John in the Wilderness Church, Sukhatal, Mallital, Nainital, Uttarakhand, India.jpg", "kind": "photo", "fov": 58, "focus": [0.5, 0.5], "next": [0.5, 0.75], "map": [28, 28], "shows": "A stone church with a tall tower between dark trees."},
+ {"stop": 5, "file": "Nainital Lake view top.jpg", "kind": "photo", "fov": 60, "focus": [0.45, 0.65], "next": [0.55, 0.7], "map": [62, 20], "shows": "The long lake far below, between wooded hills."},
+ {"extra": "whole-town", "file": "Panorama of Nainital town and lake.jpg", "kind": "pano", "fov": 110, "focus": [0.6, 0.5], "next": [0.62, 0.55], "map": [46, 8], "shows": "The town, the lake and the hills from high above."}
+],
+"ranakpur": [
+ {"stop": 0, "file": "Ranakpur-Adinath-Jaintempel-05-Suedwest-2018-gje.jpg", "kind": "photo", "fov": 60, "focus": [0.35, 0.5], "next": [0.2, 0.65], "map": [50, 94], "shows": "The pale stone temple with its many spires behind a garden."},
+ {"extra": "south-porch", "file": "Ranakpur-Adinath-Jaintempel-15a-Suedportal-2018-gje.jpg", "kind": "photo", "fov": 55, "focus": [0.5, 0.45], "next": [0.5, 0.7], "map": [50, 76], "shows": "A three-storey marble porch around a dark doorway."},
+ {"stop": 2, "file": "Ranakpur-Adinath-Jaintempel-45-Saeulenwald-2018-gje.jpg", "kind": "photo", "fov": 62, "focus": [0.55, 0.45], "next": [0.15, 0.6], "map": [40, 58], "shows": "Carved marble pillars and steps, with a few visitors sitting."},
+ {"stop": 3, "file": "Ranakpur-Adinath-Jaintempel-39-zentrale Kuppel-2018-gje.jpg", "kind": "photo", "fov": 60, "focus": [0.45, 0.5], "next": [0.8, 0.85], "map": [50, 44], "shows": "A dome from below, with ring after ring of fine carving."},
+ {"extra": "marble-elephant", "file": "Interior of Ranakpur Jain Temple, Rajasthan.jpg", "kind": "photo", "fov": 55, "focus": [0.55, 0.6], "next": [0.2, 0.8], "map": [60, 36], "shows": "A stone elephant standing between rows of carved pillars."},
+ {"extra": "courtyard-tree", "file": "Ranakpur-Adinath-Jaintempel-51c-Hof-2018-gje.jpg", "kind": "photo", "fov": 58, "focus": [0.55, 0.55], "next": [0.15, 0.7], "map": [34, 26], "shows": "An old tree growing in a marble courtyard."},
+ {"extra": "roof-dome", "file": "Ranakpur-Adinath-Jaintempel-49-Kuppeldach-2018-gje.jpg", "kind": "photo", "fov": 50, "focus": [0.3, 0.4], "next": [0.7, 0.6], "map": [52, 10], "shows": "A pointed stone roof covered with small carved shapes."}
+],
+"gangtok": [
+ {"stop": 0, "file": "Mahatma Gandhi Statue, in Gangtok mall 02.jpg", "kind": "photo", "fov": 55, "focus": [0.38, 0.5], "next": [0.85, 0.4], "map": [50, 92], "shows": "A dark bust of Gandhi among flower pots, with tall buildings of the main street behind."},
+ {"extra": "hillside-town", "file": "Gangtok from Tibet Road.jpg", "kind": "photo", "fov": 55, "focus": [0.7, 0.6], "next": [0.7, 0.3], "map": [38, 78], "shows": "Many-storeyed houses stacked up a steep, wooded hill."},
+ {"stop": 1, "file": "Gangtok ropeway.jpg", "kind": "photo", "fov": 62, "focus": [0.4, 0.45], "next": [0.65, 0.3], "map": [56, 66], "shows": "A red cabin hanging from its cable high above the roofs of the town."},
+ {"extra": "from-the-cabin", "file": "View of Gangtok city from Ropeway.jpg", "kind": "photo", "fov": 60, "focus": [0.55, 0.6], "next": [0.5, 0.2], "map": [64, 52], "shows": "Green and red roofs on both sides of a long street, seen from the cable car."},
+ {"stop": 2, "file": "Do-drul Chorten is a stupa in Gangtok in East Sikkim 06.jpg", "kind": "photo", "fov": 65, "focus": [0.56, 0.45], "next": [0.25, 0.7], "map": [72, 80], "shows": "A tall white stupa with a golden top, and two smaller stupas beside it."},
+ {"extra": "enchey-gate", "file": "Gate of Enchey Monastery premises in Gangtok district, East Sikkim 01.jpg", "kind": "photo", "fov": 62, "focus": [0.7, 0.55], "next": [0.72, 0.65], "map": [48, 36], "shows": "A painted gate with yellow roofs at the top of low steps."},
+ {"stop": 3, "file": "Enchey Monastery in Gangtok district (East Sikkim) 06.jpg", "kind": "photo", "fov": 62, "focus": [0.53, 0.55], "next": [0.53, 0.8], "map": [42, 28], "shows": "The white monastery with red and yellow roofs across a wide paved court."},
+ {"extra": "ganesh-tok", "file": "Bird's eye view of Gangtok City from Ganeshtok.jpg", "kind": "photo", "fov": 58, "focus": [0.35, 0.6], "next": [0.35, 0.45], "map": [60, 8], "shows": "The town spread over a green ridge under heavy clouds, with a tall mast in the middle."}
+],
+"varkala": [
+ {"stop": 0, "file": "Varkala Promenade.jpg", "kind": "photo", "fov": 62, "focus": [0.7, 0.45], "next": [0.42, 0.55], "map": [60, 92], "shows": "A red footpath along the cliff edge, with a café on one side and the sea on the other."},
+ {"stop": 5, "file": "Varkala cliff 06.jpg", "kind": "photo", "fov": 55, "focus": [0.35, 0.55], "next": [0.25, 0.85], "map": [52, 74], "shows": "The green cliff and a strip of sand below, with white waves rolling in."},
+ {"extra": "evening-cafes", "file": "Varkala Cliff by KS.jpg", "kind": "photo", "fov": 62, "focus": [0.78, 0.6], "next": [0.45, 0.75], "map": [62, 58], "shows": "Bright café lights between palms at dusk, with people on the sand below."},
+ {"stop": 4, "file": "Papanasam beach, Varkala.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.6], "next": [0.6, 0.8], "map": [42, 42], "shows": "The long beach from above, with a pool of water left on the sand."},
+ {"extra": "on-the-sand", "file": "Varkala Beach, June 2022 03.jpg", "kind": "photo", "fov": 65, "focus": [0.55, 0.52], "next": [0.68, 0.61], "map": [34, 28], "shows": "The wide, quiet beach with the green cliff ahead."},
+ {"stop": 3, "file": "Varkala Beach cliff.jpg", "kind": "photo", "fov": 60, "focus": [0.55, 0.75], "next": [0.85, 0.75], "map": [52, 18], "shows": "Red rock between green plants along the top of the cliff."},
+ {"extra": "cliff-all-along", "file": "Panoramic view of varkala beach cliff.jpg", "kind": "pano", "fov": 150, "focus": [0.7, 0.4], "next": [0.55, 0.4], "map": [44, 8], "shows": "A very wide view of the red cliff, a house and dark boulders from the beach."}
+],
+"puri": [
+ {"stop": 0, "file": "Jagannath Temple, Puri, Odisha.jpg", "kind": "photo", "fov": 62, "focus": [0.55, 0.5], "next": [0.6, 0.55], "map": [50, 94], "shows": "A busy street full of people and parked motorbikes, with the temple at its end."},
+ {"stop": 1, "file": "Puri Ratha Yatra.jpg", "kind": "photo", "fov": 60, "focus": [0.45, 0.35], "next": [0.85, 0.45], "map": [54, 78], "shows": "Three tall chariots in red, green, black and yellow cloth above a festival crowd."},
+ {"stop": 3, "file": "Jagannath Temple - Left view.jpg", "kind": "photo", "fov": 62, "focus": [0.47, 0.5], "next": [0.55, 0.6], "map": [48, 64], "shows": "A tall dark pillar in front of the temple gate, behind a row of barriers."},
+ {"stop": 2, "file": "Night view of the Jagannath Temple in Puri.jpg", "kind": "photo", "fov": 60, "focus": [0.52, 0.5], "next": [0.25, 0.5], "map": [50, 50], "shows": "The main gate and the tower lit up at night above an empty road."},
+ {"extra": "outer-wall", "file": "Jagannath Temple - Right View.jpg", "kind": "photo", "fov": 62, "focus": [0.65, 0.55], "next": [0.2, 0.6], "map": [62, 40], "shows": "The long outer wall with white roofs rising behind it."},
+ {"extra": "south-gate", "file": "Ashwadwara or South Gate of Jagannath temple, Puri 01.jpg", "kind": "photo", "fov": 62, "focus": [0.58, 0.33], "next": [0.12, 0.45], "map": [34, 28], "shows": "A carved brown stone gate with a stepped white roof."},
+ {"stop": 4, "file": "Lateral view of shree Jagannath temple, Puri.jpg", "kind": "photo", "fov": 58, "focus": [0.74, 0.46], "next": [0.5, 0.6], "map": [24, 10], "shows": "The tall ribbed tower with a wheel and a flag on top, seen from outside the wall."}
+],
+"tirupati": [
+ {"extra": "ghat-road", "file": "Tirupati city from Tirumala ghat road (May 2019) 2.jpg", "kind": "photo", "fov": 45, "focus": [0.55, 0.6], "next": [0.8, 0.55], "map": [20, 94], "shows": "The wide city of Tirupati on the plain far below the hill road."},
+ {"extra": "footpath-gate", "file": "Gaaligopuram Tirumala walkway Tirupati.JPG", "kind": "photo", "fov": 62, "focus": [0.5, 0.5], "next": [0.45, 0.8], "map": [34, 78], "shows": "A carved stone gate from below, with builders' frames on the tower above it."},
+ {"stop": 1, "file": "Tirumala 090615.jpg", "kind": "photo", "fov": 50, "focus": [0.48, 0.5], "next": [0.55, 0.75], "map": [50, 60], "shows": "The white entrance tower with green hills behind and pilgrims in front."},
+ {"extra": "tower-close", "file": "Maha Dwaram of Venkateswara temples, Tirupati.jpg", "kind": "photo", "fov": 55, "focus": [0.55, 0.45], "next": [0.15, 0.7], "map": [56, 46], "shows": "The white tower from close by, with rows of small figures on every floor."},
+ {"stop": 5, "file": "Varahaswamy Temple, Tirumala.jpg", "kind": "photo", "fov": 70, "focus": [0.55, 0.65], "next": [0.2, 0.6], "map": [68, 34], "shows": "The wide temple tank with a golden pavilion in the middle of the water."},
+ {"extra": "night-square", "file": "Tirumala temple, Tirupati, Andhra Pradesh (2017).jpg", "kind": "photo", "fov": 60, "focus": [0.52, 0.42], "next": [0.5, 0.75], "map": [40, 18], "shows": "The temple front covered in lights and a great crowd sitting in the square."}
+],
+"vaishno": [
+ {"extra": "entrance-gate-lit", "file": "Vaishno Devi entrance.jpg", "kind": "photo", "fov": 62, "focus": [0.5, 0.45], "next": [0.5, 0.7], "map": [42, 82], "shows": "The white entrance gate with a domed roof, lit in purple and gold at night."},
+ {"stop": 0, "file": "Katra and the Mata Vaishno Devi route view in Jammu and Kashmir, India.jpg", "kind": "photo", "fov": 55, "focus": [0.65, 0.5], "next": [0.72, 0.48], "map": [54, 64], "shows": "The covered path as a thin blue line along a wooded ridge, with Katra in the valley."},
+ {"extra": "town-below", "file": "Katra view from maa Vaishno Devi.jpg", "kind": "photo", "fov": 58, "focus": [0.45, 0.55], "next": [0.5, 0.65], "map": [46, 46], "shows": "Dark wooded ridges and a hazy valley under a low sun."},
+ {"stop": 2, "file": "Shri Mata Vaishno Devi Bhawan, Katra Jammu & Kashmir INDIA.jpg", "kind": "photo", "fov": 62, "focus": [0.65, 0.65], "next": [0.6, 0.68], "map": [62, 30], "shows": "The white shrine buildings on the far slope, seen from a roofed walkway."},
+ {"extra": "from-the-cable-car", "file": "The Mata Vaishno Devi Mandir Bhawan.Katra,Jammu and Kashmir, India.jpg", "kind": "photo", "fov": 55, "focus": [0.45, 0.4], "next": [0.72, 0.5], "map": [76, 12], "shows": "The whole group of white shrine buildings from above, with cables and a tower in front."}
 ]
 }

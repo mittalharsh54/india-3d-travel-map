@@ -81,7 +81,6 @@ export const K = ["The hills, plain or water beyond the site follow the real lan
 "The prayer hall",
 "Prayer wheels are usually turned clockwise as you walk past them, and chortens are typically passed keeping them on your right.",
 "The remains follow the usual plan of such a monastery, not a survey of this one.",
-"The way in",
 "An ancient Buddhist monastery of the plains was usually a square of small cells opening onto a verandah around an open court, with a shrine in the middle of the far side.",
 "What survives is typically the lowest courses of brick, cleared and made firm by archaeologists.",
 "The cells",
