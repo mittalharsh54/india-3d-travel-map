@@ -343,5 +343,145 @@
    "text": "This old temple of Shiva stands in the village of Khidrapur. Its front hall has 48 carved pillars and an open round roof.",
    "source": "https://trawell.in/maharashtra/kolhapur/kopeshwar-temple"
   }
+ },
+ "tuljapur": {
+  "hills": {
+   "title": "Hills of Tuljapur",
+   "text": "Tuljapur lies about 650 metres above the sea, with dry hills all around. This view was taken at the campus of the Tata Institute of Social Sciences in the town.",
+   "source": "https://en.wikipedia.org/wiki/Tuljapur"
+  },
+  "apsinga": {
+   "title": "Gate of Apsinga",
+   "text": "Apsinga is a village in the Tuljapur area, a short trip from the town. Old remains suggest that people lived here in the time of the Satavahana kings.",
+   "source": "https://en.wikipedia.org/wiki/Apsinga"
+  },
+  "caves-hill": {
+   "title": "Dharashiv caves",
+   "text": "These caves are a trip away, near the city of Dharashiv and about 30 kilometres from the temple of Tulja Bhavani. Seven caves were cut into the Balaghat hills here.",
+   "source": "https://en.wikipedia.org/wiki/Dharashiv_Caves"
+  },
+  "caves-front": {
+   "title": "Front of a cave",
+   "text": "The caves are thought to have been cut between the 5th and the 7th century. Buddhists and Jains both have a claim to them, and scholars still discuss it.",
+   "source": "https://en.wikipedia.org/wiki/Dharashiv_Caves"
+  },
+  "naldurg": {
+   "title": "Naldurg fort",
+   "text": "This great fort is a trip away by road, in the same district. It stands on a tongue of black rock above the small Bori river.",
+   "source": "https://en.wikipedia.org/wiki/Naldurg_Fort"
+  },
+  "ter": {
+   "title": "Temple at Ter",
+   "text": "Ter is a village in the same district, a trip away from Tuljapur. Its Trivikrama temple is held to be the oldest standing building in Maharashtra.",
+   "source": "https://en.wikipedia.org/wiki/Trivikrama_Temple"
+  },
+  "paranda": {
+   "title": "Paranda fort",
+   "text": "This fort in the small town of Paranda is a longer trip, in the same district. It has a moat all around, and huge cannons still stand on some of its towers.",
+   "source": "https://en.wikipedia.org/wiki/Paranda_Fort"
+  }
+ },
+ "deoghar": {
+  "station": {
+   "title": "Baidyanathdham station",
+   "text": "This small station is the closest one for pilgrims who visit the temple of Baidyanath. A short branch line brings the trains here from the main line at Jasidih.",
+   "source": "https://en.wikipedia.org/wiki/Baidyanathdham_railway_station"
+  },
+  "tower": {
+   "title": "Clock tower",
+   "text": "The tower stands at Tower Chowk, one of the busy crossings of Deoghar. Shops and hotels stand all around it, so watch the traffic when you look up.",
+   "source": "https://www.tourtravelworld.com/india/deoghar/clock-tower-deoghar.htm"
+  },
+  "naulakha": {
+   "title": "Naulakha temple",
+   "text": "This temple of Radha and Krishna stands about 1.5 kilometres from the temple of Baidyanath. Rani Charushila paid nine lakh rupees for it, and that sum gave it its name.",
+   "source": "https://en.wikipedia.org/wiki/Naulakha_Temple,_Deoghar"
+  },
+  "balananda": {
+   "title": "Balananda ashram",
+   "text": "The ashram is named after the saint Balananda Brahmachari. Balananda is said to have asked Rani Charushila to build the Naulakha temple.",
+   "source": "https://www.rkmvdeoghar.org/piligrimage"
+  },
+  "tapovan": {
+   "title": "Tapovan",
+   "text": "These hills and caves lie about 10 kilometres from Deoghar. There is a cave temple of Shiva here, and many monkeys live among the rocks.",
+   "source": "https://en.wikipedia.org/wiki/Deoghar"
+  },
+  "trikut": {
+   "title": "Trikut hill",
+   "text": "Trikut is a trip away from the town, on the road to Dumka. The cable car has been closed since an accident in April 2022, and stairs lead to the top.",
+   "source": "https://en.wikipedia.org/wiki/Trikut_Hill"
+  }
+ },
+ "srisailam": {
+  "town": {
+   "title": "View of the town",
+   "text": "Srisailam lies in the forested Nallamala hills. From here you can already see the gate towers of the Mallikarjuna temple.",
+   "source": "https://en.wikipedia.org/wiki/Mallikarjuna_Temple,_Srisailam"
+  },
+  "hills": {
+   "title": "Nallamala hills",
+   "text": "Here the river Krishna runs deep between the hills. At Srisailam pilgrims call it Patala Ganga.",
+   "source": "https://en.wikipedia.org/wiki/Mallikarjuna_Temple,_Srisailam"
+  },
+  "akkamahadevi": {
+   "title": "Akkamahadevi caves",
+   "text": "These caves are a trip away by boat from Patala Ganga, followed by a short walk. Tradition says that the poet and saint Akka Mahadevi did penance here in the 12th century.",
+   "source": "https://trawell.in/andhra/srisailam/akka-mahadevi-caves"
+  },
+  "dam": {
+   "title": "Srisailam dam",
+   "text": "The great dam closes a deep gorge of the Krishna river. The gates are not always open, so you may find a quiet wall of concrete.",
+   "source": "https://en.wikipedia.org/wiki/Srisailam_Dam"
+  }
+ },
+ "kurukshetra": {
+  "panorama-centre": {
+   "title": "Panorama and Science Centre",
+   "text": "This museum opened in 2001. Inside, a large painted panorama tells of the battle of Kurukshetra.",
+   "source": "https://en.wikipedia.org/wiki/Kurukshetra_Panorama_and_Science_Centre"
+  },
+  "tomb": {
+   "title": "Tomb of Sheikh Chilli",
+   "text": "A Sufi scholar known as Sheikh Chilli rests here. The tomb was probably built by the Mughal prince Dara Shikoh, and it has a garden in four parts.",
+   "source": "https://en.wikipedia.org/wiki/Sheikh_Chilli%27s_Tomb"
+  },
+  "harsh-ka-tila": {
+   "title": "Harsh ka Tila",
+   "text": "This large mound beside the tomb hides an old town. Digging here brought up finds from about three thousand years, from early times to the Mughals.",
+   "source": "https://en.wikipedia.org/wiki/Harsh_Ka_Tila"
+  },
+  "jyotisar": {
+   "title": "Jyotisar",
+   "text": "Tradition says that Krishna spoke the Bhagavad Gita to Arjuna here under a banyan tree. The tree you see today is held to be an offshoot of that one.",
+   "source": "https://en.wikipedia.org/wiki/Jyotisar"
+  }
+ },
+ "pachmarhi": {
+  "church": {
+   "title": "Christ Church",
+   "text": "The British built this church of red sandstone around 1875. Its coloured glass windows were brought from Europe.",
+   "source": "https://www.mptourism.com/pachmarhi-british-architecture-church.html"
+  },
+  "lake": {
+   "title": "Pachmarhi lake",
+   "text": "The lake lies in the town, with trees on its banks. In the hot months before the rains the water can be low.",
+   "source": "https://commons.wikimedia.org/wiki/File:Boat_Club_Lake,_Panchmarhi.jpg"
+  },
+  "handi-khoh": {
+   "title": "Handi Khoh",
+   "text": "This is a deep ravine shaped like a horseshoe, with sheer sides. The valley is known for its healing plants.",
+   "source": "https://www.mptourism.com/destination-panchmarhi.php"
+  },
+  "chauragarh": {
+   "title": "Chauragarh",
+   "text": "A temple of Shiva stands on this peak, and 1,380 steps lead up to it. Devotees bring tridents here as gifts.",
+   "source": "https://www.mptourism.com/destination-panchmarhi.php"
+  },
+  "dhupgarh": {
+   "title": "Dhupgarh",
+   "text": "At 1,352 metres this is the highest point of the Satpura range and of all Madhya Pradesh. Many people come here for sunrise and sunset.",
+   "source": "https://en.wikipedia.org/wiki/Pachmarhi"
+  }
  }
 }
