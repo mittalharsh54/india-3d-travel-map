@@ -97,6 +97,18 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **wayanad** (Edakkal Caves, Wayanad): 10 viewpoints. Ten views: five at the Edakkal caves, then the Muthanga forest, Chembra Peak with its heart lake, Pookode lake, the Achoor tea gardens and the Banasura Sagar lake. Cameras are allowed at Edakkal, though flash may be restricted. The guide stops Cleft and Figure with a headdress have no photo here, because the good files are soft or full of visitors. No photo from the area of the July 2024 landslide is used, and Soochipara is left out for that reason. News of December 2026 lists Edakkal, Chembra, Pookode and Banasura as open, so nothing is marked closed. The number of visitors to Chembra and Muthanga is limited each day.
 - **periyar** (Periyar, Thekkady): 10 viewpoints. Ten views, from a spice garden outside the gate through the forest to the boat landing, the lake with its dead trees, a herd of elephants and Gavi. The spice garden photo shows only a flower, so the guide stop Spice garden itself has no photo. No good photo was found of the watchtower, of a bamboo raft or of the Mullaperiyar dam. The forest path, the boats and the flower are older photos (2008 to 2011). No photo used for Sabarimala is repeated.
 
+## Part 4
+
+7 full, 0 short, 0 left out, 19 still to do.
+
+- **araku** (Borra Caves, Araku): 9 viewpoints. Nine views from the hill railway through the Borra Caves to Araku town. Photography in the caves is allowed with a paid permit (showcaves.com, 2026). The shrine in the cave (stop 4) is left out on purpose.
+- **kanha** (Kanha National Park): 8 viewpoints. Eight views from the sal forest to the sunset, with barasingha and tiger both photographed in Kanha. No photo of Bamni Dadar or of the Surpan stream was found on Commons, so stops 3 and 4 have no photo. A close photo of a gaur was left out because of an odd orange patch near its eye.
+- **bandhavgarh** (Bandhavgarh National Park): 7 viewpoints. Seven views, from the reserve sign to the rocky hills. The stone figure of Vishnu (stop 3) is left out because it is a sacred image. It is not sure that the cliff photo shows the fort hill itself, so it is an extra view and not stop 5. No photo of the old caves (stop 4) or of the fort was found on Commons.
+- **sundarbans** (Sundarbans): 9 viewpoints. Nine views, all from the Indian side in West Bengal: the boat, Sajnekhali, a creek, Sudhanyakhali with its walkway and tower, crocodile and deer. No good photo of breathing roots (stop 2) was found, and photos from Bangladesh were left out.
+- **kohima** (Kisama, Hornbill Festival): 8 viewpoints. Eight views: the Kisama gate, a morung, the festival arena from above, Kohima town, the War Cemetery and its wall of names, Khonoma and the Dzükou Valley. No free photo of the log drum (stop 2) or of the tennis court (stop 5) was found; one night photo of the Angami morung was left out because a face is easy to see.
+- **reiek** (Reiek Tlang): 8 viewpoints. Eight views from the far hill through the model village and a rock shelter to the grassy top. No photo of the inside of the Zawlbuk (stop 2) was found on Commons.
+- **saputara** (Saputara): 8 viewpoints. Eight views from the lake and the ropeway to Sunset Point, the ruins of Hatgad Fort and the Gira Falls. No good free photo of the Step Garden or the Artist Village was found, and the museum photos show only glass cases with figures.
+
 ## Facts that disagree with the site
 
 - **manali**: Guide stop 3 (Ropeway) says the cabins leave from the big hall with the green roof. In photos of May 2014 and February 2019 the building with the sign “Solang Ropeway & Ski Centre” has a dark red roof; a green-roofed hall stands elsewhere in the valley (photo of December 2015).
@@ -123,3 +135,6 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **ambaji**: The guide (stop “Courtyard”) says the Jain temples of Kumbharia are about seven kilometres away. English Wikipedia (Kumbhariya, Banaskantha district) says 1.7 km from Ambaji, and Bharatpedia says one and a half kilometres.
 - **pavagadh**: The guide (stop “The new spire”) calls the Lakulisha temple the oldest on the hill. English Wikipedia (Kalika Mata Temple, Pavagadh) says of the Kalika Mata temple that it “is the oldest temple in the area”, 10th to 11th century, while its page on the Champaner-Pavagadh park agrees with the guide.
 - **tuljapur**: Stop 0 says that the main gate carries the name of Sardar Nimbalkar. The big gate on the street has “Raje Shahaji Mahadwar” written over its arch; a 2024 news report on the repairs names the Shahaji gate and the Nimbalkar gate as two different gates.
+- **araku**: Wikipedia gives 16 °C as the average temperature of the inner cave wall, not of the air; the guide (stop 2) says the air is about 16 degrees.
+- **kohima**: Guide stop 4 says "White stones stand in rows"; the photos (2023, 2024) show low grey stones with dark metal plaques, not white headstones.
+- **saputara**: Guide stop 5 says the ropeway cabins go up to Sunset Point; Wikipedia says the ropeway starts from Sunset Point and goes to Sunrise Point and Governor’s Hill.

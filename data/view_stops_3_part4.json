@@ -1,1 +1,171 @@
-{}
+{
+ "araku": {
+  "gorge": {
+   "title": "River valley",
+   "text": "The hills around Araku belong to the Eastern Ghats, and many slopes are covered with forest. The reserved forests of Anantagiri and Sunkarimetta here are rich in plants and animals.",
+   "source": "https://en.wikipedia.org/wiki/Araku_Valley"
+  },
+  "falls": {
+   "title": "Ananthagiri waterfall",
+   "text": "This waterfall is also called Tadimada, and it is at its best in the rains. The rocks near the water are very slippery, so watch your step.",
+   "source": "https://trawell.in/andhra/araku-valley/places-to-visit-things-to-do"
+  },
+  "museum": {
+   "title": "Tribal Museum",
+   "text": "The state tourism corporation opened this museum in 1996. It tells you about the tribal people who live in these hills.",
+   "source": "https://trawell.in/andhra/araku-valley/places-to-visit-things-to-do"
+  },
+  "station": {
+   "title": "Araku station",
+   "text": "Araku station lies on the railway line from Kothavalasa to Kirandul. The hill train from Visakhapatnam brings you here after the caves.",
+   "source": "https://en.wikipedia.org/wiki/Araku_Valley"
+  }
+ },
+ "kanha": {
+  "morning": {
+   "title": "First light",
+   "text": "The morning safari follows the sunrise, so its time changes with the season. Look for the long beams of light between the trees when there is dust or mist in the air.",
+   "source": "https://site.outlookindia.com/traveller/ot-getaway-guides/madhya-pradesh-kanha-national-park/"
+  },
+  "meadow": {
+   "title": "Open grassland",
+   "text": "Wide open meadows lie between the sal woods. The grass changes its colour with the months, from fresh green to pink and gold.",
+   "source": "https://en.wikipedia.org/wiki/Kanha_Tiger_Reserve"
+  },
+  "river": {
+   "title": "Quiet water",
+   "text": "Rocks, still water and old trees make this a good place to listen. Black ibis and cattle egrets are among the birds that live in the reserve.",
+   "source": "https://en.wikipedia.org/wiki/Kanha_Tiger_Reserve"
+  },
+  "lake": {
+   "title": "Sondhar Tank",
+   "text": "This pool lies in the Mukki part of the park, and the jeep safaris there pass it. On a still morning the whole forest stands upside down in the water.",
+   "source": "https://www.trawell.in/madhya-pradesh/kanha-national-park/places-to-visit-things-to-do"
+  },
+  "sunset": {
+   "title": "End of the day",
+   "text": "The evening safari ends with the sunset, so its time also changes with the season. Watch the trees turn black against the golden sky on the way out.",
+   "source": "https://site.outlookindia.com/traveller/ot-getaway-guides/madhya-pradesh-kanha-national-park/"
+  }
+ },
+ "bandhavgarh": {
+  "cliff": {
+   "title": "Rocky hills",
+   "text": "The park takes its name from its most prominent hill, which carries the old Bandhavgarh Fort. Forest and grassland fill the valleys between the steep hills.",
+   "source": "https://en.wikipedia.org/wiki/Bandhavgarh_National_Park"
+  },
+  "sign": {
+   "title": "Tiger reserve",
+   "text": "Bandhavgarh has been a national park since 1968, and a tiger reserve since 1993. The land is rough and hilly, with sal and bamboo forest.",
+   "source": "https://en.wikipedia.org/wiki/Bandhavgarh_National_Park"
+  },
+  "grass": {
+   "title": "Wet grassland",
+   "text": "Between the hills lie open places with tall grass and shallow water. Sit still for a moment, because an animal can stand very close and stay unseen.",
+   "source": "https://en.wikipedia.org/wiki/Bandhavgarh_National_Park"
+  },
+  "deer": {
+   "title": "Spotted deer",
+   "text": "The spotted deer is also called chital, and white spots cover its golden coat. It shares this park with sambar, nilgai and gaur.",
+   "source": "https://en.wikipedia.org/wiki/Chital"
+  }
+ },
+ "sundarbans": {
+  "boat": {
+   "title": "Safari boat",
+   "text": "The only way to travel in the park is by boat. Godkhali is known as the gateway, and Canning has the nearest railway station.",
+   "source": "https://en.wikipedia.org/wiki/Sundarbans_National_Park"
+  },
+  "roots": {
+   "title": "Arching roots",
+   "text": "Some mangroves stand on stilt roots, which lift the tree above the water. Look here at low tide, because the water hides the roots again later.",
+   "source": "https://en.wikipedia.org/wiki/Mangrove"
+  },
+  "crocodile": {
+   "title": "Saltwater crocodile",
+   "text": "Saltwater crocodiles live in these forests, together with turtles and many birds. Look along the bank for a shape that seems to be a piece of mud or wood.",
+   "source": "https://en.wikipedia.org/wiki/Sundarbans_National_Park"
+  },
+  "deer": {
+   "title": "Spotted deer",
+   "text": "Spotted deer share the reserve with rhesus monkeys, wild pigs and fishing cats. Keep your voice low on the tower, and they may come close.",
+   "source": "https://en.wikipedia.org/wiki/Sundarbans_National_Park"
+  },
+  "evening": {
+   "title": "Quiet river",
+   "text": "When the light is low and the wind is still, the river becomes a mirror. The Sundarbans National Park was made in 1984, and it became a World Heritage Site in 1987.",
+   "source": "https://en.wikipedia.org/wiki/Sundarbans_National_Park"
+  }
+ },
+ "kohima": {
+  "house": {
+   "title": "New morung",
+   "text": "This newer house borrows the shape of a morung, the community house of a Naga village. On the slope of Kisama you can also see the morungs of all 17 ethnic groups of Nagaland.",
+   "source": "https://en.wikipedia.org/wiki/Kisama_Heritage_Village"
+  },
+  "town": {
+   "title": "Kohima town",
+   "text": "Kohima became the capital of Nagaland when the state was formed in 1963. The old village above the town is said to be more than 700 years old.",
+   "source": "https://en.wikipedia.org/wiki/Kohima"
+  },
+  "names": {
+   "title": "Wall of names",
+   "text": "This memorial honours the Hindu and Sikh soldiers who were cremated, as their faith asks. Take a moment to read a few of the names.",
+   "source": "https://en.wikipedia.org/wiki/Kohima_War_Cemetery"
+  },
+  "khonoma": {
+   "title": "Khonoma",
+   "text": "Khonoma lies about 20 km west of Kohima. In 2005 it was named the first green village of India, because its people protect the forest and the animals.",
+   "source": "https://en.wikipedia.org/wiki/Khonoma"
+  },
+  "dzukou": {
+   "title": "Dzükou Valley",
+   "text": "This valley lies about 2,450 metres high, on the border of Nagaland and Manipur. People come for its flowers, and the rare Dzükou lily grows only here.",
+   "source": "https://en.wikipedia.org/wiki/Dz%C3%BCkou_Valley"
+  }
+ },
+ "reiek": {
+  "hill": {
+   "title": "Reiek hill",
+   "text": "You see Reiek long before you arrive, 29 km by road from Aizawl. On clear days people on its top can see as far as the plains of Bangladesh.",
+   "source": "https://en.wikipedia.org/wiki/Reiek"
+  },
+  "hunter": {
+   "title": "House of a Thangchhuah",
+   "text": "The sign names this as the house of a Thangchhuah, the highest honour in old Mizo life. A man could earn it by hunting many kinds of wild animals, or by giving great feasts for the whole village.",
+   "source": "https://en.wikipedia.org/wiki/Pialral"
+  },
+  "cave": {
+   "title": "Rock shelter",
+   "text": "The path to the top passes under this great overhang of rock. The hill is made of old layers of sandstone and shale, and the weather wears them away.",
+   "source": "https://en.wikipedia.org/wiki/Reiek"
+  }
+ },
+ "saputara": {
+  "garden": {
+   "title": "Ayurvedic garden",
+   "text": "The name of this garden comes from Ayurveda, the old Indian way of healing, which uses many plants. It is a quiet place for a slow walk away from the lake.",
+   "source": "https://en.wikipedia.org/wiki/Ayurveda"
+  },
+  "lakeview": {
+   "title": "Lake from the ropeway",
+   "text": "The ride takes only 5 to 7 minutes, so have your camera ready. You look down on the town and the whole valley.",
+   "source": "https://en.wikipedia.org/wiki/Saputara_ropeway"
+  },
+  "sunset": {
+   "title": "Sunset Point",
+   "text": "From this hill you look far over the forest of the Dangs. Many people come up in the evening to see the sun go down.",
+   "source": "https://www.tourmyindia.com/blog/saputara-beautiful-hill-station-of-gujarat/"
+  },
+  "fort": {
+   "title": "Hatgad Fort",
+   "text": "This old hill fort stands just across the border in Maharashtra, a short drive from Saputara. Only a few buildings are left on top, and most of them are ruins.",
+   "source": "https://en.wikipedia.org/wiki/Hatgadh_Fort"
+  },
+  "gira": {
+   "title": "Gira Falls",
+   "text": "This waterfall is a day trip from Saputara, near the town of Waghai. It is at its best in the rains.",
+   "source": "https://www.tourmyindia.com/blog/saputara-beautiful-hill-station-of-gujarat/"
+  }
+ }
+}
