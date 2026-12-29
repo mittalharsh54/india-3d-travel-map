@@ -567,7 +567,6 @@ export const K = ["3D map of India. Drag to move, scroll or pinch to zoom, right
 "Photograph",
 "Panorama",
 "Panorama all the way round",
-"The 3D view stopped. Please open it again.",
 "Photograph. Drag to look around.",
 "How to look",
 "Quick panorama",

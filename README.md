@@ -179,6 +179,8 @@ theirs from `js/view_stops.js`.
 - **Quick panorama** (Taj Mahal so far): a second way to look, beside the guided route. It holds only panoramas and real
   360° photos (`"quick": true` in `data/view_picks.json`), to turn in by dragging, with the buttons or by themselves.
   "Whole photo" shows any photograph from edge to edge.
+- **Never an empty screen**: grids and shader are made once and stay for the whole visit. If the device draws nothing or takes the
+  drawing away, the viewer starts it once more, and after that shows the photograph on the page itself, still to be dragged.
 - `node tools/check_view.mjs` opens every 3D view, goes through all viewpoints and reports what fails.
 
 ## Languages

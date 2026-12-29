@@ -861,7 +861,6 @@
 {"en":"Photograph","kind":"K","from":["js/view3d.js"]},
 {"en":"Panorama","kind":"K","from":["js/view3d.js"]},
 {"en":"Panorama all the way round","kind":"K","from":["js/view3d.js"]},
-{"en":"The 3D view stopped. Please open it again.","kind":"K","from":["js/view3d.js"]},
 {"en":"Photograph. Drag to look around.","kind":"K","from":["js/view3d.js"]},
 {"en":"3D view of {0}","kind":"KP","from":["js/view3d.js"]},
 {"en":"How to look","kind":"K","from":["js/view3d.js"]},

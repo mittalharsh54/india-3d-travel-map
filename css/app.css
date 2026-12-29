@@ -219,7 +219,9 @@ header{padding:0 16px}h1{font-size:23px}#sub{display:none}#tabs{margin-top:8px}#
 /* a local sight: one row. Step inside is wide, Show on map is an icon, Add to trip keeps its words where they fit */
 #card .lcta{flex-wrap:nowrap}#card .lcta .btn{position:relative}#card .lcta #lstep{flex:1 1 0}#card .lcta #lshow,#card .lcta #ladd{flex:none;width:52px;padding:0}
 #card .lcta #ladd span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(min-width:481px) and (max-width:560px),(min-width:481px) and (max-width:760px) and (min-height:521px),(min-width:481px) and (max-width:900px) and (orientation:portrait){   /* the sheet, where it is wide enough for the words */ #card .lcta #ladd{width:auto;padding:0 14px}#card .lcta #ladd span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}}
+/* a place with a 3D view: Step inside, 3D view, and Add to trip as a sign (its words stay as its name) */
+#card .three .btn{position:relative}#card .three #stepin{flex:1.25 1 0}#card .three #ctaview{flex:1 1 0}#card .three #addtrip{flex:none;width:52px;padding:0}#card .three #addtrip span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:481px) and (max-width:560px),(min-width:481px) and (max-width:760px) and (min-height:521px),(min-width:481px) and (max-width:900px) and (orientation:portrait){   /* the sheet, where it is wide enough for the words */ #card .lcta #ladd{width:auto;padding:0 14px}#card .lcta #ladd span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}#card .three #addtrip{width:auto;padding:0 14px}#card .three #addtrip span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}}
 #realviews{display:contents}.ways li.wnote{display:block;padding:6px 0 8px 34px;font-size:15px;line-height:1.35}
 #gal form{z-index:2}
 #card .kindline{margin:0 0 4px}#card .desc{margin-top:9px}
