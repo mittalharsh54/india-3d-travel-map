@@ -35,6 +35,18 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **hemis** (Hemis Monastery): 7 viewpoints.
 - **spiti** (Key Monastery, Spiti): 6 viewpoints.
 
+## Part 2
+
+7 full, 0 short, 0 left out, 19 still to do.
+
+- **tawang** (Tawang Monastery): 9 viewpoints. Nine views from the Sela Pass over the monastery to the Sangetsar lake. A travel guide says photos are allowed in the courtyards but restricted in the prayer hall, so there is no picture from inside. Left out: the giant Buddha statue (only close pictures of the statue itself), and nothing usable of the entrance gate Kakaling or the Sela tunnel.
+- **ranthambore** (Ranthambore National Park): 10 viewpoints. Ten views: the gate on the road, the safari with animals and lakes, and the fort above. The Ganesha temple in the fort is left out, because no rule about cameras could be confirmed and the photos found show worshippers. Nothing sharp was found of the rest house Jogi Mahal. The page of the lake photo at stop 3 does not name the lake; the ruined walls on the island match the guide text.
+- **corbett** (Jim Corbett National Park): 8 viewpoints. Eight views from Jim Corbett’s house to the Ramganga reservoir, with tiger, elephants and gharial photographed in the park. Left out: Garjiya temple (the photos are tilted, over-coloured or show a building site), Corbett Falls (the photo is blurred at its edges by software), and the Dhangarhi gate (no photo found).
+- **kaziranga** (Kaziranga National Park): 8 viewpoints. Eight views from the tea gardens and the gateway to a watchtower. Not used: elephant rides and photos from the golf resort, which is in Jorhat and not in the park. No sharp photo of the Brahmaputra at the park or of the orchid park was found.
+- **gir** (Gir National Park): 8 viewpoints. Eight views from the safari gate at Sasan to the Kamleshwar lake, with lions, deer and crocodile photographed in Gir. Nothing usable was found of a Maldhari settlement in Gir or a watchtower. The temple at Tulsishyam is left out, because no camera rule could be confirmed and the photo is taken inside its court.
+- **samdunes** (Sam Sand Dunes): 8 viewpoints. Eight views: Kuldhara and Khaba on the way from Jaisalmer, then the Sam dunes until sunset. None of them is used for Jaisalmer. No good photo of a tented camp was found, and the photo named Khuri does not say in its description that it was taken there.
+- **radhanagar** (Radhanagar Beach, Havelock): 9 viewpoints. Nine views from the jetty over Radhanagar beach to Elephant Beach, its reef and Kalapathar beach. Nothing was found of the lifeguard tower. The photos of the north end and of Elephant Beach are from 2009, so the tree line may look different today.
+
 ## Facts that disagree with the site
 
 - **manali**: Guide stop 3 (Ropeway) says the cabins leave from the big hall with the green roof. In photos of May 2014 and February 2019 the building with the sign “Solang Ropeway & Ski Centre” has a dark red roof; a green-roofed hall stands elsewhere in the valley (photo of December 2015).
@@ -50,3 +62,4 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **kodaikanal**: Guide stop 6 speaks of three walls of rock; the Wikipedia article on Kodaikanal now speaks of two rock formations.
 - **sonamarg**: Stop 0 says heavy snow can close the place in deep winter. Since the Sonamarg Tunnel opened in 2025 the road is described as open in all weather, so the line may need a small change.
 - **sonamarg**: Stop 2 says the river winds slowly. In the June 2026 photo near the tunnel it is fast and white with melted snow.
+- **gir**: The photo of the crocodile is from the Madhuvanti dam near Sasan, while the guide text of that stop speaks of the Kamleshwar lake.
