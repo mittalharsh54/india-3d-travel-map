@@ -128,32 +128,18 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **vindhyachal** (Vindhyavasini Temple, Vindhyachal): LEFT OUT. Left out: no usable free photo of Vindhyachal itself. The pilgrim site Yatradham says photography is not allowed in the temple, and the few large photos of the place show the inside of the temple, pilgrims close to the camera, or a monkey photographed in the temple. The only photo of the Ganga at Vindhyachal is 1,280 px wide. Searched on 29 December 2026 in English and Hindi, in the Commons categories and by map position: Vindhyachal, Vindhyavasini, Ashtabhuja, Kali Khoh and the new corridor. Many files with the same names show temples in Pune, Pokhara, Salkanpur and Tumen. Good photos exist of the ghats and the clock tower in Mirzapur, 8 km away, and of Chunar Fort, but a tour with nothing of Vindhyachal itself would mislead.
 - **maihar** (Sharda Mata Temple, Maihar): 4 viewpoints, SHORT. Four views, a short tour: the pond of Alha and Udal, the ropeway, and the house and the tomb of the musician Allauddin Khan. Yatradham says photography is allowed at the Sharda temple, but a sign on the temple front, readable in a photo of April 2024, says it is forbidden on the steps. Both large photos of the temple front were left out, because many faces near the camera are easy to recognise. Also left out: a hazy view of the town from the hill with branches in front, dark or blurred night views, a hill view with a big camera mark on it, a dark and a badly processed valley view, and a night view of the Ichchhapurti temple, whose photo rules could not be found. No large free photo of the steps, the station, Golamath temple or the fort was found.
 
-## Facts that disagree with the site
+## Facts that disagree with the site, still open
 
-- **manali**: Guide stop 3 (Ropeway) says the cabins leave from the big hall with the green roof. In photos of May 2014 and February 2019 the building with the sign “Solang Ropeway & Ski Centre” has a dark red roof; a green-roofed hall stands elsewhere in the valley (photo of December 2015).
-- **kedarnath**: Kedarnath trek: the guide says about 17 km from Gaurikund; English Wikipedia says 17 km on the temple page but about 16 km on the town page. No distance is used in the new texts.
-- **kedarnath**: Kedarnath: since the 2026 season phones, photos and videos are banned on the temple premises (India TV, 21 April 2026); the guide does not mention it.
-- **badrinath**: Badrinath: since the 2026 season phones and cameras are banned inside the temple complex (Odisha Bytes); photos from outside are still allowed. The guide does not mention it.
+Checked against main on 29 December 2026.
+
 - **rameswaram**: Guide stops 2 to 6 (corridor, ceiling, wells, Nandi, lingas) lie inside the temple, where photography is banned; the guide does not say so. The Hans India names Rameswaram in the camera phone ban of 1 September 2026; on 12 October 2026 it reports that major Tamil Nadu temples again allow switched off phones, with photos still banned, but it does not name Rameswaram.
-- **pushkar**: Stop 1 says Raja Ram Singh built Man Mahal; Thrillophilia says it was Raja Man Singh I of Amber (the two Wikipedia pages do not name a builder).
 - **pushkar**: Stop 0 speaks of the image inside the Brahma temple; phones and cameras are not allowed inside, which the guide does not say.
 - **akshardham**: The guide does not say that phones and cameras are banned in the whole complex and must be left in the free cloakroom (akshardham.com, visitor information).
 - **ooty**: Guide stop 6 gives Doddabetta as 2,623 m and about 10 km from the town; the Wikipedia article on Doddabetta says 2,637 m and 9 km.
-- **coorg**: Guide stop 3 says a hanging bridge faces Abbey Falls. A newspaper report of December 2020 (Star of Mysore) calls that bridge dilapidated and dangerous and says the repair was rejected, so please check the line; the photo does not show the bridge.
-- **kodaikanal**: Guide stop 6 speaks of three walls of rock; the Wikipedia article on Kodaikanal now speaks of two rock formations.
 - **sonamarg**: Stop 0 says heavy snow can close the place in deep winter. Since the Sonamarg Tunnel opened in 2025 the road is described as open in all weather, so the line may need a small change.
-- **sonamarg**: Stop 2 says the river winds slowly. In the June 2026 photo near the tunnel it is fast and white with melted snow.
 - **gir**: The photo of the crocodile is from the Madhuvanti dam near Sasan, while the guide text of that stop speaks of the Kamleshwar lake.
 - **nohkalikai**: Stop 4 says the plateau stands about 600 metres above the valleys; the English Wikipedia page Cherrapunji says 660 metres.
-- **loktak**: Guide stops 1 and 3 speak of the ring ponds (athaphums) and the huts on the phumdis in the present tense. On 18 July 2022 the Loktak Development Authority ordered all athaphums and huts on phumdis removed within 15 days, except the floating village of Champu Khangpok (Down To Earth, 2022). What stands today was not found, so please check the wording.
-- **dalhousie**: The guide says that Khajjiar is about 24 km from Dalhousie by road. Himachal Tourism says 22 km, and 24 km from Chamba. The Wikipedia page of Dalhousie says 17 km.
-- **auli**: Stop 1 says the ropeway from Joshimath may be closed. A travel guide says it has been shut since January 2023, when the ground at Joshimath began to sink, so the line could say this more clearly.
 - **gangotri**: Stop 0 gives the height as about 3,100 m. English Wikipedia says 3,200 m on the page of the temple and 3,415 m on the page of the town.
-- **yamunotri**: Stop 5 says that the river begins at the Champasar Glacier at about 4,420 m. The English Wikipedia page on Yamunotri gives that too (4,421 m), but the same page also says that the actual source is the Yamunotri Glacier at 6,387 m.
-- **omkareshwar**: The guide speaks of a white tower (stops “Main ghat” and “White spire”). Photos on Commons show it white in 2013 but red in October 2021 and December 2025, so “white” no longer fits. No written source for the change was found.
-- **ambaji**: The guide (stop “Courtyard”) says the Jain temples of Kumbharia are about seven kilometres away. English Wikipedia (Kumbhariya, Banaskantha district) says 1.7 km from Ambaji, and Bharatpedia says one and a half kilometres.
-- **pavagadh**: The guide (stop “The new spire”) calls the Lakulisha temple the oldest on the hill. English Wikipedia (Kalika Mata Temple, Pavagadh) says of the Kalika Mata temple that it “is the oldest temple in the area”, 10th to 11th century, while its page on the Champaner-Pavagadh park agrees with the guide.
-- **tuljapur**: Stop 0 says that the main gate carries the name of Sardar Nimbalkar. The big gate on the street has “Raje Shahaji Mahadwar” written over its arch; a 2024 news report on the repairs names the Shahaji gate and the Nimbalkar gate as two different gates.
 - **araku**: Wikipedia gives 16 °C as the average temperature of the inner cave wall, not of the air; the guide (stop 2) says the air is about 16 degrees.
 - **kohima**: Guide stop 4 says "White stones stand in rows"; the photos (2023, 2024) show low grey stones with dark metal plaques, not white headstones.
 - **saputara**: Guide stop 5 says the ropeway cabins go up to Sunset Point; Wikipedia says the ropeway starts from Sunset Point and goes to Sunrise Point and Governor’s Hill.
@@ -166,3 +152,24 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **jwalaji**: The guide says the town is about 56 km from Dharamshala; the state’s temple site says about 50 km. The tour text gives neither number.
 - **maihar**: Stop 4 (Lotus pond) says you see the whole hill with the temple on top from here. The photo of the pond looks at another, flat topped hill without a temple.
 - **maihar**: The guide does not say that photography is forbidden on the steps in front of the temple. A sign there, seen in a photo of April 2024, says so.
+
+## Facts that disagreed and are already corrected on main
+
+The lines describe the guide as it was when the photos were chosen.
+
+- **manali**: Guide stop 3 (Ropeway) says the cabins leave from the big hall with the green roof. In photos of May 2014 and February 2019 the building with the sign “Solang Ropeway & Ski Centre” has a dark red roof; a green-roofed hall stands elsewhere in the valley (photo of December 2015).
+- **kedarnath**: Kedarnath trek: the guide says about 17 km from Gaurikund; English Wikipedia says 17 km on the temple page but about 16 km on the town page. No distance is used in the new texts.
+- **kedarnath**: Kedarnath: since the 2026 season phones, photos and videos are banned on the temple premises (India TV, 21 April 2026); the guide does not mention it.
+- **badrinath**: Badrinath: since the 2026 season phones and cameras are banned inside the temple complex (Odisha Bytes); photos from outside are still allowed. The guide does not mention it.
+- **pushkar**: Stop 1 says Raja Ram Singh built Man Mahal; Thrillophilia says it was Raja Man Singh I of Amber (the two Wikipedia pages do not name a builder).
+- **coorg**: Guide stop 3 says a hanging bridge faces Abbey Falls. A newspaper report of December 2020 (Star of Mysore) calls that bridge dilapidated and dangerous and says the repair was rejected, so please check the line; the photo does not show the bridge.
+- **kodaikanal**: Guide stop 6 speaks of three walls of rock; the Wikipedia article on Kodaikanal now speaks of two rock formations.
+- **sonamarg**: Stop 2 says the river winds slowly. In the June 2026 photo near the tunnel it is fast and white with melted snow.
+- **loktak**: Guide stops 1 and 3 speak of the ring ponds (athaphums) and the huts on the phumdis in the present tense. On 18 July 2022 the Loktak Development Authority ordered all athaphums and huts on phumdis removed within 15 days, except the floating village of Champu Khangpok (Down To Earth, 2022). What stands today was not found, so please check the wording.
+- **dalhousie**: The guide says that Khajjiar is about 24 km from Dalhousie by road. Himachal Tourism says 22 km, and 24 km from Chamba. The Wikipedia page of Dalhousie says 17 km.
+- **auli**: Stop 1 says the ropeway from Joshimath may be closed. A travel guide says it has been shut since January 2023, when the ground at Joshimath began to sink, so the line could say this more clearly.
+- **yamunotri**: Stop 5 says that the river begins at the Champasar Glacier at about 4,420 m. The English Wikipedia page on Yamunotri gives that too (4,421 m), but the same page also says that the actual source is the Yamunotri Glacier at 6,387 m.
+- **omkareshwar**: The guide speaks of a white tower (stops “Main ghat” and “White spire”). Photos on Commons show it white in 2013 but red in October 2021 and December 2025, so “white” no longer fits. No written source for the change was found.
+- **ambaji**: The guide (stop “Courtyard”) says the Jain temples of Kumbharia are about seven kilometres away. English Wikipedia (Kumbhariya, Banaskantha district) says 1.7 km from Ambaji, and Bharatpedia says one and a half kilometres.
+- **pavagadh**: The guide (stop “The new spire”) calls the Lakulisha temple the oldest on the hill. English Wikipedia (Kalika Mata Temple, Pavagadh) says of the Kalika Mata temple that it “is the oldest temple in the area”, 10th to 11th century, while its page on the Champaner-Pavagadh park agrees with the guide.
+- **tuljapur**: Stop 0 says that the main gate carries the name of Sardar Nimbalkar. The big gate on the street has “Raje Shahaji Mahadwar” written over its arch; a 2024 news report on the repairs names the Shahaji gate and the Nimbalkar gate as two different gates.
