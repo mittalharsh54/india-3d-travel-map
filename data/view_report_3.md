@@ -37,7 +37,7 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 
 ## Part 2
 
-20 full, 0 short, 0 left out, 6 still to do.
+26 full, 0 short, 0 left out, 0 still to do.
 
 - **tawang** (Tawang Monastery): 9 viewpoints. Nine views from the Sela Pass over the monastery to the Sangetsar lake. A travel guide says photos are allowed in the courtyards but restricted in the prayer hall, so there is no picture from inside. Left out: the giant Buddha statue (only close pictures of the statue itself), and nothing usable of the entrance gate Kakaling or the Sela tunnel.
 - **ranthambore** (Ranthambore National Park): 10 viewpoints. Ten views: the gate on the road, the safari with animals and lakes, and the fort above. The Ganesha temple in the fort is left out, because no rule about cameras could be confirmed and the photos found show worshippers. Nothing sharp was found of the rest house Jogi Mahal. The page of the lake photo at stop 3 does not name the lake; the ruined walls on the island match the guide text.
@@ -59,6 +59,12 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **lonavala** (Lonavala and Karla Caves): 10 viewpoints. Ten views, from the Karla caves to Rajmachi Point. The Archaeological Survey has allowed photos at its monuments since 2018, with three exceptions, and Karla and Bhaja are not among them. No good free photo of the corn stall was found, and the Ekvira temple is not shown.
 - **dalhousie** (Dalhousie and Khajjiar): 9 viewpoints. Nine views, from the old church in the town to the winter meadow at Khajjiar. No free outside photo of the Khajji Nag temple was found, so that stop has no picture.
 - **kasol** (Kasol, Parvati Valley): 10 viewpoints. Ten views, from the lanes of Kasol up to the meadow of Kheerganga. Manikaran and Malana are shown only from outside. No clear camera ban was found for the Manikaran gurdwara, and visitors to Malana should ask before they photograph anyone.
+- **auli** (Auli): 9 viewpoints. Nine views, from Joshimath up to the ski slopes, Gorson and Kuari Pass. The ropeway has been shut since January 2023 and its photo says so. No good photo of a log cabin was found.
+- **patnitop** (Patnitop): 7 viewpoints. Seven views, from the road tunnel over the meadow and forest to Nathatop, Sanasar and the Chenab valley. No free photo of the gondola was found, and the only wide photo of the snow peaks is just 300 pixels high, so it was left out.
+- **valleyflowers** (Valley of Flowers): 10 viewpoints. Ten views, from Ghangaria through the valley to the glacier view, with Hemkund Sahib from across its lake. The blue poppy photo was taken near Hemkund, not in the valley, and says so. No free photo of the Legge memorial stone was found, and no camera ban at Hemkund was found in a web search.
+- **gokarna** (Gokarna): 9 viewpoints. Nine views, from the temple street and the tank along the beaches to Mirjan Fort. Photography is not permitted inside the Mahabaleshwar temple and no good street view of it was found, so it is not shown. The photos of the Yana rocks were hazy or heavily edited and were left out.
+- **bhimbetka** (Bhimbetka Rock Shelters): 9 viewpoints. Nine views, from the forest path past the painted rocks to the tortoise rock, with the unfinished temple of Bhojpur as a trip nearby. Personal photos are allowed at the caves within the rules posted there, and no camera ban was found for the open platform at Bhojpur. No photo named as the Zoo Rock was found, so the white herd is not called that.
+- **lepakshi** (Lepakshi): 8 viewpoints. Eight views, from the great Nandi through the temple courts to the stepped tank. Several visitor guides say photos are allowed in the temple, but not in the inner sanctum, and no phone ban was found. The serpent stone with its linga is not shown, because it is a sacred image.
 
 ## Facts that disagree with the site
 
@@ -79,3 +85,4 @@ Photos: Wikimedia Commons. View width (fov), focus, next and map are estimates b
 - **nohkalikai**: Stop 4 says the plateau stands about 600 metres above the valleys; the English Wikipedia page Cherrapunji says 660 metres.
 - **loktak**: Guide stops 1 and 3 speak of the ring ponds (athaphums) and the huts on the phumdis in the present tense. On 18 July 2022 the Loktak Development Authority ordered all athaphums and huts on phumdis removed within 15 days, except the floating village of Champu Khangpok (Down To Earth, 2022). What stands today was not found, so please check the wording.
 - **dalhousie**: The guide says that Khajjiar is about 24 km from Dalhousie by road. Himachal Tourism says 22 km, and 24 km from Chamba. The Wikipedia page of Dalhousie says 17 km.
+- **auli**: Stop 1 says the ropeway from Joshimath may be closed. A travel guide says it has been shut since January 2023, when the ground at Joshimath began to sink, so the line could say this more clearly.

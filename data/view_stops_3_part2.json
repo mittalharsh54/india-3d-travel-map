@@ -483,5 +483,157 @@
    "text": "This meadow with a hot spring lies about 2,960 metres up, a walk of 5 to 6 hours from Barshaini. Camping there has been banned, so ask about the rules before you go.",
    "source": "https://discoverwithdheeraj.com/treks-in-parvati-valley-travel-guide/"
   }
+ },
+ "auli": {
+  "joshimath": {
+   "title": "Joshimath",
+   "text": "Joshimath is the town where the road up to Auli begins. It is built on ground that is slowly sinking, and in 2023 cracks opened in hundreds of houses.",
+   "source": "https://en.wikipedia.org/wiki/Joshimath"
+  },
+  "chairlift": {
+   "title": "Chairlift",
+   "text": "The chairlift at Auli is separate from the ropeway to Joshimath. It runs in season and links the lower ski slopes with the upper ones.",
+   "source": "https://discoverwithdheeraj.com/auli-a-complete-travel-guide/"
+  },
+  "lake": {
+   "title": "Artificial lake",
+   "text": "This lake was built to store water for making snow. With it people can ski here even in winters when little snow falls.",
+   "source": "https://discoverwithdheeraj.com/auli-a-complete-travel-guide/"
+  },
+  "forest": {
+   "title": "Forest above Auli",
+   "text": "The path to the Gorson meadow goes through oak and deodar forest. It is about 3 km one way from Auli.",
+   "source": "https://discoverwithdheeraj.com/auli-a-complete-travel-guide/"
+  },
+  "kuari": {
+   "title": "Kuari Pass",
+   "text": "Kuari Pass is a trek of several days, and one route comes down over Gorson to Auli. The trail is named after Lord Curzon, who was Viceroy of India in the early 1900s.",
+   "source": "https://discoverwithdheeraj.com/kuari-pass-trek-2026-nanda-devi-views-garhwal/"
+  }
+ },
+ "patnitop": {
+  "tunnel": {
+   "title": "The road tunnel",
+   "text": "This tunnel is about 9 km long and was opened in April 2017. It takes the main road under the mountain, so cars to Srinagar no longer have to climb over Patnitop in the snow.",
+   "source": "https://en.wikipedia.org/wiki/Dr._Syama_Prasad_Mookerjee_Tunnel"
+  },
+  "nathatop": {
+   "title": "Nathatop",
+   "text": "Nathatop is a high open hill near Patnitop with wide views of the mountains. In winter people come here to ski and to play in the snow.",
+   "source": "https://www.incredibleindia.gov.in/en/jammu-and-kashmir/patnitop/nathatop"
+  },
+  "sanasar": {
+   "title": "Sanasar lake",
+   "text": "Sanasar is named after two small lakes, Sana and Sar. People camp, walk and go paragliding here.",
+   "source": "https://www.incredibleindia.gov.in/en/jammu-and-kashmir/patnitop/sanasar"
+  },
+  "baglihar": {
+   "title": "Chenab valley and Baglihar Dam",
+   "text": "North of Patnitop the land drops to the deep valley of the Chenab river. The Baglihar Dam makes electricity from its water, and its first part was finished in 2008.",
+   "source": "https://en.wikipedia.org/wiki/Baglihar_Dam"
+  }
+ },
+ "valleyflowers": {
+  "ghangaria": {
+   "title": "The way at Ghangaria",
+   "text": "Ghangaria is the last village before the valley, and you come here on foot from the road at Govindghat. From the village one path goes to the Valley of Flowers and another climbs to Hemkund Sahib.",
+   "source": "https://en.wikipedia.org/wiki/Valley_of_Flowers_National_Park"
+  },
+  "bridge": {
+   "title": "Bridge over the Pushpawati",
+   "text": "The Pushpawati flows out of the Valley of Flowers towards Ghangaria. You meet the river on the walk of about 3 km from Ghangaria to the valley.",
+   "source": "https://en.wikipedia.org/wiki/Valley_of_Flowers_National_Park"
+  },
+  "orchid": {
+   "title": "Orchids in June",
+   "text": "Orchids, poppies, primulas and daisies all grow in this valley. The colours of the valley change as the summer goes on.",
+   "source": "https://en.wikipedia.org/wiki/Valley_of_Flowers_National_Park"
+  },
+  "meadow-path": {
+   "title": "Path through the meadow",
+   "text": "You may walk here only by day, with a permit from the Forest Department at Ghangaria. The memorial of the botanist Joan Margaret Legge is close by.",
+   "source": "https://en.wikipedia.org/wiki/Valley_of_Flowers_National_Park"
+  },
+  "snow-bridge": {
+   "title": "Old snow over a stream",
+   "text": "The valley lies under snow for six to seven months of the year. Some of it is still there in August, as you can see here.",
+   "source": "https://en.wikipedia.org/wiki/Valley_of_Flowers_National_Park"
+  },
+  "hemkund": {
+   "title": "Hemkund Sahib",
+   "text": "This Sikh place of pilgrimage stands beside a glacial lake with seven peaks around it. A stone path of about 6 km climbs steeply from Ghangaria, and snow closes it from October to April.",
+   "source": "https://en.wikipedia.org/wiki/Gurudwara_Hemkund_Sahib"
+  }
+ },
+ "gokarna": {
+  "bazaar": {
+   "title": "The temple street",
+   "text": "Pilgrims buy threads, beads and coconuts here on their way to the temples. Photography is not permitted inside the Mahabaleshwar temple, so put the camera away at the gate.",
+   "source": "https://www.karnataka.com/gokarna/mahabaleshwar-temple-in-gokarna/"
+  },
+  "chariot": {
+   "title": "The temple chariot",
+   "text": "Maha Shivaratri in February or March is the biggest festival of Gokarna. A great chariot is then pulled through the crowded streets.",
+   "source": "https://karnatakatourism.org/destinations/gokarna"
+  },
+  "kudle": {
+   "title": "Kudle Beach",
+   "text": "Kudle is the first beach south of the town and it faces west. That makes it a good place to watch the sun go down into the sea.",
+   "source": "https://en.wikipedia.org/wiki/Gokarna,_Karnataka"
+  },
+  "half-moon": {
+   "title": "Half Moon Beach",
+   "text": "Half Moon is a small quiet beach beyond Om Beach. Like Om and Paradise, it looks to the south.",
+   "source": "https://en.wikipedia.org/wiki/Gokarna,_Karnataka"
+  },
+  "paradise": {
+   "title": "Paradise Beach",
+   "text": "Paradise is also called Full Moon Beach and is the farthest one on this walk. Many people come by boat, and others follow the trail over the rocks.",
+   "source": "https://en.wikipedia.org/wiki/Gokarna,_Karnataka"
+  },
+  "mirjan": {
+   "title": "Mirjan Fort",
+   "text": "This fort of red laterite stone lies about 21 km from Gokarna. It is linked with Rani Chennabhairadevi, whom the Portuguese called the Pepper Queen.",
+   "source": "https://en.wikipedia.org/wiki/Mirjan_Fort"
+  }
+ },
+ "bhimbetka": {
+  "boulder-path": {
+   "title": "Between the boulders",
+   "text": "The shelters are natural hollows in the sandstone rocks of the Vindhya foothills. The path links them, so you walk from one painted wall to the next.",
+   "source": "https://en.wikipedia.org/wiki/Bhimbetka_rock_shelters"
+  },
+  "white-herd": {
+   "title": "White animals",
+   "text": "Most pictures at Bhimbetka are in white and red, and some are in yellow. Look for animals drawn over the pictures of earlier people.",
+   "source": "https://en.wikipedia.org/wiki/Bhimbetka_rock_shelters"
+  },
+  "elephant": {
+   "title": "An animal in yellow",
+   "text": "Experts sort the paintings of Bhimbetka into seven periods. That is why one rock can hold very old and much younger pictures.",
+   "source": "https://en.wikipedia.org/wiki/Bhimbetka_rock_shelters"
+  },
+  "boar": {
+   "title": "Boar Rock",
+   "text": "This rock is known for the figure of a very large boar. It is far bigger than the little figures that run in front of it.",
+   "source": "https://chalbanjare.com/blog/madhya-pradesh/bhimbetka-rock-shelters-visitor-guide"
+  },
+  "bhojpur": {
+   "title": "Bhojpur temple",
+   "text": "This temple of Shiva was begun in the 11th century, it is believed under King Bhoja, and it was never finished. Plans of the building are still engraved on the rocks around it.",
+   "source": "https://en.wikipedia.org/wiki/Bhojeshwar_Temple"
+  }
+ },
+ "lepakshi": {
+  "jatayu": {
+   "title": "Jatayu on the rock",
+   "text": "Jatayu is the great bird of the Ramayana who fought Ravana to save Sita. Devotees believe that he fell to the ground here at Lepakshi.",
+   "source": "https://www.savaari.com/blog/things-to-do-in-lepakshi/"
+  },
+  "tank": {
+   "title": "The stepped tank",
+   "text": "A stepped tank lies just below the rocky temple hill. A second gate on the western side of the outer wall leads down to it.",
+   "source": "https://www.trayaan.com/2013/09/lepakshi-veerabhadra-swamy-temple-vijayanagar-style-architecture-anantpur-andhra-pradesh-near-bangalore.html"
+  }
  }
 }
