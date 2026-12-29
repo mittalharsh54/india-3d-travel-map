@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Rozha+One&display=swap">
 <!-- site-only --><script>
 // A phone can keep an old copy of this page. It is compared with the server's version, and a newer one is fetched whole, once (tools/version.mjs).
-(() => { const V = 'a8dbb190a1', K = 'india3d.fresh', once = n => { try { if (sessionStorage.getItem(K) === n) return false; sessionStorage.setItem(K, n); return true; } catch { return false; } };
+(() => { const V = 'bb1e344679', K = 'india3d.fresh', once = n => { try { if (sessionStorage.getItem(K) === n) return false; sessionStorage.setItem(K, n); return true; } catch { return false; } };
   let busy = false; addEventListener('pointerdown', () => { busy = true; }, { capture: true, passive: true });
   const get = () => fetch(location.pathname, { cache: 'reload' }).then(() => location.reload());
   const look = () => fetch('version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : V).then(n => { n = n.trim(); if (/^\w{6,}$/.test(n) && n !== V && !busy && once(n)) return get(); }).catch(() => { });
@@ -197,6 +197,6 @@
   <p>Vande Bharat travel times: <a href="https://en.wikipedia.org/wiki/Vande_Bharat_Express" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0.</p>
   </div>
 </dialog>
-<script type="module" src="js/app.js?v=416ce302b0"></script>
+<script type="module" src="js/app.js?v=723dc4458d"></script>
 </body>
 </html>
