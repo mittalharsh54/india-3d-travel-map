@@ -172,5 +172,61 @@
    "text": "The palace stands on the highest point of the fort. The hill is about 1,100 metres above sea level.",
    "source": "https://en.wikipedia.org/wiki/Kumbhalgarh"
   }
+ },
+ "elephanta": {
+  "ferry": {
+   "title": "Ferry across the bay",
+   "text": "Boats to the island start at the Gateway of India in Mumbai. The caves are closed on Mondays.",
+   "source": "https://en.wikipedia.org/wiki/Elephanta_Caves"
+  },
+  "pillared-hall": {
+   "title": "Pillared hall",
+   "text": "The main cave is a square hall about 39 metres deep. Rows of pillars divide it into smaller spaces.",
+   "source": "https://en.wikipedia.org/wiki/Elephanta_Caves"
+  },
+  "second-cave": {
+   "title": "The second cave",
+   "text": "This cave was never finished. Its four square front pillars were rebuilt in the 1970s.",
+   "source": "https://en.wikipedia.org/wiki/Elephanta_Caves"
+  },
+  "fourth-cave": {
+   "title": "The fourth cave",
+   "text": "This cave is badly damaged and its porch has lost its columns. Behind it are a shrine and three small cells for monks.",
+   "source": "https://en.wikipedia.org/wiki/Elephanta_Caves"
+  }
+ },
+ "cellular": {
+  "jail-yard": {
+   "title": "The jail yard",
+   "text": "The jail once had seven long wings joined to one tower, like spokes of a wheel. It was built between 1896 and 1906.",
+   "source": "https://en.wikipedia.org/wiki/Cellular_Jail"
+  },
+  "corridor": {
+   "title": "Corridor of cells",
+   "text": "Every prisoner was kept alone, so the jail has 696 single cells. Each one is about 4.5 by 2.7 metres.",
+   "source": "https://en.wikipedia.org/wiki/Cellular_Jail"
+  }
+ },
+ "badami": {
+  "cave-front": {
+   "title": "Front of a cave",
+   "text": "Four caves are cut into the soft red sandstone here. Long flights of steps join one cave to the next.",
+   "source": "https://en.wikipedia.org/wiki/Badami_cave_temples"
+  },
+  "carved-pillar": {
+   "title": "Carved pillar in the first cave",
+   "text": "The first cave is about 18 metres above the ground. Its square pillars carry fine carvings like this one.",
+   "source": "https://en.wikipedia.org/wiki/Badami_cave_temples"
+  },
+  "town-view": {
+   "title": "View over the town",
+   "text": "Badami lies on the west side of a lake that people made. An earth bank faced with stone steps holds the water.",
+   "source": "https://en.wikipedia.org/wiki/Badami_cave_temples"
+  },
+  "lake-pavilion": {
+   "title": "Pavilion by the lake",
+   "text": "The Bhutanatha temple stands on the far side of the lake. Near it is one more small cave from the 7th or 8th century.",
+   "source": "https://en.wikipedia.org/wiki/Badami_cave_temples"
+  }
  }
 }
