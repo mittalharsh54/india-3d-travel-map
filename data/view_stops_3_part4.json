@@ -380,5 +380,73 @@
    "text": "The old Shiva temple on this hilltop is in ruins today. The tall tower you see belongs to the newer temple, which Shiv Singh of Sikar built beside it in 1718 with stones from the old one.",
    "source": "https://en.wikipedia.org/wiki/Harshnath_Temple"
   }
+ },
+ "kailadevi": {
+  "flags": {
+   "title": "Red flags at the fence",
+   "text": "Red flags on tall poles stand beside the temple fence. The great fair of the goddess is held in Chaitra, in March or April, and lasts about two weeks.",
+   "source": "https://en.wikipedia.org/wiki/Kaila_Devi_Temple"
+  },
+  "karauli-palace": {
+   "title": "A trip to Karauli palace",
+   "text": "This is a trip to Karauli town, 23 km from the temple. The palace of the rulers is a fine group of buildings, and some of them date from the middle of the 18th century.",
+   "source": "https://en.wikipedia.org/wiki/Karauli"
+  },
+  "ramathra": {
+   "title": "A trip to Ramathra Fort",
+   "text": "This is another trip in Karauli district, to a fort near Sapotara. In 1645 the ruler of Karauli gave this hill to his son Bhoj Pal, and Kalisil lake lies below it.",
+   "source": "https://www.ancient-history-sites.com/?p=273161"
+  }
+ },
+ "jwalaji": {
+  "stone-shrines": {
+   "title": "Old stone shrines",
+   "text": "The main temple is not alone, for older stone shrines stand near it too. Jawalamukhi is a small temple town at about 610 m, and its families of priests keep old registers of the pilgrims.",
+   "source": "https://en.wikipedia.org/wiki/Jawalamukhi"
+  },
+  "masroor-pool": {
+   "title": "A trip to Masroor",
+   "text": "This is a day trip to another part of Kangra district, about 35 km west of Kangra town. The temples were cut out of the natural sandstone rock in the 8th century, and a sacred pool lies in front of them.",
+   "source": "https://en.wikipedia.org/wiki/Masrur_Temples"
+  },
+  "masroor-above": {
+   "title": "Masroor from above",
+   "text": "From the side you see that the towers and the hill are one piece of rock. The work was never finished, but the temples stayed standing in the great Kangra earthquake of 1905.",
+   "source": "https://en.wikipedia.org/wiki/Masrur_Temples"
+  }
+ },
+ "nainadevi": {
+  "far-view": {
+   "title": "First view of the hill",
+   "text": "Long before you arrive, the temple hill stands out above the ridge. Look for the white temple on the highest point.",
+   "source": "https://en.wikipedia.org/wiki/Naina_Devi"
+  },
+  "boats": {
+   "title": "Down at Gobind Sagar",
+   "text": "This is a trip down to the great lake below the hills. It is about 56 km long, and people fish here and go out in boats.",
+   "source": "https://en.wikipedia.org/wiki/Gobind_Sagar"
+  },
+  "virasat": {
+   "title": "A trip to Anandpur Sahib",
+   "text": "This is a trip over the border to Punjab, to the holy Sikh town below the hills. The museum Virasat-e-Khalsa opened in November 2011 and was designed by the architect Moshe Safdie.",
+   "source": "https://en.wikipedia.org/wiki/Virasat-e-Khalsa"
+  }
+ },
+ "maihar": {
+  "ropeway": {
+   "title": "The ropeway",
+   "text": "You can go up Trikut hill by more than 1,000 steps or by this ropeway. From up here you look far over the dry forest and the flat hills around Maihar.",
+   "source": "https://en.wikipedia.org/wiki/Maihar"
+  },
+  "khan-house": {
+   "title": "The house of a great musician",
+   "text": "Allauddin Khan came to the court of Maihar in 1918 and lived here until he died in 1972. He named this house Madina Bhavan after his wife, and many of his pupils learned music here.",
+   "source": "https://en.wikipedia.org/wiki/Allauddin_Khan"
+  },
+  "khan-tomb": {
+   "title": "The tomb in the garden",
+   "text": "This tomb stands in the grounds of the house and honours Allauddin Khan and his wife. It was built by 1994, long after his death, and you should keep your voice low here.",
+   "source": "https://en.wikipedia.org/wiki/Allauddin_Khan"
+  }
  }
 }
