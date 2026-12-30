@@ -834,5 +834,125 @@ export const VIEW_STOPS = {
   },
   khatushyam: {
     "decorated-front": ["The decorated front", "Here the front of the temple is covered in orange decorations. The photo is from 2008, and the way in looks different today."]
+  },
+  araku: {
+    "gorge": ["River valley", "The hills around Araku belong to the Eastern Ghats, and many slopes are covered with forest. The reserved forests of Anantagiri and Sunkarimetta here are rich in plants and animals."],
+    "falls": ["Ananthagiri waterfall", "This waterfall is also called Tadimada, and it is at its best in the rains. The rocks near the water are very slippery, so watch your step."],
+    "museum": ["Tribal Museum", "The state tourism corporation opened this museum in 1996. It tells you about the tribal people who live in these hills."],
+    "station": ["Araku station", "Araku station lies on the railway line from Kothavalasa to Kirandul. The hill train from Visakhapatnam brings you here after the caves."]
+  },
+  kanha: {
+    "morning": ["First light", "The morning safari follows the sunrise, so its time changes with the season. Look for the long beams of light between the trees when there is dust or mist in the air."],
+    "meadow": ["Open grassland", "Wide open meadows lie between the sal woods. The grass changes its colour with the months, from fresh green to pink and gold."],
+    "river": ["Quiet water", "Rocks, still water and old trees make this a good place to listen. Black ibis and cattle egrets are among the birds that live in the reserve."],
+    "lake": ["Sondhar Tank", "This pool lies in the Mukki part of the park, and the jeep safaris there pass it. On a still morning the whole forest stands upside down in the water."],
+    "sunset": ["End of the day", "The evening safari ends with the sunset, so its time also changes with the season. Watch the trees turn black against the golden sky on the way out."]
+  },
+  bandhavgarh: {
+    "cliff": ["Rocky hills", "The park takes its name from its most prominent hill, which carries the old Bandhavgarh Fort. Forest and grassland fill the valleys between the steep hills."],
+    "sign": ["Tiger reserve", "Bandhavgarh has been a national park since 1968, and a tiger reserve since 1993. The land is rough and hilly, with sal and bamboo forest."],
+    "grass": ["Wet grassland", "Between the hills lie open places with tall grass and shallow water. Sit still for a moment, because an animal can stand very close and stay unseen."],
+    "deer": ["Spotted deer", "The spotted deer is also called chital, and white spots cover its golden coat. It shares this park with sambar, nilgai and gaur."]
+  },
+  sundarbans: {
+    "boat": ["Safari boat", "The only way to travel in the park is by boat. Godkhali is known as the gateway, and Canning has the nearest railway station."],
+    "roots": ["Arching roots", "Some mangroves stand on stilt roots, which lift the tree above the water. Look here at low tide, because the water hides the roots again later."],
+    "crocodile": ["Saltwater crocodile", "Saltwater crocodiles live in these forests, together with turtles and many birds. Look along the bank for a shape that seems to be a piece of mud or wood."],
+    "deer": ["Spotted deer", "Spotted deer share the reserve with rhesus monkeys, wild pigs and fishing cats. Keep your voice low on the tower, and they may come close."],
+    "evening": ["Quiet river", "When the light is low and the wind is still, the river becomes a mirror. The Sundarbans National Park was made in 1984, and it became a World Heritage Site in 1987."]
+  },
+  kohima: {
+    "house": ["New morung", "This newer house borrows the shape of a morung, the community house of a Naga village. On the slope of Kisama you can also see the morungs of all 17 ethnic groups of Nagaland."],
+    "town": ["Kohima town", "Kohima became the capital of Nagaland when the state was formed in 1963. The old village above the town is said to be more than 700 years old."],
+    "names": ["Wall of names", "This memorial honours the Hindu and Sikh soldiers who were cremated, as their faith asks. Take a moment to read a few of the names."],
+    "khonoma": ["Khonoma", "Khonoma lies about 20 km west of Kohima. In 2005 it was named the first green village of India, because its people protect the forest and the animals."],
+    "dzukou": ["Dzükou Valley", "This valley lies about 2,450 metres high, on the border of Nagaland and Manipur. Pink Dzükou lilies bloom here in May and June. You must take a registered local guide with you."]
+  },
+  reiek: {
+    "hill": ["Reiek hill", "You see Reiek long before you arrive, 29 km by road from Aizawl. On clear days people on its top can see as far as the plains of Bangladesh."],
+    "hunter": ["House of a Thangchhuah", "The sign names this as the house of a Thangchhuah, the highest honour in old Mizo life. A man could earn it by hunting many kinds of wild animals, or by giving great feasts for the whole village."],
+    "cave": ["Rock shelter", "The path to the top passes under this great overhang of rock. The hill is made of old layers of sandstone and shale, and the weather wears them away."]
+  },
+  saputara: {
+    "garden": ["Ayurvedic garden", "The name of this garden comes from Ayurveda, the old Indian way of healing, which uses many plants. It is a quiet place for a slow walk away from the lake."],
+    "lakeview": ["Lake from the ropeway", "The ride takes only 5 to 7 minutes, so have your camera ready. You look down on the town and the whole valley."],
+    "sunset": ["Sunset Point", "From this hill you look far over the forest of the Dangs. Many people come up in the evening to see the sun go down."],
+    "fort": ["Hatgad Fort", "This old hill fort stands just across the border in Maharashtra, a short drive from Saputara. Only a few buildings are left on top, and most of them are ruins."],
+    "gira": ["Gira Falls", "This waterfall is a day trip from Saputara, near the town of Waghai. It is at its best in the rains."]
+  },
+  betla: {
+    "rock-pool": ["Rain pools on the rocks", "After rain, small pools stay behind on the flat rock beside the falls. Look into them from a dry place, and keep away from the river, because its currents are strong."],
+    "jonha": ["Jonha Falls", "This is another waterfall on the edge of the Ranchi plateau, for a second stop on your trip. It is also called Gautamdhara, and a long stairway leads down to the bottom."],
+    "hundru": ["Hundru Falls", "Here the Subarnarekha river drops 98 metres, much more than at Dassam. The falling water has worn the rock into many different shapes."],
+    "patratu": ["Patratu valley", "This is a drive on the other side of Ranchi, for another day. The dam at the bottom holds back the water of the Nalkari river."]
+  },
+  unakoti: {
+    "ravine": ["View into the ravine", "Unakoti lies about 8 kilometres from the town of Kailashahar. In the local Kokborok language the place is called Subrai Khung."],
+    "archer": ["Archer in the rock", "For centuries nobody took care of these carvings, and many were damaged. The Archaeological Survey of India now looks after the site, so please do not climb on the rocks."]
+  },
+  sukhna: {
+    "cormorants": ["Cormorants", "The lake lies on the Central Asian Flyway, the long road that many birds take between north and south. Bring binoculars in the cold months, when the visitors from the north are here."],
+    "rock-figures": ["Rock Garden figures", "Nek Chand began this garden in 1957, secretly and in his free time. He made everything from waste, such as old bottles, tiles and broken pipes."],
+    "rock-path": ["Paths of the Rock Garden", "The city officials found the hidden garden only in 1975. They let it stay, and today you can walk past its waterfalls and through its narrow lanes."],
+    "open-hand": ["Open Hand monument", "Le Corbusier designed this hand, which can turn in the wind. It is a sign of peace, open to give and open to take."],
+    "assembly": ["Palace of Assembly", "This is one of the big buildings of the Capitol Complex, also by Le Corbusier. The complex has been a UNESCO World Heritage Site since 2016, together with other works of his."]
+  },
+  diu: {
+    "main-gate": ["Main entrance", "A bastion guards this gate, and the Portuguese named it after St George. The fort had three entrance gates in all."],
+    "cannon-yard": ["Yard with old guns", "Guns stood on the bastions of the inner wall to guard the fort. These ones rest in a quiet yard now, so you can walk up and look at them closely."],
+    "gun-terrace": ["Gun terrace above the sea", "Follow the wall with your eyes and you see how the fort sits right on the coast. The Portuguese went on making it stronger until 1546."],
+    "st-paul": ["St Paul’s Church", "Look at the rich carving on the front, which is some of the finest on any Portuguese church in India. People still come here to pray, so please be quiet near the door."],
+    "naida": ["Naida Caves", "These caves lie outside the old city wall. The Portuguese are said to have cut stone here for the fort. They have been closed for repair work, so ask in Diu if they are open before you go."],
+    "zampa": ["Zampa Gateway", "This is the old main gate in the city wall of Diu. Look for the carved lions, the angels and the priest, and for the small chapel inside."]
+  },
+  lakshadweep: {
+    "agatti-air": ["Agatti from the air", "This is Agatti, not Bangaram, and it has the only airport in these islands. Bangaram is the nearest island, about 7 kilometres away to the north-east."],
+    "agatti-beach": ["Beach on Agatti", "You are still on Agatti, a long and narrow island of about 7.6 kilometres. Walk under the palms here before your boat leaves for Bangaram."],
+    "agatti-posts": ["Posts in the sea, Agatti", "This is the western side of Agatti, near the airport. Come at the end of the day, when the sky turns pink behind the posts."],
+    "agatti-reef": ["Fish and coral, Agatti", "This photo was taken under water at Agatti. The island lies on a coral atoll with a wide lagoon, so there is a lot to see with a simple mask."],
+    "kadmat-turtle": ["Turtle at Kadmat", "Kadmat is another island of Lakshadweep, and turtles come to its beaches to lay their eggs. Large beds of seagrass around it give them food."],
+    "minicoy-clam": ["Giant clam, Minicoy", "A grown giant clam stays in one place for the rest of its life. Tiny algae live inside its soft body and make most of its food from sunlight."],
+    "minicoy-above": ["Minicoy from above", "Minicoy is the southernmost island of Lakshadweep, and its people call it Maliku. Its lighthouse was built in 1885."]
+  },
+  salasar: {
+    "laxmangarh": ["A trip to Laxmangarh fort", "The town of Laxmangarh lies east of Salasar, in Sikar district. Its old fort stands on scattered pieces of huge rock, and the ruler of Sikar built it in the early 1800s."],
+    "tal-grass": ["A trip to Tal Chhapar", "Near the town of Sujangarh lies a small wildlife sanctuary called Tal Chhapar, in a flat salty hollow that people here call a tal. It is best known for its blackbuck."],
+    "blackbuck": ["Blackbuck", "Grown males are dark brown to black with white underparts, and it is mostly the males that carry the long twisted horns. A blackbuck can run at about 80 km an hour."],
+    "cranes": ["Demoiselle cranes", "Many travelling birds rest here on their way, and demoiselle cranes are among them. They arrive from September on and some stay until March."]
+  },
+  ramdevra: {
+    "fields": ["Green fields in the desert", "You are in the Thar desert here, but in places water now reaches the fields. It comes through the long Indira Gandhi Canal, which starts at the rivers of Punjab."],
+    "street": ["The street to the temple", "Pilgrims and visitors are what the village lives from, and you see it in this street. Stalls sell cloth, bags and small things to take home."],
+    "cenotaphs": ["A trip to Pokhran", "Pokhran is only about 12 km to the south, and this quiet place lies outside the town. The pavilions with their round domes remember the queens of the local royal family."],
+    "pokhran-fort": ["Pokhran fort", "The red fort in the town belonged to the Rathore clan, who once ruled this area. Behind its strong walls you find courtyards, gardens and a palace."],
+    "khichan": ["A longer trip to Khichan", "Khichan is a village beside the town of Phalodi, and every winter a great number of demoiselle cranes come to it. The village people feed them twice a day."]
+  },
+  tanot: {
+    "windmills": ["Leaving Jaisalmer", "Around Jaisalmer you pass a big wind park, begun in 2001. After that the land gets emptier and emptier on the long way to Tanot."],
+    "longewala-museum": ["The museum at Longewala", "A trip to Longewala leads further into the desert. A small museum here keeps old objects and photographs in memory of the soldiers. Please keep your voice low."]
+  },
+  jeenmata: {
+    "hills": ["The village and its hills", "The village has the same name as the goddess, Jeen Mata. Hills rise close behind the houses, so the way to the temple is never far from rock and trees."],
+    "harshnath": ["A trip to Harshnath hill", "The old Shiva temple on this hilltop is in ruins today. The tall tower you see belongs to the newer temple, which Shiv Singh of Sikar built beside it in 1718 with stones from the old one."]
+  },
+  kailadevi: {
+    "flags": ["Red flags at the fence", "Red flags on tall poles stand beside the temple fence. The great fair of the goddess is held in Chaitra, in March or April, and lasts about two weeks."],
+    "karauli-palace": ["A trip to Karauli palace", "This is a trip to Karauli town, 23 km from the temple. The palace of the rulers is a fine group of buildings, and some of them date from the middle of the 18th century."],
+    "ramathra": ["A trip to Ramathra Fort", "This is another trip in Karauli district, to a fort near Sapotara. In 1645 the ruler of Karauli gave this hill to his son Bhoj Pal, and Kalisil lake lies below it."]
+  },
+  jwalaji: {
+    "stone-shrines": ["Old stone shrines", "The main temple is not alone, for older stone shrines stand near it too. Jawalamukhi is a small temple town at about 610 m, and its families of priests keep old registers of the pilgrims."],
+    "masroor-pool": ["A trip to Masroor", "This is a day trip to another part of Kangra district, about 35 km west of Kangra town. The temples were cut out of the natural sandstone rock in the 8th century, and a sacred pool lies in front of them."],
+    "masroor-above": ["Masroor from above", "From the side you see that the towers and the hill are one piece of rock. The work was never finished. The great Kangra earthquake of 1905 broke some parts, but much of the temple still stands."]
+  },
+  nainadevi: {
+    "far-view": ["First view of the hill", "Long before you arrive, the temple hill stands out above the ridge. Look for the white temple on the highest point."],
+    "boats": ["Down at Gobind Sagar", "This is a trip down to the great lake below the hills. It is about 90 km long. People fish here, and there are boat rides in some months, but not in the rainy season."],
+    "virasat": ["A trip to Anandpur Sahib", "This is a trip over the border to Punjab, to the holy Sikh town below the hills. The museum Virasat-e-Khalsa opened in November 2011 and was designed by the architect Moshe Safdie."]
+  },
+  maihar: {
+    "ropeway": ["The ropeway", "You can go up Trikut hill by more than 1,000 steps or by this ropeway. From up here you look far over the dry forest and the flat hills around Maihar."],
+    "khan-house": ["A great musician’s house", "Allauddin Khan came to the court of Maihar in 1918 and lived here until he died in 1972. He named this house Madina Bhavan after his wife, and many of his pupils learned music here."],
+    "khan-tomb": ["The tomb in the garden", "This tomb stands in the grounds of the house and honours Allauddin Khan and his wife. It was built by 1994, long after his death, and you should keep your voice low here."]
   }
 };
