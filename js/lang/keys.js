@@ -63,6 +63,7 @@ export const K = ["3D map of India. Drag to move, scroll or pinch to zoom, right
 "Back to now",
 "Now",
 "Estimated crowds",
+"Crowds",
 "Estimated crowd",
 "How it’s worked out",
 "All India",

@@ -153,14 +153,14 @@ body.night #stage::after{background:radial-gradient(ellipse 100% 62% at 50% 44%,
 #hour{height:44px;margin:-16px 0 -4px}#timelabel{position:relative;pointer-events:none}   /* a full-size touch target inside the same bar */
 /* The key and "All India" stand just above the sheet, where a thumb reaches them, and move with it; the button for the local sights of the area stands over them. With the sheet tall the map is out of sight, and so are they. */
 #legbtn{right:auto;left:10px;top:auto;bottom:calc(var(--sheet,160px) + 12px);transition:bottom .34s cubic-bezier(.2,.8,.2,1)}
-#legend.open{left:10px;right:auto;top:auto;bottom:calc(var(--sheet,160px) + 64px);max-height:calc(100vh - var(--sheet,160px) - 140px);max-height:calc(100dvh - var(--sheet,160px) - 140px);padding:10px 13px 6px;font-size:14px}
+#legend.open{left:10px;right:auto;top:auto;bottom:calc(var(--sheet,160px) + 72px);max-height:calc(100vh - var(--sheet,160px) - 140px);max-height:calc(100dvh - var(--sheet,160px) - 140px);padding:10px 13px 6px;font-size:14px}
 #legend.open #how{display:inline-flex;min-height:44px}
 #ctl{top:auto;right:10px;bottom:calc(var(--sheet,160px) + 12px);transition:bottom .34s cubic-bezier(.2,.8,.2,1)}
 #ctl #zhome{display:inline-flex;flex-direction:row;align-items:center;gap:6px;width:auto;height:44px;min-height:0;padding:0 14px 0 11px;font-size:14.5px;font-weight:600;white-space:nowrap}#zhome span{display:inline;max-width:none;font-size:inherit;line-height:inherit}
 #room{top:122px}#toast{top:124px}
 #maphint{top:134px;bottom:auto;font-size:14.5px;text-wrap:balance}
 body[data-sheet=tall] :is(#maphint,#legbtn,#legend,#ctl,#areabtn){visibility:hidden}
-#areabtn{bottom:min(var(--sheet,50dvh) + 66px,100dvh - 136px);transition:bottom .34s cubic-bezier(.2,.8,.2,1)}
+#areabtn{bottom:min(var(--sheet,50dvh) + 74px,100dvh - 136px);transition:bottom .34s cubic-bezier(.2,.8,.2,1)}
 /* the three steps: one quiet line, until the first place has been opened or searched for */
 #hello:not([hidden]){justify-content:flex-start;gap:0 7px;margin:0 0 8px;padding:0;border-radius:0;background:none;color:var(--mut)}#hello li{gap:7px;font-size:13.5px;font-weight:500}#hello li::before{content:none}#hello li+li::before{content:"›";display:inline;width:auto;height:auto;background:none;color:inherit;font-size:13.5px;font-weight:500}
 /* with the sheet at rest the row of tours is out of sight: its button stands beside the search field */
@@ -229,7 +229,7 @@ body[data-sheet=peek] .srow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gr
 /* the compass: there only while the map is turned; a tap brings north back up */
 #north{position:fixed;right:18px;bottom:172px;z-index:2;width:48px;height:48px;padding:0;border-radius:50%;background:var(--panel);color:var(--ink);box-shadow:var(--sh);display:grid;place-items:center}#north[hidden]{display:none}#north svg{grid-area:1/1;width:44px;height:44px}#north .n{fill:#d97757}#north .s{fill:var(--mut)}#north span{position:absolute;right:-3px;top:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:var(--panel);font-size:12px;font-weight:700;line-height:18px;text-align:center}
 body.in #north,body[data-sheet=tall] #north{visibility:hidden}
-@media(max-width:560px),(max-width:760px) and (min-height:521px),(max-width:900px) and (orientation:portrait){#north{right:10px;top:134px;bottom:auto}body:has(#layers[hidden]) :is(#north,#maphint){top:74px}}
+@media(max-width:560px),(max-width:760px) and (min-height:521px),(max-width:900px) and (orientation:portrait){#north{right:10px;top:74px;bottom:auto}body.tl #north{top:186px}}
 
 .nearh{margin:10px 0 2px;font-size:15px;font-weight:650;color:var(--ink)}#nearmain{margin-bottom:6px}.near.local img.lk.pic{object-fit:cover}
 /* ---- a search on the phone sheet ---- */
@@ -244,6 +244,6 @@ body[data-sheet=peek] #finder.typing~*{margin-top:0}
 #hour::-moz-range-thumb{width:14px;height:14px;border:3px solid var(--panel);border-radius:50%;background:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 #hour:dir(rtl)::-webkit-slider-runnable-track{background:linear-gradient(270deg,var(--acc) var(--v,0%),var(--line) var(--v,0%))}
 @media(forced-colors:active){#hour{-webkit-appearance:auto;appearance:auto}}
-body.tight:not(.in) #legbtn>span:last-child{display:none}body.tight:not(.in) #legbtn{min-width:48px;padding-inline:12px;justify-content:center}   /* little map over a raised sheet (js/app.js) */
+#legbtn .sh{display:none}
 /* a phone on its side: the hint and the button of the local sights stand beside the zoom buttons, never over them */
 @media(max-height:520px) and (min-width:561px){#maphint,#areabtn{max-width:calc(100vw - var(--pw) - 216px)}}

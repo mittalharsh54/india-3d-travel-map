@@ -94,7 +94,7 @@ export function opening(map, o = {}) {
   const say = (t, ms) => { if (!HN) return; clearTimeout(ht); HN.textContent = t; HN.hidden = false; const r = HN.getBoundingClientRect(); clear([r.left - 4, r.top - 10, r.right + 4, r.bottom]); HN.classList.add('on'); ht = setTimeout(hush, ms); };
   sheet.on(() => { if (HN && !HN.hidden) hush(); });   // when the sheet moves, the hint goes
   // the labels of the map also stay clear of the buttons and bars that lie over it (js/map.js layout): looked up twice a second, because they move with the sheet and come and go
-  let fk = ''; const fence = () => { if (!map.on || document.hidden) return; const B = []; for (const id of ['legbtn', 'ctl', 'areabtn', 'stopfollow', 'legend', 'timebar']) { const e = $(id), r = e?.getClientRects()[0]; if (r && r.width) B.push([r.left - 4, r.top - 4, r.right + 4, r.bottom + 4].map(Math.round)); } const k = B.join(';'); if (k !== fk) { fk = k; map.keeps = B; map.dirty = true; } };
+  let fk = ''; const fence = () => { if (!map.on || document.hidden) return; const B = []; for (const id of ['legbtn', 'ctl', 'layers', 'north', 'areabtn', 'stopfollow', 'legend', 'timebar']) { const e = $(id), r = e?.getClientRects()[0]; if (r && r.width) B.push([r.left - 4, r.top - 4, r.right + 4, r.bottom + 4].map(Math.round)); } const k = B.join(';'); if (k !== fk) { fk = k; map.keeps = B; map.dirty = true; } };
   setInterval(fence, 500); fence(); sheet.on(() => setTimeout(fence, 380));
   const EV = ['pointerdown', 'wheel', 'keydown', 'touchstart'], opt = { capture: true, passive: true };
   const cut = e => { touched = true; map.skip(e); }, quiet = () => { EV.forEach(k => removeEventListener(k, quiet, opt)); hush(); };

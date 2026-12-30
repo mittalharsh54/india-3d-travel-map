@@ -77,3 +77,14 @@ html.tr #plan .acts.go .btn{white-space:normal;max-width:100%;line-height:1.2}
 /* the question about counting visits (js/stats.js): both answers look alike */
 #consent{width:min(460px,100vw - 28px)}#consent h2{margin:0 0 10px;font-size:25px;outline:0}#consent p{margin:0 0 10px;line-height:1.5}#consent .cbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}#consent .cbtns .btn{min-height:48px;justify-content:center;text-align:center}
 #consent .cpick{display:grid;gap:5px;margin-top:12px;font-weight:600}#consent .cpick select{width:100%;min-height:46px;font-weight:400}
+
+/* ---- phones: nothing lies over the north of India. The three kinds of map fold into one small button at the side, and "Crowds" and "All India" are small buttons in the lower corners ---- */
+@media(max-width:560px),(max-width:760px) and (min-height:521px),(max-width:900px) and (orientation:portrait){
+html body #layers{left:auto;right:10px;top:74px;margin:0;flex-direction:column;align-items:stretch;padding:0;min-width:62px;max-width:min(190px,60vw);border-radius:14px}
+html body #layers #laybtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:auto;min-width:62px;height:52px;min-height:0;padding:3px 6px;border-radius:14px;color:var(--ink);background:none;font-size:12.5px;line-height:1.1;white-space:normal;text-align:center}#laybtn svg{width:22px;height:22px;flex:none}
+html body #layers:not(.open) [data-layer],html body #layers.open #laybtn,html body #layers.open #flat,body:has(#legend.open) #layers #flat{display:none}
+html body #layers.open{padding:4px;z-index:5}html body #layers.open [data-layer]{padding:0 14px;font-size:14.5px;text-align:start}
+body #layers #flat{position:fixed;top:132px;right:15px;width:48px;height:48px;margin:0;padding:0;border:0;border-radius:24px;box-shadow:var(--sh)}body #layers #flat:not([aria-pressed=true]){background:var(--panel)}
+html body #legbtn,html body #ctl #zhome{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:auto;min-width:62px;max-width:104px;height:52px;min-height:0;padding:3px 6px;border-radius:14px;font-size:12.5px;line-height:1.1;white-space:normal;text-align:center}
+html body #legbtn .lg{display:none}html body #legbtn .sh,html body #zhome span{display:block;max-width:100%;font-size:inherit;line-height:inherit;text-align:center}html body #zhome svg{width:20px;height:20px;flex:none}
+html.tr body #layers #laybtn,html.tr body #legbtn,html.tr body #ctl #zhome{font-size:12px;white-space:nowrap}html.tr body :is(#laybtn,#legbtn,#zhome) span{white-space:nowrap}}
